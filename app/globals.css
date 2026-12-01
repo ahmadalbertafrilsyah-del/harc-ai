@@ -194,9 +194,9 @@ body {
   display: none;
 }
 
-/* Hormati preferensi pengguna yang meminimalkan animasi. */
+/* Hormati preferensi pengguna yang meminimalkan animasi, kecuali indikator pemuatan agar pengguna tahu proses AI sedang berjalan. */
 @media (prefers-reduced-motion: reduce) {
-  *,
+  *:not(.harc-orbit-slow):not(.harc-orbit-reverse):not(.harc-shimmer):not(.animate-spin),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;

@@ -1,4 +1,4 @@
-const CACHE_NAME = "harc-ai-shell-v3";
+const CACHE_NAME = "harc-ai-shell-v4";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -26,12 +26,16 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/_next/")) return;
 
-  // Fallback halaman offline bila pengguna bernavigasi tanpa jaringan.
+  // Fallback halaman offline bila pengguna bernavigasi tanpa jaringan / server belum siap.
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request).catch(async () => {
         const cachedOffline = await caches.match("/offline");
-        return cachedOffline || Response.error();
+        if (cachedOffline) return cachedOffline;
+        return new Response(
+          '<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sedang Memuat Ulang - HARC-AI</title><body style="font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#f8fafc;color:#0f172a;text-align:center;padding:24px"><div><h2 style="margin:0 0 8px">Koneksi terputus sementara</h2><p style="margin:0 0 16px;color:#475569;font-size:14px">Server atau jaringan sedang memuat ulang. Silakan coba beberapa saat lagi.</p><button onclick="location.reload()" style="background:#2563eb;color:#fff;border:0;padding:10px 18px;border-radius:10px;font-weight:600;cursor:pointer">Muat Ulang</button></div></body></html>',
+          { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
+        );
       })
     );
     return;

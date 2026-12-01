@@ -146,9 +146,18 @@ export async function lengkapiGambarRaster(
  * pembersihan ini mencegah skrip ikut tereksekusi bila prompt disalahgunakan.
  */
 export function bersihkanSvg(markdown: string): string {
-  return markdown
+  const tanpaSkrip = markdown
     .replace(/<script[\s\S]*?<\/script>/gi, "")
     .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, "")
     .replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, "")
-    .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, "");
+    .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, "")
+    .replace(/```(?:svg|xml|html)?\s*(<svg[\s\S]*?<\/svg>)\s*```/gi, "$1");
+
+  return tanpaSkrip.replace(/<svg\b([^>]*)>([\s\S]*?)<\/svg>/gi, (_match, attrs: string, inner: string) => {
+    const hasXmlns = /\bxmlns\s*=/i.test(attrs);
+    const fixedAttrs = hasXmlns ? attrs : ` xmlns="http://www.w3.org/2000/svg"${attrs}`;
+    const cleanInner = inner.replace(/\r?\n\s*/g, " ").trim();
+    const svg = `<svg${fixedAttrs}>${cleanInner}</svg>`;
+    return `\n\n<img src="data:image/svg+xml;utf8,${encodeURIComponent(svg)}" alt="Diagram" style="max-width:380px;width:100%;height:auto;display:block;margin:12px auto" />\n\n`;
+  });
 }

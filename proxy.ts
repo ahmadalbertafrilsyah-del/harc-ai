@@ -1,14 +1,16 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+const VALID_ROLES = new Set(["admin", "lembaga", "guru", "siswa"]);
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Membaca role dari cookies untuk menjaga akses tiap portal
   const userRole = request.cookies.get("userRole")?.value;
 
-  // 1. Blokir akses jika belum login sama sekali
-  if (pathname.startsWith("/dashboard") && !userRole) {
+  // 1. Blokir akses jika belum login atau cookie role tidak valid
+  if (pathname.startsWith("/dashboard") && (!userRole || !VALID_ROLES.has(userRole))) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 

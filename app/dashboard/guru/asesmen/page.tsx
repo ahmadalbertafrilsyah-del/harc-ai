@@ -9,6 +9,7 @@ import {
   Cloud, CheckCircle2, BookOpen, Bot, ClipboardList, Plus, ChevronLeft, Users,
   Clock, Eye, ScanLine, Download, Stamp, AlertTriangle, ImageIcon, Shapes,
   CloudOff, GraduationCap, CalendarClock, Pencil, Library, Zap, Users2,
+  Upload, FileText, ChevronDown, ChevronUp,
 } from "lucide-react";
 import { Teachers } from "next/font/google";
 import { useState, useEffect, FormEvent, useRef, useMemo, useCallback } from "react";
@@ -20,7 +21,7 @@ import {
 } from "firebase/firestore";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 
@@ -48,6 +49,30 @@ const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"
 
 type Tab = "generator" | "ujian" | "koreksi" | "analisis" | "feedback";
 type StatusSimpan = "kosong" | "menyimpan" | "tersimpan" | "gagal";
+
+type ButirKisiKisi = {
+  nomorSoal: string;
+  tipeSoal: string;
+  materi: string;
+  indikator: string;
+  tingkatKesukaran: string;
+  poin: number;
+};
+
+type HasilKisiKisi = {
+  fase: string;
+  kelas: string;
+  mapel: string;
+  kompetensiDasar: string;
+  jenisUjian: string;
+  tingkatKesulitan: string;
+  opsiPG: string;
+  jumlah: { pg: number; bs: number; jodoh: number; isian: number; uraian: number };
+  totalPoin: number;
+  ringkasanKesukaran: string;
+  catatanTambahan: string;
+  butir: ButirKisiKisi[];
+};
 
 const TABS: { id: Tab; label: string; ikon: any }[] = [
   { id: "generator", label: "Generator Soal", ikon: Sparkles },
@@ -89,6 +114,12 @@ export default function ModulAsesmenGuru() {
   const [jumlah, setJumlah] = useState({ pg: "10", bs: "0", jodoh: "0", isian: "0", uraian: "5" });
   const [pakaiDiagram, setPakaiDiagram] = useState(false);
   const [pakaiIlustrasi, setPakaiIlustrasi] = useState(false);
+  const [kisiKisiFile, setKisiKisiFile] = useState<{ nama: string; ukuran: number } | null>(null);
+  const [kisiKisiData, setKisiKisiData] = useState<HasilKisiKisi | null>(null);
+  const [sedangBacaKisi, setSedangBacaKisi] = useState(false);
+  const [kisiKisiError, setKisiKisiError] = useState("");
+  const [lihatDetailKisi, setLihatDetailKisi] = useState(false);
+  const kisiInputRef = useRef<HTMLInputElement>(null);
 
   const [showKoleksi, setShowKoleksi] = useState(false);
   const [riwayatAsesmen, setRiwayatAsesmen] = useState<any[]>([]);
@@ -306,12 +337,128 @@ export default function ModulAsesmenGuru() {
     namaGuru: userName, namaSekolah: kop.namaLembaga, kota: kop.kota, tahunPelajaran: kop.tahunPelajaran,
   });
 
+  const handleUploadKisiKisi = async (file: File) => {
+    if (!userUid) return;
+    if (aiTokens <= 0) return setKisiKisiError("Sisa Token AI Anda habis.");
+
+    const maxBytes = 10 * 1024 * 1024;
+    if (file.size > maxBytes) {
+      return setKisiKisiError("Ukuran file kisi-kisi maksimal 10 MB.");
+    }
+
+    const namaLower = file.name.toLowerCase();
+    const isTeks =
+      file.type.startsWith("text/") ||
+      /\.(txt|csv|md|json)$/i.test(namaLower);
+    const isMediaDidukung =
+      file.type === "application/pdf" ||
+      file.type.startsWith("image/") ||
+      /\.(pdf|png|jpe?g|webp)$/i.test(namaLower);
+
+    if (!isTeks && !isMediaDidukung) {
+      return setKisiKisiError(
+        "Format belum didukung. Gunakan PDF, Gambar (PNG/JPG/WEBP), CSV, atau TXT."
+      );
+    }
+
+    setKisiKisiError("");
+    setSedangBacaKisi(true);
+
+    try {
+      const payload: {
+        fileName: string;
+        mimeType?: string;
+        fileBase64?: string;
+        fileText?: string;
+      } = { fileName: file.name };
+
+      if (isTeks) {
+        payload.fileText = await file.text();
+      } else {
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = () => reject(new Error("Gagal membaca berkas."));
+          reader.readAsDataURL(file);
+        });
+        payload.fileBase64 = dataUrl.split(",")[1] || "";
+        payload.mimeType =
+          file.type || (namaLower.endsWith(".pdf") ? "application/pdf" : "image/png");
+      }
+
+      const idToken = await getAuth().currentUser?.getIdToken();
+      const res = await fetch("/api/baca-kisi-kisi", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data: HasilKisiKisi & { error?: string } = await res.json();
+      if (!res.ok) throw new Error(data.error || "Gagal membaca kisi-kisi.");
+
+      setKisiKisiFile({ nama: file.name, ukuran: file.size });
+      setKisiKisiData(data);
+      setLihatDetailKisi(false);
+
+      // Sesuaikan otomatis isian parameter asesmen dan komposisi soal
+      setFormData((prev) => ({
+        ...prev,
+        fase: data.fase || prev.fase,
+        kelas: data.kelas || prev.kelas,
+        mapel: data.mapel || prev.mapel,
+        kompetensiDasar: data.kompetensiDasar || prev.kompetensiDasar,
+        jenisUjian: data.jenisUjian || prev.jenisUjian,
+        tingkatKesulitan: data.tingkatKesulitan || prev.tingkatKesulitan,
+      }));
+
+      if (data.opsiPG) setOpsiPG(data.opsiPG);
+
+      const totalJumlah =
+        (data.jumlah?.pg || 0) +
+        (data.jumlah?.bs || 0) +
+        (data.jumlah?.jodoh || 0) +
+        (data.jumlah?.isian || 0) +
+        (data.jumlah?.uraian || 0);
+
+      if (totalJumlah > 0) {
+        setJumlah({
+          pg: String(data.jumlah.pg || 0),
+          bs: String(data.jumlah.bs || 0),
+          jodoh: String(data.jumlah.jodoh || 0),
+          isian: String(data.jumlah.isian || 0),
+          uraian: String(data.jumlah.uraian || 0),
+        });
+      }
+    } catch (err: any) {
+      setKisiKisiError(err?.message || "Gagal memproses file kisi-kisi.");
+    } finally {
+      setSedangBacaKisi(false);
+      if (kisiInputRef.current) kisiInputRef.current.value = "";
+    }
+  };
+
+  const hapusKisiKisi = () => {
+    setKisiKisiFile(null);
+    setKisiKisiData(null);
+    setKisiKisiError("");
+    setLihatDetailKisi(false);
+    if (kisiInputRef.current) kisiInputRef.current.value = "";
+  };
+
   // Sebelum menghabiskan token, tawarkan instrumen serupa dari Bank Bersama.
   const mulaiGenerateAI = async (e: FormEvent) => {
     e.preventDefault();
     if (!userUid) return;
     if (!formData.mapel || !formData.kompetensiDasar) return alert("Lengkapi Mata Pelajaran dan Kompetensi Dasar / Topik.");
     if (formData.dimensiXAI.length === 0) return alert("Pilih minimal satu dimensi [x-AI] untuk diujikan.");
+
+    if (kisiKisiData) {
+      await generateSoalSekarang();
+      return;
+    }
 
     setBankMemeriksa(true);
     const cocok = await cariBank({ tipe: "Asesmen", mapel: formData.mapel, materi: formData.kompetensiDasar });
@@ -380,7 +527,34 @@ export default function ModulAsesmenGuru() {
     systemPrompt += `KOMPOSISI WAJIB: ${jumlah.pg} PG (${opsiPG}), ${jumlah.bs} Benar/Salah, ${jumlah.jodoh} Menjodohkan, ${jumlah.isian} Isian, ${jumlah.uraian} Uraian.\n`;
     systemPrompt += `TINGKAT KESULITAN: ${formData.tingkatKesulitan}.\n`;
     systemPrompt += `DIMENSI TERINTEGRASI:\n${instruksiDimensi}\n\n`;
-    systemPrompt += `Di bagian paling bawah dokumen, buat TABEL KISI-KISI PENULISAN SOAL.`;
+
+    if (kisiKisiData) {
+      const daftarButir = kisiKisiData.butir
+        .map(
+          (b) =>
+            `- No. ${b.nomorSoal} | Tipe: ${b.tipeSoal} | Materi: ${b.materi} | Indikator: ${b.indikator} | Kesukaran: ${b.tingkatKesukaran} | Poin/Bobot: ${b.poin}`
+        )
+        .join("\n");
+
+      systemPrompt += `ATURAN WAJIB KISI-KISI TERLAMPIR (${kisiKisiFile?.nama || "Kisi-Kisi"}):\n`;
+      if (kisiKisiData.ringkasanKesukaran) {
+        systemPrompt += `- Sebaran Tingkat Kesukaran: ${kisiKisiData.ringkasanKesukaran}\n`;
+      }
+      if (kisiKisiData.totalPoin > 0) {
+        systemPrompt += `- Total Poin Keseluruhan: ${kisiKisiData.totalPoin}\n`;
+      }
+      if (kisiKisiData.catatanTambahan) {
+        systemPrompt += `- Catatan Khusus Kisi-Kisi: ${kisiKisiData.catatanTambahan}\n`;
+      }
+      systemPrompt += `Rincian Butir Kisi-Kisi:\n${daftarButir}\n\n`;
+      systemPrompt += `INSTRUKSI PENYESUAIAN KISI-KISI:\n`;
+      systemPrompt += `1. Setiap butir soal WAJIB sesuai dengan Materi, Indikator Soal, Bentuk Soal, Tingkat Kesukaran (Level Kognitif), dan Poin/Bobot pada Kisi-Kisi di atas.\n`;
+      systemPrompt += `2. Tepat di bawah [TIPE:jenis] pada SETIAP soal, WAJIB sertakan [BOBOT:angka] dan [KESUKARAN:tingkat] sesuai kisi-kisi (contoh: [BOBOT:2] dan [KESUKARAN:Sedang (L2)]).\n`;
+      systemPrompt += `3. Pastikan total poin dan distribusi tingkat kesukaran soal benar-benar mencerminkan kisi-kisi.\n\n`;
+      systemPrompt += `Di bagian paling bawah dokumen, buat TABEL KISI-KISI PENULISAN SOAL yang lengkap memuat kolom: No. Soal, Bentuk Soal, Materi/Topik, Indikator Soal, Tingkat Kesukaran / Level Kognitif, dan Poin/Bobot.`;
+    } else {
+      systemPrompt += `Di bagian paling bawah dokumen, buat TABEL KISI-KISI PENULISAN SOAL.`;
+    }
 
     try {
       const idToken = await getAuth().currentUser?.getIdToken();
@@ -593,6 +767,8 @@ export default function ModulAsesmenGuru() {
     .replace(/\[SOAL_START\]\n?/gi, "")
     .replace(/\[SOAL_END\]\n?/gi, "")
     .replace(/\[TIPE:(.*?)\]\n?/gi, "**Tipe Soal:** $1\n\n")
+    .replace(/\[BOBOT:(.*?)\]\n?/gi, "**Poin/Bobot:** $1\n\n")
+    .replace(/\[KESUKARAN:(.*?)\]\n?/gi, "**Tingkat Kesukaran:** $1\n\n")
     .replace(/\[KUNCI:([\s\S]*?)\]\n?/gi, "\n> **Kunci Jawaban:** $1\n\n");
 
   if (isLoading) return <MemuatHalaman label="Memuat Pusat Asesmen..." />;
@@ -719,6 +895,130 @@ export default function ModulAsesmenGuru() {
                   <Bidang label="Capaian / Tujuan Pembelajaran / Topik">
                     <textarea required rows={3} placeholder="Materi, TP, atau CP yang akan diujikan..." value={formData.kompetensiDasar} onChange={(e) => setFormData({ ...formData, kompetensiDasar: e.target.value })} className={`${gayaInput} py-2.5 resize-y`} />
                   </Bidang>
+
+                  <div className="pt-1">
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                        <FileText size={13} className="text-blue-600" /> Upload File Kisi-Kisi <span className="text-[10px] font-medium text-slate-400">(Opsional)</span>
+                      </span>
+                      {kisiKisiFile && (
+                        <button type="button" onClick={hapusKisiKisi} className="text-[11px] font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1">
+                          <X size={12} /> Hapus
+                        </button>
+                      )}
+                    </div>
+
+                    <input
+                      ref={kisiInputRef}
+                      type="file"
+                      accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.csv,.md"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) void handleUploadKisiKisi(file);
+                      }}
+                    />
+
+                    {!kisiKisiData ? (
+                      <button
+                        type="button"
+                        disabled={sedangBacaKisi}
+                        onClick={() => kisiInputRef.current?.click()}
+                        onDragOver={(e) => e.preventDefault()}
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          const file = e.dataTransfer.files?.[0];
+                          if (file && !sedangBacaKisi) void handleUploadKisiKisi(file);
+                        }}
+                        className="w-full px-3.5 py-3 border-2 border-dashed border-slate-300 hover:border-blue-400 bg-white hover:bg-blue-50/40 rounded-xl transition-colors flex flex-col items-center justify-center text-center gap-1 disabled:opacity-60"
+                      >
+                        {sedangBacaKisi ? (
+                          <>
+                            <Loader2 size={18} className="animate-spin text-blue-600" />
+                            <span className="text-[12px] font-bold text-blue-700">Membaca kisi-kisi & menyesuaikan isian...</span>
+                          </>
+                        ) : (
+                          <>
+                            <Upload size={17} className="text-slate-500" />
+                            <span className="text-[12px] font-bold text-slate-700">Pilih atau seret file kisi-kisi ke sini</span>
+                            <span className="text-[10px] text-slate-400">PDF, Gambar/Foto, CSV, atau TXT (maks. 10 MB) — isian, poin & kesukaran otomatis menyesuaikan</span>
+                          </>
+                        )}
+                      </button>
+                    ) : (
+                      <div className="bg-white border border-emerald-200 rounded-xl p-3 space-y-2">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                            <div className="min-w-0">
+                              <p className="text-[12px] font-bold text-slate-800 truncate">{kisiKisiFile?.nama}</p>
+                              <p className="text-[10px] text-emerald-700 font-medium">
+                                {kisiKisiData.butir.length} entri kisi-kisi • Total Poin: {kisiKisiData.totalPoin}
+                              </p>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => kisiInputRef.current?.click()}
+                            className="shrink-0 text-[11px] font-bold text-blue-600 hover:text-blue-700 px-2 py-1 rounded-lg bg-blue-50"
+                          >
+                            Ganti
+                          </button>
+                        </div>
+
+                        {kisiKisiData.ringkasanKesukaran && (
+                          <p className="text-[11px] text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                            <span className="font-bold text-slate-700">Kesukaran:</span> {kisiKisiData.ringkasanKesukaran}
+                          </p>
+                        )}
+
+                        {kisiKisiData.butir.length > 0 && (
+                          <div>
+                            <button
+                              type="button"
+                              onClick={() => setLihatDetailKisi((v) => !v)}
+                              className="text-[11px] font-bold text-slate-600 hover:text-blue-700 flex items-center gap-1"
+                            >
+                              {lihatDetailKisi ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                              {lihatDetailKisi ? "Sembunyikan rincian kisi-kisi" : `Lihat ${kisiKisiData.butir.length} rincian butir kisi-kisi`}
+                            </button>
+                            {lihatDetailKisi && (
+                              <div className="mt-2 max-h-44 overflow-y-auto border border-slate-200 rounded-lg">
+                                <table className="w-full text-[10px] text-left">
+                                  <thead className="bg-slate-50 text-slate-600 sticky top-0">
+                                    <tr>
+                                      <th className="px-2 py-1.5 font-bold">No</th>
+                                      <th className="px-2 py-1.5 font-bold">Tipe</th>
+                                      <th className="px-2 py-1.5 font-bold">Indikator</th>
+                                      <th className="px-2 py-1.5 font-bold">Kesukaran</th>
+                                      <th className="px-2 py-1.5 font-bold text-right">Poin</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody className="divide-y divide-slate-100">
+                                    {kisiKisiData.butir.map((b, i) => (
+                                      <tr key={i} className="text-slate-700">
+                                        <td className="px-2 py-1 font-semibold">{b.nomorSoal}</td>
+                                        <td className="px-2 py-1">{b.tipeSoal}</td>
+                                        <td className="px-2 py-1 max-w-[160px] truncate" title={b.indikator}>{b.indikator || b.materi}</td>
+                                        <td className="px-2 py-1">{b.tingkatKesukaran}</td>
+                                        <td className="px-2 py-1 text-right font-bold">{b.poin}</td>
+                                      </tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {kisiKisiError && (
+                      <p className="mt-1.5 text-[11px] font-medium text-rose-600 flex items-center gap-1">
+                        <AlertTriangle size={12} className="shrink-0" /> {kisiKisiError}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 <div className="space-y-4">
@@ -879,10 +1179,14 @@ export default function ModulAsesmenGuru() {
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm]}
                       rehypePlugins={[rehypeRaw]}
+                      urlTransform={(url) => (url.startsWith("data:image/") ? url : defaultUrlTransform(url))}
                       components={{
                         table: ({ ...props }) => <div className="table-wrapper"><table {...props} /></div>,
                         /* eslint-disable-next-line @next/next/no-img-element */
-                        img: ({ ...props }) => <img {...props} alt={props.alt || ""} loading="lazy" />,
+                        img: ({ ...props }) => {
+                          if (!props.src) return null;
+                          return <img {...props} alt={props.alt || ""} loading="lazy" />;
+                        },
                       }}
                     >
                       {sanitasiHasil}

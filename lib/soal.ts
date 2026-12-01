@@ -192,10 +192,16 @@ function parseBertag(konten: string): Soal[] {
       else panduanAI = kunciMentah; // Uraian → pedoman penskoran
     }
 
+    const bobotMentah = b.match(/\[BOBOT:([\d.,]+)\]/i)?.[1];
+    const bobotParsed = bobotMentah ? Number(bobotMentah.replace(",", ".")) : 0;
+    const bobot = Number.isFinite(bobotParsed) && bobotParsed > 0 ? bobotParsed : BOBOT_DEFAULT[tipe];
+
     const bersih = b
       .replace(/\[SOAL_START\]/gi, "")
       .replace(/\[SOAL_END\]/gi, "")
       .replace(/\[TIPE:.*?\]/gi, "")
+      .replace(/\[BOBOT:.*?\]/gi, "")
+      .replace(/\[KESUKARAN:.*?\]/gi, "")
       .replace(/\[KUNCI:[\s\S]*?\]/gi, "")
       .trim();
 
@@ -206,7 +212,7 @@ function parseBertag(konten: string): Soal[] {
       tipe, pertanyaan, opsi, pasangan,
       kunci: kunci || (tipe === "PG" ? "A" : ""),
       panduanAI,
-      bobot: BOBOT_DEFAULT[tipe],
+      bobot,
     };
   });
 }
