@@ -9,7 +9,7 @@ import {
   Cloud, CheckCircle2, BookOpen, Bot, ClipboardList, Plus, ChevronLeft, Users,
   Clock, Eye, ScanLine, Download, Stamp, AlertTriangle, ImageIcon, Shapes,
   CloudOff, GraduationCap, CalendarClock, Pencil, Library, Zap, Users2,
-  Upload, FileText, ChevronDown, ChevronUp,
+  Upload, FileText, ChevronDown, ChevronUp, Lock, Unlock, RotateCcw,
 } from "lucide-react";
 import { Teachers } from "next/font/google";
 import { useState, useEffect, FormEvent, useRef, useMemo, useCallback } from "react";
@@ -17,7 +17,7 @@ import { useState, useEffect, FormEvent, useRef, useMemo, useCallback } from "re
 import { db } from "@/lib/firebase";
 import {
   collection, addDoc, serverTimestamp, onSnapshot, doc, query, where, orderBy,
-  deleteDoc, updateDoc,
+  deleteDoc, updateDoc, arrayUnion, arrayRemove,
 } from "firebase/firestore";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 
@@ -49,6 +49,19 @@ const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"
 
 type Tab = "generator" | "ujian" | "koreksi" | "analisis" | "feedback";
 type StatusSimpan = "kosong" | "menyimpan" | "tersimpan" | "gagal";
+
+const JENIS_UJIAN_OPSI = [
+  "Ulangan Harian",
+  "Asesmen Formatif",
+  "Sumatif Tengah Semester",
+  "Sumatif Akhir Semester",
+  "Try Out",
+];
+
+function ekstrakJenisUjian(tipe?: string): string {
+  const bersih = String(tipe || "").replace(/^Bank Soal:\s*/i, "").trim();
+  return JENIS_UJIAN_OPSI.find((j) => j.toLowerCase() === bersih.toLowerCase()) || "";
+}
 
 type ButirKisiKisi = {
   nomorSoal: string;
@@ -141,6 +154,7 @@ export default function ModulAsesmenGuru() {
   const [formUjian, setFormUjian] = useState({
     judul: "", jenisUjian: "Ulangan Harian", waktuMenit: 60,
     waktuMulai: "", waktuSelesai: "", sumberSoal: "manual", koleksiId: "",
+    dibuka: true, hanyaSekali: true, izinkanBantuanAI: true,
   });
 
   /* ------------------------ ANALISIS & FEEDBACK --------------------- */
@@ -506,25 +520,68 @@ export default function ModulAsesmenGuru() {
       })
       .join("\n");
 
+    const nPg = Math.max(0, Number(jumlah.pg) || 0);
+    const nBs = Math.max(0, Number(jumlah.bs) || 0);
+    const nJodoh = Math.max(0, Number(jumlah.jodoh) || 0);
+    const nIsian = Math.max(0, Number(jumlah.isian) || 0);
+    const nUraian = Math.max(0, Number(jumlah.uraian) || 0);
+    const totalSoalTarget = nPg + nBs + nJodoh + nIsian + nUraian;
+    if (totalSoalTarget <= 0) {
+      setIsGenerating(false);
+      return alert("Jumlah minimal salah satu jenis soal harus lebih dari 0.");
+    }
+
+    const daftarAktif: string[] = [];
+    if (nPg > 0) daftarAktif.push(`${nPg} soal PG (${opsiPG})`);
+    if (nBs > 0) daftarAktif.push(`${nBs} soal BS (Benar/Salah)`);
+    if (nJodoh > 0) daftarAktif.push(`${nJodoh} soal JODOHKAN (Menjodohkan)`);
+    if (nIsian > 0) daftarAktif.push(`${nIsian} soal ISIAN (Isian Singkat)`);
+    if (nUraian > 0) daftarAktif.push(`${nUraian} soal URAIAN (Esai)`);
+
+    const daftarDilarang: string[] = [];
+    if (nPg === 0) daftarDilarang.push("PG");
+    if (nBs === 0) daftarDilarang.push("BS");
+    if (nJodoh === 0) daftarDilarang.push("JODOHKAN");
+    if (nIsian === 0) daftarDilarang.push("ISIAN");
+    if (nUraian === 0) daftarDilarang.push("URAIAN");
+
     let systemPrompt = `Anda adalah Evaluator Akademik Ahli di Indonesia.\n`;
     systemPrompt += `BUATLAH INSTRUMEN ASESMEN DENGAN ATURAN FORMAT MUTLAK BERIKUT AGAR BISA DIBACA PARSER APLIKASI:\n\n`;
     systemPrompt += `1. Setiap soal WAJIB dibungkus [SOAL_START] di awal dan [SOAL_END] di akhir.\n`;
-    systemPrompt += `2. Tepat di bawah [SOAL_START], WAJIB ada [TIPE:jenis]. Gunakan hanya: PG, BS, JODOHKAN, ISIAN, URAIAN.\n`;
+    systemPrompt += `2. Tepat di bawah [SOAL_START], WAJIB ada [TIPE:jenis]. Gunakan hanya tipe yang diminta.\n`;
     systemPrompt += `3. WAJIB sertakan [KUNCI:jawaban] tepat sebelum [SOAL_END].\n`;
     systemPrompt += `4. Jangan gunakan Markdown Table untuk daftar soal, KECUALI tipe JODOHKAN yang wajib memakai tabel Markdown.\n`;
-    systemPrompt += `5. Urutkan penulisan soal per jenis: seluruh PG dahulu, lalu BS, JODOHKAN, ISIAN, terakhir URAIAN.\n\n`;
-    systemPrompt += `CONTOH PG:\n[SOAL_START]\n[TIPE:PG]\n1. Apa ibu kota Indonesia?\n- A. Jakarta\n- B. Bali\n- C. Papua\n- D. Maluku\n[KUNCI:A]\n[SOAL_END]\n\n`;
-    systemPrompt += `CONTOH BS:\n[SOAL_START]\n[TIPE:BS]\n2. Matahari terbit dari barat.\n[KUNCI:Salah]\n[SOAL_END]\n\n`;
-    systemPrompt += `CONTOH JODOHKAN:\n[SOAL_START]\n[TIPE:JODOHKAN]\n3. Pasangkanlah pernyataan berikut!\n| Pernyataan (Kiri) | Pasangan (Kanan) |\n|---|---|\n| Sapi | Mamalia |\n| Ayam | Unggas |\n[KUNCI:Sapi=Mamalia | Ayam=Unggas]\n[SOAL_END]\n\n`;
-    systemPrompt += `CONTOH ISIAN:\n[SOAL_START]\n[TIPE:ISIAN]\n4. Ibu kota Provinsi Jawa Barat adalah ....\n[KUNCI:Bandung]\n[SOAL_END]\n\n`;
-    systemPrompt += `CONTOH URAIAN:\n[SOAL_START]\n[TIPE:URAIAN]\n5. Jelaskan makna proklamasi!\n[KUNCI:Kemerdekaan bangsa dari penjajahan]\n[SOAL_END]\n\n`;
-    systemPrompt += `PENTING: untuk ISIAN, [KUNCI:...] WAJIB berisi jawaban singkat yang PASTI dan eksak (satu kata/frasa), bukan penjelasan.\n\n`;
+    systemPrompt += `5. Urutkan penulisan soal per jenis dan beri nomor urut berkesinambungan dari 1 sampai ${totalSoalTarget}. DILARANG menyingkat soal dengan "dst.", "...", atau melompati nomor!\n`;
+    systemPrompt += `6. Jika ada teks bacaan, cerkak, puisi, dialog, atau stimulus yang dipakai oleh satu atau beberapa soal (misal soal nomor 1-10), WAJIB bungkus teks bacaan beserta instruksinya dengan [WACANA_START:1-10] ... [WACANA_END] tepat sebelum soal pertama yang memakainya.\n\n`;
 
-    if (pakaiDiagram) systemPrompt += `${instruksiDiagramSVG(formData.mapel)}\nSVG ditulis di dalam badan soal, di antara [TIPE:...] dan [KUNCI:...].\n\n`;
+    if (nPg > 0) {
+      const contohOpsi = opsiPG.includes("5 Opsi")
+        ? `- A. Jakarta\n- B. Bali\n- C. Papua\n- D. Maluku\n- E. Kalimantan`
+        : `- A. Jakarta\n- B. Bali\n- C. Papua\n- D. Maluku`;
+      systemPrompt += `CONTOH PG (WAJIB ${opsiPG}):\n[SOAL_START]\n[TIPE:PG]\n1. Apa ibu kota Indonesia?\n${contohOpsi}\n[KUNCI:A]\n[SOAL_END]\n\n`;
+    }
+    if (nBs > 0) {
+      systemPrompt += `CONTOH BS:\n[SOAL_START]\n[TIPE:BS]\n2. Matahari terbit dari barat.\n[KUNCI:Salah]\n[SOAL_END]\n\n`;
+    }
+    if (nJodoh > 0) {
+      systemPrompt += `CONTOH JODOHKAN:\n[SOAL_START]\n[TIPE:JODOHKAN]\n3. Pasangkanlah pernyataan berikut!\n| Pernyataan (Kiri) | Pasangan (Kanan) |\n|---|---|\n| Sapi | Mamalia |\n| Ayam | Unggas |\n[KUNCI:Sapi=Mamalia | Ayam=Unggas]\n[SOAL_END]\n\n`;
+    }
+    if (nIsian > 0) {
+      systemPrompt += `CONTOH ISIAN:\n[SOAL_START]\n[TIPE:ISIAN]\n4. Ibu kota Provinsi Jawa Barat adalah ....\n[KUNCI:Bandung]\n[SOAL_END]\nPENTING: untuk ISIAN, [KUNCI:...] WAJIB berisi jawaban singkat yang PASTI dan eksak (satu kata/frasa), bukan penjelasan.\n\n`;
+    }
+    if (nUraian > 0) {
+      systemPrompt += `CONTOH URAIAN:\n[SOAL_START]\n[TIPE:URAIAN]\n5. Jelaskan makna proklamasi!\n[KUNCI:Kemerdekaan bangsa dari penjajahan]\n[SOAL_END]\n\n`;
+    }
+
+    if (pakaiDiagram) systemPrompt += `${instruksiDiagramSVG(formData.mapel)}\nSVG ditulis di dalam badan soal, di antara [TIPE:...] dan [KUNCI:...]. Jangan ada baris kosong di dalam tag <svg>...</svg>.\n\n`;
     if (pakaiIlustrasi) systemPrompt += `${instruksiIlustrasiRaster()}\n\n`;
 
-    systemPrompt += `Tuliskan instrumen untuk:\nMata Pelajaran: ${formData.mapel}\nFase/Kelas: ${formData.fase}/${formData.kelas}\nMateri: ${formData.kompetensiDasar}\n\n`;
-    systemPrompt += `KOMPOSISI WAJIB: ${jumlah.pg} PG (${opsiPG}), ${jumlah.bs} Benar/Salah, ${jumlah.jodoh} Menjodohkan, ${jumlah.isian} Isian, ${jumlah.uraian} Uraian.\n`;
+    systemPrompt += `IDENTITAS INSTRUMEN:\nJenis Ujian: ${formData.jenisUjian}\nMata Pelajaran: ${formData.mapel}\nFase/Kelas: ${formData.fase}/${formData.kelas}\nMateri/CP/TP: ${formData.kompetensiDasar}\n\n`;
+    systemPrompt += `KOMPOSISI MUTLAK (TOTAL TEPAT ${totalSoalTarget} SOAL):\n- Wajib dibuat: ${daftarAktif.join(", ")}.\n`;
+    if (daftarDilarang.length > 0) {
+      systemPrompt += `- DILARANG MEMBUAT tipe soal berikut karena jumlahnya 0: ${daftarDilarang.join(", ")}.\n`;
+    }
+    systemPrompt += `- Untuk PG, setiap soal WAJIB memiliki opsi persis ${opsiPG}.\n`;
     systemPrompt += `TINGKAT KESULITAN: ${formData.tingkatKesulitan}.\n`;
     systemPrompt += `DIMENSI TERINTEGRASI:\n${instruksiDimensi}\n\n`;
 
@@ -553,7 +610,7 @@ export default function ModulAsesmenGuru() {
       systemPrompt += `3. Pastikan total poin dan distribusi tingkat kesukaran soal benar-benar mencerminkan kisi-kisi.\n\n`;
       systemPrompt += `Di bagian paling bawah dokumen, buat TABEL KISI-KISI PENULISAN SOAL yang lengkap memuat kolom: No. Soal, Bentuk Soal, Materi/Topik, Indikator Soal, Tingkat Kesukaran / Level Kognitif, dan Poin/Bobot.`;
     } else {
-      systemPrompt += `Di bagian paling bawah dokumen, buat TABEL KISI-KISI PENULISAN SOAL.`;
+      systemPrompt += `Di bagian paling bawah dokumen, buat TABEL KISI-KISI PENULISAN SOAL yang lengkap untuk seluruh ${totalSoalTarget} butir soal (nomor 1 s.d. ${totalSoalTarget}, jangan disingkat) memuat kolom: No. Soal, Bentuk Soal, Materi/Topik, Indikator Soal, Tingkat Kesukaran (${formData.tingkatKesulitan}), dan Poin/Bobot.`;
     }
 
     try {
@@ -678,13 +735,17 @@ export default function ModulAsesmenGuru() {
           waktuMulai: formUjian.waktuMulai,
           waktuSelesai: formUjian.waktuSelesai,
           opsiPG,
+          dibuka: formUjian.dibuka,
+          hanyaSekali: formUjian.hanyaSekali,
+          izinkanBantuanAI: formUjian.izinkanBantuanAI,
         },
+        remidiDiizinkan: [],
         soal: soalAwal,
         totalSkor: totalBobot(soalAwal),
         timestamp: serverTimestamp(),
       });
       setShowModalUjian(false);
-      setFormUjian({ judul: "", jenisUjian: "Ulangan Harian", waktuMenit: 60, waktuMulai: "", waktuSelesai: "", sumberSoal: "manual", koleksiId: "" });
+      setFormUjian({ judul: "", jenisUjian: "Ulangan Harian", waktuMenit: 60, waktuMulai: "", waktuSelesai: "", sumberSoal: "manual", koleksiId: "", dibuka: true, hanyaSekali: true, izinkanBantuanAI: true });
       setUjianAktifId(ref.id);
       setSubTabUjian("soal");
     } catch (error) {
@@ -697,6 +758,53 @@ export default function ModulAsesmenGuru() {
     if (!confirm("Hapus ujian ini beserta seluruh butir soalnya?")) return;
     await deleteDoc(doc(db, "bank_soal", id));
     if (ujianAktifId === id) setUjianAktifId("");
+  };
+
+  const toggleStatusUjian = async (id: string, dibukaSaatIni: boolean) => {
+    try {
+      await updateDoc(doc(db, "bank_soal", id), { "pengaturan.dibuka": !dibukaSaatIni });
+    } catch {
+      alert("Gagal mengubah status akses ujian.");
+    }
+  };
+
+  const toggleHanyaSekali = async (id: string, saatIni: boolean) => {
+    try {
+      await updateDoc(doc(db, "bank_soal", id), { "pengaturan.hanyaSekali": !saatIni });
+    } catch {
+      alert("Gagal mengubah pengaturan batas pengerjaan.");
+    }
+  };
+
+  const toggleIzinkanAI = async (id: string, saatIni: boolean) => {
+    try {
+      await updateDoc(doc(db, "bank_soal", id), { "pengaturan.izinkanBantuanAI": !saatIni });
+    } catch {
+      alert("Gagal mengubah izin bantuan AI.");
+    }
+  };
+
+  const aturRemidiSiswa = async (ujianId: string, siswaUid: string, izinkan: boolean) => {
+    if (!siswaUid) return;
+    try {
+      await updateDoc(doc(db, "bank_soal", ujianId), {
+        remidiDiizinkan: izinkan ? arrayUnion(siswaUid) : arrayRemove(siswaUid),
+      });
+    } catch {
+      alert("Gagal memperbarui izin remidi.");
+    }
+  };
+
+  const bukaRemidiMassal = async (ujianId: string, daftarUid: string[]) => {
+    const unik = Array.from(new Set(daftarUid.filter(Boolean)));
+    if (unik.length === 0) return alert("Tidak ada siswa yang memenuhi kriteria remidi.");
+    try {
+      await updateDoc(doc(db, "bank_soal", ujianId), {
+        remidiDiizinkan: arrayUnion(...unik),
+      });
+    } catch {
+      alert("Gagal membuka remidi massal.");
+    }
   };
 
   const identitasUjian: IdentitasUjian = useMemo(
@@ -764,12 +872,15 @@ export default function ModulAsesmenGuru() {
   };
 
   const sanitasiHasil = bersihkanSvg(hasil)
+    .replace(/\[WACANA_START(?::[^\]]*)?\]\n?/gi, "")
+    .replace(/\[WACANA_END\]\n?/gi, "")
     .replace(/\[SOAL_START\]\n?/gi, "")
     .replace(/\[SOAL_END\]\n?/gi, "")
     .replace(/\[TIPE:(.*?)\]\n?/gi, "**Tipe Soal:** $1\n\n")
     .replace(/\[BOBOT:(.*?)\]\n?/gi, "**Poin/Bobot:** $1\n\n")
     .replace(/\[KESUKARAN:(.*?)\]\n?/gi, "**Tingkat Kesukaran:** $1\n\n")
-    .replace(/\[KUNCI:([\s\S]*?)\]\n?/gi, "\n> **Kunci Jawaban:** $1\n\n");
+    .replace(/\[KUNCI:([\s\S]*?)\]\n?/gi, "\n> **Kunci Jawaban:** $1\n\n")
+    .replace(/^(\d+)\.\s+/gm, "**$1.** ");
 
   if (isLoading) return <MemuatHalaman label="Memuat Pusat Asesmen..." />;
 
@@ -798,7 +909,14 @@ export default function ModulAsesmenGuru() {
         docIdAktif={docId}
         onTutup={() => setShowKoleksi(false)}
         onPilih={(r) => {
-          setFormData((prev) => ({ ...prev, mapel: r.mapel || prev.mapel, kelas: r.kelas || prev.kelas, kompetensiDasar: r.topik || prev.kompetensiDasar }));
+          const jenis = ekstrakJenisUjian(r.tipe);
+          setFormData((prev) => ({
+            ...prev,
+            mapel: r.mapel || prev.mapel,
+            kelas: r.kelas || prev.kelas,
+            kompetensiDasar: r.topik || prev.kompetensiDasar,
+            jenisUjian: jenis || prev.jenisUjian,
+          }));
           setHasil(r.konten || "");
           setKontenHtml(r.kontenHtml || "");
           kontenTersimpanRef.current = (r.konten || "") + "\u0000" + (r.kontenHtml || "");
@@ -1122,7 +1240,12 @@ export default function ModulAsesmenGuru() {
                       if (!kelasAktifId) return alert("Buat atau pilih kelas terlebih dahulu pada tab E-Ujian.");
                       setFormUjian((p) => ({
                         ...p,
-                        judul: `${formData.jenisUjian} — ${formData.kompetensiDasar.slice(0, 40) || formData.mapel}`,
+                        judul: [
+                          formData.jenisUjian,
+                          [formData.mapel, formData.kelas ? `Kelas ${formData.kelas}` : ""].filter(Boolean).join(" "),
+                        ]
+                          .filter(Boolean)
+                          .join(" — "),
                         jenisUjian: formData.jenisUjian,
                         sumberSoal: "koleksi",
                         koleksiId: docId,
@@ -1247,10 +1370,52 @@ export default function ModulAsesmenGuru() {
                 <button onClick={() => setUjianAktifId("")} className="text-[11px] font-bold text-slate-500 hover:text-slate-800 flex items-center gap-1 mb-2.5">
                   <ChevronLeft size={14} /> Kembali ke daftar ujian
                 </button>
-                <h2 className={`text-base sm:text-lg font-bold text-slate-900 leading-tight ${teachersFont.className}`}>
-                  {ujianAktif.pengaturan?.judul}
-                </h2>
-                <p className="text-[11px] text-blue-700 font-bold uppercase tracking-wider mt-0.5">{ujianAktif.pengaturan?.jenisUjian}</p>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h2 className={`text-base sm:text-lg font-bold text-slate-900 leading-tight ${teachersFont.className}`}>
+                      {ujianAktif.pengaturan?.judul}
+                    </h2>
+                    <p className="text-[11px] text-blue-700 font-bold uppercase tracking-wider mt-0.5">{ujianAktif.pengaturan?.jenisUjian}</p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => void toggleStatusUjian(ujianAktif.id, ujianAktif.pengaturan?.dibuka !== false)}
+                      className={`min-h-[36px] px-3 rounded-xl text-[11px] font-bold border flex items-center gap-1.5 transition-colors ${
+                        ujianAktif.pengaturan?.dibuka !== false
+                          ? "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100"
+                          : "bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100"
+                      }`}
+                    >
+                      {ujianAktif.pengaturan?.dibuka !== false ? <Unlock size={13} /> : <Lock size={13} />}
+                      {ujianAktif.pengaturan?.dibuka !== false ? "Ujian Dibuka" : "Ujian Ditutup"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void toggleHanyaSekali(ujianAktif.id, ujianAktif.pengaturan?.hanyaSekali !== false)}
+                      className={`min-h-[36px] px-3 rounded-xl text-[11px] font-bold border flex items-center gap-1.5 transition-colors ${
+                        ujianAktif.pengaturan?.hanyaSekali !== false
+                          ? "bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100"
+                          : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
+                      }`}
+                    >
+                      <RotateCcw size={13} />
+                      {ujianAktif.pengaturan?.hanyaSekali !== false ? "Hanya 1x Kerjakan" : "Boleh Mengulang"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void toggleIzinkanAI(ujianAktif.id, ujianAktif.pengaturan?.izinkanBantuanAI !== false)}
+                      className={`min-h-[36px] px-3 rounded-xl text-[11px] font-bold border flex items-center gap-1.5 transition-colors ${
+                        ujianAktif.pengaturan?.izinkanBantuanAI !== false
+                          ? "bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100"
+                          : "bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100"
+                      }`}
+                    >
+                      <Sparkles size={13} />
+                      {ujianAktif.pengaturan?.izinkanBantuanAI !== false ? "AI Diizinkan" : "AI Dinonaktifkan"}
+                    </button>
+                  </div>
+                </div>
                 <div className="flex flex-wrap gap-2 mt-3">
                   <Lencana ikon={Target} teks={`${soalEdit.length} butir`} />
                   <Lencana ikon={Clock} teks={`${ujianAktif.pengaturan?.waktuMenit || 60} menit`} />
@@ -1288,7 +1453,14 @@ export default function ModulAsesmenGuru() {
                 />
               )}
 
-              {subTabUjian === "hasil" && <TabelHasil hasil={hasilPeserta} />}
+              {subTabUjian === "hasil" && (
+                <TabelHasil
+                  hasil={hasilPeserta}
+                  ujian={ujianAktif}
+                  onAturRemidi={(siswaUid, izinkan) => void aturRemidiSiswa(ujianAktif.id, siswaUid, izinkan)}
+                  onRemidiMassal={(daftarUid) => void bukaRemidiMassal(ujianAktif.id, daftarUid)}
+                />
+              )}
             </div>
           )}
         </div>
@@ -1439,14 +1611,81 @@ export default function ModulAsesmenGuru() {
 
                 {formUjian.sumberSoal === "koleksi" && (
                   <Bidang label="Pilih Koleksi">
-                    <select value={formUjian.koleksiId} onChange={(e) => setFormUjian({ ...formUjian, koleksiId: e.target.value })} className={gayaInput}>
+                    <select
+                      value={formUjian.koleksiId}
+                      onChange={(e) => {
+                        const id = e.target.value;
+                        const dipilih = riwayatAsesmen.find((r) => r.id === id);
+                        const jenis = ekstrakJenisUjian(dipilih?.tipe);
+                        setFormUjian((prev) => {
+                          const jenisBaru = jenis || prev.jenisUjian;
+                          const labelMapelKelas = [
+                            dipilih?.mapel,
+                            dipilih?.kelas ? `Kelas ${dipilih.kelas}` : "",
+                          ]
+                            .filter(Boolean)
+                            .join(" ");
+                          return {
+                            ...prev,
+                            koleksiId: id,
+                            jenisUjian: jenisBaru,
+                            judul: prev.judul.trim()
+                              ? prev.judul
+                              : [jenisBaru, labelMapelKelas].filter(Boolean).join(" — "),
+                          };
+                        });
+                      }}
+                      className={gayaInput}
+                    >
                       <option value="">Pilih dokumen asesmen</option>
                       {riwayatAsesmen.map((r) => (
-                        <option key={r.id} value={r.id}>{r.topik || r.tipe} — {r.mapel}</option>
+                        <option key={r.id} value={r.id}>
+                          {[r.mapel || "Tanpa Mapel", r.kelas ? `Kelas ${r.kelas}` : ""].filter(Boolean).join(" — ")}
+                        </option>
                       ))}
                     </select>
                   </Bidang>
                 )}
+
+                <div className="pt-2 border-t border-slate-100 space-y-2.5">
+                  <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Keamanan & Akses Pengerjaan</p>
+                  <label className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer">
+                    <div className="min-w-0">
+                      <p className="text-[12px] font-bold text-slate-800">Langsung Buka Ujian untuk Siswa</p>
+                      <p className="text-[10px] text-slate-500">Matikan jika soal masih disiapkan (status Ditutup).</p>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={formUjian.dibuka}
+                      onChange={(e) => setFormUjian({ ...formUjian, dibuka: e.target.checked })}
+                      className="w-4 h-4 text-blue-600 rounded shrink-0"
+                    />
+                  </label>
+                  <label className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer">
+                    <div className="min-w-0">
+                      <p className="text-[12px] font-bold text-slate-800">Hanya Dikerjakan 1 Kali</p>
+                      <p className="text-[10px] text-slate-500">Siswa tidak bisa mengulang, kecuali dibuka remidi oleh guru (nilai lama tetap tercatat).</p>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={formUjian.hanyaSekali}
+                      onChange={(e) => setFormUjian({ ...formUjian, hanyaSekali: e.target.checked })}
+                      className="w-4 h-4 text-blue-600 rounded shrink-0"
+                    />
+                  </label>
+                  <label className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer">
+                    <div className="min-w-0">
+                      <p className="text-[12px] font-bold text-slate-800">Izinkan Bantuan AI (Petunjuk)</p>
+                      <p className="text-[10px] text-slate-500">Jika aktif, siswa dapat meminta petunjuk AI dengan memotong saldo token AI milik akun siswa.</p>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={formUjian.izinkanBantuanAI}
+                      onChange={(e) => setFormUjian({ ...formUjian, izinkanBantuanAI: e.target.checked })}
+                      className="w-4 h-4 text-blue-600 rounded shrink-0"
+                    />
+                  </label>
+                </div>
               </div>
 
               <div className="p-4 border-t border-slate-200 bg-slate-50 flex gap-2">
@@ -1661,10 +1900,26 @@ function PemilihKelas({
 
 function KartuUjian({ ujian, onBuka, onHapus }: { ujian: any; onBuka: () => void; onHapus: () => void }) {
   const jumlahSoal = ujian.soal?.length || 0;
+  const dibuka = ujian.pengaturan?.dibuka !== false;
+  const hanyaSekali = ujian.pengaturan?.hanyaSekali !== false;
+  const izinkanAI = ujian.pengaturan?.izinkanBantuanAI !== false;
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5 mb-1">
+            <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider border ${dibuka ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-rose-50 text-rose-700 border-rose-200"}`}>
+              {dibuka ? "Dibuka" : "Ditutup"}
+            </span>
+            {hanyaSekali && (
+              <span className="text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200">
+                1x Kerjakan
+              </span>
+            )}
+            <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider border ${izinkanAI ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-slate-50 text-slate-400 border-slate-200"}`}>
+              {izinkanAI ? "AI Aktif" : "Tanpa AI"}
+            </span>
+          </div>
           <h3 className="font-bold text-slate-900 text-[13px] leading-snug line-clamp-2">{ujian.pengaturan?.judul || "Tanpa Judul"}</h3>
           <p className="text-[10px] font-bold text-blue-600 uppercase tracking-wider mt-0.5">{ujian.pengaturan?.jenisUjian}</p>
         </div>
@@ -1688,17 +1943,74 @@ function KartuUjian({ ujian, onBuka, onHapus }: { ujian: any; onBuka: () => void
   );
 }
 
-function TabelHasil({ hasil }: { hasil: any[] }) {
+function TabelHasil({
+  hasil,
+  ujian,
+  onAturRemidi,
+  onRemidiMassal,
+}: {
+  hasil: any[];
+  ujian?: any;
+  onAturRemidi?: (siswaUid: string, izinkan: boolean) => void;
+  onRemidiMassal?: (daftarUid: string[]) => void;
+}) {
   if (hasil.length === 0) {
     return <KotakKosong ikon={Users} judul="Belum ada hasil" pesan="Hasil muncul setelah peserta mengerjakan daring atau setelah LJK luring dikoreksi." />;
   }
 
+  const remidiDiizinkan: string[] = Array.isArray(ujian?.remidiDiizinkan) ? ujian.remidiDiizinkan : [];
+  const hanyaSekali = ujian?.pengaturan?.hanyaSekali !== false;
+
+  // Urutkan per siswa & waktu agar nomor percobaan dan perkembangan nilai terlihat jelas
+  const urut = [...hasil].sort((a, b) => {
+    const tA = a.timestamp?.toMillis?.() ?? 0;
+    const tB = b.timestamp?.toMillis?.() ?? 0;
+    return tA - tB;
+  });
+
+  const riwayatPerSiswa = new Map<string, any[]>();
+  urut.forEach((h) => {
+    const k = h.uid || h.siswaId || h.nama || h.id;
+    const arr = riwayatPerSiswa.get(k) || [];
+    arr.push(h);
+    riwayatPerSiswa.set(k, arr);
+  });
+
+  const diperkaya = urut.map((h) => {
+    const k = h.uid || h.siswaId || h.nama || h.id;
+    const list = riwayatPerSiswa.get(k) || [h];
+    const idx = list.indexOf(h);
+    const percobaanKe = h.percobaanKe || idx + 1;
+    const nilaiSebelumnya = idx > 0 ? list[idx - 1]?.nilai : null;
+    const selisih = nilaiSebelumnya !== null && typeof h.nilai === "number" ? h.nilai - nilaiSebelumnya : null;
+    const adalahTerbaru = idx === list.length - 1;
+    return { ...h, percobaanKe, selisih, adalahTerbaru, siswaKey: h.uid || h.siswaId || "" };
+  });
+
+  const kandidatRemidiUid = Array.from(
+    new Set(
+      diperkaya
+        .filter((h) => h.adalahTerbaru && h.siswaKey && (h.nilai ?? 0) < 75 && !remidiDiizinkan.includes(h.siswaKey))
+        .map((h) => h.siswaKey)
+    )
+  );
+
   const unduhCsv = () => {
     const baris = [
-      ["No", "Nama", "NISN", "Skor", "Skor Maks", "Nilai", "Sumber"].join(","),
-      ...hasil.map((h, i) => [i + 1, `"${h.nama || ""}"`, `="${h.nisn || ""}"`, h.skor ?? "", h.skorMaks ?? "", h.nilai ?? "", `"${h.sumber || "Daring"}"`].join(",")),
+      ["No", "Nama", "NISN", "Percobaan", "Skor", "Skor Maks", "Nilai", "Pelanggaran", "Sumber"].join(","),
+      ...diperkaya.map((h, i) => [
+        i + 1,
+        `"${h.nama || ""}"`,
+        `="${h.nisn || ""}"`,
+        h.percobaanKe > 1 ? `Remidi #${h.percobaanKe - 1}` : "Utama",
+        h.skor ?? "",
+        h.skorMaks ?? "",
+        h.nilai ?? "",
+        h.metadataAnalitik?.jumlahPelanggaran ?? 0,
+        `"${h.sumber || "Daring"}"`,
+      ].join(",")),
     ].join("\n");
-    const url = URL.createObjectURL(new Blob(["﻿" + baris], { type: "text/csv;charset=utf-8" }));
+    const url = URL.createObjectURL(new Blob(["\uFEFF" + baris], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = url;
     a.download = "Hasil_Ujian.csv";
@@ -1711,36 +2023,100 @@ function TabelHasil({ hasil }: { hasil: any[] }) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[12px] font-bold text-slate-700">{hasil.length} peserta • rata-rata {rerata}</p>
-        <button onClick={unduhCsv} className="min-h-[40px] px-3.5 bg-white border border-slate-300 rounded-xl text-[11px] font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5 transition-colors">
-          <Download size={14} /> Unduh CSV
-        </button>
+        <p className="text-[12px] font-bold text-slate-700">{riwayatPerSiswa.size} siswa ({hasil.length} percobaan) • rata-rata {rerata}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          {hanyaSekali && onRemidiMassal && kandidatRemidiUid.length > 0 && (
+            <button
+              type="button"
+              onClick={() => onRemidiMassal(kandidatRemidiUid)}
+              className="min-h-[40px] px-3.5 bg-amber-50 border border-amber-200 rounded-xl text-[11px] font-bold text-amber-800 hover:bg-amber-100 flex items-center gap-1.5 transition-colors"
+            >
+              <RotateCcw size={14} /> Buka Remidi Nilai &lt; 75 ({kandidatRemidiUid.length})
+            </button>
+          )}
+          <button onClick={unduhCsv} className="min-h-[40px] px-3.5 bg-white border border-slate-300 rounded-xl text-[11px] font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5 transition-colors">
+            <Download size={14} /> Unduh CSV
+          </button>
+        </div>
       </div>
 
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="overflow-x-auto custom-scrollbar">
-          <table className="w-full text-[12px] min-w-[520px]">
+          <table className="w-full text-[12px] min-w-[640px]">
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
-                {["No", "Nama", "Skor", "Nilai", "Sumber"].map((h) => (
+                {["No", "Nama", "Percobaan", "Skor", "Nilai", "Pelanggaran", "Sumber", "Remidi"].map((h) => (
                   <th key={h} className="px-3 py-2.5 text-left font-bold text-slate-600 uppercase text-[10px] tracking-wider">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {hasil.map((h, i) => (
+              {diperkaya.map((h, i) => {
+                const jmlPelanggaran = h.metadataAnalitik?.jumlahPelanggaran || 0;
+                const autoPelanggaran = Boolean(h.metadataAnalitik?.dikumpulkanOtomatisKarenaPelanggaran);
+                const rincianPelanggaran = Array.isArray(h.metadataAnalitik?.riwayatPelanggaran)
+                  ? h.metadataAnalitik.riwayatPelanggaran.map((p: any) => `${p.jenis} (${new Date(p.waktu).toLocaleTimeString("id-ID")})`).join(", ")
+                  : "";
+                const sedangRemidi = h.siswaKey ? remidiDiizinkan.includes(h.siswaKey) : false;
+                return (
                 <tr key={h.id} className="hover:bg-slate-50/60">
                   <td className="px-3 py-2.5 text-slate-500">{i + 1}</td>
                   <td className="px-3 py-2.5 font-semibold text-slate-800">{h.nama || "—"}</td>
-                  <td className="px-3 py-2.5 text-slate-600">{h.skor ?? "—"} / {h.skorMaks ?? "—"}</td>
                   <td className="px-3 py-2.5">
-                    <span className={`font-bold ${(h.nilai || 0) >= 75 ? "text-emerald-600" : (h.nilai || 0) >= 60 ? "text-amber-600" : "text-rose-600"}`}>
-                      {h.nilai ?? "—"}
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${h.percobaanKe > 1 ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-slate-100 text-slate-600 border-slate-200"}`}>
+                      {h.percobaanKe > 1 ? `Remidi #${h.percobaanKe - 1}` : "Utama"}
                     </span>
                   </td>
+                  <td className="px-3 py-2.5 text-slate-600">{h.skor ?? "—"} / {h.skorMaks ?? "—"}</td>
+                  <td className="px-3 py-2.5">
+                    <div className="flex items-center gap-1.5">
+                      <span className={`font-bold ${(h.nilai || 0) >= 75 ? "text-emerald-600" : (h.nilai || 0) >= 60 ? "text-amber-600" : "text-rose-600"}`}>
+                        {h.nilai ?? "—"}
+                      </span>
+                      {h.selisih !== null && (
+                        <span className={`text-[10px] font-bold ${h.selisih >= 0 ? "text-emerald-600" : "text-rose-600"}`}>
+                          ({h.selisih >= 0 ? `+${h.selisih}` : h.selisih})
+                        </span>
+                      )}
+                    </div>
+                  </td>
+                  <td className="px-3 py-2.5" title={rincianPelanggaran || "Tidak ada pelanggaran"}>
+                    {jmlPelanggaran > 0 ? (
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${autoPelanggaran ? "bg-rose-50 text-rose-700 border-rose-200" : "bg-amber-50 text-amber-700 border-amber-200"}`}>
+                        {jmlPelanggaran}x {autoPelanggaran ? "(Auto-kumpul)" : ""}
+                      </span>
+                    ) : (
+                      <span className="text-[11px] text-emerald-600 font-semibold">Bersih</span>
+                    )}
+                  </td>
                   <td className="px-3 py-2.5 text-slate-500 text-[11px]">{h.sumber || "Daring"}</td>
+                  <td className="px-3 py-2.5">
+                    {hanyaSekali && h.adalahTerbaru && h.siswaKey && onAturRemidi ? (
+                      sedangRemidi ? (
+                        <button
+                          type="button"
+                          onClick={() => onAturRemidi(h.siswaKey, false)}
+                          className="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 text-[10px] font-bold transition-colors"
+                          title="Klik untuk membatalkan izin remidi"
+                        >
+                          Remidi Dibuka
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => onAturRemidi(h.siswaKey, true)}
+                          className="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 text-[10px] font-bold transition-colors"
+                        >
+                          Buka Remidi
+                        </button>
+                      )
+                    ) : (
+                      <span className="text-[10px] text-slate-400">—</span>
+                    )}
+                  </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -1800,8 +2176,12 @@ function ModalKoleksi({
                           </button>
                         )}
                       </div>
-                      <span className="font-bold text-slate-800 text-[13px] leading-snug line-clamp-2">{r.topik || r.materi || "Tanpa Judul"}</span>
-                      <span className="text-[11px] text-slate-500 mt-2.5 border-t border-slate-100 pt-2 truncate">{r.mapel} • {r.kelas}</span>
+                      <span className="font-bold text-slate-800 text-[13px] leading-snug truncate">
+                        {[r.mapel || "Tanpa Mapel", r.kelas ? `Kelas ${r.kelas}` : ""].filter(Boolean).join(" — ")}
+                      </span>
+                      <span className="text-[11px] text-slate-500 mt-2 border-t border-slate-100 pt-2 line-clamp-2">
+                        {r.topik || r.materi || "Tanpa Keterangan"}
+                      </span>
                     </div>
                   ))
                 ) : (

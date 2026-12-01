@@ -153,11 +153,17 @@ export function bersihkanSvg(markdown: string): string {
     .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, "")
     .replace(/```(?:svg|xml|html)?\s*(<svg[\s\S]*?<\/svg>)\s*```/gi, "$1");
 
-  return tanpaSkrip.replace(/<svg\b([^>]*)>([\s\S]*?)<\/svg>/gi, (_match, attrs: string, inner: string) => {
+  const denganImg = tanpaSkrip.replace(/<svg\b([^>]*)>([\s\S]*?)<\/svg>/gi, (_match, attrs: string, inner: string) => {
     const hasXmlns = /\bxmlns\s*=/i.test(attrs);
     const fixedAttrs = hasXmlns ? attrs : ` xmlns="http://www.w3.org/2000/svg"${attrs}`;
     const cleanInner = inner.replace(/\r?\n\s*/g, " ").trim();
     const svg = `<svg${fixedAttrs}>${cleanInner}</svg>`;
     return `\n\n<img src="data:image/svg+xml;utf8,${encodeURIComponent(svg)}" alt="Diagram" style="max-width:380px;width:100%;height:auto;display:block;margin:12px auto" />\n\n`;
   });
+
+  // Cegah tag SVG yatim/tidak lengkap (mis. <text>, <path>, <svg> terpotong) dirender oleh rehype-raw sebagai elemen HTML tak dikenal.
+  return denganImg.replace(
+    /<(\/?(?:svg|text|tspan|path|line|rect|circle|ellipse|polygon|polyline|defs|marker|g)\b[^>]*)>/gi,
+    "&lt;$1&gt;"
+  );
 }

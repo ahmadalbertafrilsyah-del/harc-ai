@@ -209,13 +209,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
         </header>
 
-        <div className="dashboard-scroll flex-1 overflow-y-auto overflow-x-hidden overscroll-contain p-4 md:p-6 lg:p-8 bg-[#f8fafc] pb-[calc(76px+env(safe-area-inset-bottom)+1rem)] md:pb-8">
+        <div className="dashboard-scroll flex-1 overflow-y-auto overflow-x-hidden overscroll-contain p-4 md:p-6 lg:p-8 bg-[#f8fafc] pb-6 md:pb-8">
           {children}
         </div>
-      </main>
 
-      {/* BOTTOM NAVIGATION MOBILE */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200/80 z-40 flex items-stretch min-h-[68px] shadow-[0_-4px_20px_-10px_rgba(0,0,0,0.1)] pb-safe">
+        {/* BOTTOM NAVIGATION MOBILE (bagian dari kolom, tidak menutupi konten) */}
+      <nav className="md:hidden shrink-0 relative bg-white/95 backdrop-blur-md border-t border-slate-200/80 z-40 flex items-stretch min-h-[68px] shadow-[0_-4px_20px_-10px_rgba(0,0,0,0.1)] pb-safe">
         {bottomNavItems.map((item) => {
           const isActive = pathname === item.path || pathname.startsWith(item.path + '/');
           return (
@@ -236,6 +235,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <span className="text-[10px] font-bold transition-all text-slate-500">Menu</span>
         </button>
       </nav>
+      </main>
 
       {/* LACI MENU MOBILE */}
       <AnimatePresence>

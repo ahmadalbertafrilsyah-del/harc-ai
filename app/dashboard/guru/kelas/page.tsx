@@ -4,7 +4,7 @@ import React, { useState, useEffect, useMemo, FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Users, Plus, Loader2, Key, ArrowLeft, CheckCircle2, X,
-  Save, Trash2, ArrowDownToLine, SlidersHorizontal, Trophy, Target, Award,
+  Save, Trash2, ArrowDownToLine, SlidersHorizontal, Trophy, Target, Award, Sparkles,
 } from "lucide-react";
 import { Teachers } from "next/font/google";
 import { db } from "@/lib/firebase"; 
@@ -21,6 +21,7 @@ export default function ManajemenKelas() {
   const [userUid, setUserUid] = useState<string | null>(null);
   const [guruNpsn, setGuruNpsn] = useState<string>("");
   const [daftarSiswaGlobal, setDaftarSiswaGlobal] = useState<any[]>([]);
+  const [daftarSiswaPeserta, setDaftarSiswaPeserta] = useState<any[]>([]);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newClass, setNewClass] = useState({ nama: "", mapel: "" });
@@ -73,6 +74,61 @@ export default function ManajemenKelas() {
     return () => unsub();
   }, [guruNpsn]);
 
+  const realClassData = selectedClass ? (kelasData.find(k => k.id === selectedClass.id) || selectedClass) : null;
+  const pesertaIdsKey = Array.isArray(realClassData?.peserta) ? realClassData.peserta.join(",") : "";
+
+  // Ambil profil siswa langsung berdasarkan daftar UID peserta di kelas (tidak bergantung pada kesamaan NPSN)
+  useEffect(() => {
+    const ids: string[] = Array.isArray(realClassData?.peserta) ? realClassData.peserta.filter(Boolean) : [];
+    if (ids.length === 0) {
+      setDaftarSiswaPeserta([]);
+      return;
+    }
+    let batal = false;
+    Promise.all(
+      ids.map(async (uid) => {
+        try {
+          const snap = await getDoc(doc(db, "users", uid));
+          if (snap.exists()) return { id: snap.id, ...snap.data() };
+        } catch { /* abaikan jika tidak terbaca */ }
+        return null;
+      })
+    ).then((hasil) => {
+      if (!batal) setDaftarSiswaPeserta(hasil.filter(Boolean));
+    });
+    return () => { batal = true; };
+  }, [pesertaIdsKey]);
+
+  const siswaKelasAsli = useMemo(() => {
+    if (!realClassData) return [];
+    const peta = new Map<string, any>();
+
+    daftarSiswaPeserta.forEach((s) => peta.set(s.id, s));
+
+    daftarSiswaGlobal.forEach((s) => {
+      if ((realClassData.peserta?.includes(s.id) || s.kelas === realClassData.nama) && !peta.has(s.id)) {
+        peta.set(s.id, s);
+      }
+    });
+
+    // Fallback: bila siswa sudah pernah mengirim jawaban di kelas ini namun dokumen user belum termuat
+    jawabanKelas.forEach((j) => {
+      const uid = j.uid || j.siswaId;
+      if (uid && !peta.has(uid)) {
+        peta.set(uid, {
+          id: uid,
+          nama: j.nama || "Siswa",
+          nisn: j.nisn || "-",
+          email: "-",
+        });
+      }
+    });
+
+    return Array.from(peta.values()).sort((a, b) =>
+      String(a.nama || "").localeCompare(String(b.nama || ""), "id")
+    );
+  }, [realClassData, daftarSiswaPeserta, daftarSiswaGlobal, jawabanKelas]);
+
   // === 2. FETCH REKAP NILAI & PRESTASI ASESMEN ===
   useEffect(() => {
     const fetchRekapNilai = async () => {
@@ -80,19 +136,18 @@ export default function ManajemenKelas() {
       try {
         const rekapSnap = await getDoc(doc(db, "rekap_nilai", selectedClass.id));
         let currentNilai: Record<string, Record<string, number>> = {};
-        const siswaKelas = daftarSiswaGlobal.filter(s => selectedClass.peserta?.includes(s.id) || s.kelas === selectedClass.nama);
         if (rekapSnap.exists()) {
           const dataServer = rekapSnap.data();
           if (dataServer.kkm) setKkm(dataServer.kkm);
           if (dataServer.indikator) setIndikatorNilai(dataServer.indikator);
           if (dataServer.dataNilai) { currentNilai = dataServer.dataNilai; }
         }
-        siswaKelas.forEach(s => { if(!currentNilai[s.id]) currentNilai[s.id] = {}; });
+        siswaKelasAsli.forEach(s => { if(!currentNilai[s.id]) currentNilai[s.id] = {}; });
         setNilai(currentNilai);
       } catch {}
     };
     fetchRekapNilai();
-  }, [selectedClass, daftarSiswaGlobal]);
+  }, [selectedClass, siswaKelasAsli]);
 
   useEffect(() => {
     if (!selectedClass) { setUjianKelas([]); setJawabanKelas([]); return; }
@@ -145,7 +200,6 @@ export default function ManajemenKelas() {
   };
 
   const handleDownloadExcel = () => {
-    const siswaKelasAsli = daftarSiswaGlobal.filter(s => selectedClass.peserta?.includes(s.id) || s.kelas === selectedClass.nama);
     if (siswaKelasAsli.length === 0) return alert("Belum ada siswa di kelas ini.");
     const headers = ["No", "NISN", "Nama Siswa", ...indikatorNilai.map(i => `${i.nama} (${i.bobot}%)`), "Nilai Akhir Kognitif", "Status"];
     const rows = siswaKelasAsli.map((s, idx) => {
@@ -160,7 +214,6 @@ export default function ManajemenKelas() {
   };
 
   const handleDownloadCSVSiswa = () => {
-    const siswaKelasAsli = selectedClass ? daftarSiswaGlobal.filter(s => selectedClass.peserta?.includes(s.id) || s.kelas === selectedClass.nama) : [];
     if (siswaKelasAsli.length === 0) return alert("Tidak ada data siswa untuk diunduh.");
     const headers = ["No", "Nama Lengkap", "NISN", "Email", "Status"];
     const csvRows = [headers.join(","), ...siswaKelasAsli.map((s, i) => [i + 1, `"${s.nama}"`, `="${s.nisn}"`, `"${s.email}"`, "Aktif"].join(","))];
@@ -198,29 +251,52 @@ export default function ManajemenKelas() {
   };
 
   const peringkatPrestasi = useMemo(() => {
-    const map = new Map<string, { nama: string; totalNilai: number; jumlahUjian: number; bantuan: number }>();
+    const xpMap = new Map<string, number>();
+    const namaMap = new Map<string, string>();
+    siswaKelasAsli.forEach((s) => {
+      xpMap.set(s.id, Number(s.xpPoints) || 0);
+      if (s.nama) namaMap.set(s.id, s.nama);
+    });
+
+    const map = new Map<string, { nama: string; totalNilai: number; jumlahUjian: number; bantuan: number; xp: number }>();
+    siswaKelasAsli.forEach((s) => {
+      map.set(s.id, {
+        nama: s.nama || "Siswa",
+        totalNilai: 0,
+        jumlahUjian: 0,
+        bantuan: 0,
+        xp: Number(s.xpPoints) || 0,
+      });
+    });
+
     jawabanKelas.forEach((j) => {
       const sid = j.uid || j.siswaId || j.nama || j.id;
-      const cur = map.get(sid) || { nama: j.nama || "Siswa", totalNilai: 0, jumlahUjian: 0, bantuan: 0 };
+      const cur = map.get(sid) || {
+        nama: namaMap.get(sid) || j.nama || "Siswa",
+        totalNilai: 0,
+        jumlahUjian: 0,
+        bantuan: 0,
+        xp: xpMap.get(sid) || 0,
+      };
       cur.totalNilai += Number(j.nilai) || 0;
       cur.jumlahUjian += 1;
       cur.bantuan += Number(j.metadataAnalitik?.totalBantuanAI ?? j.metadataAnalitik?.jumlahBantuanAI ?? 0);
       map.set(sid, cur);
     });
+
     return Array.from(map.entries())
       .map(([id, v]) => ({
         id,
         nama: v.nama,
+        xp: v.xp,
         rataRata: v.jumlahUjian ? Math.round(v.totalNilai / v.jumlahUjian) : 0,
         jumlahUjian: v.jumlahUjian,
-        status: v.bantuan === 0 ? "Mandiri" : v.bantuan <= v.jumlahUjian * 2 ? "Berkembang" : "Perlu Pendampingan",
+        status: v.jumlahUjian === 0 ? "Belum Ujian" : v.bantuan === 0 ? "Mandiri" : v.bantuan <= v.jumlahUjian * 2 ? "Berkembang" : "Perlu Pendampingan",
       }))
-      .sort((a, b) => b.rataRata - a.rataRata || b.jumlahUjian - a.jumlahUjian);
-  }, [jawabanKelas]);
+      .sort((a, b) => b.xp - a.xp || b.rataRata - a.rataRata || b.jumlahUjian - a.jumlahUjian);
+  }, [jawabanKelas, siswaKelasAsli]);
 
   if (isLoading) return <MemuatHalaman label="Memuat Data Kelas..." />;
-  const realClassData = selectedClass ? (kelasData.find(k => k.id === selectedClass.id) || selectedClass) : null;
-  const siswaKelasAsli = realClassData ? daftarSiswaGlobal.filter(s => realClassData.peserta?.includes(s.id) || s.kelas === realClassData.nama) : [];
 
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="max-w-7xl mx-auto space-y-5 pb-4">
@@ -403,8 +479,11 @@ export default function ManajemenKelas() {
 
                 {peringkatPrestasi.length > 0 ? (
                   <div className="space-y-2.5">
-                    <h3 className="font-bold text-slate-800 text-xs sm:text-sm uppercase tracking-wider">Peringkat Prestasi Siswa</h3>
-                    {peringkatPrestasi.map((p, idx) => (
+                    <h3 className="font-bold text-slate-800 text-xs sm:text-sm uppercase tracking-wider">Peringkat Prestasi Siswa (Berdasarkan XP)</h3>
+                    {peringkatPrestasi.map((p, idx) => {
+                      const maxXp = Math.max(1, peringkatPrestasi[0]?.xp || 1);
+                      const persenXp = p.xp > 0 ? Math.max(6, Math.round((p.xp / maxXp) * 100)) : 0;
+                      return (
                       <div key={p.id} className="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white transition-colors">
                         <span className={`w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs shrink-0 ${
                           idx === 0 ? "bg-amber-400 text-amber-950 shadow-sm"
@@ -418,16 +497,22 @@ export default function ManajemenKelas() {
                           <p className="text-xs sm:text-sm font-bold text-slate-800 truncate">{p.nama}</p>
                           <div className="flex items-center gap-2 mt-1">
                             <div className="flex-1 max-w-[180px] h-1.5 rounded-full bg-slate-200 overflow-hidden">
-                              <div className={`h-full rounded-full ${p.rataRata >= kkm ? "bg-emerald-500" : "bg-amber-500"}`} style={{ width: `${Math.min(100, p.rataRata)}%` }} />
+                              <div className="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500" style={{ width: `${persenXp}%` }} />
                             </div>
                             <span className="text-[10px] text-slate-500 font-semibold">{p.jumlahUjian} ujian • {p.status}</span>
                           </div>
                         </div>
-                        <span className={`text-lg sm:text-xl font-black tabular-nums shrink-0 ${p.rataRata >= kkm ? "text-emerald-600" : "text-amber-600"} ${teachersFont.className}`}>
-                          {p.rataRata}
-                        </span>
+                        <div className="text-right shrink-0">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs sm:text-sm font-black tabular-nums">
+                            <Sparkles size={13} className="text-amber-500" /> {p.xp.toLocaleString("id-ID")} XP
+                          </span>
+                          <p className={`text-[11px] font-bold mt-1 tabular-nums ${p.rataRata >= kkm ? "text-emerald-600" : "text-slate-500"}`}>
+                            Rata-rata: {p.rataRata}
+                          </p>
+                        </div>
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 ) : (
                   <div className="text-center py-12 bg-slate-50/70 rounded-2xl border border-dashed border-slate-200">

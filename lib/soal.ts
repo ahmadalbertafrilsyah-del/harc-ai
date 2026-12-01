@@ -19,6 +19,7 @@ export type PasanganSoal = { kiri: string; kanan: string };
 export type Soal = {
   id: string;
   tipe: TipeSoal;
+  wacana?: string;
   pertanyaan: string;
   opsi: OpsiSoal[];
   pasangan: PasanganSoal[];
@@ -175,11 +176,67 @@ export function parseSoalDariMarkdown(konten: string): Soal[] {
   return parseBernomor(konten);
 }
 
-function parseBertag(konten: string): Soal[] {
-  const blok = konten.match(/\[SOAL_START\]([\s\S]*?)\[SOAL_END\]/g);
-  if (!blok?.length) return [];
+function bersihkanCelahWacana(teks: string): string {
+  const baris = teks
+    .replace(/\[WACANA_START(?::[^\]]*)?\]/gi, "")
+    .replace(/\[WACANA_END\]/gi, "")
+    .split(/\r?\n/)
+    .map((l) => l.trimEnd())
+    .filter((l) => {
+      const t = l.trim();
+      if (!t) return true;
+      if (/^[-*_]{3,}$/.test(t)) return false;
+      if (/^#{1,3}\s+(?:[IVX]+\.|[A-Z]\.|BAGIAN|PILIHAN GANDA|BENAR|MENJODOHKAN|ISIAN|URAIAN|ESAI|DOKUMEN|INSTRUMEN|NASKAH)/i.test(t)) return false;
+      if (/^\*{0,2}(?:Mata Pelajaran|Kelas|Fase|Fase\s*\/\s*Kelas|Jenis Ujian|Alokasi Waktu|Hari\s*\/\s*Tanggal|Nama|NISN)\s*[:*]/i.test(t)) return false;
+      return true;
+    });
+  return baris.join("\n").trim();
+}
 
-  return blok.map((b, index) => {
+function parseBertag(konten: string): Soal[] {
+  const matches = Array.from(konten.matchAll(/\[SOAL_START\]([\s\S]*?)\[SOAL_END\]/gi));
+  if (!matches.length) return [];
+
+  const petaWacana = new Map<number, string>();
+  let kursor = 0;
+
+  matches.forEach((m, index) => {
+    const startIdx = m.index ?? 0;
+    const celahMentah = konten.slice(kursor, startIdx);
+    kursor = startIdx + m[0].length;
+
+    const tagWacana = celahMentah.match(/\[WACANA_START(?::(\d+)(?:\s*[-–]\s*(\d+))?)?\]([\s\S]*?)\[WACANA_END\]/i);
+    if (tagWacana) {
+      const isi = tagWacana[3].trim();
+      if (isi) {
+        const awal = tagWacana[1] ? Math.max(1, Number(tagWacana[1])) : index + 1;
+        const akhir = tagWacana[2] ? Math.max(awal, Number(tagWacana[2])) : awal;
+        for (let no = awal; no <= akhir; no++) petaWacana.set(no - 1, isi);
+      }
+      return;
+    }
+
+    const bersihCelah = bersihkanCelahWacana(celahMentah);
+    const adalahStimulus =
+      bersihCelah.length >= 60 ||
+      /(?:bacalah|wacanen|perhatikan|simaklah|cermati|pethikan|kutipan|teks|paragraf)/i.test(bersihCelah);
+
+    if (bersihCelah && adalahStimulus) {
+      const rentang = bersihCelah.match(
+        /(?:nomor|nomer|no\.?|pitakonan|soal)\s*(\d+)\s*(?:-|–|s\.?d\.?|sampai|nganti)\s*(\d+)/i
+      );
+      if (rentang) {
+        const awal = Math.max(1, Number(rentang[1]));
+        const akhir = Math.max(awal, Number(rentang[2]));
+        for (let no = awal; no <= akhir; no++) petaWacana.set(no - 1, bersihCelah);
+      } else {
+        petaWacana.set(index, bersihCelah);
+      }
+    }
+  });
+
+  return matches.map((m, index) => {
+    const b = m[0];
     const tipe = petakanTipe(b.match(/\[TIPE:(.*?)\]/i)?.[1] || "PG");
 
     let kunci = "";
@@ -206,10 +263,13 @@ function parseBertag(konten: string): Soal[] {
       .trim();
 
     const { pertanyaan, opsi, pasangan } = uraikanIsi(bersih, tipe);
+    const wacana = petaWacana.get(index);
 
     return {
       id: `soal_${Date.now()}_${index}_${Math.random().toString(36).slice(2, 6)}`,
-      tipe, pertanyaan, opsi, pasangan,
+      tipe,
+      ...(wacana ? { wacana } : {}),
+      pertanyaan, opsi, pasangan,
       kunci: kunci || (tipe === "PG" ? "A" : ""),
       panduanAI,
       bobot,
@@ -454,9 +514,15 @@ export function htmlLembarSoal(
 
   const bagian = kelompok
     .map((k) => {
+      let wacanaTerakhir = "";
       const butir = k.soal
         .map((s, i) => {
           const nomor = k.nomorAwal + i;
+          let blokWacana = "";
+          if (s.wacana && s.wacana !== wacanaTerakhir) {
+            wacanaTerakhir = s.wacana;
+            blokWacana = `<div style="border:1px solid #cbd5e1;background:#f8fafc;padding:8pt 10pt;margin:8pt 0;font-size:10.5pt;line-height:1.5;white-space:pre-line">${isiSoalHtml(s.wacana)}</div>`;
+          }
           let ekstra = "";
 
           if (s.tipe === "PG" && s.opsi.length) {
@@ -487,7 +553,7 @@ export function htmlLembarSoal(
             kunci = `<div style="font-size:10pt;font-style:italic;margin-top:3pt">Kunci: ${teksKunci}</div>`;
           }
 
-          return `<div class="butir"><div class="butir-baris"><span class="butir-nomor">${nomor}.</span><div style="flex:1">${isiSoalHtml(s.pertanyaan)}</div></div>${ekstra}${kunci}</div>`;
+          return `${blokWacana}<div class="butir"><div class="butir-baris"><span class="butir-nomor">${nomor}.</span><div style="flex:1">${isiSoalHtml(s.pertanyaan)}</div></div>${ekstra}${kunci}</div>`;
         })
         .join("");
 

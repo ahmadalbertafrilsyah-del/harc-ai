@@ -63,19 +63,18 @@ export async function POST(req: Request) {
       );
     }
 
-    const genAI = new GoogleGenerativeAI(apiKey);
-    const modelToUse = model || "gemini-2.5-pro";
-    const gemini = genAI.getGenerativeModel({ model: modelToUse });
-
     // Memisahkan Instruksi Sistem dan Pesan Pengguna
     const systemMsg = messages.find((m: any) => m.role === "system")?.content || "";
     const userMsgs = messages.filter((m: any) => m.role !== "system");
-    
-    let promptText = "";
-    if (systemMsg) {
-      promptText += `[INSTRUKSI SISTEM MUTLAK]:\n${systemMsg}\n\n`;
-    }
-    promptText += userMsgs.map((m: any) => `[PERMINTAAN PENGGUNA]:\n${m.content}`).join("\n\n");
+    const promptText = userMsgs.map((m: any) => m.content).join("\n\n");
+
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const modelToUse = model || "gemini-2.5-pro";
+    const gemini = genAI.getGenerativeModel({
+      model: modelToUse,
+      ...(systemMsg ? { systemInstruction: systemMsg } : {}),
+      generationConfig: { maxOutputTokens: 65536 },
+    });
 
     // 4. MENGIRIM KE GOOGLE GEMINI
     const result = await gemini.generateContent(promptText);
@@ -90,7 +89,7 @@ export async function POST(req: Request) {
 
     // 5. HITUNG DAN POTONG TOKEN LANGSUNG DI BACKEND
     // Estimasi kasar: 1 token ~ 4 karakter
-    const estimatedTokensUsed = Math.round((promptText.length + responseText.length) / 4);
+    const estimatedTokensUsed = Math.round((systemMsg.length + promptText.length + responseText.length) / 4);
 
     // Amankan database dengan memotong kuota langsung dari server
     await userRef.update({

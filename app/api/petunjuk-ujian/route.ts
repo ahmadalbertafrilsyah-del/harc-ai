@@ -6,10 +6,9 @@ import { FieldValue } from "firebase-admin/firestore";
 /**
  * Petunjuk (scaffolding) untuk siswa saat ujian berlangsung.
  *
- * Berbeda dari /api/chat: TIDAK memotong saldo token pribadi siswa (siswa
- * biasanya tidak diberi kuota token). Cukup memvalidasi bahwa pemanggil sudah
- * login, lalu memakai kuota harian bersama (sistem_pengaturan/ai_public) sebagai
- * pengaman biaya. Prompt dikunci agar AI HANYA memberi petunjuk, bukan jawaban.
+ * Memvalidasi sesi siswa, memeriksa izin bantuan AI pada ujian (bila ujianId
+ * dikirim), serta memeriksa dan memotong saldo token AI milik akun siswa.
+ * Prompt dikunci agar AI HANYA memberi petunjuk, bukan jawaban.
  */
 export async function POST(req: Request) {
   try {
@@ -17,24 +16,44 @@ export async function POST(req: Request) {
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return NextResponse.json({ error: "Akses ditolak. Silakan login ulang." }, { status: 401 });
     }
+    let decodedToken;
     try {
-      await adminAuth.verifyIdToken(authHeader.split("Bearer ")[1]);
+      decodedToken = await adminAuth.verifyIdToken(authHeader.split("Bearer ")[1]);
     } catch {
       return NextResponse.json({ error: "Sesi tidak valid. Silakan login ulang." }, { status: 401 });
     }
 
-    const body = await req.json();
-    const { soal, model = "gemini-2.5-flash" } = body;
+    const userId = decodedToken.uid;
+    const userRef = adminDb.collection("users").doc(userId);
+    const userDoc = await userRef.get();
+    if (!userDoc.exists) {
+      return NextResponse.json({ error: "Data pengguna tidak ditemukan." }, { status: 404 });
+    }
 
-    // Kuota harian bersama (pengaman biaya, tidak memblokir keras agar ujian lancar)
-    const settingsRef = adminDb.collection("sistem_pengaturan").doc("ai_public");
-    try {
-      const snap = await settingsRef.get();
-      const today = new Date().toISOString().split("T")[0];
-      if (snap.exists && (snap.data()?.lastResetDate || "") !== today) {
-        settingsRef.update({ tokensUsedToday: 0, lastResetDate: today }).catch(() => {});
-      }
-    } catch { /* abaikan */ }
+    const currentTokens = userDoc.data()?.aiTokens || 0;
+    if (currentTokens <= 0) {
+      return NextResponse.json(
+        { error: "Saldo token AI Anda habis. Silakan isi ulang token terlebih dahulu." },
+        { status: 403 }
+      );
+    }
+
+    const body = await req.json();
+    const { soal, model = "gemini-2.5-flash", ujianId } = body;
+
+    if (ujianId) {
+      try {
+        const ujianSnap = await adminDb.collection("bank_soal").doc(String(ujianId)).get();
+        if (ujianSnap.exists && ujianSnap.data()?.pengaturan?.izinkanBantuanAI === false) {
+          return NextResponse.json(
+            { error: "Guru menonaktifkan bantuan AI untuk ujian ini." },
+            { status: 403 }
+          );
+        }
+      } catch { /* abaikan jika gagal cek dokumen ujian */ }
+    }
+
+    const modelBersih = String(model || "gemini-2.5-flash").split("=")[0].trim() || "gemini-2.5-flash";
 
     const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY || process.env.GEMINI_API_KEY;
     if (!apiKey) {
@@ -42,7 +61,7 @@ export async function POST(req: Request) {
     }
 
     const genAI = new GoogleGenerativeAI(apiKey);
-    const gemini = genAI.getGenerativeModel({ model });
+    const gemini = genAI.getGenerativeModel({ model: modelBersih });
 
     const instruksi =
       "Anda tutor pendamping siswa saat ujian sedang berlangsung. ATURAN MUTLAK: DILARANG menyebutkan jawaban akhir, " +
@@ -61,9 +80,13 @@ export async function POST(req: Request) {
     }
 
     const est = Math.round((prompt.length + teks.length) / 4);
-    settingsRef.update({ tokensUsedToday: FieldValue.increment(est) }).catch(() => {});
+    await userRef.update({ aiTokens: FieldValue.increment(-est) });
 
-    return NextResponse.json({ petunjuk: teks });
+    return NextResponse.json({
+      petunjuk: teks,
+      tokenDipakai: est,
+      sisaToken: Math.max(0, currentTokens - est),
+    });
   } catch (error: any) {
     console.error("Kesalahan Petunjuk Ujian:", error);
     return NextResponse.json({ error: error.message || "Terjadi kesalahan internal." }, { status: 500 });

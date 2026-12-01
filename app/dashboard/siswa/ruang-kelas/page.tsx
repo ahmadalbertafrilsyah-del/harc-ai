@@ -3,20 +3,25 @@
 import { motion, AnimatePresence } from "framer-motion";
 import {
   BookOpen, Key, Plus, Loader2, Users, CheckCircle2, ChevronLeft, ChevronRight,
-  ArrowRight, Activity, Clock, Target, Send, Lightbulb, Sparkles, Flag, Trophy, XCircle
+  ArrowRight, Activity, Clock, Target, Send, Lightbulb, Sparkles, Flag, Trophy, XCircle,
+  ShieldAlert, Maximize, Lock, RotateCcw, LayoutGrid, X,
 } from "lucide-react";
 import Link from "next/link";
 import { Teachers } from "next/font/google";
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { db } from "@/lib/firebase";
-import { collection, onSnapshot, query, where, doc, getDoc, getDocs, updateDoc, arrayUnion, increment, addDoc, serverTimestamp } from "firebase/firestore";
+import { collection, onSnapshot, query, where, doc, getDoc, getDocs, updateDoc, arrayUnion, arrayRemove, increment, addDoc, serverTimestamp } from "firebase/firestore";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { MemuatHalaman } from "@/components/Memuat";
+import { useKunciUjian, LABEL_PELANGGARAN, dukungLayarPenuh } from "@/lib/useKunciUjian";
 
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
+
+/** Pelanggaran ke-N (pindah layar/tab/aplikasi) memicu pengumpulan otomatis. */
+const BATAS_PELANGGARAN = 3;
 
 /**
  * Pengacakan deterministik untuk opsi lajur kanan soal menjodohkan.
@@ -82,19 +87,23 @@ export default function RuangKelasSiswa() {
   // STATE E-UJIAN (CBT) SISWA
   // ==========================================
   const [ujianAktif, setUjianAktif] = useState<any | null>(null);
+  const [ujianAkanDimulai, setUjianAkanDimulai] = useState<any | null>(null);
+  const [riwayatJawabanSaya, setRiwayatJawabanSaya] = useState<any[]>([]);
   const [jawaban, setJawaban] = useState<Record<string, any>>({});
   const [timeLeft, setTimeLeft] = useState<number>(0);
   const [isTimeUp, setIsTimeUp] = useState(false);
   const [isSubmittingUjian, setIsSubmittingUjian] = useState(false);
 
   // Bantuan AI dalam ujian (menentukan Status Kemandirian)
-  const [modelAI, setModelAI] = useState("gemini-1.5-flash");
+  const [modelAI, setModelAI] = useState("gemini-2.5-flash");
   const [jumlahBantuanAI, setJumlahBantuanAI] = useState(0);
   const [hintMap, setHintMap] = useState<Record<string, string>>({});
   const [hintLoading, setHintLoading] = useState<string | null>(null);
   const [raguMap, setRaguMap] = useState<Record<string, boolean>>({});
   const [modeFokus, setModeFokus] = useState(false);
   const [indeksFokus, setIndeksFokus] = useState(0);
+  const [panelNomorBuka, setPanelNomorBuka] = useState(false);
+  const [konfirmasiKumpul, setKonfirmasiKumpul] = useState(false);
   const [hasilSelesai, setHasilSelesai] = useState<{
     ujian: any;
     jawaban: Record<string, any>;
@@ -106,6 +115,7 @@ export default function RuangKelasSiswa() {
     waktuMnt: number;
     kemandirian: string;
     autoSubmit: boolean;
+    karenaPelanggaran?: boolean;
   } | null>(null);
 
   // Inisialisasi Data Kelas
@@ -119,8 +129,8 @@ export default function RuangKelasSiswa() {
           if (snap.exists()) {
             const d = snap.data();
             const models = d.availableModels
-              ? d.availableModels.split(",").map((m: string) => m.trim()).filter(Boolean)
-              : [d.modelName || "gemini-1.5-flash"];
+              ? d.availableModels.split(",").map((m: string) => m.split("=")[0].trim()).filter(Boolean)
+              : [String(d.modelName || "gemini-2.5-flash").split("=")[0].trim()];
             if (models[0]) setModelAI(models[0]);
           }
         }).catch(() => {});
@@ -132,7 +142,11 @@ export default function RuangKelasSiswa() {
           setKelasSaya(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
           setIsLoading(false);
         });
-        return () => { unsubKelas(); unsubProfil(); };
+        const qJawaban = query(collection(db, "jawaban_siswa"), where("uid", "==", user.uid));
+        const unsubJawaban = onSnapshot(qJawaban, (snapshot) => {
+          setRiwayatJawabanSaya(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })));
+        });
+        return () => { unsubKelas(); unsubProfil(); unsubJawaban(); };
       }
     });
     return () => unsubscribeAuth();
@@ -185,6 +199,13 @@ export default function RuangKelasSiswa() {
   // ==========================================
   const submitUjianRef = useRef<(autoSubmit?: boolean) => void>(() => {});
 
+  // Penguncian layar: deteksi pindah tab/aplikasi/jendela & keluar layar penuh.
+  const kunci = useKunciUjian({
+    aktif: Boolean(ujianAktif),
+    batas: BATAS_PELANGGARAN,
+    onBatasTercapai: () => submitUjianRef.current(true),
+  });
+
   useEffect(() => {
     if (!ujianAktif || isTimeUp || isSubmittingUjian || timeLeft <= 0) return;
 
@@ -211,7 +232,53 @@ export default function RuangKelasSiswa() {
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
+  const statusAksesUjian = useCallback((ujian: any) => {
+    const percobaan = riwayatJawabanSaya
+      .filter((j) => j.idUjian === ujian.id)
+      .sort((a, b) => (a.timestamp?.toMillis?.() ?? 0) - (b.timestamp?.toMillis?.() ?? 0));
+
+    const dibuka = ujian.pengaturan?.dibuka !== false;
+    const hanyaSekali = ujian.pengaturan?.hanyaSekali !== false;
+    const remidiAktif = Boolean(
+      userUid && Array.isArray(ujian.remidiDiizinkan) && ujian.remidiDiizinkan.includes(userUid)
+    );
+    const mulaiMs = ujian.pengaturan?.waktuMulai ? new Date(ujian.pengaturan.waktuMulai).getTime() : 0;
+    const selesaiMs = ujian.pengaturan?.waktuSelesai ? new Date(ujian.pengaturan.waktuSelesai).getTime() : 0;
+    const sekarang = Date.now();
+
+    if (!dibuka) {
+      return { bisaKerjakan: false, status: "Belum Dibuka", labelTombol: "Ujian Belum Dibuka", percobaan, remidiAktif };
+    }
+    if (mulaiMs && sekarang < mulaiMs) {
+      return { bisaKerjakan: false, status: "Terjadwal", labelTombol: "Belum Dimulai", percobaan, remidiAktif };
+    }
+    if (selesaiMs && sekarang > selesaiMs && !remidiAktif) {
+      return { bisaKerjakan: false, status: "Waktu Berakhir", labelTombol: "Waktu Berakhir", percobaan, remidiAktif };
+    }
+    if (hanyaSekali && percobaan.length > 0 && !remidiAktif) {
+      return { bisaKerjakan: false, status: "Sudah Dikerjakan", labelTombol: "Sudah Dikerjakan", percobaan, remidiAktif };
+    }
+    if (percobaan.length > 0 && remidiAktif) {
+      return { bisaKerjakan: true, status: "Remidi Dibuka", labelTombol: `Mulai Remidi (Ke-${percobaan.length + 1})`, percobaan, remidiAktif };
+    }
+    return {
+      bisaKerjakan: true,
+      status: "Dibuka",
+      labelTombol: percobaan.length > 0 ? "Kerjakan Ulang" : "Mulai Kerjakan",
+      percobaan,
+      remidiAktif,
+    };
+  }, [riwayatJawabanSaya, userUid]);
+
   const mulaiUjian = (ujian: any) => {
+    const akses = statusAksesUjian(ujian);
+    if (!akses.bisaKerjakan) {
+      setUjianAkanDimulai(null);
+      return alert(`Ujian tidak dapat dibuka (${akses.status}).`);
+    }
+    setUjianAkanDimulai(null);
+    // Dipanggil langsung dari klik agar browser mengizinkan layar penuh.
+    void kunci.mulai();
     setUjianAktif(ujian);
     setTimeLeft((ujian.pengaturan?.waktuMenit || 60) * 60);
     setJawaban({});
@@ -221,6 +288,7 @@ export default function RuangKelasSiswa() {
     setHintLoading(null);
     setRaguMap({});
     setIndeksFokus(0);
+    setKonfirmasiKumpul(false);
     setHasilSelesai(null);
   };
 
@@ -236,6 +304,7 @@ export default function RuangKelasSiswa() {
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${idToken}` },
         body: JSON.stringify({
           model: modelAI,
+          ujianId: ujianAktif?.id,
           soal: {
             tipe: soal.tipe,
             pertanyaan: soal.pertanyaan,
@@ -269,11 +338,7 @@ export default function RuangKelasSiswa() {
   };
 
   const submitUjian = useCallback(async (autoSubmit = false) => {
-    if (!autoSubmit) {
-      const konfirmasi = confirm("Apakah kamu yakin ingin mengumpulkan jawaban ini? Kamu tidak bisa mengulanginya lagi.");
-      if (!konfirmasi) return;
-    }
-
+    setKonfirmasiKumpul(false);
     setIsSubmittingUjian(true);
 
     try {
@@ -320,6 +385,9 @@ export default function RuangKelasSiswa() {
       const xpDidapat = Math.max(10, Math.round(nilaiAkhirCBT * 0.5) + (jumlahBantuanAI === 0 ? 15 : 0));
       const uraianCount = (ujianAktif.soal || []).filter((s: any) => s.tipe === "Uraian" || (s.tipe === "Isian Singkat" && !(s.kunci || "").trim())).length;
 
+      const jumlahSebelumnya = riwayatJawabanSaya.filter((j) => j.idUjian === ujianAktif.id).length;
+      const percobaanKe = jumlahSebelumnya + 1;
+
       await addDoc(collection(db, "jawaban_siswa"), {
         uid: userUid,
         siswaId: userUid,
@@ -328,6 +396,8 @@ export default function RuangKelasSiswa() {
         idUjian: ujianAktif.id,
         judulUjian: ujianAktif.pengaturan.judul,
         kelas: activeClass.nama,
+        percobaanKe,
+        isRemidi: percobaanKe > 1,
         jawabanMentah: jawaban,
         jawaban: jawaban,
         nilai: nilaiAkhirCBT,
@@ -343,6 +413,10 @@ export default function RuangKelasSiswa() {
           totalBantuanAI: jumlahBantuanAI,
           jumlahBantuanAI,
           statusKemandirian: kemandirian,
+          jumlahPelanggaran: kunci.pelanggaranRef.current.length,
+          riwayatPelanggaran: kunci.pelanggaranRef.current,
+          dikumpulkanOtomatisKarenaPelanggaran:
+            autoSubmit && kunci.pelanggaranRef.current.length >= BATAS_PELANGGARAN,
         }
       });
 
@@ -350,6 +424,14 @@ export default function RuangKelasSiswa() {
         try {
           await updateDoc(doc(db, "users", userUid), { xpPoints: increment(xpDidapat) });
         } catch { /* abaikan jika update XP gagal */ }
+
+        if (Array.isArray(ujianAktif.remidiDiizinkan) && ujianAktif.remidiDiizinkan.includes(userUid)) {
+          try {
+            await updateDoc(doc(db, "bank_soal", ujianAktif.id), {
+              remidiDiizinkan: arrayRemove(userUid),
+            });
+          } catch { /* abaikan jika gagal mencabut token remidi */ }
+        }
       }
 
       setHasilSelesai({
@@ -363,15 +445,16 @@ export default function RuangKelasSiswa() {
         waktuMnt,
         kemandirian,
         autoSubmit,
+        karenaPelanggaran: autoSubmit && kunci.pelanggaranRef.current.length >= BATAS_PELANGGARAN,
       });
       setUjianAktif(null);
     } catch (error) {
       console.error("Gagal mengirim jawaban:", error);
-      alert("Terjadi kesalahan jaringan. Coba klik kumpulkan lagi.");
+      kunci.tanpaPengawasan(() => alert("Terjadi kesalahan jaringan. Coba klik kumpulkan lagi."));
     } finally {
       setIsSubmittingUjian(false);
     }
-  }, [activeClass, jawaban, jumlahBantuanAI, profilSiswa.nama, profilSiswa.nisn, timeLeft, ujianAktif, userUid]);
+  }, [activeClass, jawaban, jumlahBantuanAI, kunci.pelanggaranRef, kunci.tanpaPengawasan, profilSiswa.nama, profilSiswa.nisn, riwayatJawabanSaya, timeLeft, ujianAktif, userUid]);
 
   useEffect(() => {
     submitUjianRef.current = submitUjian;
@@ -417,7 +500,7 @@ export default function RuangKelasSiswa() {
           <div className="pointer-events-none absolute -top-16 -right-16 w-56 h-56 rounded-full bg-amber-300/20 blur-3xl" aria-hidden="true" />
           <div className="relative z-10 space-y-3">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-emerald-100">
-              <Trophy size={14} className="text-amber-300" /> {hasilSelesai.autoSubmit ? "Waktu Habis — Otomatis Dikumpulkan" : "Ujian Selesai Dikumpulkan"}
+              <Trophy size={14} className="text-amber-300" /> {hasilSelesai.autoSubmit ? (hasilSelesai.karenaPelanggaran ? "Batas Pelanggaran — Otomatis Dikumpulkan" : "Waktu Habis — Otomatis Dikumpulkan") : "Ujian Selesai Dikumpulkan"}
             </span>
             <h1 className={`text-xl sm:text-2xl font-bold ${teachersFont.className}`}>{hasilSelesai.ujian?.pengaturan?.judul}</h1>
 
@@ -526,7 +609,39 @@ export default function RuangKelasSiswa() {
         : Boolean(jawaban[s.id] !== undefined && jawaban[s.id] !== null && String(jawaban[s.id]).trim() !== "");
 
     return (
-      <div className="fixed inset-0 z-[60] flex flex-col bg-slate-100">
+      <div
+        className="fixed inset-0 z-[60] flex flex-col bg-slate-100 select-none [-webkit-touch-callout:none] [&_input]:select-text [&_textarea]:select-text pt-safe"
+        onContextMenu={(e) => e.preventDefault()}
+      >
+
+        {/* Kunci layar saat siswa meninggalkan halaman ujian */}
+        {kunci.terkunci && !isSubmittingUjian && (
+          <div className="absolute inset-0 z-[80] bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-5 text-center" role="alertdialog" aria-modal="true">
+            <div className="max-w-sm w-full">
+              <div className="w-14 h-14 mx-auto rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mb-4">
+                <ShieldAlert size={28} />
+              </div>
+              <h2 className="text-lg font-bold text-white">Pelanggaran Terdeteksi</h2>
+              <p className="text-sm text-slate-300 mt-1.5">{LABEL_PELANGGARAN[kunci.terkunci.jenis]}.</p>
+              <p className="mt-4 text-[13px] text-slate-200">
+                Pelanggaran <b className="text-rose-300">{kunci.pelanggaran.length}</b> dari {kunci.batas}.{" "}
+                {kunci.sisaKesempatan > 0
+                  ? <>Sisa <b className="text-amber-300">{kunci.sisaKesempatan}</b> kali lagi sebelum jawaban dikumpulkan otomatis.</>
+                  : <>Jawabanmu sedang dikumpulkan otomatis.</>}
+              </p>
+              <p className="mt-2 text-[11px] text-slate-400">Catatan ini dilaporkan kepada guru. Waktu ujian tetap berjalan.</p>
+              {kunci.sisaKesempatan > 0 && (
+                <button
+                  type="button"
+                  onClick={() => void kunci.kembaliKeUjian()}
+                  className="mt-5 w-full min-h-[48px] rounded-xl bg-white text-slate-900 text-sm font-bold flex items-center justify-center gap-2 active:scale-[0.98]"
+                >
+                  <Maximize size={16} /> Kembali ke Ujian
+                </button>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Header CBT Tetap */}
         <header className="shrink-0 bg-white border-b border-slate-200 shadow-sm px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 flex flex-col gap-2">
@@ -548,7 +663,7 @@ export default function RuangKelasSiswa() {
               </div>
 
               <button
-                onClick={() => submitUjian(false)}
+                onClick={() => setKonfirmasiKumpul(true)}
                 disabled={isSubmittingUjian || isTimeUp}
                 className="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 shadow-md transition-all active:scale-95 disabled:opacity-50 shrink-0"
               >
@@ -570,11 +685,26 @@ export default function RuangKelasSiswa() {
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
+              {kunci.pelanggaran.length > 0 && (
+                <span
+                  title="Jumlah pelanggaran (pindah layar/tab/aplikasi)"
+                  className="inline-flex items-center gap-1 text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full"
+                >
+                  <ShieldAlert size={11} /> {kunci.pelanggaran.length}/{kunci.batas}
+                </span>
+              )}
               {jumlahBantuanAI > 0 && (
                 <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
                   <Sparkles size={11} /> {jumlahBantuanAI}
                 </span>
               )}
+              <button
+                type="button"
+                onClick={() => setPanelNomorBuka(true)}
+                className="lg:hidden text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-lg border bg-white text-slate-700 border-slate-300 hover:bg-slate-50 flex items-center gap-1"
+              >
+                <LayoutGrid size={12} /> No. Soal
+              </button>
               <button
                 type="button"
                 onClick={() => setModeFokus((v) => !v)}
@@ -586,42 +716,13 @@ export default function RuangKelasSiswa() {
               </button>
             </div>
           </div>
-
-          {/* Pita Navigator Nomor Soal */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5 pb-0.5">
-            {daftarSoal.map((s: any, idx: number) => {
-              const terisi = cekTerisi(s);
-              const ragu = Boolean(raguMap[s.id]);
-              const aktif = modeFokus && indeksFokus === idx;
-              return (
-                <button
-                  key={s.id || idx}
-                  type="button"
-                  onClick={() => {
-                    if (modeFokus) {
-                      setIndeksFokus(idx);
-                    } else {
-                      document.getElementById(`soal-card-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
-                    }
-                  }}
-                  className={`w-7 h-7 rounded-lg text-[11px] font-bold shrink-0 border transition-all ${
-                    aktif ? "ring-2 ring-blue-500 ring-offset-1 " : ""
-                  }${
-                    ragu ? "bg-amber-100 border-amber-400 text-amber-800"
-                    : terisi ? "bg-emerald-500 border-emerald-600 text-white"
-                    : "bg-white border-slate-300 text-slate-600 hover:border-blue-400"
-                  }`}
-                >
-                  {idx + 1}
-                </button>
-              );
-            })}
-          </div>
         </header>
 
-        {/* Kanvas Soal */}
-        <main className="flex-1 overflow-y-auto p-3.5 sm:p-5 md:p-8 lg:p-10 pb-10">
-          <div className="max-w-3xl mx-auto space-y-4 md:space-y-5">
+        {/* Area Utama CBT: Soal (Kiri) + Panel Nomor 5 Kolom (Kanan di Desktop) */}
+        <div className="flex-1 flex overflow-hidden">
+          {/* Kanvas Soal */}
+          <main className="flex-1 overflow-y-auto p-3.5 sm:p-5 md:p-7 lg:p-8 pb-10">
+            <div className="max-w-3xl mx-auto space-y-4 md:space-y-5">
             {soalDitampilkan.map((soal: any, loopIdx: number) => {
               const index = modeFokus ? indeksFokus : loopIdx;
               const opsiKananAcak = soal.tipe === "Jodohkan" ? (petaOpsiJodohkan[soal.id] || []) : [];
@@ -661,6 +762,16 @@ export default function RuangKelasSiswa() {
                       )}
                     </div>
                   </div>
+
+                  {/* Wacana / Teks Bacaan (jika soal merujuk ke bacaan/paragraf) */}
+                  {soal.wacana && (
+                    <div className="mb-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-[13.5px] sm:text-[14px] text-slate-800 leading-relaxed break-words">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-blue-700 mb-1.5 flex items-center gap-1.5">
+                        <BookOpen size={12} /> Wacana / Teks Bacaan
+                      </p>
+                      <div dangerouslySetInnerHTML={{ __html: soalKeHtml(soal.wacana) }} />
+                    </div>
+                  )}
 
                   {/* Render Pertanyaan (mendukung gambar SVG dari guru/AI) */}
                   <div
@@ -775,29 +886,38 @@ export default function RuangKelasSiswa() {
                     </div>
                   )}
 
-                  {/* Bantuan AI (petunjuk, bukan jawaban) — memengaruhi Status Kemandirian */}
-                  <div className="mt-5 pt-4 border-t border-dashed border-slate-200">
-                    {hintMap[soal.id] && (
-                      <div className="mb-3 flex items-start gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200">
-                        <Lightbulb size={16} className="text-amber-500 shrink-0 mt-0.5" />
-                        <div className="min-w-0">
-                          <p className="text-[10px] font-bold text-amber-700 uppercase tracking-wide mb-0.5">Petunjuk AI</p>
-                          <p className="text-[12.5px] text-amber-900 leading-relaxed">{hintMap[soal.id]}</p>
+                  {/* Bantuan AI (petunjuk, bukan jawaban) — hanya tampil bila diizinkan guru */}
+                  {ujianAktif.pengaturan?.izinkanBantuanAI !== false && (
+                    <div className="mt-5 pt-4 border-t border-dashed border-slate-200">
+                      {hintMap[soal.id] && (
+                        <div className="mb-3 flex items-start gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200">
+                          <Lightbulb size={16} className="text-amber-500 shrink-0 mt-0.5" />
+                          <div className="min-w-0">
+                            <p className="text-[10px] font-bold text-amber-700 uppercase tracking-wide mb-0.5">Petunjuk AI</p>
+                            <p className="text-[12.5px] text-amber-900 leading-relaxed">{hintMap[soal.id]}</p>
+                          </div>
                         </div>
+                      )}
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => mintaBantuanAI(soal)}
+                          disabled={hintLoading === soal.id || (profilSiswa.aiTokens ?? 0) <= 0}
+                          className="inline-flex items-center gap-1.5 text-[12px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed active:scale-95"
+                        >
+                          {hintLoading === soal.id
+                            ? <><Loader2 size={14} className="animate-spin" /> Meminta petunjuk…</>
+                            : <><Sparkles size={14} /> {hintMap[soal.id] ? "Minta petunjuk lain" : "Minta Bantuan AI"}</>}
+                        </button>
+                        <span className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border ${(profilSiswa.aiTokens ?? 0) > 0 ? "bg-slate-50 text-slate-600 border-slate-200" : "bg-rose-50 text-rose-600 border-rose-200"}`}>
+                          Token AI kamu: {(profilSiswa.aiTokens ?? 0).toLocaleString("id-ID")}
+                        </span>
                       </div>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => mintaBantuanAI(soal)}
-                      disabled={hintLoading === soal.id}
-                      className="inline-flex items-center gap-1.5 text-[12px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-2 rounded-lg transition-colors disabled:opacity-60 active:scale-95"
-                    >
-                      {hintLoading === soal.id
-                        ? <><Loader2 size={14} className="animate-spin" /> Meminta petunjuk…</>
-                        : <><Sparkles size={14} /> {hintMap[soal.id] ? "Minta petunjuk lain" : "Minta Bantuan AI"}</>}
-                    </button>
-                    <p className="text-[10px] text-slate-400 mt-1.5">Bantuan AI memberi petunjuk, bukan jawaban. Penggunaannya tercatat pada status kemandirianmu.</p>
-                  </div>
+                      <p className="text-[10px] text-slate-400 mt-1.5">
+                        Bantuan AI memberi petunjuk (bukan jawaban), memotong token AI akunmu, dan tercatat pada status kemandirian.
+                      </p>
+                    </div>
+                  )}
                 </motion.div>
               );
             })}
@@ -825,14 +945,211 @@ export default function RuangKelasSiswa() {
                 </button>
               </div>
             )}
-          </div>
-        </main>
+            </div>
+          </main>
 
-        <div className="sm:hidden shrink-0 p-3 bg-white border-t border-slate-200 shadow-[0_-10px_20px_-10px_rgba(0,0,0,0.1)]">
-          <button onClick={() => submitUjian(false)} disabled={isSubmittingUjian || isTimeUp} className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95 disabled:opacity-50">
+          {/* Panel Kanan Desktop: Grid Nomor Soal 5 per baris */}
+          <aside className="hidden lg:flex lg:w-[276px] xl:w-[300px] shrink-0 flex-col bg-white border-l border-slate-200">
+            <div className="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between">
+              <div>
+                <h2 className="text-xs font-bold text-slate-800 uppercase tracking-wider">Nomor Soal</h2>
+                <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">{progresUjian.terisi} dari {progresUjian.total} terjawab</p>
+              </div>
+              <span className="text-xs font-bold text-blue-600 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-lg tabular-nums">
+                {progresUjian.persen}%
+              </span>
+            </div>
+
+            <div className="flex-1 overflow-y-auto custom-scrollbar p-4">
+              <div className="grid grid-cols-5 gap-2">
+                {daftarSoal.map((s: any, idx: number) => {
+                  const terisi = cekTerisi(s);
+                  const ragu = Boolean(raguMap[s.id]);
+                  const aktif = modeFokus && indeksFokus === idx;
+                  return (
+                    <button
+                      key={s.id || idx}
+                      type="button"
+                      onClick={() => {
+                        if (modeFokus) {
+                          setIndeksFokus(idx);
+                        } else {
+                          document.getElementById(`soal-card-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+                        }
+                      }}
+                      className={`h-10 rounded-xl text-xs font-bold border transition-all active:scale-95 ${
+                        aktif ? "ring-2 ring-blue-500 ring-offset-1 " : ""
+                      }${
+                        ragu ? "bg-amber-100 border-amber-400 text-amber-800"
+                        : terisi ? "bg-emerald-500 border-emerald-600 text-white shadow-sm"
+                        : "bg-slate-50 border-slate-200 text-slate-600 hover:border-blue-400 hover:bg-blue-50/40"
+                      }`}
+                    >
+                      {idx + 1}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="p-3.5 border-t border-slate-100 bg-slate-50/70 grid grid-cols-3 gap-1.5 text-[10px] font-semibold text-slate-600">
+              <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-emerald-500 shrink-0" /> Dijawab</span>
+              <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-amber-300 shrink-0" /> Tandai</span>
+              <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-slate-200 border border-slate-300 shrink-0" /> Belum</span>
+            </div>
+          </aside>
+        </div>
+
+        {/* Drawer Grid Nomor Soal 5 per baris untuk HP / Tablet */}
+        <AnimatePresence>
+          {panelNomorBuka && (
+            <motion.div
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              onClick={() => setPanelNomorBuka(false)}
+              className="lg:hidden fixed inset-0 z-[75] bg-slate-900/50 backdrop-blur-sm flex items-end justify-center"
+            >
+              <motion.div
+                initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
+                transition={{ type: "spring", damping: 28, stiffness: 260 }}
+                onClick={(e) => e.stopPropagation()}
+                className="bg-white w-full max-w-md rounded-t-2xl shadow-2xl max-h-[75dvh] flex flex-col pb-safe"
+              >
+                <div className="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-800">Navigasi Nomor Soal</h3>
+                    <p className="text-[11px] text-slate-500 tabular-nums">{progresUjian.terisi} dari {progresUjian.total} terjawab</p>
+                  </div>
+                  <button type="button" onClick={() => setPanelNomorBuka(false)} aria-label="Tutup" className="p-2 rounded-lg bg-slate-100 text-slate-600">
+                    <X size={16} />
+                  </button>
+                </div>
+
+                <div className="p-4 overflow-y-auto custom-scrollbar">
+                  <div className="grid grid-cols-5 gap-2">
+                    {daftarSoal.map((s: any, idx: number) => {
+                      const terisi = cekTerisi(s);
+                      const ragu = Boolean(raguMap[s.id]);
+                      const aktif = modeFokus && indeksFokus === idx;
+                      return (
+                        <button
+                          key={s.id || idx}
+                          type="button"
+                          onClick={() => {
+                            setPanelNomorBuka(false);
+                            if (modeFokus) {
+                              setIndeksFokus(idx);
+                            } else {
+                              setTimeout(() => {
+                                document.getElementById(`soal-card-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+                              }, 80);
+                            }
+                          }}
+                          className={`h-11 rounded-xl text-xs font-bold border transition-all active:scale-95 ${
+                            aktif ? "ring-2 ring-blue-500 ring-offset-1 " : ""
+                          }${
+                            ragu ? "bg-amber-100 border-amber-400 text-amber-800"
+                            : terisi ? "bg-emerald-500 border-emerald-600 text-white"
+                            : "bg-slate-50 border-slate-200 text-slate-600"
+                          }`}
+                        >
+                          {idx + 1}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="px-4 py-3 border-t border-slate-100 bg-slate-50 flex items-center justify-around text-[11px] font-semibold text-slate-600">
+                  <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-emerald-500" /> Dijawab</span>
+                  <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-amber-300" /> Tandai</span>
+                  <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-slate-200 border border-slate-300" /> Belum</span>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div className="sm:hidden shrink-0 p-3 pb-safe bg-white border-t border-slate-200 shadow-[0_-10px_20px_-10px_rgba(0,0,0,0.1)]">
+          <button onClick={() => setKonfirmasiKumpul(true)} disabled={isSubmittingUjian || isTimeUp} className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95 disabled:opacity-50">
             {isSubmittingUjian ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />} {isSubmittingUjian ? "Mengirim Jawaban..." : "Kumpulkan Ujian Sekarang"}
           </button>
         </div>
+
+        {/* Modal Konfirmasi Kumpul Ujian (Interaktif di Tengah Layar) */}
+        <AnimatePresence>
+          {konfirmasiKumpul && !isSubmittingUjian && (
+            <motion.div
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              onClick={() => setKonfirmasiKumpul(false)}
+              className="fixed inset-0 z-[85] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.92, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.92, y: 12 }}
+                transition={{ type: "spring", damping: 24, stiffness: 280 }}
+                onClick={(e) => e.stopPropagation()}
+                className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden"
+              >
+                <div className="p-5 sm:p-6 text-center">
+                  <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-lg shadow-emerald-500/25 mb-3.5">
+                    <Send size={24} />
+                  </div>
+                  <h3 className={`text-lg sm:text-xl font-bold text-slate-800 ${teachersFont.className}`}>
+                    Siap Mengumpulkan Jawaban?
+                  </h3>
+                  <p className="text-xs sm:text-[13px] text-slate-500 mt-1.5 leading-relaxed">
+                    Kerja bagus{profilSiswa.nama ? `, ${profilSiswa.nama.split(" ")[0]}` : ""}! Pastikan semua jawaban sudah diperiksa dengan teliti karena setelah dikumpulkan tidak dapat diubah lagi.
+                  </p>
+
+                  <div className="grid grid-cols-3 gap-2 mt-4">
+                    <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                      <p className="text-[10px] font-bold text-emerald-700 uppercase">Terjawab</p>
+                      <p className="text-base font-extrabold text-emerald-800 tabular-nums mt-0.5">
+                        {progresUjian.terisi}/{progresUjian.total}
+                      </p>
+                    </div>
+                    <div className={`p-2.5 rounded-xl border ${progresUjian.total - progresUjian.terisi > 0 ? "bg-amber-50 border-amber-200" : "bg-slate-50 border-slate-200"}`}>
+                      <p className={`text-[10px] font-bold uppercase ${progresUjian.total - progresUjian.terisi > 0 ? "text-amber-700" : "text-slate-500"}`}>Kosong</p>
+                      <p className={`text-base font-extrabold tabular-nums mt-0.5 ${progresUjian.total - progresUjian.terisi > 0 ? "text-amber-800" : "text-slate-700"}`}>
+                        {progresUjian.total - progresUjian.terisi}
+                      </p>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-blue-50 border border-blue-200">
+                      <p className="text-[10px] font-bold text-blue-700 uppercase">Sisa Waktu</p>
+                      <p className="text-base font-extrabold text-blue-800 font-mono tabular-nums mt-0.5">
+                        {formatTime(timeLeft)}
+                      </p>
+                    </div>
+                  </div>
+
+                  {Object.values(raguMap).filter(Boolean).length > 0 && (
+                    <p className="mt-3 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                      Masih ada {Object.values(raguMap).filter(Boolean).length} soal yang ditandai ragu-ragu.
+                    </p>
+                  )}
+
+                  <div className="mt-5 flex gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setKonfirmasiKumpul(false)}
+                      className="flex-1 min-h-[46px] rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-bold hover:bg-slate-50 transition-colors"
+                    >
+                      Periksa Lagi
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void submitUjian(false)}
+                      className="flex-[1.3] min-h-[46px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 active:scale-[0.98] transition-all"
+                    >
+                      <CheckCircle2 size={16} /> Ya, Kumpulkan
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     );
   }
@@ -842,6 +1159,7 @@ export default function RuangKelasSiswa() {
   // ==========================================
   if (activeClass) {
     return (
+      <>
       <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="max-w-6xl mx-auto space-y-5 md:space-y-6 pb-4 relative">
         <button onClick={() => { setActiveClass(null); setMateriTerbuka(null); }} className="flex items-center gap-2 text-slate-500 hover:text-emerald-600 transition-colors text-xs sm:text-sm font-bold bg-white px-3.5 sm:px-4 py-2 rounded-xl shadow-sm border border-slate-200 w-fit">
           <ChevronLeft size={16} /> Kembali ke Daftar Kelas
@@ -920,21 +1238,62 @@ export default function RuangKelasSiswa() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {daftarUjian.length > 0 ? (
-              daftarUjian.map(ujian => (
+              daftarUjian.map(ujian => {
+                const akses = statusAksesUjian(ujian);
+                return (
                 <div key={ujian.id} className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col hover:border-blue-300 transition-colors group">
-                  <div className="flex justify-between items-start mb-4">
+                  <div className="flex justify-between items-start gap-2 mb-3">
                     <span className="text-[10px] font-bold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-md uppercase tracking-wider">{ujian.pengaturan?.jenisUjian || "Tugas"}</span>
-                    <span className="flex items-center gap-1 text-xs font-bold text-slate-500"><Clock size={12}/> {ujian.pengaturan?.waktuMenit || 60} Min</span>
+                    <span className="flex items-center gap-1 text-xs font-bold text-slate-500 shrink-0"><Clock size={12}/> {ujian.pengaturan?.waktuMenit || 60} Min</span>
                   </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5 mb-2">
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                      akses.status === "Remidi Dibuka"
+                        ? "bg-amber-50 text-amber-700 border-amber-200"
+                        : akses.status === "Dibuka"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                        : akses.status === "Sudah Dikerjakan"
+                        ? "bg-slate-100 text-slate-600 border-slate-200"
+                        : "bg-rose-50 text-rose-700 border-rose-200"
+                    }`}>
+                      {akses.status}
+                    </span>
+                    {ujian.pengaturan?.hanyaSekali !== false && (
+                      <span className="text-[10px] font-semibold text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-full">
+                        1x Pengerjaan
+                      </span>
+                    )}
+                  </div>
+
                   <h3 className="font-bold text-slate-800 text-lg mb-2">{ujian.pengaturan?.judul}</h3>
-                  <p className="text-xs text-slate-500 mb-6 flex items-center gap-1.5"><Target size={14}/> {ujian.soal?.length || 0} Butir Soal Evaluasi</p>
-                  
-                  {/* UBAHAN PENTING: Memanggil fungsi mulaiUjian() untuk membuka kanvas CBT di file yang sama */}
-                  <button onClick={() => mulaiUjian(ujian)} className="mt-auto w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-bold flex justify-center items-center gap-2 transition-all active:scale-95">
-                    Mulai Kerjakan <ArrowRight size={16}/>
-                  </button>
+                  <p className="text-xs text-slate-500 mb-4 flex items-center gap-1.5"><Target size={14}/> {ujian.soal?.length || 0} Butir Soal Evaluasi</p>
+
+                  {akses.percobaan.length > 0 && (
+                    <div className="mb-4 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600">
+                      <span className="font-bold text-slate-700">Riwayat Nilai: </span>
+                      {akses.percobaan.map((p, idx) => (
+                        <span key={p.id}>
+                          {idx > 0 && " → "}
+                          <b className={p.nilai >= 75 ? "text-emerald-600" : "text-amber-700"}>{p.nilai}</b>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {akses.bisaKerjakan ? (
+                    <button onClick={() => setUjianAkanDimulai(ujian)} className={`mt-auto w-full py-3 text-white rounded-xl text-sm font-bold flex justify-center items-center gap-2 transition-all active:scale-95 ${akses.remidiAktif ? "bg-amber-600 hover:bg-amber-700" : "bg-blue-600 hover:bg-blue-700"}`}>
+                      {akses.remidiAktif ? <RotateCcw size={16} /> : null}
+                      {akses.labelTombol} <ArrowRight size={16}/>
+                    </button>
+                  ) : (
+                    <button type="button" disabled className="mt-auto w-full py-3 bg-slate-100 text-slate-400 border border-slate-200 rounded-xl text-sm font-bold flex justify-center items-center gap-2 cursor-not-allowed">
+                      <Lock size={15} /> {akses.labelTombol}
+                    </button>
+                  )}
                 </div>
-              ))
+                );
+              })
             ) : (
               <div className="col-span-full text-center py-20 bg-white rounded-2xl border border-dashed border-slate-300 opacity-80">
                 <Activity size={48} className="mx-auto text-slate-300 mb-4" />
@@ -945,6 +1304,68 @@ export default function RuangKelasSiswa() {
           </div>
         )}
       </motion.div>
+
+      <AnimatePresence>
+        {ujianAkanDimulai && (
+          <motion.div
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-sm sm:p-4"
+          >
+            <motion.div
+              initial={{ y: 40 }} animate={{ y: 0 }} exit={{ y: 40 }}
+              className="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl shadow-2xl max-h-[90dvh] overflow-y-auto pb-safe"
+            >
+              <div className="p-5 sm:p-6">
+                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+                  <ShieldAlert size={24} />
+                </div>
+                <h3 className={`text-lg font-bold text-slate-800 leading-tight ${teachersFont.className}`}>
+                  {ujianAkanDimulai.pengaturan?.judul || "Ujian"}
+                </h3>
+                <p className="text-xs text-slate-500 mt-1">
+                  {ujianAkanDimulai.soal?.length || 0} soal • {ujianAkanDimulai.pengaturan?.waktuMenit || 60} menit
+                </p>
+
+                <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3.5">
+                  <p className="text-[12px] font-bold text-amber-800 mb-2">Aturan Mode Ujian</p>
+                  <ul className="space-y-1.5 text-[12px] text-amber-900 leading-relaxed list-disc pl-4">
+                    <li>Ujian dibuka dalam <b>layar penuh</b>. Jangan keluar dari layar penuh.</li>
+                    <li><b>Dilarang</b> pindah tab, membuka aplikasi lain, split-screen, atau berpindah jendela/layar.</li>
+                    <li>Salin, tempel, dan klik kanan dinonaktifkan.</li>
+                    <li>
+                      Setiap pelanggaran dicatat dan dilaporkan ke guru. Pada pelanggaran ke-{BATAS_PELANGGARAN},
+                      jawaban <b>otomatis dikumpulkan</b>.
+                    </li>
+                  </ul>
+                </div>
+                {!dukungLayarPenuh() && (
+                  <p className="mt-3 text-[11px] text-slate-500">
+                    Perangkat ini tidak mendukung layar penuh dari browser, tetapi perpindahan aplikasi/tab tetap dipantau.
+                  </p>
+                )}
+
+                <div className="mt-5 flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setUjianAkanDimulai(null)}
+                    className="flex-1 min-h-[46px] rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-bold hover:bg-slate-50"
+                  >
+                    Batal
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => mulaiUjian(ujianAkanDimulai)}
+                    className="flex-[1.4] min-h-[46px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold flex items-center justify-center gap-2 active:scale-[0.98]"
+                  >
+                    <Maximize size={16} /> Saya Mengerti, Mulai
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      </>
     );
   }
 
