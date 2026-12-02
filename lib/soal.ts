@@ -489,18 +489,23 @@ function escHtml(s: string): string {
 }
 
 /**
- * Teks pertanyaan boleh memuat SVG buatan AI, karena itu tag gambar dibiarkan
- * sementara tag lain di-escape.
+ * Teks pertanyaan/wacana boleh memuat SVG buatan guru/AI, karena itu tag `<svg>`
+ * dipertahankan (atribut event handler `on*=` dibuang demi keamanan) sementara
+ * tag lain di-escape.
  */
-function isiSoalHtml(teks: string): string {
+export function soalKeHtml(teks: string): string {
   const svg: string[] = [];
   const disimpan = String(teks ?? "").replace(/<svg[\s\S]*?<\/svg>/gi, (m) => {
-    svg.push(m);
+    svg.push(m.replace(/\son[a-z]+\s*=\s*(["'])[^"']*\1/gi, ""));
     return `\u0000SVG${svg.length - 1}\u0000`;
   });
   return escHtml(disimpan)
     .replace(/\n/g, "<br/>")
     .replace(/\u0000SVG(\d+)\u0000/g, (_m, i) => svg[Number(i)] || "");
+}
+
+function isiSoalHtml(teks: string): string {
+  return soalKeHtml(teks);
 }
 
 /** Naskah soal lengkap, sudah terpilah per jenis dengan nomor berkelanjutan. */

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import PwaBootstrap from "@/components/PwaBootstrap";
 import NotifikasiToast from "@/components/NotifikasiToast";
@@ -69,10 +70,10 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: BOOTSTRAP_TEMA }} />
-      </head>
       <body className="flex min-h-full flex-col">
+        <Script id="harc-theme-bootstrap" strategy="beforeInteractive">
+          {BOOTSTRAP_TEMA}
+        </Script>
         <PwaBootstrap />
         <NotifikasiToast />
         {children}

@@ -29,6 +29,7 @@ import KopSurat from "@/components/KopSurat";
 import EditorSoal from "@/components/asesmen/EditorSoal";
 import PanelCetak from "@/components/asesmen/PanelCetak";
 import PanelKoreksi from "@/components/asesmen/PanelKoreksi";
+import ModalDetailJawaban from "@/components/asesmen/ModalDetailJawaban";
 import EditorDokumen from "@/components/EditorDokumen";
 import { MemuatHalaman, OverlayProses } from "@/components/Memuat";
 
@@ -807,6 +808,25 @@ export default function ModulAsesmenGuru() {
     }
   };
 
+  const simpanNilaiManual = async (
+    hasilId: string,
+    skorManual: Record<string, number>,
+    skor: number,
+    skorMaks: number,
+    nilai: number
+  ) => {
+    try {
+      await updateDoc(doc(db, "jawaban_siswa", hasilId), {
+        skorManual,
+        skor,
+        skorMaks,
+        nilai,
+      });
+    } catch {
+      alert("Gagal menyimpan penilaian manual.");
+    }
+  };
+
   const identitasUjian: IdentitasUjian = useMemo(
     () => ({
       judul: ujianAktif?.pengaturan?.judul || "Naskah Ujian",
@@ -1457,8 +1477,10 @@ export default function ModulAsesmenGuru() {
                 <TabelHasil
                   hasil={hasilPeserta}
                   ujian={ujianAktif}
+                  soal={soalEdit}
                   onAturRemidi={(siswaUid, izinkan) => void aturRemidiSiswa(ujianAktif.id, siswaUid, izinkan)}
                   onRemidiMassal={(daftarUid) => void bukaRemidiMassal(ujianAktif.id, daftarUid)}
+                  onSimpanNilaiManual={simpanNilaiManual}
                 />
               )}
             </div>
@@ -1946,17 +1968,31 @@ function KartuUjian({ ujian, onBuka, onHapus }: { ujian: any; onBuka: () => void
 function TabelHasil({
   hasil,
   ujian,
+  soal,
   onAturRemidi,
   onRemidiMassal,
+  onSimpanNilaiManual,
 }: {
   hasil: any[];
   ujian?: any;
+  soal?: Soal[];
   onAturRemidi?: (siswaUid: string, izinkan: boolean) => void;
   onRemidiMassal?: (daftarUid: string[]) => void;
+  onSimpanNilaiManual?: (
+    hasilId: string,
+    skorManual: Record<string, number>,
+    skor: number,
+    skorMaks: number,
+    nilai: number
+  ) => Promise<void>;
 }) {
+  const [detailTerpilihId, setDetailTerpilihId] = useState<string | null>(null);
+
   if (hasil.length === 0) {
     return <KotakKosong ikon={Users} judul="Belum ada hasil" pesan="Hasil muncul setelah peserta mengerjakan daring atau setelah LJK luring dikoreksi." />;
   }
+
+  const daftarSoal: Soal[] = Array.isArray(soal) && soal.length > 0 ? soal : Array.isArray(ujian?.soal) ? ujian.soal : [];
 
   const remidiDiizinkan: string[] = Array.isArray(ujian?.remidiDiizinkan) ? ujian.remidiDiizinkan : [];
   const hanyaSekali = ujian?.pengaturan?.hanyaSekali !== false;
@@ -2045,7 +2081,7 @@ function TabelHasil({
           <table className="w-full text-[12px] min-w-[640px]">
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
-                {["No", "Nama", "Percobaan", "Skor", "Nilai", "Pelanggaran", "Sumber", "Remidi"].map((h) => (
+                {["No", "Nama", "Percobaan", "Skor", "Nilai", "Pelanggaran", "Sumber", "Jawaban", "Remidi"].map((h) => (
                   <th key={h} className="px-3 py-2.5 text-left font-bold text-slate-600 uppercase text-[10px] tracking-wider">{h}</th>
                 ))}
               </tr>
@@ -2091,6 +2127,16 @@ function TabelHasil({
                   </td>
                   <td className="px-3 py-2.5 text-slate-500 text-[11px]">{h.sumber || "Daring"}</td>
                   <td className="px-3 py-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setDetailTerpilihId(h.id)}
+                      className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:bg-blue-50 hover:border-blue-200 hover:text-blue-700 text-[10px] font-bold inline-flex items-center gap-1 transition-colors"
+                      title="Lihat rincian jawaban & isian siswa"
+                    >
+                      <Eye size={12} /> Lihat
+                    </button>
+                  </td>
+                  <td className="px-3 py-2.5">
                     {hanyaSekali && h.adalahTerbaru && h.siswaKey && onAturRemidi ? (
                       sedangRemidi ? (
                         <button
@@ -2121,6 +2167,19 @@ function TabelHasil({
           </table>
         </div>
       </div>
+
+      {detailTerpilihId && (() => {
+        const terpilih = diperkaya.find((h) => h.id === detailTerpilihId);
+        if (!terpilih) return null;
+        return (
+          <ModalDetailJawaban
+            hasil={terpilih}
+            soal={daftarSoal}
+            onTutup={() => setDetailTerpilihId(null)}
+            onSimpanNilai={onSimpanNilaiManual}
+          />
+        );
+      })()}
     </div>
   );
 }
