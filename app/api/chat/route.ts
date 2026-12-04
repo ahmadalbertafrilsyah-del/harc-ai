@@ -4,6 +4,8 @@ import { NextResponse } from "next/server";
 import { adminAuth, adminDb } from "@/lib/firebaseAdmin";
 import { FieldValue } from "firebase-admin/firestore";
 
+export const maxDuration = 120;
+
 export async function POST(req: Request) {
   try {
     // 1. TANGKAP DAN VALIDASI TOKEN DARI FRONTEND

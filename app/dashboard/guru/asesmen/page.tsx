@@ -627,13 +627,34 @@ export default function ModulAsesmenGuru() {
           ],
         }),
       });
-      const data = await response.json();
-      if (!data.choices?.length) throw new Error(data.error?.message || data.error || "Gagal mendapatkan respons AI.");
+      const responseText = await response.text();
+      let data: {
+        choices?: { message?: { content?: string } }[];
+        error?: string | { message?: string };
+        usage?: { total_tokens?: number };
+      };
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        if (!response.ok) {
+          throw new Error(`Layanan AI gagal (HTTP ${response.status}). Silakan coba lagi.`);
+        }
+        throw new Error("Respons dari layanan AI tidak valid. Silakan coba lagi.");
+      }
 
-      let konten = data.choices[0].message.content as string;
+      const pesanError =
+        typeof data.error === "string" ? data.error : data.error?.message;
+      if (!response.ok) {
+        throw new Error(pesanError || `Layanan AI gagal (HTTP ${response.status}).`);
+      }
+      if (!data.choices?.length) {
+        throw new Error(pesanError || "Gagal mendapatkan respons AI.");
+      }
+
+      let konten = data.choices[0].message?.content || "";
       setHasil(konten);
 
-      if (data.usage?.total_tokens > 0) {
+      if (data.usage?.total_tokens && data.usage.total_tokens > 0) {
         await addDoc(collection(db, "ai_logs"), {
           aksi: `Generate Asesmen ${formData.jenisUjian}`, pengguna: userName, role: "guru",
           status: "Sukses", tokenDipakai: data.usage.total_tokens, timestamp: serverTimestamp(),
