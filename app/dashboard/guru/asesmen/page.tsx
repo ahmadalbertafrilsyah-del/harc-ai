@@ -50,6 +50,10 @@ const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"
 
 type Tab = "generator" | "ujian" | "koreksi" | "analisis" | "feedback";
 type StatusSimpan = "kosong" | "menyimpan" | "tersimpan" | "gagal";
+type KunciJumlahSoal = "pg" | "bs" | "jodoh" | "isian" | "uraian";
+
+const MAKSIMAL_SOAL_PER_INSTRUMEN = 200;
+const SOAL_PER_BATCH_AI = 10;
 
 const JENIS_UJIAN_OPSI = [
   "Ulangan Harian",
@@ -108,6 +112,7 @@ export default function ModulAsesmenGuru() {
 
   /* ------------------------- GENERATOR SOAL ------------------------- */
   const [isGenerating, setIsGenerating] = useState(false);
+  const [progresSoal, setProgresSoal] = useState("");
   const [docId, setDocId] = useState("");
   const [hasil, setHasil] = useState("");
   const [kontenHtml, setKontenHtml] = useState("");
@@ -467,6 +472,15 @@ export default function ModulAsesmenGuru() {
   const mulaiGenerateAI = async (e: FormEvent) => {
     e.preventDefault();
     if (!userUid) return;
+    const jumlahSoalInput = Object.values(jumlah).map(Number);
+    if (jumlahSoalInput.some((nilai) => !Number.isInteger(nilai) || nilai < 0)) {
+      return alert("Jumlah soal harus berupa bilangan bulat nol atau lebih.");
+    }
+    const totalSoalInput = jumlahSoalInput.reduce((total, nilai) => total + nilai, 0);
+    if (totalSoalInput === 0) return alert("Jumlah minimal salah satu jenis soal harus lebih dari 0.");
+    if (totalSoalInput > MAKSIMAL_SOAL_PER_INSTRUMEN) {
+      return alert(`Jumlah total soal maksimal ${MAKSIMAL_SOAL_PER_INSTRUMEN} per instrumen.`);
+    }
     if (!formData.mapel || !formData.kompetensiDasar) return alert("Lengkapi Mata Pelajaran dan Kompetensi Dasar / Topik.");
     if (formData.dimensiXAI.length === 0) return alert("Pilih minimal satu dimensi [x-AI] untuk diujikan.");
 
@@ -504,7 +518,18 @@ export default function ModulAsesmenGuru() {
     if (!userUid) return;
     if (aiTokens <= 0) return alert("Sisa Token AI Anda habis.");
 
+    const jumlahSoalInput = Object.values(jumlah).map(Number);
+    if (jumlahSoalInput.some((nilai) => !Number.isInteger(nilai) || nilai < 0)) {
+      return alert("Jumlah soal harus berupa bilangan bulat nol atau lebih.");
+    }
+    const totalSoalInput = jumlahSoalInput.reduce((total, nilai) => total + nilai, 0);
+    if (totalSoalInput === 0) return alert("Jumlah minimal salah satu jenis soal harus lebih dari 0.");
+    if (totalSoalInput > MAKSIMAL_SOAL_PER_INSTRUMEN) {
+      return alert(`Jumlah total soal maksimal ${MAKSIMAL_SOAL_PER_INSTRUMEN} per instrumen.`);
+    }
+
     setIsGenerating(true);
+    setProgresSoal("");
     setHasil("");
     setKontenHtml("");
     setDocId("");
@@ -521,146 +546,201 @@ export default function ModulAsesmenGuru() {
       })
       .join("\n");
 
-    const nPg = Math.max(0, Number(jumlah.pg) || 0);
-    const nBs = Math.max(0, Number(jumlah.bs) || 0);
-    const nJodoh = Math.max(0, Number(jumlah.jodoh) || 0);
-    const nIsian = Math.max(0, Number(jumlah.isian) || 0);
-    const nUraian = Math.max(0, Number(jumlah.uraian) || 0);
-    const totalSoalTarget = nPg + nBs + nJodoh + nIsian + nUraian;
-    if (totalSoalTarget <= 0) {
-      setIsGenerating(false);
-      return alert("Jumlah minimal salah satu jenis soal harus lebih dari 0.");
+    const jumlahPerJenis: Record<KunciJumlahSoal, number> = {
+      pg: Number(jumlah.pg),
+      bs: Number(jumlah.bs),
+      jodoh: Number(jumlah.jodoh),
+      isian: Number(jumlah.isian),
+      uraian: Number(jumlah.uraian),
+    };
+    const totalSoalTarget = Object.values(jumlahPerJenis).reduce((total, nilai) => total + nilai, 0);
+    const jenisSoal: { kunci: KunciJumlahSoal; total: number }[] = [
+      { kunci: "pg", total: jumlahPerJenis.pg },
+      { kunci: "bs", total: jumlahPerJenis.bs },
+      { kunci: "jodoh", total: jumlahPerJenis.jodoh },
+      { kunci: "isian", total: jumlahPerJenis.isian },
+      { kunci: "uraian", total: jumlahPerJenis.uraian },
+    ];
+    const urutanJenis = jenisSoal.flatMap(({ kunci, total }) =>
+      Array.from({ length: total }, () => kunci)
+    );
+    const ukuranBatch = pakaiDiagram ? Math.floor(SOAL_PER_BATCH_AI / 2) : SOAL_PER_BATCH_AI;
+    const batches: {
+      nomorMulai: number;
+      nomorAkhir: number;
+      jumlah: Record<KunciJumlahSoal, number>;
+    }[] = [];
+
+    for (let offset = 0; offset < totalSoalTarget; offset += ukuranBatch) {
+      const jenisBatch = urutanJenis.slice(offset, offset + ukuranBatch);
+      const jumlahBatch: Record<KunciJumlahSoal, number> = {
+        pg: 0,
+        bs: 0,
+        jodoh: 0,
+        isian: 0,
+        uraian: 0,
+      };
+      jenisBatch.forEach((kunci) => {
+        jumlahBatch[kunci]++;
+      });
+      batches.push({
+        nomorMulai: offset + 1,
+        nomorAkhir: offset + jenisBatch.length,
+        jumlah: jumlahBatch,
+      });
     }
 
-    const daftarAktif: string[] = [];
-    if (nPg > 0) daftarAktif.push(`${nPg} soal PG (${opsiPG})`);
-    if (nBs > 0) daftarAktif.push(`${nBs} soal BS (Benar/Salah)`);
-    if (nJodoh > 0) daftarAktif.push(`${nJodoh} soal JODOHKAN (Menjodohkan)`);
-    if (nIsian > 0) daftarAktif.push(`${nIsian} soal ISIAN (Isian Singkat)`);
-    if (nUraian > 0) daftarAktif.push(`${nUraian} soal URAIAN (Esai)`);
-
-    const daftarDilarang: string[] = [];
-    if (nPg === 0) daftarDilarang.push("PG");
-    if (nBs === 0) daftarDilarang.push("BS");
-    if (nJodoh === 0) daftarDilarang.push("JODOHKAN");
-    if (nIsian === 0) daftarDilarang.push("ISIAN");
-    if (nUraian === 0) daftarDilarang.push("URAIAN");
-
-    let systemPrompt = `Anda adalah Evaluator Akademik Ahli di Indonesia.\n`;
-    systemPrompt += `BUATLAH INSTRUMEN ASESMEN DENGAN ATURAN FORMAT MUTLAK BERIKUT AGAR BISA DIBACA PARSER APLIKASI:\n\n`;
-    systemPrompt += `1. Setiap soal WAJIB dibungkus [SOAL_START] di awal dan [SOAL_END] di akhir.\n`;
-    systemPrompt += `2. Tepat di bawah [SOAL_START], WAJIB ada [TIPE:jenis]. Gunakan hanya tipe yang diminta.\n`;
-    systemPrompt += `3. WAJIB sertakan [KUNCI:jawaban] tepat sebelum [SOAL_END].\n`;
-    systemPrompt += `4. Jangan gunakan Markdown Table untuk daftar soal, KECUALI tipe JODOHKAN yang wajib memakai tabel Markdown.\n`;
-    systemPrompt += `5. Urutkan penulisan soal per jenis dan beri nomor urut berkesinambungan dari 1 sampai ${totalSoalTarget}. DILARANG menyingkat soal dengan "dst.", "...", atau melompati nomor!\n`;
-    systemPrompt += `6. Jika ada teks bacaan, cerkak, puisi, dialog, atau stimulus yang dipakai oleh satu atau beberapa soal (misal soal nomor 1-10), WAJIB bungkus teks bacaan beserta instruksinya dengan [WACANA_START:1-10] ... [WACANA_END] tepat sebelum soal pertama yang memakainya.\n\n`;
-
-    if (nPg > 0) {
-      const contohOpsi = opsiPG.includes("5 Opsi")
-        ? `- A. Jakarta\n- B. Bali\n- C. Papua\n- D. Maluku\n- E. Kalimantan`
-        : `- A. Jakarta\n- B. Bali\n- C. Papua\n- D. Maluku`;
-      systemPrompt += `CONTOH PG (WAJIB ${opsiPG}):\n[SOAL_START]\n[TIPE:PG]\n1. Apa ibu kota Indonesia?\n${contohOpsi}\n[KUNCI:A]\n[SOAL_END]\n\n`;
-    }
-    if (nBs > 0) {
-      systemPrompt += `CONTOH BS:\n[SOAL_START]\n[TIPE:BS]\n2. Matahari terbit dari barat.\n[KUNCI:Salah]\n[SOAL_END]\n\n`;
-    }
-    if (nJodoh > 0) {
-      systemPrompt += `CONTOH JODOHKAN:\n[SOAL_START]\n[TIPE:JODOHKAN]\n3. Pasangkanlah pernyataan berikut!\n| Pernyataan (Kiri) | Pasangan (Kanan) |\n|---|---|\n| Sapi | Mamalia |\n| Ayam | Unggas |\n[KUNCI:Sapi=Mamalia | Ayam=Unggas]\n[SOAL_END]\n\n`;
-    }
-    if (nIsian > 0) {
-      systemPrompt += `CONTOH ISIAN:\n[SOAL_START]\n[TIPE:ISIAN]\n4. Ibu kota Provinsi Jawa Barat adalah ....\n[KUNCI:Bandung]\n[SOAL_END]\nPENTING: untuk ISIAN, [KUNCI:...] WAJIB berisi jawaban singkat yang PASTI dan eksak (satu kata/frasa), bukan penjelasan.\n\n`;
-    }
-    if (nUraian > 0) {
-      systemPrompt += `CONTOH URAIAN:\n[SOAL_START]\n[TIPE:URAIAN]\n5. Jelaskan makna proklamasi!\n[KUNCI:Kemerdekaan bangsa dari penjajahan]\n[SOAL_END]\n\n`;
-    }
-
-    if (pakaiDiagram) systemPrompt += `${instruksiDiagramSVG(formData.mapel)}\nSVG ditulis di dalam badan soal, di antara [TIPE:...] dan [KUNCI:...]. Jangan ada baris kosong di dalam tag <svg>...</svg>.\n\n`;
-    if (pakaiIlustrasi) systemPrompt += `${instruksiIlustrasiRaster()}\n\n`;
-
-    systemPrompt += `IDENTITAS INSTRUMEN:\nJenis Ujian: ${formData.jenisUjian}\nMata Pelajaran: ${formData.mapel}\nFase/Kelas: ${formData.fase}/${formData.kelas}\nMateri/CP/TP: ${formData.kompetensiDasar}\n\n`;
-    systemPrompt += `KOMPOSISI MUTLAK (TOTAL TEPAT ${totalSoalTarget} SOAL):\n- Wajib dibuat: ${daftarAktif.join(", ")}.\n`;
-    if (daftarDilarang.length > 0) {
-      systemPrompt += `- DILARANG MEMBUAT tipe soal berikut karena jumlahnya 0: ${daftarDilarang.join(", ")}.\n`;
-    }
-    systemPrompt += `- Untuk PG, setiap soal WAJIB memiliki opsi persis ${opsiPG}.\n`;
-    systemPrompt += `TINGKAT KESULITAN: ${formData.tingkatKesulitan}.\n`;
-    systemPrompt += `DIMENSI TERINTEGRASI:\n${instruksiDimensi}\n\n`;
-
-    if (kisiKisiData) {
-      const daftarButir = kisiKisiData.butir
-        .map(
-          (b) =>
-            `- No. ${b.nomorSoal} | Tipe: ${b.tipeSoal} | Materi: ${b.materi} | Indikator: ${b.indikator} | Kesukaran: ${b.tingkatKesukaran} | Poin/Bobot: ${b.poin}`
-        )
-        .join("\n");
-
-      systemPrompt += `ATURAN WAJIB KISI-KISI TERLAMPIR (${kisiKisiFile?.nama || "Kisi-Kisi"}):\n`;
-      if (kisiKisiData.ringkasanKesukaran) {
-        systemPrompt += `- Sebaran Tingkat Kesukaran: ${kisiKisiData.ringkasanKesukaran}\n`;
-      }
-      if (kisiKisiData.totalPoin > 0) {
-        systemPrompt += `- Total Poin Keseluruhan: ${kisiKisiData.totalPoin}\n`;
-      }
-      if (kisiKisiData.catatanTambahan) {
-        systemPrompt += `- Catatan Khusus Kisi-Kisi: ${kisiKisiData.catatanTambahan}\n`;
-      }
-      systemPrompt += `Rincian Butir Kisi-Kisi:\n${daftarButir}\n\n`;
-      systemPrompt += `INSTRUKSI PENYESUAIAN KISI-KISI:\n`;
-      systemPrompt += `1. Setiap butir soal WAJIB sesuai dengan Materi, Indikator Soal, Bentuk Soal, Tingkat Kesukaran (Level Kognitif), dan Poin/Bobot pada Kisi-Kisi di atas.\n`;
-      systemPrompt += `2. Tepat di bawah [TIPE:jenis] pada SETIAP soal, WAJIB sertakan [BOBOT:angka] dan [KESUKARAN:tingkat] sesuai kisi-kisi (contoh: [BOBOT:2] dan [KESUKARAN:Sedang (L2)]).\n`;
-      systemPrompt += `3. Pastikan total poin dan distribusi tingkat kesukaran soal benar-benar mencerminkan kisi-kisi.\n\n`;
-      systemPrompt += `Di bagian paling bawah dokumen, buat TABEL KISI-KISI PENULISAN SOAL yang lengkap memuat kolom: No. Soal, Bentuk Soal, Materi/Topik, Indikator Soal, Tingkat Kesukaran / Level Kognitif, dan Poin/Bobot.`;
-    } else {
-      systemPrompt += `Di bagian paling bawah dokumen, buat TABEL KISI-KISI PENULISAN SOAL yang lengkap untuk seluruh ${totalSoalTarget} butir soal (nomor 1 s.d. ${totalSoalTarget}, jangan disingkat) memuat kolom: No. Soal, Bentuk Soal, Materi/Topik, Indikator Soal, Tingkat Kesukaran (${formData.tingkatKesulitan}), dan Poin/Bobot.`;
-    }
+    let soalSelesai = 0;
+    const hasilBagian: string[] = [];
 
     try {
       const idToken = await getAuth().currentUser?.getIdToken();
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${idToken}` },
-        body: JSON.stringify({
-          model: "gemini-2.5-pro",
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: "Buatkan dokumen Asesmen sesuai format tag secara ketat sekarang." },
-          ],
-        }),
-      });
-      const responseText = await response.text();
-      let data: {
-        choices?: { message?: { content?: string } }[];
-        error?: string | { message?: string };
-        usage?: { total_tokens?: number };
-      };
-      try {
-        data = JSON.parse(responseText);
-      } catch {
-        if (!response.ok) {
-          throw new Error(`Layanan AI gagal (HTTP ${response.status}). Silakan coba lagi.`);
+      if (!idToken) throw new Error("Sesi login tidak valid. Silakan login ulang.");
+
+      for (const [indeksBatch, batch] of batches.entries()) {
+        const { pg: nPg, bs: nBs, jodoh: nJodoh, isian: nIsian, uraian: nUraian } = batch.jumlah;
+        const jumlahDalamBatch = batch.nomorAkhir - batch.nomorMulai + 1;
+        const komposisiBatch: string[] = [];
+        if (nPg > 0) komposisiBatch.push(`${nPg} soal PG (${opsiPG})`);
+        if (nBs > 0) komposisiBatch.push(`${nBs} soal BS (Benar/Salah)`);
+        if (nJodoh > 0) komposisiBatch.push(`${nJodoh} soal JODOHKAN (Menjodohkan)`);
+        if (nIsian > 0) komposisiBatch.push(`${nIsian} soal ISIAN (Isian Singkat)`);
+        if (nUraian > 0) komposisiBatch.push(`${nUraian} soal URAIAN (Esai)`);
+
+        const komposisiTotal = jenisSoal
+          .filter(({ total }) => total > 0)
+          .map(({ kunci, total }) => `${total} ${kunci.toUpperCase()}`)
+          .join(", ");
+        let systemPrompt = `Anda adalah Evaluator Akademik Ahli di Indonesia.\n`;
+        systemPrompt += `Buat bagian ${indeksBatch + 1} dari ${batches.length} untuk satu instrumen asesmen yang terdiri dari total ${totalSoalTarget} soal.\n`;
+        systemPrompt += `Pada bagian ini, buat TEPAT ${jumlahDalamBatch} soal nomor ${batch.nomorMulai} sampai ${batch.nomorAkhir}, sesuai komposisi: ${komposisiBatch.join(", ")}. Jangan membuat soal di luar bagian ini.\n`;
+        systemPrompt += `Format mutlak agar dapat dibaca parser aplikasi:\n`;
+        systemPrompt += `1. Setiap soal WAJIB dibungkus [SOAL_START] di awal dan [SOAL_END] di akhir.\n`;
+        systemPrompt += `2. Tepat di bawah [SOAL_START], WAJIB ada [TIPE:jenis] sesuai komposisi bagian ini.\n`;
+        systemPrompt += `3. WAJIB sertakan [KUNCI:jawaban] tepat sebelum [SOAL_END].\n`;
+        systemPrompt += `4. Jangan gunakan Markdown Table untuk daftar soal, KECUALI tipe JODOHKAN yang wajib memakai tabel Markdown.\n`;
+        systemPrompt += `5. Nomori soal berurutan hanya dari ${batch.nomorMulai} sampai ${batch.nomorAkhir}. Jangan menyingkat atau melewati nomor.\n`;
+        systemPrompt += `6. Jika satu bacaan/stimulus dipakai beberapa soal, bungkus dengan [WACANA_START:${batch.nomorMulai}-${batch.nomorAkhir}] ... [WACANA_END] sebelum soal pertama yang memakainya.\n`;
+        systemPrompt += `Contoh format di bawah hanya contoh, bukan soal yang diminta; jangan menyalin teks atau nomor contohnya.\n\n`;
+
+        if (nPg > 0) {
+          const contohOpsi = opsiPG.includes("5 Opsi")
+            ? `- A. Jakarta\n- B. Bali\n- C. Papua\n- D. Maluku\n- E. Kalimantan`
+            : `- A. Jakarta\n- B. Bali\n- C. Papua\n- D. Maluku`;
+          systemPrompt += `CONTOH PG (WAJIB ${opsiPG}):\n[SOAL_START]\n[TIPE:PG]\n1. Apa ibu kota Indonesia?\n${contohOpsi}\n[KUNCI:A]\n[SOAL_END]\n\n`;
         }
-        throw new Error("Respons dari layanan AI tidak valid. Silakan coba lagi.");
-      }
+        if (nBs > 0) {
+          systemPrompt += `CONTOH BS:\n[SOAL_START]\n[TIPE:BS]\n2. Matahari terbit dari barat.\n[KUNCI:Salah]\n[SOAL_END]\n\n`;
+        }
+        if (nJodoh > 0) {
+          systemPrompt += `CONTOH JODOHKAN:\n[SOAL_START]\n[TIPE:JODOHKAN]\n3. Pasangkanlah pernyataan berikut!\n| Pernyataan (Kiri) | Pasangan (Kanan) |\n|---|---|\n| Sapi | Mamalia |\n| Ayam | Unggas |\n[KUNCI:Sapi=Mamalia | Ayam=Unggas]\n[SOAL_END]\n\n`;
+        }
+        if (nIsian > 0) {
+          systemPrompt += `CONTOH ISIAN:\n[SOAL_START]\n[TIPE:ISIAN]\n4. Ibu kota Provinsi Jawa Barat adalah ....\n[KUNCI:Bandung]\n[SOAL_END]\nPENTING: [KUNCI:...] harus berisi jawaban singkat dan eksak.\n\n`;
+        }
+        if (nUraian > 0) {
+          systemPrompt += `CONTOH URAIAN:\n[SOAL_START]\n[TIPE:URAIAN]\n5. Jelaskan makna proklamasi!\n[KUNCI:Kemerdekaan bangsa dari penjajahan]\n[SOAL_END]\n\n`;
+        }
 
-      const pesanError =
-        typeof data.error === "string" ? data.error : data.error?.message;
-      if (!response.ok) {
-        throw new Error(pesanError || `Layanan AI gagal (HTTP ${response.status}).`);
-      }
-      if (!data.choices?.length) {
-        throw new Error(pesanError || "Gagal mendapatkan respons AI.");
-      }
+        if (pakaiDiagram) systemPrompt += `${instruksiDiagramSVG(formData.mapel)}\nSVG ditulis di dalam badan soal, di antara [TIPE:...] dan [KUNCI:...]. Jangan ada baris kosong di dalam tag <svg>...</svg>.\n\n`;
+        if (pakaiIlustrasi) systemPrompt += `${instruksiIlustrasiRaster()}\n\n`;
 
-      let konten = data.choices[0].message?.content || "";
-      setHasil(konten);
+        systemPrompt += `IDENTITAS INSTRUMEN:\nJenis Ujian: ${formData.jenisUjian}\nMata Pelajaran: ${formData.mapel}\nFase/Kelas: ${formData.fase}/${formData.kelas}\nMateri/CP/TP: ${formData.kompetensiDasar}\n`;
+        systemPrompt += `KOMPOSISI KESELURUHAN: tepat ${totalSoalTarget} soal (${komposisiTotal}).\n`;
+        systemPrompt += `KOMPOSISI BAGIAN INI: tepat ${jumlahDalamBatch} soal (${komposisiBatch.join(", ")}).\n`;
+        systemPrompt += `- Untuk PG, setiap soal WAJIB memiliki opsi persis ${opsiPG}.\n`;
+        systemPrompt += `TINGKAT KESULITAN: ${formData.tingkatKesulitan}.\n`;
+        systemPrompt += `DIMENSI TERINTEGRASI:\n${instruksiDimensi}\n\n`;
 
-      if (data.usage?.total_tokens && data.usage.total_tokens > 0) {
-        await addDoc(collection(db, "ai_logs"), {
-          aksi: `Generate Asesmen ${formData.jenisUjian}`, pengguna: userName, role: "guru",
-          status: "Sukses", tokenDipakai: data.usage.total_tokens, timestamp: serverTimestamp(),
+        if (kisiKisiData) {
+          const kisiKisiBagian = kisiKisiData.butir.filter((butir) => {
+            const nomor = butir.nomorSoal.match(/\d+/g)?.map(Number) || [];
+            return (
+              nomor.length === 0 ||
+              (Math.max(...nomor) >= batch.nomorMulai && Math.min(...nomor) <= batch.nomorAkhir)
+            );
+          });
+          const daftarButir = kisiKisiBagian
+            .map(
+              (b) =>
+                `- No. ${b.nomorSoal} | Tipe: ${b.tipeSoal} | Materi: ${b.materi} | Indikator: ${b.indikator} | Kesukaran: ${b.tingkatKesukaran} | Poin/Bobot: ${b.poin}`
+            )
+            .join("\n");
+
+          systemPrompt += `ATURAN WAJIB KISI-KISI (${kisiKisiFile?.nama || "Kisi-Kisi"}), khusus nomor ${batch.nomorMulai}-${batch.nomorAkhir}:\n`;
+          if (kisiKisiData.ringkasanKesukaran) {
+            systemPrompt += `- Sebaran Tingkat Kesukaran: ${kisiKisiData.ringkasanKesukaran}\n`;
+          }
+          if (kisiKisiData.catatanTambahan) {
+            systemPrompt += `- Catatan Khusus: ${kisiKisiData.catatanTambahan}\n`;
+          }
+          if (daftarButir) systemPrompt += `Rincian butir untuk bagian ini:\n${daftarButir}\n`;
+          systemPrompt += `Setiap soal wajib memuat [BOBOT:angka] dan [KESUKARAN:tingkat] sesuai kisi-kisi.\n`;
+        }
+
+        systemPrompt += `Di bagian paling bawah, buat tabel kisi-kisi hanya untuk soal nomor ${batch.nomorMulai}-${batch.nomorAkhir}, dengan kolom: No. Soal, No. KD, Kompetensi Dasar, Bentuk Soal, Materi/Topik, Indikator Soal, Aspek Kognitif, Sumber, Level, Tingkat Kesukaran, dan Poin/Bobot.\n`;
+        systemPrompt += `Isi No. KD, Kompetensi Dasar, Sumber, dan Level berdasarkan informasi pada identitas atau kisi-kisi yang diberikan; jangan mengarang, isi "-" bila tidak tersedia. Tentukan Aspek Kognitif sesuai tuntutan soal (misalnya C1-C6).`;
+
+        setProgresSoal(
+          `Menyusun bagian ${indeksBatch + 1} dari ${batches.length} (soal ${batch.nomorMulai}-${batch.nomorAkhir})`
+        );
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${idToken}` },
+          body: JSON.stringify({
+            model: "gemini-2.5-pro",
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: "Buat bagian asesmen ini sesuai format dan jumlah yang diminta." },
+            ],
+          }),
         });
+        const responseText = await response.text();
+        let data: {
+          choices?: { message?: { content?: string } }[];
+          error?: string | { message?: string };
+          usage?: { total_tokens?: number };
+        };
+        try {
+          data = JSON.parse(responseText);
+        } catch {
+          if (!response.ok) {
+            throw new Error(`Layanan AI gagal (HTTP ${response.status}). Silakan coba lagi.`);
+          }
+          throw new Error("Respons dari layanan AI tidak valid. Silakan coba lagi.");
+        }
+
+        const pesanError =
+          typeof data.error === "string" ? data.error : data.error?.message;
+        if (!response.ok) {
+          throw new Error(pesanError || `Layanan AI gagal (HTTP ${response.status}).`);
+        }
+        const kontenBagian = data.choices?.[0]?.message?.content?.trim();
+        if (!kontenBagian) throw new Error(pesanError || "Gagal mendapatkan respons AI.");
+        const jumlahSoalBagian = parseSoalDariMarkdown(kontenBagian).length;
+        if (jumlahSoalBagian !== jumlahDalamBatch) {
+          throw new Error(
+            `Bagian ${indeksBatch + 1} menghasilkan ${jumlahSoalBagian} dari ${jumlahDalamBatch} soal yang diminta.`
+          );
+        }
+
+        hasilBagian.push(
+          batches.length > 1
+            ? `### Bagian ${indeksBatch + 1}: Soal ${batch.nomorMulai}-${batch.nomorAkhir}\n\n${kontenBagian}`
+            : kontenBagian
+        );
+        soalSelesai += jumlahDalamBatch;
+        setHasil(hasilBagian.join("\n\n"));
+
+        if (data.usage?.total_tokens && data.usage.total_tokens > 0) {
+          await addDoc(collection(db, "ai_logs"), {
+            aksi: `Generate Asesmen ${formData.jenisUjian}`, pengguna: userName, role: "guru",
+            status: "Sukses", tokenDipakai: data.usage.total_tokens, timestamp: serverTimestamp(),
+          });
+        }
       }
 
+      let konten = hasilBagian.join("\n\n");
       if (pakaiIlustrasi && hitungPenandaGambar(konten).length > 0) {
         const hasilGambar = await lengkapiGambarRaster(konten, {
           mapel: formData.mapel,
@@ -678,10 +758,16 @@ export default function ModulAsesmenGuru() {
         tipe: "Asesmen", mapel: formData.mapel, fase: formData.fase, kelas: formData.kelas,
         topik: formData.kompetensiDasar, materi: formData.kompetensiDasar, konten, identitas: identitasKu(),
       });
-    } catch (error: any) {
-      alert(`Terjadi kesalahan: ${error.message}`);
+    } catch (error: unknown) {
+      const pesan = error instanceof Error ? error.message : "Terjadi kesalahan saat membuat soal.";
+      if (soalSelesai > 0) {
+        alert(`Generate terhenti setelah ${soalSelesai} dari ${totalSoalTarget} soal. Hasil bagian yang selesai tetap tersedia.\n\n${pesan}`);
+      } else {
+        alert(`Terjadi kesalahan: ${pesan}`);
+      }
     } finally {
       setIsGenerating(false);
+      setProgresSoal("");
       setProgresGambar(null);
     }
   };
@@ -1239,7 +1325,7 @@ export default function ModulAsesmenGuru() {
                     <div key={kunci} className="text-center min-w-0">
                       <label className="block text-[10px] font-bold text-slate-600 mb-1.5 truncate">{label}</label>
                       <input
-                        type="number" min="0" inputMode="numeric"
+                        type="number" min="0" max={MAKSIMAL_SOAL_PER_INSTRUMEN} step="1" inputMode="numeric"
                         value={jumlah[kunci]}
                         onChange={(e) => setJumlah({ ...jumlah, [kunci]: e.target.value })}
                         className="w-full min-h-[42px] px-1 text-center border border-slate-300 rounded-lg text-[13px] font-bold outline-none focus:border-blue-500 bg-white"
@@ -1247,11 +1333,14 @@ export default function ModulAsesmenGuru() {
                     </div>
                   ))}
                 </div>
+                <p className="mt-2 text-[11px] text-slate-500 text-right">
+                  Maksimal {MAKSIMAL_SOAL_PER_INSTRUMEN} soal total per instrumen. Generate banyak soal akan diproses bertahap.
+                </p>
               </div>
 
               <button type="submit" disabled={isGenerating || bankMemeriksa} className="w-full min-h-[52px] bg-slate-900 hover:bg-blue-700 text-white rounded-xl text-sm font-black tracking-wider uppercase flex items-center justify-center gap-2 transition-colors shadow-md disabled:opacity-50 active:scale-[0.98]">
                 {(isGenerating || bankMemeriksa) ? <Loader2 size={19} className="animate-spin" /> : <BrainCircuit size={19} />}
-                {bankMemeriksa ? "Memeriksa Bank Bersama..." : isGenerating ? "Menyusun Butir Soal..." : "Generate Instrumen Asesmen"}
+                {bankMemeriksa ? "Memeriksa Bank Bersama..." : isGenerating ? progresSoal || "Menyusun Butir Soal..." : "Generate Instrumen Asesmen"}
               </button>
               <p className="text-[11px] text-slate-400 text-center flex items-center justify-center gap-1.5">
                 <Library size={12} /> Bank Bersama diperiksa dulu — jika cocok, muat tanpa token lalu revisi seperlunya.
@@ -1318,10 +1407,10 @@ export default function ModulAsesmenGuru() {
             <div className="bg-slate-100 p-2 sm:p-5 md:p-8 relative min-h-[360px]">
               {isGenerating ? (
                 <OverlayProses
-                  judul={progresGambar ? "Membuat Ilustrasi..." : "Menyusun Soal & Kisi-Kisi..."}
+                  judul={progresGambar ? "Membuat Ilustrasi..." : progresSoal ? "Menyusun Soal..." : "Menyusun Soal & Kisi-Kisi..."}
                   keterangan={progresGambar
                     ? `Gambar ${Math.min(progresGambar.selesai + 1, progresGambar.total)} dari ${progresGambar.total}`
-                    : "Memastikan keselarasan sosiokultural pada setiap butir soal."}
+                    : progresSoal || "Memastikan keselarasan sosiokultural pada setiap butir soal."}
                   progres={progresGambar}
                 />
               ) : hasil ? (

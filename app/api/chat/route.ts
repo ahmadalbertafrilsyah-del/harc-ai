@@ -1,10 +1,18 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import {
+  GoogleGenerativeAI,
+  GoogleGenerativeAIAbortError,
+  GoogleGenerativeAIFetchError,
+  FinishReason,
+} from "@google/generative-ai";
 import { NextResponse } from "next/server";
 // Impor Firebase Admin SDK (Sesuaikan path file dengan struktur proyek Anda)
 import { adminAuth, adminDb } from "@/lib/firebaseAdmin";
 import { FieldValue } from "firebase-admin/firestore";
 
 export const maxDuration = 120;
+
+const AI_REQUEST_TIMEOUT_MS = 90_000;
+const MAX_OUTPUT_TOKENS = 16_384;
 
 export async function POST(req: Request) {
   try {
@@ -53,7 +61,27 @@ export async function POST(req: Request) {
 
     // 3. PROSES BODY REQUEST & INISIALISASI GEMINI
     const body = await req.json();
-    const { messages, model = "gemini-2.5-flash" } = body;
+    const messages = body?.messages;
+    if (
+      !Array.isArray(messages) ||
+      messages.length === 0 ||
+      !messages.every(
+        (message) =>
+          message &&
+          typeof message.role === "string" &&
+          typeof message.content === "string"
+      )
+    ) {
+      return NextResponse.json(
+        { error: "Pesan AI tidak valid. Silakan kirim ulang permintaan Anda." },
+        { status: 400 }
+      );
+    }
+
+    const model =
+      typeof body.model === "string" && body.model.trim()
+        ? body.model.trim()
+        : "gemini-2.5-flash";
 
     const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY || process.env.GEMINI_API_KEY;
     
@@ -71,15 +99,21 @@ export async function POST(req: Request) {
     const promptText = userMsgs.map((m: any) => m.content).join("\n\n");
 
     const genAI = new GoogleGenerativeAI(apiKey);
-    const modelToUse = model || "gemini-2.5-pro";
     const gemini = genAI.getGenerativeModel({
-      model: modelToUse,
+      model,
       ...(systemMsg ? { systemInstruction: systemMsg } : {}),
-      generationConfig: { maxOutputTokens: 65536 },
-    });
+      generationConfig: { maxOutputTokens: MAX_OUTPUT_TOKENS },
+    }, { timeout: AI_REQUEST_TIMEOUT_MS });
 
     // 4. MENGIRIM KE GOOGLE GEMINI
     const result = await gemini.generateContent(promptText);
+    if (result.response.candidates?.[0]?.finishReason === FinishReason.MAX_TOKENS) {
+      return NextResponse.json(
+        { error: "Hasil AI terlalu panjang untuk satu permintaan. Kurangi jumlah soal lalu coba lagi." },
+        { status: 422 }
+      );
+    }
+
     const responseText = result.response.text();
 
     if (!responseText) {
@@ -114,10 +148,36 @@ export async function POST(req: Request) {
       }
     });
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Kesalahan API Route:", error);
+
+    if (error instanceof GoogleGenerativeAIAbortError) {
+      return NextResponse.json(
+        { error: "Layanan AI terlalu lama merespons. Silakan coba lagi dalam beberapa saat." },
+        { status: 504 }
+      );
+    }
+
+    if (error instanceof GoogleGenerativeAIFetchError) {
+      const status = error.status === 429 ? 429 : 502;
+      return NextResponse.json(
+        {
+          error:
+            status === 429
+              ? "Layanan AI sedang membatasi permintaan. Silakan tunggu sebentar lalu coba lagi."
+              : "Layanan AI sedang tidak tersedia. Silakan coba lagi dalam beberapa saat.",
+        },
+        { status }
+      );
+    }
+
     return NextResponse.json(
-      { error: error.message || "Terjadi kesalahan internal saat memproses AI." }, 
+      {
+        error:
+          error instanceof Error
+            ? error.message
+            : "Terjadi kesalahan internal saat memproses AI.",
+      },
       { status: 500 }
     );
   }
