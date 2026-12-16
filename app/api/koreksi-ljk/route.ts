@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { adminAuth, adminDb } from "@/lib/firebaseAdmin";
+import { catatPemakaianTokenAi } from "@/lib/catatTokenAi";
 import { FieldValue } from "firebase-admin/firestore";
 
 export const maxDuration = 180;
@@ -115,6 +116,7 @@ export async function POST(req: Request) {
 
     const perkiraanToken = Math.round(prompt.length / 4) + 1500;
     await userRef.update({ aiTokens: FieldValue.increment(-perkiraanToken) });
+    await catatPemakaianTokenAi(perkiraanToken);
 
     return NextResponse.json({
       nama: hasil.nama || "",

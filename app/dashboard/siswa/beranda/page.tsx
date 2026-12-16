@@ -1,11 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
 import {
   BookOpen, Target, Sparkles, TrendingUp, ArrowRight, Activity,
-  GraduationCap, ClipboardList, Award, CalendarDays, ChevronRight, Trophy, Zap, type LucideIcon,
+  ClipboardList, Award, CalendarDays, ChevronRight, Trophy, Zap, type LucideIcon,
 } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { db } from "@/lib/firebase";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
@@ -13,8 +11,6 @@ import { collection, onSnapshot, query, where, doc } from "firebase/firestore";
 import Link from "next/link";
 import { MemuatHalaman } from "@/components/Memuat";
 import { kirimNotifikasiPwa } from "@/lib/notifikasiPwa";
-
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 function sapaan() {
   const j = new Date().getHours();
@@ -130,256 +126,217 @@ export default function BerandaSiswa() {
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className="max-w-6xl mx-auto w-full space-y-5 md:space-y-6 pb-4"
-    >
-      {/* ============== HERO ============== */}
-      <section className="relative overflow-hidden rounded-2xl md:rounded-3xl bg-gradient-to-br from-[#064e3b] via-emerald-900 to-slate-900 text-white shadow-lg shadow-emerald-950/10 border border-emerald-900/40">
-        <div className="pointer-events-none absolute -top-24 -right-16 w-72 h-72 rounded-full bg-emerald-400/15 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:22px_22px]" aria-hidden="true" />
+    <div className="max-w-6xl mx-auto w-full space-y-5 pb-2">
+      {/* ============== KOP BERANDA SISWA ============== */}
+      <header className="pb-5 border-b-2 border-[#15171C] flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
+        <div className="min-w-0 lg:max-w-2xl">
+          <p className="font-ljk-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ljk-ink)] font-semibold">
+            Portal Pelajar · {profil.kelas || "Kelas belum diatur"}
+          </p>
+          <h1 className="text-2xl sm:text-[28px] font-extrabold text-[#15171C] tracking-tight mt-1 leading-tight break-words">
+            {waktuSapaan}, {profil.nama || "Pelajar"}
+          </h1>
+          <p className="text-sm text-[var(--muted)] leading-relaxed mt-1">
+            {tugasAktif.length > 0 ? (
+              <>
+                Terdapat <strong className="text-[#15171C] font-semibold">{tugasAktif.length} asesmen</strong> yang menantimu.
+                Selesaikan untuk menambah wawasan dan poin belajarmu.
+              </>
+            ) : (
+              <>Semua asesmen telah kamu selesaikan. Teruslah menjaga semangat belajar yang baik.</>
+            )}
+          </p>
 
-        <div className="relative z-10 p-5 sm:p-7 lg:p-9 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-          <div className="min-w-0 lg:max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-100 text-[10px] sm:text-[11px] font-bold tracking-wide backdrop-blur-sm">
-              <GraduationCap size={13} className="text-emerald-300" />
-              <span className="truncate">{profil.kelas || "Kelas belum diatur"}</span>
-            </span>
-
-            <p className="text-emerald-200/80 text-xs sm:text-sm font-medium mt-3">{waktuSapaan},</p>
-            <h1 className={`text-2xl sm:text-3xl lg:text-[34px] font-bold text-white leading-tight break-words ${teachersFont.className}`}>
-              {profil.nama || "Pelajar"}
-            </h1>
-
-            <p className="text-emerald-100/85 text-[12.5px] sm:text-sm leading-relaxed mt-2.5">
-              {tugasAktif.length > 0 ? (
-                <>
-                  Terdapat <strong className="text-white font-bold">{tugasAktif.length} asesmen</strong> yang menantimu.
-                  Selesaikan untuk menambah wawasan dan poin belajarmu.
-                </>
-              ) : (
-                <>Semua asesmen telah kamu selesaikan. Teruslah menjaga semangat belajar yang baik.</>
-              )}
-            </p>
-
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 mt-4">
-              <Link
-                href="/dashboard/siswa/ruang-kelas"
-                className="min-h-[44px] bg-white text-emerald-800 hover:bg-emerald-50 px-3 sm:px-4 rounded-xl font-bold text-xs sm:text-[13px] shadow-sm transition-colors flex items-center justify-center gap-1.5 active:scale-[0.97]"
-              >
-                <BookOpen size={15} className="shrink-0" /> <span className="truncate">Ruang Kelas</span>
-              </Link>
-              <Link
-                href="/dashboard/siswa/latihan"
-                className="min-h-[44px] bg-amber-400 hover:bg-amber-300 text-amber-950 px-3 sm:px-4 rounded-xl font-extrabold text-xs sm:text-[13px] shadow-sm transition-colors flex items-center justify-center gap-1.5 active:scale-[0.97]"
-              >
-                <Trophy size={15} className="shrink-0" /> <span className="truncate">Arena Latihan</span>
-              </Link>
-              <Link
-                href="/dashboard/siswa/raport"
-                className="col-span-2 sm:col-span-1 min-h-[44px] bg-white/10 hover:bg-white/20 border border-white/20 text-white px-3 sm:px-4 rounded-xl font-bold text-xs sm:text-[13px] transition-colors flex items-center justify-center gap-1.5 active:scale-[0.97]"
-              >
-                <Award size={15} className="shrink-0" /> <span className="truncate">Lihat Raport</span>
-              </Link>
-            </div>
+          <div className="flex flex-wrap items-center gap-2 mt-4">
+            <Link
+              href="/dashboard/siswa/ruang-kelas"
+              className="ljk-btn-primary px-3.5 py-2 text-xs inline-flex items-center gap-1.5"
+            >
+              <BookOpen size={14} className="shrink-0" /> Ruang Kelas
+            </Link>
+            <Link
+              href="/dashboard/siswa/latihan"
+              className="ljk-btn-secondary px-3.5 py-2 text-xs inline-flex items-center gap-1.5"
+            >
+              <Trophy size={14} className="shrink-0" /> Arena Latihan
+            </Link>
+            <Link
+              href="/dashboard/siswa/raport"
+              className="px-3.5 py-2 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)] text-xs font-semibold text-[#15171C] hover:border-[#15171C] transition-colors inline-flex items-center gap-1.5"
+            >
+              <Award size={14} className="shrink-0" /> Lihat Raport
+            </Link>
           </div>
-
-          {/* Kartu XP & Gelar Prestasi */}
-          {(() => {
-            const xp = Number(profil.xpPoints) || 0;
-            const tier =
-              xp >= 1500 ? { nama: "Maestro HARC", target: 2500 }
-              : xp >= 800 ? { nama: "Juara Utama", target: 1500 }
-              : xp >= 400 ? { nama: "Bintang Kelas", target: 800 }
-              : xp >= 150 ? { nama: "Penjelajah Ilmu", target: 400 }
-              : { nama: "Pelajar Pemula", target: 150 };
-            const persen = Math.min(100, Math.round((xp / tier.target) * 100));
-            return (
-              <div className="shrink-0 w-full lg:w-auto">
-                <div className="bg-white/10 border border-white/15 rounded-2xl px-5 py-4 text-center backdrop-blur-sm min-w-[180px]">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 mb-1.5">
-                    <Sparkles size={11} className="text-amber-300" /> {tier.nama}
-                  </span>
-                  <p className={`text-3xl font-black text-amber-300 leading-none mt-1 ${teachersFont.className}`}>
-                    {xp}<span className="text-sm font-bold text-amber-200/80 ml-0.5">XP</span>
-                  </p>
-                  <div className="w-full h-1.5 rounded-full bg-black/25 overflow-hidden mt-3">
-                    <div className="h-full bg-amber-300 transition-all duration-500" style={{ width: `${persen}%` }} />
-                  </div>
-                  <p className="text-[9.5px] text-emerald-100/75 mt-1 font-medium">Target naik level: {tier.target} XP</p>
-                </div>
-              </div>
-            );
-          })()}
         </div>
-      </section>
 
-      {/* Banner Promo Arena Latihan */}
+        {/* Kartu XP & Gelar Prestasi */}
+        {(() => {
+          const xp = Number(profil.xpPoints) || 0;
+          const tier =
+            xp >= 1500 ? { nama: "Maestro HARC", target: 2500 }
+            : xp >= 800 ? { nama: "Juara Utama", target: 1500 }
+            : xp >= 400 ? { nama: "Bintang Kelas", target: 800 }
+            : xp >= 150 ? { nama: "Penjelajah Ilmu", target: 400 }
+            : { nama: "Pelajar Pemula", target: 150 };
+          const persen = Math.min(100, Math.round((xp / tier.target) * 100));
+          return (
+            <div className="shrink-0 w-full lg:w-[230px] bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-ljk-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted)]">{tier.nama}</span>
+                <Sparkles size={13} className="text-[var(--ljk-ink)]" />
+              </div>
+              <p className="font-ljk-mono text-2xl font-bold text-[#15171C] tabular-nums leading-none mt-2">
+                {xp}<span className="text-xs font-normal text-[var(--muted)] ml-1">XP</span>
+              </p>
+              <div className="w-full h-1.5 rounded-full bg-[var(--paper)] border border-[var(--rule)] overflow-hidden mt-3">
+                <div className="h-full bg-[#15171C] transition-all duration-500" style={{ width: `${persen}%` }} />
+              </div>
+              <p className="font-ljk-mono text-[10px] text-[var(--muted)] mt-1.5">Target naik level: {tier.target} XP</p>
+            </div>
+          );
+        })()}
+      </header>
+
+      {/* Strip Arena Latihan */}
       <Link
         href="/dashboard/siswa/latihan"
-        className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-50 via-white to-emerald-50 border border-amber-200/80 shadow-sm hover:shadow-md hover:border-amber-300 transition-all"
+        className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:px-5 rounded-[6px] bg-[var(--sheet)] border border-[var(--rule)] hover:border-[#15171C] transition-colors"
       >
-        <div className="flex items-center gap-3.5 min-w-0">
-          <span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-sm shrink-0">
-            <Zap size={20} />
-          </span>
+        <div className="flex items-center gap-3 min-w-0">
+          <Zap size={18} className="text-[var(--ljk-ink)] shrink-0" />
           <div className="min-w-0">
-            <p className={`text-sm sm:text-base font-bold text-slate-900 truncate ${teachersFont.className}`}>
-              Tingkatkan Skormu di Arena Latihan Mandiri!
+            <p className="text-sm font-bold text-[#15171C] truncate">
+              Tingkatkan Skormu di Arena Latihan Mandiri
             </p>
-            <p className="text-[11.5px] sm:text-xs text-slate-500 truncate mt-0.5">
+            <p className="text-xs text-[var(--muted)] truncate mt-0.5">
               Kerjakan kuis interaktif AI dengan pembahasan instan &amp; raih peringkat teratas sekolah.
             </p>
           </div>
         </div>
-        <span className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 group-hover:bg-amber-600 text-white text-xs font-bold shrink-0 transition-colors">
-          Buka Arena <ArrowRight size={14} />
+        <span className="font-ljk-mono text-[11px] uppercase tracking-[0.08em] font-semibold text-[#15171C] inline-flex items-center gap-1 shrink-0 group-hover:text-[var(--link)]">
+          Buka Arena <ArrowRight size={13} />
         </span>
       </Link>
 
       {/* ============== STATISTIK ============== */}
-      <section aria-label="Ringkasan belajar" className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-        <StatCard title="Kelas Diikuti" value={kelas.length} icon={BookOpen} tone="emerald" info="Terdaftar" delay={0.05} />
+      <section aria-label="Ringkasan belajar" className="grid grid-cols-1 sm:grid-cols-3 bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] divide-y sm:divide-y-0 sm:divide-x divide-[var(--rule)] overflow-hidden">
+        <StatCard title="Kelas Diikuti" value={kelas.length} icon={BookOpen} info="Terdaftar" />
         <StatCard
-          title="Tugas Aktif" value={tugasAktif.length} icon={Target} tone="amber"
-          info={tugasAktif.length === 0 ? "Tuntas" : "Perlu dikerjakan"} highlight={tugasAktif.length > 0} delay={0.1}
+          title="Tugas Aktif" value={tugasAktif.length} icon={Target}
+          info={tugasAktif.length === 0 ? "Tuntas" : "Perlu dikerjakan"} highlight={tugasAktif.length > 0}
         />
         <StatCard
-          title="Rata-rata Nilai" value={rataRata === null ? "—" : rataRata} icon={TrendingUp} tone="blue"
+          title="Rata-rata Nilai" value={rataRata === null ? "—" : rataRata} icon={TrendingUp}
           info={rataRata === null ? "Belum ada" : rataRata >= 75 ? "Sangat baik" : "Terus tingkatkan"}
-          delay={0.15} className="col-span-2 lg:col-span-1"
         />
       </section>
 
       {/* ============== KONTEN UTAMA ============== */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Tugas mendatang */}
-        <section className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
-          <div className="px-4 sm:px-5 py-3.5 border-b border-slate-100 bg-slate-50/70 flex justify-between items-center gap-2">
-            <h2 className={`text-sm font-bold text-slate-800 flex items-center gap-2 ${teachersFont.className}`}>
-              <ClipboardList size={16} className="text-emerald-600" /> Asesmen yang Perlu Dikerjakan
-            </h2>
-            <span className="bg-amber-100 text-amber-700 text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0">
-              {tugasAktif.length} Aktif
+        <section className="lg:col-span-2 bg-[var(--sheet)] rounded-[6px] border border-[var(--rule)] flex flex-col overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-[var(--rule)] flex justify-between items-center gap-2">
+            <div>
+              <p className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">Jadwal</p>
+              <h2 className="text-sm font-bold text-[#15171C] flex items-center gap-1.5 mt-0.5">
+                <ClipboardList size={15} className="text-[var(--muted)]" /> Asesmen yang Perlu Dikerjakan
+              </h2>
+            </div>
+            <span className="font-ljk-mono text-[11px] font-semibold px-2 py-0.5 rounded-[4px] border border-[var(--rule)] bg-[var(--paper)] text-[#15171C] shrink-0">
+              {tugasAktif.length} aktif
             </span>
           </div>
 
-          <div className="p-3 space-y-2.5">
+          <div className="divide-y divide-[var(--rule)]">
             {tugasAktif.length > 0 ? (
               tugasAktif.slice(0, 5).map((u) => (
                 <Link
                   key={u.id}
                   href="/dashboard/siswa/ruang-kelas"
-                  className="relative flex items-center gap-3 p-3 pl-4 bg-white rounded-xl border border-slate-200 hover:border-emerald-300 hover:shadow-sm transition-all group"
+                  className="flex items-center gap-3 px-5 py-3.5 hover:bg-[var(--paper)]/60 transition-colors group"
                 >
-                  <span className="absolute left-0 top-2.5 bottom-2.5 w-1 rounded-full bg-emerald-500/70" aria-hidden="true" />
-                  <span className="shrink-0 w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                    <Activity size={17} />
-                  </span>
+                  <Activity size={16} className="text-[var(--muted)] shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-bold text-slate-800 text-[13px] truncate">{u.pengaturan?.judul || "Asesmen"}</h3>
-                    <p className="text-[11px] text-slate-500 truncate">
+                    <h3 className="font-semibold text-[#15171C] text-sm truncate">{u.pengaturan?.judul || "Asesmen"}</h3>
+                    <p className="font-ljk-mono text-[11px] text-[var(--muted)] truncate mt-0.5">
                       {namaKelasById.get(u.kelasId || "") || "Kelas"} · {u.pengaturan?.jenisUjian || "Tugas"} · {u.pengaturan?.waktuMenit || 60} menit
                     </p>
                   </div>
-                  <ChevronRight size={16} className="text-slate-300 group-hover:text-emerald-500 shrink-0 transition-colors" />
+                  <ChevronRight size={16} className="text-[var(--muted)] group-hover:text-[#15171C] shrink-0 transition-colors" />
                 </Link>
               ))
             ) : (
               <div className="flex flex-col items-center justify-center py-12 text-center px-4">
-                <span className="p-3 rounded-full bg-emerald-50 mb-3">
-                  <Award size={26} className="text-emerald-600" />
-                </span>
-                <p className="text-xs font-bold text-slate-800">Tidak ada asesmen tertunda</p>
-                <p className="text-[11px] text-slate-400 mt-0.5">Semua tugas sudah kamu selesaikan. Kerja bagus!</p>
+                <Award size={24} className="text-[var(--link)] mb-2" />
+                <p className="text-xs font-bold text-[#15171C]">Tidak ada asesmen tertunda</p>
+                <p className="text-[11px] text-[var(--muted)] mt-0.5">Semua tugas sudah kamu selesaikan. Kerja bagus!</p>
               </div>
             )}
           </div>
         </section>
 
         {/* Aktivitas terakhir */}
-        <section className="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
-          <div className="px-4 sm:px-5 py-3.5 border-b border-slate-100 bg-slate-50/70">
-            <h2 className={`text-sm font-bold text-slate-800 flex items-center gap-2 ${teachersFont.className}`}>
-              <CalendarDays size={16} className="text-blue-600" /> Nilai Terbaru
+        <section className="bg-[var(--sheet)] rounded-[6px] border border-[var(--rule)] flex flex-col overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-[var(--rule)]">
+            <p className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">Hasil</p>
+            <h2 className="text-sm font-bold text-[#15171C] flex items-center gap-1.5 mt-0.5">
+              <CalendarDays size={15} className="text-[var(--muted)]" /> Nilai Terbaru
             </h2>
           </div>
 
-          <div className="p-3 space-y-2">
+          <div className="divide-y divide-[var(--rule)] flex-1">
             {riwayatTerbaru.length > 0 ? (
               riwayatTerbaru.map((r) => {
                 const n = Math.round(Number(r.nilai) || 0);
-                const warna = n >= 75 ? "text-emerald-600" : n >= 60 ? "text-amber-500" : "text-rose-600";
+                const warna = n >= 75 ? "text-[var(--ok-fg)]" : n >= 60 ? "text-[#8A5A0B]" : "text-[var(--ljk-danger)]";
                 return (
-                  <div key={r.id} className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
+                  <div key={r.id} className="flex items-center gap-3 px-5 py-3 hover:bg-[var(--paper)]/60 transition-colors">
                     <div className="min-w-0 flex-1">
-                      <p className="font-bold text-slate-800 text-[12.5px] truncate">{r.judulUjian || "Asesmen"}</p>
-                      <p className="text-[10.5px] text-slate-400 truncate">{r.kelas || "Umum"}</p>
+                      <p className="font-semibold text-[#15171C] text-xs sm:text-[13px] truncate">{r.judulUjian || "Asesmen"}</p>
+                      <p className="font-ljk-mono text-[10px] text-[var(--muted)] truncate mt-0.5">{r.kelas || "Umum"}</p>
                     </div>
-                    <span className={`text-lg font-black tabular-nums shrink-0 ${warna} ${teachersFont.className}`}>{n}</span>
+                    <span className={`font-ljk-mono text-lg font-bold tabular-nums shrink-0 ${warna}`}>{n}</span>
                   </div>
                 );
               })
             ) : (
               <div className="flex flex-col items-center justify-center py-10 text-center px-4">
-                <Award size={26} className="text-slate-300 mb-2" />
-                <p className="text-[11px] font-bold text-slate-600">Belum ada nilai</p>
-                <p className="text-[10.5px] text-slate-400 mt-0.5">Selesaikan asesmen untuk melihat hasilnya.</p>
+                <Award size={24} className="text-[var(--muted)] opacity-50 mb-2" />
+                <p className="text-xs font-bold text-[#15171C]">Belum ada nilai</p>
+                <p className="text-[11px] text-[var(--muted)] mt-0.5">Selesaikan asesmen untuk melihat hasilnya.</p>
               </div>
             )}
-            <Link
-              href="/dashboard/siswa/raport"
-              className="mt-1 flex items-center justify-center gap-1.5 py-2.5 text-[11px] font-bold text-emerald-700 hover:bg-emerald-50 rounded-xl transition-colors"
-            >
-              Lihat semua di Raport <ArrowRight size={13} />
-            </Link>
           </div>
+          <Link
+            href="/dashboard/siswa/raport"
+            className="border-t border-[var(--rule)] px-5 py-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-[#15171C] hover:bg-[var(--paper)] transition-colors"
+          >
+            Lihat semua di Raport <ArrowRight size={13} />
+          </Link>
         </section>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 /* ---------------------------------- UI ---------------------------------- */
 
-const toneStyles: Record<string, { icon: string; accent: string; dot: string }> = {
-  emerald: { icon: "bg-emerald-50 text-emerald-600 ring-emerald-100", accent: "from-emerald-500/70", dot: "bg-emerald-500" },
-  amber: { icon: "bg-amber-50 text-amber-600 ring-amber-100", accent: "from-amber-500/70", dot: "bg-amber-500" },
-  blue: { icon: "bg-blue-50 text-blue-600 ring-blue-100", accent: "from-blue-500/70", dot: "bg-blue-500" },
-};
-
 function StatCard({
-  title, value, icon: Icon, tone, info, highlight, delay, className = "",
+  title, value, icon: Icon, info, highlight,
 }: {
-  title: string; value: number | string; icon: LucideIcon; tone: string;
-  info: string; highlight?: boolean; delay: number; className?: string;
+  title: string; value: number | string; icon: LucideIcon;
+  info: string; highlight?: boolean;
 }) {
-  const c = toneStyles[tone] ?? toneStyles.emerald;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay, duration: 0.25 }}
-      className={`group relative overflow-hidden bg-white p-4 md:p-5 rounded-2xl border shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 ${
-        highlight ? "border-amber-300 ring-2 ring-amber-100" : "border-slate-200"
-      } ${className}`}
-    >
-      <div className={`pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r to-transparent ${c.accent}`} aria-hidden="true" />
-      <div className="flex justify-between items-start gap-2 mb-3">
-        <span className={`p-2.5 rounded-xl shrink-0 ring-1 ${c.icon}`}>
-          <Icon size={18} strokeWidth={2.2} />
-        </span>
-        <span className="inline-flex items-center gap-1 text-[9px] text-slate-500 font-bold bg-slate-50 px-2 py-0.5 rounded-md border border-slate-200 truncate max-w-[62%]">
-          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${highlight ? "bg-amber-500" : c.dot}`} aria-hidden="true" />
-          <span className="truncate">{info}</span>
-        </span>
+    <div className="p-4 sm:p-5 flex flex-col justify-between">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] truncate">{title}</span>
+        <Icon size={14} className={highlight ? "text-[var(--ljk-ink)] shrink-0" : "text-[var(--muted)] shrink-0"} />
       </div>
-      <p className={`text-2xl md:text-[28px] font-black text-slate-800 tracking-tight tabular-nums leading-none ${teachersFont.className}`}>
+      <p className={`text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums leading-none mt-3 ${highlight ? "text-[var(--ljk-ink)]" : "text-[#15171C]"}`}>
         {value}
       </p>
-      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1.5 truncate">{title}</p>
-    </motion.div>
+      <p className="font-ljk-mono text-[10px] text-[var(--muted)] mt-2 truncate">{info}</p>
+    </div>
   );
 }

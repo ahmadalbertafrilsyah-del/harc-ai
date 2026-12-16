@@ -6,14 +6,12 @@ import {
   Trophy, Sparkles, Flame, CheckCircle2, XCircle, ArrowRight, RotateCcw,
   Crown, Medal, Zap, BookOpen, BrainCircuit, Coins, ChevronRight,
 } from "lucide-react";
-import { Teachers } from "next/font/google";
 import Link from "next/link";
 import { db } from "@/lib/firebase";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { collection, doc, increment, onSnapshot, query, updateDoc, where } from "firebase/firestore";
 import { MemuatHalaman, OverlayProses } from "@/components/Memuat";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 type SoalLatihan = {
   pertanyaan: string;
@@ -225,7 +223,7 @@ export default function ArenaLatihanSiswa() {
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-amber-200 text-[10px] sm:text-[11px] font-bold tracking-wide">
               <Zap size={12} className="text-amber-300" /> Tingkatkan Prestasi &amp; Peringkat
             </span>
-            <h1 className={`text-2xl sm:text-3xl font-bold mt-2.5 ${teachersFont.className}`}>Arena Latihan Mandiri</h1>
+            <h1 className={`text-2xl sm:text-3xl font-bold mt-2.5`}>Arena Latihan Mandiri</h1>
             <p className="text-emerald-100/85 text-xs sm:text-sm mt-1.5 max-w-xl leading-relaxed">
               Uji pemahamanmu lewat kuis interaktif bertahap lengkap dengan pembahasan seketika dan kumpulkan XP prestasi.
             </p>
@@ -284,7 +282,7 @@ export default function ArenaLatihanSiswa() {
             <form onSubmit={mulaiKuis} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
                 <div>
-                  <h2 className={`text-base sm:text-lg font-bold text-slate-800 ${teachersFont.className}`}>Pilih Tantangan Belajar</h2>
+                  <h2 className={`text-base sm:text-lg font-bold text-slate-800`}>Pilih Tantangan Belajar</h2>
                   <p className="text-xs text-slate-500 mt-0.5">AI akan membuat soal latihan baru beserta pembahasan langsung di tiap nomor.</p>
                 </div>
                 <Link href="/dashboard/siswa/beli-token" className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full text-xs font-bold text-amber-700 hover:bg-amber-100 transition-colors">
@@ -460,10 +458,10 @@ export default function ArenaLatihanSiswa() {
             <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
               <div className="text-center space-y-3">
                 <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex flex-col items-center justify-center shadow-lg">
-                  <span className={`text-2xl font-black leading-none ${teachersFont.className}`}>{skorPersen}</span>
+                  <span className={`text-2xl font-black leading-none`}>{skorPersen}</span>
                   <span className="text-[9px] font-bold uppercase tracking-widest mt-0.5">Skor</span>
                 </div>
-                <h2 className={`text-xl sm:text-2xl font-bold text-slate-900 ${teachersFont.className}`}>
+                <h2 className={`text-xl sm:text-2xl font-bold text-slate-900`}>
                   {skorPersen >= 80 ? "Luar Biasa! Penguasaan Sangat Baik" : skorPersen >= 60 ? "Bagus! Terus Pertajam Pemahamanmu" : "Tetap Semangat! Ulangi untuk Skor Lebih Tinggi"}
                 </h2>
                 <div className="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 px-4 py-1.5 rounded-full text-xs font-black">
@@ -538,7 +536,7 @@ export default function ArenaLatihanSiswa() {
                         <p className="font-bold text-slate-800 text-sm truncate">{siswa.nama || "Pelajar"}</p>
                         <p className="text-[11px] text-slate-500 truncate">{siswa.kelas || "Siswa"}</p>
                       </div>
-                      <p className={`text-lg font-black text-emerald-700 tabular-nums shrink-0 ${teachersFont.className}`}>
+                      <p className={`text-lg font-black text-emerald-700 tabular-nums shrink-0`}>
                         {Number(siswa.xpPoints) || 0} <span className="text-xs font-bold">XP</span>
                       </p>
                     </div>
@@ -549,7 +547,7 @@ export default function ArenaLatihanSiswa() {
               {/* Daftar Lengkap */}
               <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div className="px-4 sm:px-5 py-3.5 border-b border-slate-100 bg-slate-50/80 flex items-center justify-between">
-                  <h3 className={`text-sm font-bold text-slate-800 ${teachersFont.className}`}>Peringkat Sekolah</h3>
+                  <h3 className={`text-sm font-bold text-slate-800`}>Peringkat Sekolah</h3>
                   {peringkatSaya > 0 && (
                     <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
                       Posisimu: #{peringkatSaya}

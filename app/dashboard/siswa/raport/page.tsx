@@ -2,14 +2,12 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { Award, BarChart3, AlertCircle, MessageSquare, Send, Loader2, X, Download, Filter, Search, BookOpenCheck, Target } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect, useMemo } from "react";
 import { db } from "@/lib/firebase"; 
 import { collection, onSnapshot, query, where, doc, updateDoc, serverTimestamp } from "firebase/firestore";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { MemuatHalaman } from "@/components/Memuat";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 const dapatkanWaktuAman = (item: any) => {
   try {
@@ -161,7 +159,7 @@ export default function RaportSiswa() {
   if (isLoading) return <MemuatHalaman label="Memuat Raport Belajar..." />;
 
   return (
-    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`max-w-7xl mx-auto pb-4 ${teachersFont.className}`}>
+    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`max-w-7xl mx-auto pb-4`}>
       
       {/* Header & Aksi */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 border-b border-slate-200 pb-4 md:pb-6">

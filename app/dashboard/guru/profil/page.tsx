@@ -2,7 +2,6 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, MapPin, Award, BookOpen, Edit, Loader2, Camera, User, Save, X, Building, Coins, Fingerprint, ShieldCheck, Activity } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect, useRef } from "react";
 
 // IMPORT FIREBASE
@@ -14,7 +13,6 @@ import { unggahKeCloudinary } from "@/lib/cloudinary";
 import { MemuatHalaman } from "@/components/Memuat";
 import { tampilkanNotifikasi } from "@/lib/notifikasiPwa";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 export default function ProfilGuru() {
   const [isLoading, setIsLoading] = useState(true);
@@ -174,7 +172,7 @@ export default function ProfilGuru() {
       {/* HEADER HALAMAN */}
       <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 border-b border-slate-200 pb-5">
         <div>
-          <h1 className={`text-2xl md:text-3xl font-bold text-slate-900 ${teachersFont.className}`}>Profil Pendidik</h1>
+          <h1 className={`text-2xl md:text-3xl font-bold text-slate-900`}>Profil Pendidik</h1>
           <p className="text-slate-500 text-sm mt-1">Informasi personal dan rekam jejak mengajar.</p>
         </div>
         <button onClick={bukaModalEdit} className="bg-white border border-slate-200 text-slate-700 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition-all active:scale-95 w-full md:w-auto">
@@ -212,7 +210,7 @@ export default function ProfilGuru() {
               />
             </div>
 
-            <h2 className={`text-xl md:text-2xl font-bold text-slate-800 leading-tight ${teachersFont.className}`}>{profilData?.nama || "Pendidik Baru"}</h2>
+            <h2 className={`text-xl md:text-2xl font-bold text-slate-800 leading-tight`}>{profilData?.nama || "Pendidik Baru"}</h2>
             <p className="text-sm text-blue-600 font-medium mt-1">{profilData?.email}</p>
             
             <div className="flex flex-wrap justify-center gap-2 mt-4">
@@ -227,7 +225,7 @@ export default function ProfilGuru() {
           <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 flex items-center justify-between shadow-sm">
             <div>
               <p className="text-xs font-bold text-amber-800 uppercase tracking-wide mb-1">Sisa Token AI Anda</p>
-              <p className={`text-3xl font-bold ${teachersFont.className} text-amber-600`}>{(profilData?.aiTokens || 0).toLocaleString('id-ID')}</p>
+              <p className={`text-3xl font-bold text-amber-600`}>{(profilData?.aiTokens || 0).toLocaleString('id-ID')}</p>
             </div>
             <div className="w-12 h-12 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center">
               <Coins size={24} />
@@ -238,7 +236,7 @@ export default function ProfilGuru() {
         {/* KOLOM KANAN: Detail Database & Aktivitas */}
         <div className="lg:w-2/3 space-y-6">
           <div className="bg-white p-6 md:p-8 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-slate-200/80">
-            <h3 className={`text-lg font-bold text-slate-800 mb-5 flex items-center gap-2 border-b border-slate-100 pb-4 ${teachersFont.className}`}>
+            <h3 className={`text-lg font-bold text-slate-800 mb-5 flex items-center gap-2 border-b border-slate-100 pb-4`}>
               <ShieldCheck size={20} className="text-blue-500" /> Detail Database Pendidik
             </h3>
             
@@ -302,7 +300,7 @@ export default function ProfilGuru() {
           </div>
 
           <div className="bg-white p-6 md:p-8 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-slate-200/80">
-            <h3 className={`text-lg font-bold text-slate-800 mb-5 flex items-center gap-2 border-b border-slate-100 pb-4 ${teachersFont.className}`}>
+            <h3 className={`text-lg font-bold text-slate-800 mb-5 flex items-center gap-2 border-b border-slate-100 pb-4`}>
               <Activity size={20} className="text-emerald-500" /> Log Aktivitas Sistem
             </h3>
             <div className="space-y-4">
@@ -333,7 +331,7 @@ export default function ProfilGuru() {
             <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90dvh]">
               
               <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50 shrink-0">
-                <h3 className={`text-lg font-bold text-slate-800 flex items-center gap-2 ${teachersFont.className}`}><Edit size={18} className="text-blue-600" /> Perbarui Data Diri</h3>
+                <h3 className={`text-lg font-bold text-slate-800 flex items-center gap-2`}><Edit size={18} className="text-blue-600" /> Perbarui Data Diri</h3>
                 <button onClick={() => setIsEditing(false)} className="text-slate-400 hover:text-slate-700 hover:bg-slate-200 p-1.5 rounded-md transition-colors"><X size={20} /></button>
               </div>
               

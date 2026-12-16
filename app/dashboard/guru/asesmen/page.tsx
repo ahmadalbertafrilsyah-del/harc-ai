@@ -11,10 +11,10 @@ import {
   CloudOff, GraduationCap, CalendarClock, Pencil, Library, Zap, Users2,
   Upload, FileText, ChevronDown, ChevronUp, Lock, Unlock, RotateCcw,
 } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect, FormEvent, useRef, useMemo, useCallback } from "react";
 
 import { db } from "@/lib/firebase";
+import { arsipkanKeMasterDokumen, tandaiDihapusGuru } from "@/lib/arsipMaster";
 import {
   collection, addDoc, serverTimestamp, onSnapshot, doc, query, where, orderBy,
   deleteDoc, updateDoc, arrayUnion, arrayRemove,
@@ -45,8 +45,8 @@ import {
   bersihkanSvg, hitungPenandaGambar, instruksiDiagramSVG, instruksiIlustrasiRaster,
   lengkapiGambarRaster, perluDiagram, type ProgresGambar,
 } from "@/lib/gambarAjar";
+import { formatMatematikaDanArab } from "@/lib/formatKontenAkademik";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 type Tab = "generator" | "ujian" | "koreksi" | "analisis" | "feedback";
 type StatusSimpan = "kosong" | "menyimpan" | "tersimpan" | "gagal";
@@ -66,6 +66,109 @@ const JENIS_UJIAN_OPSI = [
 function ekstrakJenisUjian(tipe?: string): string {
   const bersih = String(tipe || "").replace(/^Bank Soal:\s*/i, "").trim();
   return JENIS_UJIAN_OPSI.find((j) => j.toLowerCase() === bersih.toLowerCase()) || "";
+}
+
+/**
+ * Memindahkan seluruh tabel kisi-kisi (dari setiap batch AI) ke satu tabel utuh
+ * di bagian paling bawah dokumen, tanpa menyentuh tabel soal JODOHKAN di dalam [SOAL_START]...[SOAL_END].
+ */
+function satukanKisiKisiKeBawah(markdown: string): string {
+  if (!markdown.trim()) return markdown;
+
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  const badanLines: string[] = [];
+  let headerKisi = "";
+  let separatorKisi = "";
+  const barisKisi: string[] = [];
+
+  let dalamSoal = false;
+  let i = 0;
+
+  const isHeaderTabelKisi = (baris: string) =>
+    /^\s*\|/.test(baris) &&
+    /(no\.?\s*soal|indikator\s*soal|aspek\s*kognitif|kompetensi\s*dasar|tingkat\s*kesukaran)/i.test(baris);
+
+  const isSeparatorTabel = (baris: string) =>
+    /^\s*\|[\s:-]+(\|[\s:-]+)+\|?\s*$/.test(baris);
+
+  const isHeadingKisi = (baris: string) =>
+    /^\s*#{1,4}\s*.*kisi[-\s]?kisi.*$/i.test(baris) ||
+    /^\s*\*{2}\s*kisi[-\s]?kisi.*\*{2}\s*$/i.test(baris);
+
+  const isHeadingBagianBatch = (baris: string) =>
+    /^\s*#{1,4}\s*Bagian\s+\d+\s*:\s*Soal\s+\d+\s*[-–—]\s*\d+\s*$/i.test(baris);
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    if (/\[SOAL_START\]/i.test(line)) dalamSoal = true;
+    if (/\[SOAL_END\]/i.test(line)) {
+      badanLines.push(line);
+      dalamSoal = false;
+      i++;
+      continue;
+    }
+
+    if (!dalamSoal) {
+      if (isHeadingBagianBatch(line)) {
+        i++;
+        continue;
+      }
+
+      if (isHeadingKisi(line)) {
+        // Cek apakah diikuti tabel kisi-kisi (boleh ada baris kosong di antaranya)
+        let j = i + 1;
+        while (j < lines.length && lines[j].trim() === "") j++;
+        if (j < lines.length && isHeaderTabelKisi(lines[j])) {
+          // Hapus garis pemisah --- tepat di atas heading kisi-kisi bila ada
+          while (badanLines.length > 0 && badanLines[badanLines.length - 1].trim() === "") {
+            badanLines.pop();
+          }
+          if (badanLines.length > 0 && /^\s*---+\s*$/.test(badanLines[badanLines.length - 1])) {
+            badanLines.pop();
+          }
+          i = j;
+          continue;
+        }
+      }
+
+      if (isHeaderTabelKisi(line)) {
+        if (!headerKisi) headerKisi = line.trim();
+        i++;
+        if (i < lines.length && isSeparatorTabel(lines[i])) {
+          if (!separatorKisi) separatorKisi = lines[i].trim();
+          i++;
+        }
+        while (i < lines.length && /^\s*\|/.test(lines[i])) {
+          const row = lines[i].trim();
+          if (row && !isSeparatorTabel(row) && !isHeaderTabelKisi(row)) {
+            barisKisi.push(row);
+          }
+          i++;
+        }
+        continue;
+      }
+    }
+
+    badanLines.push(line);
+    i++;
+  }
+
+  const badanBersih = badanLines
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+
+  if (barisKisi.length === 0) return badanBersih;
+
+  const sep =
+    separatorKisi ||
+    headerKisi
+      .split("|")
+      .map((cell, idx, arr) => (idx === 0 || idx === arr.length - 1 ? "" : "---"))
+      .join("|");
+
+  return `${badanBersih}\n\n---\n\n### Kisi-Kisi Instrumen Asesmen\n\n${headerKisi}\n${sep}\n${barisKisi.join("\n")}`;
 }
 
 type ButirKisiKisi = {
@@ -127,7 +230,6 @@ export default function ModulAsesmenGuru() {
   const [formData, setFormData] = useState({
     mapel: "", fase: "", kelas: "", kompetensiDasar: "",
     jenisUjian: "Ulangan Harian", tingkatKesulitan: "Campuran (Proporsional)",
-    dimensiXAI: ["Linguistik", "Sosiolinguistik", "Budaya"] as string[],
   });
   const [opsiPG, setOpsiPG] = useState("A - D (4 Opsi)");
   const [jumlah, setJumlah] = useState({ pg: "10", bs: "0", jodoh: "0", isian: "0", uraian: "5" });
@@ -296,14 +398,30 @@ export default function ModulAsesmenGuru() {
     setStatusSimpan("menyimpan");
     try {
       const muatan = { konten, kontenHtml: html || "", ...metaRef.current, diperbaruiPada: serverTimestamp() };
+      let targetId = docId;
       if (docId) {
         await updateDoc(doc(db, "modul_ajar", docId), muatan);
       } else {
         const ref = await addDoc(collection(db, "modul_ajar"), {
           userId: uid, ...muatan, statusValidasi: "menunggu", createdAt: serverTimestamp(),
         });
+        targetId = ref.id;
         setDocId(ref.id);
       }
+      void arsipkanKeMasterDokumen({
+        idSumber: targetId,
+        sumberKoleksi: "modul_ajar",
+        kategori: "asesmen",
+        judul: String(metaRef.current.materi || metaRef.current.tipe || "Naskah Asesmen"),
+        tipe: String(metaRef.current.tipe || "Soal Asesmen"),
+        mapel: String(metaRef.current.mapel || ""),
+        kelas: String(metaRef.current.kelas || ""),
+        fase: String(metaRef.current.fase || ""),
+        guruId: uid,
+        namaGuru: userName || "",
+        konten,
+        kontenHtml: html || "",
+      });
       kontenTersimpanRef.current = konten + "\u0000" + (html || "");
       setStatusSimpan("tersimpan");
     } catch (error) {
@@ -344,14 +462,6 @@ export default function ModulAsesmenGuru() {
   }, [soalEdit, ujianAktifId]);
 
   /* --------------------------- AKSI AI ------------------------------ */
-
-  const handleToggleDimensi = (dimensi: string) =>
-    setFormData((prev) => ({
-      ...prev,
-      dimensiXAI: prev.dimensiXAI.includes(dimensi)
-        ? prev.dimensiXAI.filter((d) => d !== dimensi)
-        : [...prev.dimensiXAI, dimensi],
-    }));
 
   const identitasKu = () => ({
     namaGuru: userName, namaSekolah: kop.namaLembaga, kota: kop.kota, tahunPelajaran: kop.tahunPelajaran,
@@ -482,7 +592,6 @@ export default function ModulAsesmenGuru() {
       return alert(`Jumlah total soal maksimal ${MAKSIMAL_SOAL_PER_INSTRUMEN} per instrumen.`);
     }
     if (!formData.mapel || !formData.kompetensiDasar) return alert("Lengkapi Mata Pelajaran dan Kompetensi Dasar / Topik.");
-    if (formData.dimensiXAI.length === 0) return alert("Pilih minimal satu dimensi [x-AI] untuk diujikan.");
 
     if (kisiKisiData) {
       await generateSoalSekarang();
@@ -536,15 +645,6 @@ export default function ModulAsesmenGuru() {
     setCatatanGambar([]);
     setStatusSimpan("kosong");
     kontenTersimpanRef.current = "";
-
-    const instruksiDimensi = formData.dimensiXAI
-      .map((d) => {
-        if (d === "Linguistik") return "- Linguistik: Ketepatan tata bahasa dan makna.";
-        if (d === "Sosiolinguistik") return "- Sosiolinguistik: Tingkat tutur dan sapaan sosial.";
-        if (d === "Budaya") return "- Budaya: Tradisi atau peribahasa lokal.";
-        return "";
-      })
-      .join("\n");
 
     const jumlahPerJenis: Record<KunciJumlahSoal, number> = {
       pg: Number(jumlah.pg),
@@ -649,8 +749,7 @@ export default function ModulAsesmenGuru() {
         systemPrompt += `KOMPOSISI KESELURUHAN: tepat ${totalSoalTarget} soal (${komposisiTotal}).\n`;
         systemPrompt += `KOMPOSISI BAGIAN INI: tepat ${jumlahDalamBatch} soal (${komposisiBatch.join(", ")}).\n`;
         systemPrompt += `- Untuk PG, setiap soal WAJIB memiliki opsi persis ${opsiPG}.\n`;
-        systemPrompt += `TINGKAT KESULITAN: ${formData.tingkatKesulitan}.\n`;
-        systemPrompt += `DIMENSI TERINTEGRASI:\n${instruksiDimensi}\n\n`;
+        systemPrompt += `TINGKAT KESULITAN: ${formData.tingkatKesulitan}.\n\n`;
 
         if (kisiKisiData) {
           const kisiKisiBagian = kisiKisiData.butir.filter((butir) => {
@@ -724,13 +823,9 @@ export default function ModulAsesmenGuru() {
           );
         }
 
-        hasilBagian.push(
-          batches.length > 1
-            ? `### Bagian ${indeksBatch + 1}: Soal ${batch.nomorMulai}-${batch.nomorAkhir}\n\n${kontenBagian}`
-            : kontenBagian
-        );
+        hasilBagian.push(kontenBagian);
         soalSelesai += jumlahDalamBatch;
-        setHasil(hasilBagian.join("\n\n"));
+        setHasil(satukanKisiKisiKeBawah(hasilBagian.join("\n\n")));
 
         if (data.usage?.total_tokens && data.usage.total_tokens > 0) {
           await addDoc(collection(db, "ai_logs"), {
@@ -740,7 +835,7 @@ export default function ModulAsesmenGuru() {
         }
       }
 
-      let konten = hasilBagian.join("\n\n");
+      let konten = satukanKisiKisiKeBawah(hasilBagian.join("\n\n"));
       if (pakaiIlustrasi && hitungPenandaGambar(konten).length > 0) {
         const hasilGambar = await lengkapiGambarRaster(konten, {
           mapel: formData.mapel,
@@ -852,6 +947,18 @@ export default function ModulAsesmenGuru() {
         totalSkor: totalBobot(soalAwal),
         timestamp: serverTimestamp(),
       });
+      if (userUid) {
+        void arsipkanKeMasterDokumen({
+          idSumber: ref.id,
+          sumberKoleksi: "bank_soal",
+          kategori: "asesmen",
+          judul: formUjian.judul.trim(),
+          tipe: formUjian.jenisUjian || "Bank Soal CBT",
+          guruId: userUid,
+          namaGuru: userName || "",
+          soal: soalAwal,
+        });
+      }
       setShowModalUjian(false);
       setFormUjian({ judul: "", jenisUjian: "Ulangan Harian", waktuMenit: 60, waktuMulai: "", waktuSelesai: "", sumberSoal: "manual", koleksiId: "", dibuka: true, hanyaSekali: true, izinkanBantuanAI: true });
       setUjianAktifId(ref.id);
@@ -865,6 +972,7 @@ export default function ModulAsesmenGuru() {
   const hapusUjian = async (id: string) => {
     if (!confirm("Hapus ujian ini beserta seluruh butir soalnya?")) return;
     await deleteDoc(doc(db, "bank_soal", id));
+    void tandaiDihapusGuru("bank_soal", id);
     if (ujianAktifId === id) setUjianAktifId("");
   };
 
@@ -973,7 +1081,7 @@ export default function ModulAsesmenGuru() {
   const handleDownloadWord = () => {
     if (!pdfRef.current) return;
     const printHtml = pdfRef.current.innerHTML.replace(/class="markdown-body"/g, "");
-    const header = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Asesmen</title><style>@page WordSection1{size:595.3pt 841.9pt;margin:2.54cm}div.WordSection1{page:WordSection1}body,p,li,td,th,h1,h2,h3,h4,div{font-family:'Times New Roman',Times,serif!important;font-size:12pt!important;color:black!important;line-height:1.5;text-align:justify}h1{font-size:14pt!important;font-weight:bold!important;margin-bottom:12pt;text-align:center;text-transform:uppercase}h2,h3{font-size:12pt!important;font-weight:bold!important;margin-top:12pt;margin-bottom:6pt;text-align:left;text-transform:uppercase}table{width:100%;border-collapse:collapse;margin-top:12pt;margin-bottom:15pt;border:1pt solid black!important;word-wrap:break-word}td,th{border:1pt solid black!important;padding:6pt 8pt;vertical-align:top;text-align:left}th{background-color:#f2f2f2;font-weight:bold!important;text-align:center}p{margin-bottom:10pt}ul,ol{margin-left:20pt;margin-bottom:10pt}li{margin-bottom:6pt;text-align:justify}img,svg{max-width:100%;height:auto}.kop-surat table,.kop-surat td,.header-table td,.header-table th{border:none!important}</style></head><body><div class="WordSection1">${printHtml}</div></body></html>`;
+    const header = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Asesmen</title><style>@page WordSection1{size:595.3pt 841.9pt;margin:2.54cm}div.WordSection1{page:WordSection1}body,p,li,td,th,h1,h2,h3,h4,div{font-family:'Times New Roman',Times,serif!important;font-size:12pt!important;color:black!important;line-height:1.5;text-align:justify}h1{font-size:14pt!important;font-weight:bold!important;margin-bottom:12pt;text-align:center;text-transform:uppercase}h2,h3{font-size:12pt!important;font-weight:bold!important;margin-top:12pt;margin-bottom:6pt;text-align:left;text-transform:uppercase}table{width:100%;border-collapse:collapse;margin-top:12pt;margin-bottom:15pt;border:1pt solid black!important;word-wrap:break-word}td,th{border:1pt solid black!important;padding:6pt 8pt;vertical-align:top;text-align:left}th{background-color:#f2f2f2;font-weight:bold!important;text-align:center}p{margin-bottom:10pt}ul,ol{margin-left:20pt;margin-bottom:10pt}li{margin-bottom:6pt;text-align:justify}img,svg{max-width:100%;height:auto}.kop-surat table,.kop-surat td,.header-table td,.header-table th{border:none!important}.teks-arab{font-family:'Traditional Arabic','Amiri',serif!important;font-size:16pt!important;line-height:2!important;direction:rtl;unicode-bidi:isolate}</style></head><body><div class="WordSection1">${printHtml}</div></body></html>`;
     const a = document.createElement("a");
     document.body.appendChild(a);
     a.href = "data:application/vnd.ms-word;charset=utf-8," + encodeURIComponent(header);
@@ -989,7 +1097,7 @@ export default function ModulAsesmenGuru() {
     iframe.style.cssText = "position:absolute;top:-9999px;left:-9999px;width:210mm;height:100vh";
     document.body.appendChild(iframe);
     iframe.contentWindow?.document.open();
-    iframe.contentWindow?.document.write(`<html><head><title>Cetak PDF</title><style>@page{size:A4 portrait;margin:2cm}body{font-family:'Times New Roman',Times,serif!important;font-size:12pt!important;line-height:1.5!important;color:#000;text-align:justify}h1{text-align:center;font-size:14pt;margin-bottom:1.5rem;font-weight:bold;text-transform:uppercase}h2{font-size:12pt;margin-top:1.5rem;margin-bottom:.5rem;font-weight:bold;text-transform:uppercase;text-align:left}h3{font-size:12pt;margin-top:1rem;margin-bottom:.5rem;font-weight:bold;text-align:left}table{width:100%;border-collapse:collapse;margin-top:1rem;margin-bottom:1.5rem;border:1pt solid #000;word-wrap:break-word}th,td{border:1pt solid #000;padding:6px 8px;text-align:left;vertical-align:top}th{background-color:#f2f2f2;font-weight:bold;text-align:center}tr{page-break-inside:avoid}ul,ol{margin-left:20px;margin-bottom:10px}li{margin-bottom:6px;text-align:justify}p{margin-bottom:10px}img,svg{max-width:100%;height:auto;page-break-inside:avoid}.kop-surat table,.kop-surat td,.header-table td,.header-table th{border:none!important}</style></head><body>${printContent}</body></html>`);
+    iframe.contentWindow?.document.write(`<html><head><title>Cetak PDF</title><style>@page{size:A4 portrait;margin:2cm}body{font-family:'Times New Roman',Times,serif!important;font-size:12pt!important;line-height:1.5!important;color:#000;text-align:justify}h1{text-align:center;font-size:14pt;margin-bottom:1.5rem;font-weight:bold;text-transform:uppercase}h2{font-size:12pt;margin-top:1.5rem;margin-bottom:.5rem;font-weight:bold;text-transform:uppercase;text-align:left}h3{font-size:12pt;margin-top:1rem;margin-bottom:.5rem;font-weight:bold;text-align:left}table{width:100%;border-collapse:collapse;margin-top:1rem;margin-bottom:1.5rem;border:1pt solid #000;word-wrap:break-word}th,td{border:1pt solid #000;padding:6px 8px;text-align:left;vertical-align:top}th{background-color:#f2f2f2;font-weight:bold;text-align:center}tr{page-break-inside:avoid}ul,ol{margin-left:20px;margin-bottom:10px}li{margin-bottom:6px;text-align:justify}p{margin-bottom:10px}img,svg{max-width:100%;height:auto;page-break-inside:avoid}.kop-surat table,.kop-surat td,.header-table td,.header-table th{border:none!important}.teks-arab{font-family:'Traditional Arabic','Amiri',serif!important;font-size:16pt!important;line-height:2!important;direction:rtl;unicode-bidi:isolate}</style></head><body>${printContent}</body></html>`);
     iframe.contentWindow?.document.close();
     setTimeout(() => {
       iframe.contentWindow?.focus();
@@ -998,16 +1106,18 @@ export default function ModulAsesmenGuru() {
     }, 500);
   };
 
-  const sanitasiHasil = bersihkanSvg(hasil)
-    .replace(/\[WACANA_START(?::[^\]]*)?\]\n?/gi, "")
-    .replace(/\[WACANA_END\]\n?/gi, "")
-    .replace(/\[SOAL_START\]\n?/gi, "")
-    .replace(/\[SOAL_END\]\n?/gi, "")
-    .replace(/\[TIPE:(.*?)\]\n?/gi, "**Tipe Soal:** $1\n\n")
-    .replace(/\[BOBOT:(.*?)\]\n?/gi, "**Poin/Bobot:** $1\n\n")
-    .replace(/\[KESUKARAN:(.*?)\]\n?/gi, "**Tingkat Kesukaran:** $1\n\n")
-    .replace(/\[KUNCI:([\s\S]*?)\]\n?/gi, "\n> **Kunci Jawaban:** $1\n\n")
-    .replace(/^(\d+)\.\s+/gm, "**$1.** ");
+  const sanitasiHasil = formatMatematikaDanArab(
+    satukanKisiKisiKeBawah(bersihkanSvg(hasil))
+      .replace(/\[WACANA_START(?::[^\]]*)?\]\n?/gi, "")
+      .replace(/\[WACANA_END\]\n?/gi, "")
+      .replace(/\[SOAL_START\]\n?/gi, "")
+      .replace(/\[SOAL_END\]\n?/gi, "")
+      .replace(/\[TIPE:(.*?)\]\n?/gi, "**Tipe Soal:** $1\n\n")
+      .replace(/\[BOBOT:(.*?)\]\n?/gi, "**Poin/Bobot:** $1\n\n")
+      .replace(/\[KESUKARAN:(.*?)\]\n?/gi, "**Tingkat Kesukaran:** $1\n\n")
+      .replace(/\[KUNCI:([\s\S]*?)\]\n?/gi, "\n> **Kunci Jawaban:** $1\n\n")
+      .replace(/^(\d+)\.\s+/gm, "**$1.** ")
+  );
 
   if (isLoading) return <MemuatHalaman label="Memuat Pusat Asesmen..." />;
 
@@ -1023,7 +1133,7 @@ export default function ModulAsesmenGuru() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-white/85 backdrop-blur-sm p-4">
             <div className="flex flex-col items-center text-center p-6 bg-white shadow-2xl rounded-2xl border border-slate-200 max-w-sm">
               <Loader2 size={40} className={`animate-spin mb-4 ${googleExportType === "Docs" ? "text-blue-500" : "text-emerald-500"}`} />
-              <h3 className={`font-bold text-base text-slate-800 ${teachersFont.className}`}>Menyiapkan Format...</h3>
+              <h3 className={`font-bold text-base text-slate-800`}>Menyiapkan Format...</h3>
             </div>
           </motion.div>
         )}
@@ -1055,6 +1165,7 @@ export default function ModulAsesmenGuru() {
         onHapus={async (id) => {
           if (!confirm("Hapus dokumen asesmen ini?")) return;
           await deleteDoc(doc(db, "modul_ajar", id));
+          void tandaiDihapusGuru("modul_ajar", id);
           if (docId === id) { setHasil(""); setDocId(""); setStatusSimpan("kosong"); }
         }}
       />
@@ -1074,7 +1185,7 @@ export default function ModulAsesmenGuru() {
       {/* HEADER */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
         <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 flex items-center gap-2 ${teachersFont.className}`}>
+          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 flex items-center gap-2`}>
             <Target className="text-blue-600 shrink-0" size={24} /> Pusat Asesmen
           </h1>
           <p className="text-slate-500 text-[12px] sm:text-sm mt-1.5 leading-relaxed">
@@ -1115,7 +1226,7 @@ export default function ModulAsesmenGuru() {
         <div className="space-y-4 md:space-y-5">
           <section className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div className="px-4 sm:px-5 py-3.5 border-b border-slate-100 bg-slate-50/80 flex flex-wrap items-center justify-between gap-2">
-              <h2 className={`text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-2 ${teachersFont.className}`}>
+              <h2 className={`text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-2`}>
                 <FileQuestion size={17} className="text-slate-600" /> Parameter Asesmen
               </h2>
               <button type="button" onClick={() => setShowModulModal(true)} className="min-h-[38px] flex items-center gap-1.5 px-3 bg-white text-slate-700 hover:text-blue-700 hover:border-blue-200 rounded-lg text-[11px] font-bold border border-slate-200 transition-colors">
@@ -1267,26 +1378,8 @@ export default function ModulAsesmenGuru() {
                 </div>
 
                 <div className="space-y-4">
-                  <div className="bg-blue-50/30 p-4 sm:p-5 rounded-xl border border-blue-100 space-y-2.5">
-                    <p className="text-[11px] font-bold text-blue-800 uppercase tracking-widest">Integrasi Dimensi [x-AI]</p>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">Aspek budaya dan linguistik yang diuji bersamaan di dalam soal.</p>
-                    {[
-                      { id: "Linguistik", ket: "Tata bahasa, ejaan, & kosakata." },
-                      { id: "Sosiolinguistik", ket: "Tingkat tutur & kesantunan." },
-                      { id: "Budaya", ket: "Makna tradisi & peribahasa setempat." },
-                    ].map((d) => (
-                      <label key={d.id} className={`flex items-start gap-3 p-3 border rounded-xl cursor-pointer transition-colors ${formData.dimensiXAI.includes(d.id) ? "bg-white border-blue-400" : "bg-white/60 border-slate-200 hover:bg-white"}`}>
-                        <input type="checkbox" checked={formData.dimensiXAI.includes(d.id)} onChange={() => handleToggleDimensi(d.id)} className="mt-0.5 w-4 h-4 text-blue-600 rounded cursor-pointer shrink-0" />
-                        <div className="min-w-0">
-                          <p className="text-[12px] font-bold text-slate-700">{d.id}</p>
-                          <p className="text-[11px] text-slate-500 mt-0.5">{d.ket}</p>
-                        </div>
-                      </label>
-                    ))}
-                  </div>
-
-                  <div className="bg-blue-50/30 p-4 sm:p-5 rounded-xl border border-blue-100 space-y-2.5">
-                    <p className="text-[11px] font-bold text-blue-800 uppercase tracking-widest flex items-center gap-1.5">
+                  <div className="bg-[var(--paper)] p-4 sm:p-5 rounded-[6px] border border-[var(--rule)] space-y-2.5">
+                    <p className="font-ljk-mono text-[11px] font-bold text-[#15171C] uppercase tracking-[0.12em] flex items-center gap-1.5">
                       <ImageIcon size={13} /> Gambar pada Soal
                     </p>
                     <SaklarOpsi aktif={pakaiDiagram} onUbah={setPakaiDiagram} ikon={Shapes} judul="Diagram presisi (SVG)" keterangan="Bangun datar, garis bilangan, grafik. Tajam saat naskah dicetak." disarankan={mapelPerluDiagram} />
@@ -1354,7 +1447,7 @@ export default function ModulAsesmenGuru() {
               <div className="flex items-center gap-2.5 min-w-0">
                 <BookOpen size={18} className="text-slate-600 shrink-0" />
                 <div className="min-w-0">
-                  <h2 className={`font-bold text-slate-800 text-sm uppercase tracking-wide ${teachersFont.className}`}>Kanvas Tinjauan</h2>
+                  <h2 className={`font-bold text-slate-800 text-sm uppercase tracking-wide`}>Kanvas Tinjauan</h2>
                   <IndikatorSimpan status={statusSimpan} />
                 </div>
               </div>
@@ -1502,7 +1595,7 @@ export default function ModulAsesmenGuru() {
                 </button>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h2 className={`text-base sm:text-lg font-bold text-slate-900 leading-tight ${teachersFont.className}`}>
+                    <h2 className={`text-base sm:text-lg font-bold text-slate-900 leading-tight`}>
                       {ujianAktif.pengaturan?.judul}
                     </h2>
                     <p className="text-[11px] text-blue-700 font-bold uppercase tracking-wider mt-0.5">{ujianAktif.pengaturan?.jenisUjian}</p>
@@ -1634,7 +1727,7 @@ export default function ModulAsesmenGuru() {
         <section className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
           <div className="flex items-center gap-2.5 mb-5 border-b border-slate-100 pb-3">
             <BarChart4 size={19} className="text-blue-600" />
-            <h2 className={`text-sm sm:text-base font-bold text-slate-800 uppercase tracking-wide ${teachersFont.className}`}>
+            <h2 className={`text-sm sm:text-base font-bold text-slate-800 uppercase tracking-wide`}>
               Analisis Butir Soal & Daya Pembeda
             </h2>
           </div>
@@ -1666,7 +1759,7 @@ export default function ModulAsesmenGuru() {
         <section className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
           <div className="flex items-center gap-2.5 mb-5 border-b border-slate-100 pb-3">
             <MessageSquareHeart size={19} className="text-rose-600" />
-            <h2 className={`text-sm sm:text-base font-bold text-slate-800 uppercase tracking-wide ${teachersFont.className}`}>
+            <h2 className={`text-sm sm:text-base font-bold text-slate-800 uppercase tracking-wide`}>
               Generator Evaluasi Formatif
             </h2>
           </div>

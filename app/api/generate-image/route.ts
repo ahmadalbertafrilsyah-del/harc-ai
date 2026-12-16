@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { adminAuth, adminDb } from "@/lib/firebaseAdmin";
+import { catatPemakaianTokenAi } from "@/lib/catatTokenAi";
 import { FieldValue } from "firebase-admin/firestore";
 
 export const maxDuration = 120;
@@ -104,6 +105,7 @@ export async function POST(req: Request) {
     }
 
     await userRef.update({ aiTokens: FieldValue.increment(-BIAYA_TOKEN_PER_GAMBAR) });
+    await catatPemakaianTokenAi(BIAYA_TOKEN_PER_GAMBAR);
 
     const mimeType = bagianGambar.inlineData.mimeType || "image/png";
     return NextResponse.json({

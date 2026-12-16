@@ -11,9 +11,9 @@ import {
   Pencil, Library, Zap, Users2
 } from "lucide-react";
 import Link from "next/link";
-import { Teachers } from "next/font/google";
 
 import { db } from "@/lib/firebase";
+import { arsipkanKeMasterDokumen, tandaiDihapusGuru } from "@/lib/arsipMaster";
 import { collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, updateDoc, deleteDoc, where } from "firebase/firestore";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 
@@ -29,11 +29,11 @@ import {
   bersihkanSvg, hitungPenandaGambar, instruksiDiagramSVG, instruksiIlustrasiRaster,
   lengkapiGambarRaster, perluDiagram, type ProgresGambar,
 } from "@/lib/gambarAjar";
+import { formatMatematikaDanArab } from "@/lib/formatKontenAkademik";
 import {
   cariBank, kontribusiBank, tandaiDipakai, terapkanIdentitas, type EntriBank,
 } from "@/lib/bankBersama";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 type StatusSimpan = "kosong" | "menyimpan" | "tersimpan" | "gagal";
 
@@ -234,6 +234,7 @@ export default function GeneratorBahanAjar() {
     setStatusSimpan("menyimpan");
     try {
       const muatan = { konten, kontenHtml: html || "", ...metaRef.current, diperbaruiPada: serverTimestamp() };
+      let targetId = docId;
       if (docId) {
         await updateDoc(doc(db, "modul_ajar", docId), muatan);
       } else {
@@ -243,8 +244,23 @@ export default function GeneratorBahanAjar() {
           statusValidasi: "menunggu",
           createdAt: serverTimestamp(),
         });
+        targetId = docRef.id;
         setDocId(docRef.id);
       }
+      void arsipkanKeMasterDokumen({
+        idSumber: targetId,
+        sumberKoleksi: "modul_ajar",
+        kategori: "bahan_ajar",
+        judul: String(metaRef.current.materi || metaRef.current.topik || metaRef.current.tipe || "Bahan Ajar"),
+        tipe: String(metaRef.current.tipe || "Modul Ajar"),
+        mapel: String(metaRef.current.mapel || ""),
+        kelas: String(metaRef.current.kelas || ""),
+        fase: String(metaRef.current.fase || ""),
+        guruId: uid,
+        namaGuru: namaGuru || "",
+        konten,
+        kontenHtml: html || "",
+      });
       kontenTersimpanRef.current = konten + "\u0000" + (html || "");
       setStatusSimpan("tersimpan");
     } catch (error) {
@@ -469,6 +485,7 @@ export default function GeneratorBahanAjar() {
     e.stopPropagation();
     if (!confirm("Yakin ingin menghapus dokumen ini dari koleksi?")) return;
     await deleteDoc(doc(db, "modul_ajar", id));
+    void tandaiDihapusGuru("modul_ajar", id);
     if (docId === id) {
       setHasil(""); setKontenHtml(""); setDocId(""); kontenTersimpanRef.current = ""; setStatusSimpan("kosong");
     }
@@ -525,7 +542,7 @@ export default function GeneratorBahanAjar() {
 
     const printHtml = printNode.innerHTML.replace(/class="markdown-body"/g, "");
     const cssOrientation = `@page WordSection1 { size: ${isLandscape ? "841.9pt 595.3pt" : "595.3pt 841.9pt"}; mso-page-orientation: ${isLandscape ? "landscape" : "portrait"}; margin: 2.54cm; } div.WordSection1 { page: WordSection1; }`;
-    const header = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Dokumen</title><style>${cssOrientation} body,p,li,td,th,h1,h2,h3,h4,div{font-family:'Times New Roman',serif!important;font-size:11pt!important;color:black!important;line-height:1.5;text-align:justify}h1{font-size:14pt!important;font-weight:bold!important;margin-bottom:12pt;text-align:center;text-transform:uppercase}h2,h3{font-size:12pt!important;font-weight:bold!important;margin-top:12pt;margin-bottom:6pt;text-align:left}table{width:100%;border-collapse:collapse;margin-top:10pt;margin-bottom:15pt;border:1pt solid black!important;word-wrap:break-word}table.promes-table{font-size:8pt!important}table.promes-table th,table.promes-table td{padding:2pt!important}td,th{border:1pt solid black!important;padding:4pt 8pt;vertical-align:top;text-align:left}th{background-color:#f2f2f2;font-weight:bold!important;text-align:center}p{margin-bottom:10pt}li{margin-bottom:6pt;text-align:justify}img{max-width:320px;height:auto;display:block;margin:10pt auto}svg{max-width:100%;height:auto}.kop-surat table,.kop-surat td,.header-table,.header-table td,.header-table th{border:none!important;padding:2pt!important}.sig-table,.sig-table td,.sig-table th,.sig-table tr{border:none!important}</style></head><body><div class="WordSection1">${printHtml}</div></body></html>`;
+    const header = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Dokumen</title><style>${cssOrientation} body,p,li,td,th,h1,h2,h3,h4,div{font-family:'Times New Roman',serif!important;font-size:11pt!important;color:black!important;line-height:1.5;text-align:justify}h1{font-size:14pt!important;font-weight:bold!important;margin-bottom:12pt;text-align:center;text-transform:uppercase}h2,h3{font-size:12pt!important;font-weight:bold!important;margin-top:12pt;margin-bottom:6pt;text-align:left}table{width:100%;border-collapse:collapse;margin-top:10pt;margin-bottom:15pt;border:1pt solid black!important;word-wrap:break-word}table.promes-table{font-size:8pt!important}table.promes-table th,table.promes-table td{padding:2pt!important}td,th{border:1pt solid black!important;padding:4pt 8pt;vertical-align:top;text-align:left}th{background-color:#f2f2f2;font-weight:bold!important;text-align:center}p{margin-bottom:10pt}li{margin-bottom:6pt;text-align:justify}img{max-width:320px;height:auto;display:block;margin:10pt auto}svg{max-width:100%;height:auto}.kop-surat table,.kop-surat td,.header-table,.header-table td,.header-table th{border:none!important;padding:2pt!important}.sig-table,.sig-table td,.sig-table th,.sig-table tr{border:none!important}.teks-arab{font-family:'Traditional Arabic','Amiri',serif!important;font-size:16pt!important;line-height:2!important;direction:rtl;unicode-bidi:isolate}</style></head><body><div class="WordSection1">${printHtml}</div></body></html>`;
     const a = document.createElement("a");
     document.body.appendChild(a);
     a.href = "data:application/vnd.ms-word;charset=utf-8," + encodeURIComponent(header);
@@ -545,7 +562,7 @@ export default function GeneratorBahanAjar() {
     iframe.style.height = "100vh";
     document.body.appendChild(iframe);
     iframe.contentWindow?.document.open();
-    iframe.contentWindow?.document.write(`<html><head><title>Cetak PDF</title><style>@page{size:A4 ${isLandscape ? "landscape" : "portrait"};margin:1.5cm}body{font-family:'Times New Roman',serif!important;font-size:11pt!important;line-height:1.5!important;color:#000;text-align:justify}h1{text-align:center;font-size:14pt;margin-bottom:1.5rem;font-weight:bold;text-transform:uppercase}table{width:100%;border-collapse:collapse;margin-top:1rem;margin-bottom:1.5rem;border:1pt solid #000;word-wrap:break-word}table.promes-table{font-size:9px!important}table.promes-table th,table.promes-table td{padding:4px!important}th,td{border:1pt solid #000;padding:6px 8px;text-align:left;vertical-align:top}th{background-color:#f1f5f9;font-weight:bold;text-align:center}tr{page-break-inside:avoid}h2,h3,h4{page-break-after:avoid;margin-top:1rem;margin-bottom:.5rem;font-weight:bold;text-align:left}ul,ol{margin-left:20px;margin-bottom:10px}li{margin-bottom:6px;text-align:justify}p{margin-bottom:10px}img{max-width:320px;height:auto;display:block;margin:10px auto;page-break-inside:avoid}svg{max-width:100%;height:auto;page-break-inside:avoid}.kop-surat table,.kop-surat td,.header-table td,.header-table th{border:none!important;padding:4px}.sig-table,.sig-table td,.sig-table th,.sig-table tr{border:none!important;padding:4px;vertical-align:top}</style></head><body>${printContent}</body></html>`);
+    iframe.contentWindow?.document.write(`<html><head><title>Cetak PDF</title><style>@page{size:A4 ${isLandscape ? "landscape" : "portrait"};margin:1.5cm}body{font-family:'Times New Roman',serif!important;font-size:11pt!important;line-height:1.5!important;color:#000;text-align:justify}h1{text-align:center;font-size:14pt;margin-bottom:1.5rem;font-weight:bold;text-transform:uppercase}table{width:100%;border-collapse:collapse;margin-top:1rem;margin-bottom:1.5rem;border:1pt solid #000;word-wrap:break-word}table.promes-table{font-size:9px!important}table.promes-table th,table.promes-table td{padding:4px!important}th,td{border:1pt solid #000;padding:6px 8px;text-align:left;vertical-align:top}th{background-color:#f1f5f9;font-weight:bold;text-align:center}tr{page-break-inside:avoid}h2,h3,h4{page-break-after:avoid;margin-top:1rem;margin-bottom:.5rem;font-weight:bold;text-align:left}ul,ol{margin-left:20px;margin-bottom:10px}li{margin-bottom:6px;text-align:justify}p{margin-bottom:10px}img{max-width:320px;height:auto;display:block;margin:10px auto;page-break-inside:avoid}svg{max-width:100%;height:auto;page-break-inside:avoid}.kop-surat table,.kop-surat td,.header-table td,.header-table th{border:none!important;padding:4px}.sig-table,.sig-table td,.sig-table th,.sig-table tr{border:none!important;padding:4px;vertical-align:top}.teks-arab{font-family:'Traditional Arabic','Amiri',serif!important;font-size:16pt!important;line-height:2!important;direction:rtl;unicode-bidi:isolate}</style></head><body>${printContent}</body></html>`);
     iframe.contentWindow?.document.close();
     setTimeout(() => {
       iframe.contentWindow?.focus();
@@ -554,7 +571,7 @@ export default function GeneratorBahanAjar() {
     }, 500);
   };
 
-  const sanitasiHasil = bersihkanSvg(hasil);
+  const sanitasiHasil = formatMatematikaDanArab(bersihkanSvg(hasil));
   const judulDokumenCetak = isLandscape
     ? `PROGRAM ${tipe === "PROMES" ? "SEMESTER" : "TAHUNAN"}`
     : tipe.toUpperCase();
@@ -574,7 +591,7 @@ export default function GeneratorBahanAjar() {
                 <Loader2 size={44} className={`${googleExportType === "Docs" ? "text-blue-500" : "text-emerald-500"} animate-spin absolute`} />
                 <Cloud size={20} className={googleExportType === "Docs" ? "text-blue-600" : "text-emerald-600"} />
               </div>
-              <h3 className={`font-bold text-base sm:text-lg text-slate-800 ${teachersFont.className}`}>Menyiapkan Format Dokumen</h3>
+              <h3 className={`font-bold text-base sm:text-lg text-slate-800`}>Menyiapkan Format Dokumen</h3>
               <p className="text-xs text-slate-500 mt-2">Menyalin tabel dan struktur teks ke memori perangkat.</p>
             </div>
           </motion.div>
@@ -584,7 +601,7 @@ export default function GeneratorBahanAjar() {
       {/* HEADER */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
         <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 ${teachersFont.className}`}>
+          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900`}>
             Generator Perangkat Ajar
           </h1>
           <p className="text-slate-500 text-[12px] sm:text-sm mt-1.5 leading-relaxed">
@@ -663,7 +680,7 @@ export default function GeneratorBahanAjar() {
       <section className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div className="px-4 sm:px-5 py-3.5 border-b border-slate-100 bg-slate-50/80 flex items-center gap-2">
           <Settings size={17} className="text-slate-600" />
-          <h2 className={`text-sm font-bold text-slate-800 uppercase tracking-wide ${teachersFont.className}`}>Parameter Dokumen</h2>
+          <h2 className={`text-sm font-bold text-slate-800 uppercase tracking-wide`}>Parameter Dokumen</h2>
         </div>
 
         <form onSubmit={mulaiGenerate} className="p-4 sm:p-5 md:p-6 space-y-5 md:space-y-6">
@@ -944,7 +961,7 @@ export default function GeneratorBahanAjar() {
           <div className="flex items-center gap-2.5 min-w-0">
             <BookOpen size={18} className="text-slate-600 shrink-0" />
             <div className="min-w-0">
-              <h2 className={`font-bold text-slate-800 text-sm uppercase tracking-wide ${teachersFont.className}`}>Kanvas Tinjauan</h2>
+              <h2 className={`font-bold text-slate-800 text-sm uppercase tracking-wide`}>Kanvas Tinjauan</h2>
               <IndikatorSimpan status={statusSimpan} />
             </div>
           </div>

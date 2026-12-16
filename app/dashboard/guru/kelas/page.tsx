@@ -6,14 +6,12 @@ import {
   Users, Plus, Loader2, Key, ArrowLeft, CheckCircle2, X,
   Save, Trash2, ArrowDownToLine, SlidersHorizontal, Trophy, Target, Award, Sparkles,
 } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { db } from "@/lib/firebase"; 
 import { collection, onSnapshot, query, addDoc, serverTimestamp, doc, where, getDoc, setDoc } from "firebase/firestore";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { MemuatHalaman } from "@/components/Memuat";
 import { tampilkanNotifikasi } from "@/lib/notifikasiPwa";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 export default function ManajemenKelas() {
   const [isLoading, setIsLoading] = useState(true);
@@ -306,7 +304,7 @@ export default function ManajemenKelas() {
         <>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-5">
             <div className="min-w-0">
-              <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 ${teachersFont.className}`}>Manajemen Kelas &amp; Prestasi</h1>
+              <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900`}>Manajemen Kelas &amp; Prestasi</h1>
               <p className="text-slate-500 text-xs sm:text-sm mt-1">Kelola peserta didik, pantau prestasi asesmen interaktif, dan buku nilai digital.</p>
             </div>
             <button onClick={() => setIsModalOpen(true)} className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95 shrink-0">
@@ -321,7 +319,7 @@ export default function ManajemenKelas() {
                   <motion.div key={kelas.id} whileHover={{ y: -2 }} className="bg-white rounded-2xl shadow-sm border border-slate-200 cursor-pointer p-5 flex flex-col justify-between transition-all" onClick={() => setSelectedClass(kelas)}>
                     <div className="flex justify-between items-start mb-4">
                       <div className="min-w-0 pr-2">
-                        <h3 className={`text-lg font-bold text-slate-900 truncate ${teachersFont.className}`}>{kelas.nama}</h3>
+                        <h3 className={`text-lg font-bold text-slate-900 truncate`}>{kelas.nama}</h3>
                         <p className="text-xs text-slate-400 mt-0.5 truncate">{kelas.mapel}</p>
                       </div>
                       <span className="bg-indigo-50 text-indigo-700 font-mono text-xs font-bold px-2.5 py-1 rounded-xl border border-indigo-100 shrink-0">{kelas.kode}</span>
@@ -352,7 +350,7 @@ export default function ManajemenKelas() {
 
           <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 md:p-6 flex flex-col md:flex-row justify-between md:items-center gap-4">
             <div className="min-w-0">
-              <h1 className={`text-xl md:text-2xl font-bold text-slate-900 truncate ${teachersFont.className}`}>{realClassData.nama}</h1>
+              <h1 className={`text-xl md:text-2xl font-bold text-slate-900 truncate`}>{realClassData.nama}</h1>
               <p className="text-xs text-slate-400 mt-0.5 truncate">{realClassData.mapel} • {siswaKelasAsli.length} Siswa Terdaftar</p>
             </div>
             <div className="bg-indigo-50 border border-indigo-100 px-4 py-3 rounded-2xl flex items-center justify-between gap-4 shrink-0">
@@ -459,19 +457,19 @@ export default function ManajemenKelas() {
                     <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider flex items-center gap-1">
                       <Target size={13} /> Ujian CBT
                     </p>
-                    <p className={`text-xl sm:text-2xl font-black text-indigo-900 mt-1 tabular-nums ${teachersFont.className}`}>{ujianKelas.length}</p>
+                    <p className={`text-xl sm:text-2xl font-black text-indigo-900 mt-1 tabular-nums`}>{ujianKelas.length}</p>
                   </div>
                   <div className="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 sm:p-4">
                     <p className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1">
                       <Award size={13} /> Submisi
                     </p>
-                    <p className={`text-xl sm:text-2xl font-black text-emerald-800 mt-1 tabular-nums ${teachersFont.className}`}>{jawabanKelas.length}</p>
+                    <p className={`text-xl sm:text-2xl font-black text-emerald-800 mt-1 tabular-nums`}>{jawabanKelas.length}</p>
                   </div>
                   <div className="bg-amber-50/70 border border-amber-100 rounded-xl p-3 sm:p-4">
                     <p className="text-[10px] font-bold text-amber-700 uppercase tracking-wider flex items-center gap-1">
                       <Trophy size={13} /> Rata-rata
                     </p>
-                    <p className={`text-xl sm:text-2xl font-black text-amber-800 mt-1 tabular-nums ${teachersFont.className}`}>
+                    <p className={`text-xl sm:text-2xl font-black text-amber-800 mt-1 tabular-nums`}>
                       {peringkatPrestasi.length > 0 ? Math.round(peringkatPrestasi.reduce((s, p) => s + p.rataRata, 0) / peringkatPrestasi.length) : 0}
                     </p>
                   </div>

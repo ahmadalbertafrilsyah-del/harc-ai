@@ -5,13 +5,11 @@ import {
   Activity, Trash2, Search, AlertTriangle, 
   CheckCircle2, Clock, Zap, ShieldAlert, Loader2 
 } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase"; 
 import { collection, onSnapshot, query, orderBy, doc, deleteDoc, getDocs } from "firebase/firestore";
 import { MemuatHalaman } from "@/components/Memuat";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 export default function ManajemenLogs() {
   const [isLoading, setIsLoading] = useState(true);
@@ -81,7 +79,7 @@ export default function ManajemenLogs() {
       {/* HEADER DESKTOP */}
       <header className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
-          <h1 className={`text-2xl md:text-3xl font-bold text-slate-900 ${teachersFont.className}`}>Manajemen Log Sistem</h1>
+          <h1 className={`text-2xl md:text-3xl font-bold text-slate-900`}>Manajemen Log Sistem</h1>
           <p className="text-slate-500 text-sm mt-1">Pantau aktivitas generate AI dan bersihkan database secara berkala.</p>
         </div>
         
@@ -111,7 +109,7 @@ export default function ManajemenLogs() {
       <div className="md:hidden bg-gradient-to-br from-indigo-900 to-indigo-700 rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
         <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
         <span className="text-xs font-medium text-indigo-200 uppercase tracking-wider">Audit Trail</span>
-        <h2 className={`text-xl font-bold mt-1 ${teachersFont.className}`}>Log Aktivitas AI</h2>
+        <h2 className={`text-xl font-bold mt-1`}>Log Aktivitas AI</h2>
         <p className="text-xs text-indigo-100 mt-1">Total {logs.length} riwayat tercatat di sistem.</p>
       </div>
 

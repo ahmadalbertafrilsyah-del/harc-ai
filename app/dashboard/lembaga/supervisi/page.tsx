@@ -4,14 +4,12 @@ import { motion } from "framer-motion";
 import {
   ClipboardCheck, Search, CheckCircle2, BookOpen, BrainCircuit, Users, Sparkles,
 } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect, useMemo } from "react";
 import { db } from "@/lib/firebase";
 import { collection, onSnapshot, query, where, doc, getDoc } from "firebase/firestore";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { MemuatHalaman } from "@/components/Memuat";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 type BarisSupervisi = {
   id: string;
@@ -171,7 +169,7 @@ export default function SupervisiELearningLembaga() {
 
       <header className="border-b border-slate-200 pb-4 md:pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 flex items-center gap-2.5 leading-tight ${teachersFont.className}`}>
+          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 flex items-center gap-2.5 leading-tight`}>
             <span className="p-2 rounded-xl bg-purple-50 text-purple-600 ring-1 ring-purple-100 shrink-0"><ClipboardCheck size={22} aria-hidden="true" /></span>
             Supervisi Perangkat &amp; E-Learning
           </h1>
@@ -187,19 +185,19 @@ export default function SupervisiELearningLembaga() {
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
             <Users size={13} className="text-purple-500" /> Guru Aktif
           </p>
-          <p className={`text-xl sm:text-3xl font-black text-slate-800 mt-1.5 tabular-nums ${teachersFont.className}`}>{ringkasanGuru.length}</p>
+          <p className={`text-xl sm:text-3xl font-black text-slate-800 mt-1.5 tabular-nums`}>{ringkasanGuru.length}</p>
         </div>
         <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
             <BookOpen size={13} className="text-blue-500" /> Perangkat Ajar
           </p>
-          <p className={`text-xl sm:text-3xl font-black text-blue-700 mt-1.5 tabular-nums ${teachersFont.className}`}>{totalPerangkat}</p>
+          <p className={`text-xl sm:text-3xl font-black text-blue-700 mt-1.5 tabular-nums`}>{totalPerangkat}</p>
         </div>
         <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
             <BrainCircuit size={13} className="text-emerald-500" /> Soal CBT Aktif
           </p>
-          <p className={`text-xl sm:text-3xl font-black text-emerald-700 mt-1.5 tabular-nums ${teachersFont.className}`}>{totalUjianAktif}</p>
+          <p className={`text-xl sm:text-3xl font-black text-emerald-700 mt-1.5 tabular-nums`}>{totalUjianAktif}</p>
         </div>
       </section>
 
@@ -222,7 +220,7 @@ export default function SupervisiELearningLembaga() {
       {/* Daftar Supervisi */}
       <section aria-label="Daftar Supervisi Pendidik" className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div className="px-4 sm:px-6 py-4 border-b border-slate-100 bg-slate-50/70">
-          <h2 className={`text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2 ${teachersFont.className}`}>
+          <h2 className={`text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2`}>
             <BookOpen size={18} className="text-purple-600" aria-hidden="true" /> Portofolio Perangkat &amp; Evaluasi Guru
           </h2>
         </div>

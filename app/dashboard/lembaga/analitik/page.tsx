@@ -5,14 +5,12 @@ import {
   TrendingUp, BrainCircuit, Activity,
   Search, Download, Users, CheckCircle, FileText, BarChart3,
 } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect, useMemo } from "react";
 import { db } from "@/lib/firebase";
 import { collection, onSnapshot, query, doc, where } from "firebase/firestore";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { MemuatHalaman } from "@/components/Memuat";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 type BarisAnalitik = {
   id: string;
@@ -152,7 +150,7 @@ export default function AnalitikLembaga() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 md:pb-5 border-b border-slate-200">
         <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 leading-tight ${teachersFont.className}`}>Laporan Analitik Instansi</h1>
+          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 leading-tight`}>Laporan Analitik Instansi</h1>
           <p className="text-slate-500 text-xs sm:text-[13px] md:text-sm mt-1.5 max-w-2xl leading-relaxed">
             Performa akademik dan tingkat kemandirian belajar siswa di <strong className="text-purple-700">{namaInstansi}</strong>, dirangkum dari hasil asesmen daring.
           </p>
@@ -179,7 +177,7 @@ export default function AnalitikLembaga() {
 
       {/* Distribusi kemandirian */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-6">
-        <h3 className={`text-base font-bold text-slate-800 flex items-center gap-2 mb-5 ${teachersFont.className}`}>
+        <h3 className={`text-base font-bold text-slate-800 flex items-center gap-2 mb-5`}>
           <BarChart3 size={18} className="text-purple-600" /> Distribusi Kemandirian Peserta Didik
         </h3>
         <div className="space-y-4">
@@ -199,7 +197,7 @@ export default function AnalitikLembaga() {
       {/* Tabel detail */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
         <div className="px-5 md:px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70">
-          <h3 className={`text-base font-bold text-slate-800 flex items-center gap-2 ${teachersFont.className}`}>
+          <h3 className={`text-base font-bold text-slate-800 flex items-center gap-2`}>
             <Activity size={18} className="text-purple-600" /> Detail Evaluasi Siswa
           </h3>
           <div className="flex items-center gap-2 bg-white border border-slate-300 px-3 py-2 rounded-xl w-full sm:w-72 shadow-sm focus-within:border-purple-400 focus-within:ring-2 focus-within:ring-purple-100 transition-all">
@@ -332,7 +330,7 @@ function KpiCard({ title, value, suffix, icon: Icon, note, accent }: {
           <div className={`p-2 rounded-lg shadow-sm border ${a.bg} ${a.ic}`}><Icon size={18} /></div>
         </div>
         <div className="flex items-end gap-2">
-          <span className={`text-4xl font-black text-slate-800 tabular-nums ${teachersFont.className}`}>{value}</span>
+          <span className={`text-4xl font-black text-slate-800 tabular-nums`}>{value}</span>
           {suffix && <span className="text-sm font-bold text-slate-400 mb-1">{suffix}</span>}
         </div>
         <p className="text-[11px] text-slate-500 mt-3 font-medium flex items-center gap-1"><CheckCircle size={12} className={a.ic} /> {note}</p>

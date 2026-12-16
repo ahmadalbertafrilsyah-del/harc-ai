@@ -2,7 +2,6 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, BookOpen, Clock, CheckCircle2, XCircle, FileText, User, X, Loader2 } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase"; 
 import { collection, onSnapshot, query, where, doc, orderBy, updateDoc } from "firebase/firestore";
@@ -11,7 +10,6 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw"; // <-- Diperlukan agar tag <br/> dirender sebagai baris baru
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 export default function BahanAjarLembaga() {
   const [dokumenInstansi, setDokumenInstansi] = useState<any[]>([]);
@@ -85,7 +83,7 @@ export default function BahanAjarLembaga() {
       
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4 md:pb-5">
         <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 ${teachersFont.className}`}>Produksi Bahan Ajar</h1>
+          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900`}>Produksi Bahan Ajar</h1>
           <p className="text-slate-500 text-xs sm:text-sm mt-1.5">Review, baca, dan validasi modul ajar pendidik.</p>
         </div>
         <div className="relative w-full md:w-64 shrink-0">
@@ -104,7 +102,7 @@ export default function BahanAjarLembaga() {
                   doc.statusValidasi === 'ditolak' ? <span className="flex items-center gap-1 text-[10px] font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-md border border-rose-100 shrink-0"><XCircle size={12}/> Revisi</span> : 
                   <span className="flex items-center gap-1 text-[10px] font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-100 shrink-0"><Clock size={12}/> Menunggu</span>}
                </div>
-               <h3 className={`font-bold text-slate-800 text-sm sm:text-base mb-3 leading-snug line-clamp-2 flex-1 ${teachersFont.className}`}>{doc.materi || "Dokumen Tanpa Judul"}</h3>
+               <h3 className={`font-bold text-slate-800 text-sm sm:text-base mb-3 leading-snug line-clamp-2 flex-1`}>{doc.materi || "Dokumen Tanpa Judul"}</h3>
                <div className="pt-3 border-t border-slate-100 flex justify-between items-end mt-auto">
                  <div className="min-w-0">
                    <p className="text-[11px] text-slate-500 flex items-center gap-1.5 font-medium truncate"><User size={12} className="shrink-0"/> {doc.namaGuru}</p>
@@ -131,7 +129,7 @@ export default function BahanAjarLembaga() {
               {/* Header Modal */}
               <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200 bg-slate-50 flex justify-between items-center gap-2 shrink-0">
                 <div className="min-w-0">
-                  <h2 className={`font-bold text-base sm:text-lg text-slate-800 flex items-center gap-2 truncate ${teachersFont.className}`}>
+                  <h2 className={`font-bold text-base sm:text-lg text-slate-800 flex items-center gap-2 truncate`}>
                     <FileText size={18} className="text-purple-600 shrink-0"/> Preview Dokumen Akademik
                   </h2>
                   <p className="text-[11px] font-medium text-slate-500 mt-0.5 truncate">Oleh: {selectedDoc.namaGuru} | Mapel: {selectedDoc.mapel}</p>

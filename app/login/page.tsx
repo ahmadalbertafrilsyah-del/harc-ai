@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence, MotionConfig } from "framer-motion";
-import { Spectral, IBM_Plex_Sans } from "next/font/google";
 import {
   User,
   BookOpen,
@@ -41,22 +40,6 @@ import {
 import { doc, getDoc, setDoc, serverTimestamp, onSnapshot } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useTema } from "@/lib/useTema";
-
-/* ------------------------------------------------------------------
-   TIPOGRAFI — sama dengan halaman beranda
-------------------------------------------------------------------- */
-const display = Spectral({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-display",
-});
-const sans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-sans",
-});
 
 /* ------------------------------------------------------------------
    GAYA KHUSUS HALAMAN INI
@@ -564,7 +547,7 @@ export default function LoginPage() {
     tombolPeran.current[berikut]?.focus();
   };
 
-  const judulSerif = { fontFamily: "var(--font-display), Georgia, serif" };
+  const judulSerif = { fontFamily: 'var(--font-ljk-sans), "Plus Jakarta Sans", system-ui, sans-serif' };
   const labelKelas = "mb-2 block text-[13px] font-medium text-[color:var(--ink-2)]";
   const ikonKelas =
     "pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[color:var(--ink-3)]";
@@ -604,8 +587,8 @@ export default function LoginPage() {
       <div
         data-theme={tema}
         suppressHydrationWarning
-        className={`${sans.variable} ${display.variable} tekstur flex min-h-[100dvh] flex-col bg-[color:var(--bg)] text-[color:var(--ink)] antialiased md:flex-row`}
-        style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}
+        className="tekstur flex min-h-[100dvh] flex-col bg-[color:var(--bg)] text-[color:var(--ink)] antialiased md:flex-row"
+        style={{ fontFamily: 'var(--font-ljk-sans), "Plus Jakarta Sans", system-ui, sans-serif' }}
       >
         <style dangerouslySetInnerHTML={{ __html: GAYA }} />
 

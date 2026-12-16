@@ -6,7 +6,6 @@ import {
   Search, Clock, CheckCircle2, XCircle, Eye, X, Calendar, BookOpen,
   Loader2, Pencil, Cloud, FileDown, Printer, Stamp, Inbox, FileSpreadsheet,
 } from "lucide-react";
-import { Teachers } from "next/font/google";
 
 import { db } from "@/lib/firebase";
 import { collection, onSnapshot, query, orderBy, doc, updateDoc, serverTimestamp, where, getDoc } from "firebase/firestore";
@@ -22,7 +21,6 @@ import { MemuatHalaman } from "@/components/Memuat";
 import { useKopLembaga, kopTerisi } from "@/lib/kop";
 import { bersihkanSvg } from "@/lib/gambarAjar";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 interface Dokumen {
   id: string;
@@ -166,7 +164,7 @@ export default function StatusKoleksiGuru() {
       {/* HEADER */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
         <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 ${teachersFont.className}`}>Koleksi & Status Dokumen</h1>
+          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900`}>Koleksi & Status Dokumen</h1>
           <p className="text-slate-500 text-[12px] sm:text-sm mt-1.5 leading-relaxed">
             Pantau status perangkat ajar Anda, revisi kapan saja dengan editor seperti Word, dan ekspor ke Word/PDF/Google.
           </p>
@@ -366,7 +364,7 @@ export default function StatusKoleksiGuru() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-white/85 backdrop-blur-sm p-4">
             <div className="flex flex-col items-center text-center p-6 bg-white shadow-2xl rounded-2xl border border-slate-200 max-w-sm">
               <Loader2 size={40} className={`animate-spin mb-4 ${googleType === "Docs" ? "text-blue-500" : "text-emerald-500"}`} />
-              <h3 className={`font-bold text-base text-slate-800 ${teachersFont.className}`}>Menyiapkan Format...</h3>
+              <h3 className={`font-bold text-base text-slate-800`}>Menyiapkan Format...</h3>
               <p className="text-xs text-slate-500 mt-2">Menyalin dokumen ke memori untuk ditempel ke Google {googleType}.</p>
             </div>
           </motion.div>

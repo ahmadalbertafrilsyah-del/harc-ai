@@ -2,13 +2,11 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Users, Coins, Activity, Mail } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase"; 
 import { collection, onSnapshot, query, where, doc } from "firebase/firestore";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 export default function ManajemenGuruLembaga() {
   const [daftarGuru, setDaftarGuru] = useState<any[]>([]);
@@ -61,7 +59,7 @@ export default function ManajemenGuruLembaga() {
       
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4 md:pb-5">
         <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 ${teachersFont.className}`}>Data Pendidik</h1>
+          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900`}>Data Pendidik</h1>
           <p className="text-slate-500 text-xs sm:text-sm mt-1.5">
             Daftar seluruh guru yang bernaung di bawah instansi <strong>{namaInstansi}</strong>.
           </p>

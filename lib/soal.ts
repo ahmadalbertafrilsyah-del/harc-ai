@@ -10,6 +10,7 @@
 
 import { type KopLembaga } from "@/lib/kop";
 import { kopSuratHtml } from "@/components/KopSurat";
+import { formatMatematikaDanArab } from "@/lib/formatKontenAkademik";
 
 export type TipeSoal = "PG" | "Benar/Salah" | "Jodohkan" | "Isian Singkat" | "Uraian";
 
@@ -499,9 +500,8 @@ export function soalKeHtml(teks: string): string {
     svg.push(m.replace(/\son[a-z]+\s*=\s*(["'])[^"']*\1/gi, ""));
     return `\u0000SVG${svg.length - 1}\u0000`;
   });
-  return escHtml(disimpan)
-    .replace(/\n/g, "<br/>")
-    .replace(/\u0000SVG(\d+)\u0000/g, (_m, i) => svg[Number(i)] || "");
+  const berformat = formatMatematikaDanArab(escHtml(disimpan).replace(/\n/g, "<br/>"));
+  return berformat.replace(/\u0000SVG(\d+)\u0000/g, (_m, i) => svg[Number(i)] || "");
 }
 
 function isiSoalHtml(teks: string): string {

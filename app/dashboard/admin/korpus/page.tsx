@@ -1,503 +1,292 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState, type FormEvent } from "react";
+import { onAuthStateChanged } from "firebase/auth";
 import {
-  Search, Plus, Trash2, ShieldCheck,
-  Loader2, BookMarked, MessageSquareWarning, AlertCircle,
-  Landmark, GraduationCap, Microscope, Bot, X, ArrowRight
-} from "lucide-react";
-import { Teachers } from "next/font/google";
-import { useState, useEffect } from "react";
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  orderBy,
+  query,
+  serverTimestamp,
+} from "firebase/firestore";
+import { Loader2, Plus, Trash2 } from "lucide-react";
+import { auth, db } from "@/lib/firebase";
+import { WordmarkLjk } from "@/components/ljk";
 
-// IMPORT FIREBASE REAL-TIME
-import { db } from "@/lib/firebase"; 
-import { collection, onSnapshot, doc, addDoc, deleteDoc, query, orderBy, serverTimestamp } from "firebase/firestore";
-import { MemuatHalaman } from "@/components/Memuat";
+type BatasanAi = {
+  id: string;
+  kategori: string;
+  aturan: string;
+};
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
-
-export default function KorpusStandarAdmin() {
-  const [activeTab, setActiveTab] = useState("korpus"); 
+export default function StandarBatasanAdmin() {
+  const [activeTab, setActiveTab] = useState<"standar" | "batasan">("standar");
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmittingBatasan, setIsSubmittingBatasan] = useState(false); 
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
-  
-  const [batasanForm, setBatasanForm] = useState({ kategori: "Gaya Bahasa", aturan: "" });
-  const [daftarBatasan, setDaftarBatasan] = useState<any[]>([]);
-  
-  const [formData, setFormData] = useState({ frasaLokal: "", bentukStandar: "", kategori: "Dialek/Slang Lokal", instruksiAi: "Jika pengguna menggunakan kata ini, sistem harus...", });
-  const [daftarKorpus, setDaftarKorpus] = useState<any[]>([]);
+
+  const [batasanForm, setBatasanForm] = useState({
+    kategori: "Gaya Bahasa",
+    aturan: "",
+  });
+  const [daftarBatasan, setDaftarBatasan] = useState<BatasanAi[]>([]);
 
   useEffect(() => {
-    const qKorpus = query(collection(db, "korpus_budaya"), orderBy("timestamp", "desc"));
-    const qBatasan = query(collection(db, "ai_constraints"), orderBy("timestamp", "desc"));
-    
-    const unsubBatasan = onSnapshot(
-      qBatasan, 
-      (snapshot) => {
-        setDaftarBatasan(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
-      },
-      (error) => {
-        console.error("Gagal menarik data Batasan AI:", error);
-      }
-    );
-
-    const unsubKorpus = onSnapshot(
-      qKorpus, 
-      (snapshot) => {
-        const korpus = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        setDaftarKorpus(korpus);
+    let unsubBatasan: (() => void) | undefined;
+    const unsubAuth = onAuthStateChanged(auth, (user) => {
+      unsubBatasan?.();
+      if (!user) {
         setIsLoading(false);
-        setErrorMessage(null); 
-      },
-      (error) => {
-        console.error("Gagal menarik data Korpus:", error);
-        setIsLoading(false);
-        if (error.code === 'permission-denied') {
-          setErrorMessage("Akses ditolak. Pastikan aturan keamanan Firestore mengizinkan Admin.");
-        } else if (error.code === 'failed-precondition') {
-          setErrorMessage("Sistem sedang memproses indeks database. Mohon tunggu.");
-        }
+        return;
       }
-    );
-
+      const qBatasan = query(
+        collection(db, "ai_constraints"),
+        orderBy("timestamp", "desc")
+      );
+      unsubBatasan = onSnapshot(
+        qBatasan,
+        (snap) => {
+          setDaftarBatasan(
+            snap.docs.map((d) => ({ id: d.id, ...d.data() }) as BatasanAi)
+          );
+          setIsLoading(false);
+        },
+        () => setIsLoading(false)
+      );
+    });
     return () => {
-      unsubKorpus();
-      unsubBatasan();
+      unsubAuth();
+      unsubBatasan?.();
     };
   }, []);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-  
-  const handleTambahBatasan = async (e: React.FormEvent) => {
+  const handleTambahBatasan = async (e: FormEvent) => {
     e.preventDefault();
     if (!batasanForm.aturan.trim()) return;
-
-    setIsSubmittingBatasan(true);
+    setIsSubmitting(true);
     try {
       await addDoc(collection(db, "ai_constraints"), {
         kategori: batasanForm.kategori,
-        aturan: batasanForm.aturan,
-        timestamp: serverTimestamp()
+        aturan: batasanForm.aturan.trim(),
+        timestamp: serverTimestamp(),
       });
       setBatasanForm({ kategori: "Gaya Bahasa", aturan: "" });
-    } catch (error: any) {
-      console.error("Gagal menambah batasan:", error);
-      alert(`Gagal menyimpan aturan: ${error.message}`);
-    } finally {
-      setIsSubmittingBatasan(false);
-    }
-  };
-
-  const handleHapusBatasan = async (id: string) => { 
-    if (!confirm("Hapus batasan ini dari sistem?")) return; 
-    try {  
-      await deleteDoc(doc(db, "ai_constraints", id)); 
-    } catch (error) { 
-      console.error("Gagal menghapus batasan:", error); 
-    }
-  };
-
-  const handleTambahKorpus = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    try {
-      await addDoc(collection(db, "korpus_budaya"), {
-        frasaLokal: formData.frasaLokal,
-        bentukStandar: formData.bentukStandar,
-        kategori: formData.kategori,
-        instruksiAi: formData.instruksiAi,
-        timestamp: serverTimestamp()
-      });
-      
-      setFormData({ frasaLokal: "", bentukStandar: "", kategori: "Dialek/Slang Lokal", instruksiAi: "Jika pengguna menggunakan kata ini, sistem harus..." });
-    } catch (error) {
-      console.error("Gagal menambah korpus:", error);
-      alert("Terjadi kesalahan jaringan.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleHapusKorpus = async (id: string, frasa: string) => {
-    if (!confirm(`Hapus instruksi untuk "${frasa}" dari database?`)) return;
-
-    try {
-      await deleteDoc(doc(db, "korpus_budaya", id));
-    } catch (error) {
-      console.error("Gagal menghapus korpus:", error);
-    }
+  const handleHapusBatasan = async (id: string) => {
+    if (!window.confirm("Hapus batasan ini dari sistem?")) return;
+    await deleteDoc(doc(db, "ai_constraints", id));
   };
 
-  const filteredKorpus = daftarKorpus.filter((item) => {
-    const keyword = searchQuery.toLowerCase();
-    return (
-      (item.frasaLokal || "").toLowerCase().includes(keyword) ||
-      (item.bentukStandar || "").toLowerCase().includes(keyword) ||
-      (item.kategori || "").toLowerCase().includes(keyword)
-    );
-  });
-
-  if (isLoading) {
-    return <MemuatHalaman label="Memuat Pangkalan Data AI..." />;
-  }
-
   return (
-    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="max-w-7xl mx-auto space-y-5 pb-4">
-      
-      {/* HEADER DESKTOP */}
-      <header className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+    <main className="max-w-[1100px] mx-auto space-y-6 pb-4">
+      <header className="border-b-[2px] border-[#15171C] pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className={`text-2xl md:text-3xl font-bold text-slate-900 ${teachersFont.className}`}>Korpus & Standar Kurikulum</h1>
-          <p className="text-slate-500 text-sm mt-1">Kalibrasi pangkalan data linguistik untuk mengarahkan respons Large Language Model (LLM).</p>
+          <WordmarkLjk sublabel="STANDAR & BATASAN AI" />
+          <h1 className="mt-2 font-ljk-sans font-extrabold text-[26px] sm:text-[30px] leading-tight tracking-[-0.03em] text-[#15171C]">
+            Standar Kurikulum &amp; Batasan AI
+          </h1>
+          <p className="mt-1 text-[13.5px] text-[var(--muted)]">
+            Acuan fase pembelajaran nasional dan aturan pembatas respons AI di seluruh portal.
+          </p>
         </div>
-        <div className="bg-emerald-50 px-3.5 py-2 rounded-xl border border-emerald-100 text-emerald-700 text-xs font-bold flex items-center gap-2 shadow-sm">
-          <ShieldCheck size={14} /> Sinkronisasi Prompt Aktif
-        </div>
+        <span className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] px-3 py-1 rounded-[4px] border border-[var(--link)] text-[var(--link)] bg-[var(--ok-bg)]/45 shrink-0">
+          SINKRONISASI AKTIF
+        </span>
       </header>
 
-      {/* HEADER MOBILE (App-Like Card) */}
-      <div className="md:hidden bg-gradient-to-br from-indigo-900 to-indigo-700 rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
-        <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
-        <span className="text-xs font-medium text-indigo-200 uppercase tracking-wider">Grounding System</span>
-        <h2 className={`text-xl font-bold mt-1 ${teachersFont.className}`}>Korpus & Kurikulum</h2>
-        <p className="text-xs text-indigo-100 mt-1">Kelola aturan bahasa dan standar pendidikan nasional.</p>
-      </div>
-
-      {errorMessage && (
-        <div className="bg-rose-50 border border-rose-200 text-rose-700 p-4 rounded-2xl flex items-start gap-3 text-xs font-bold" role="alert">
-          <AlertCircle size={18} className="mt-0.5 shrink-0" />
-          <p>{errorMessage}</p>
-        </div>
-      )}
-
-      {/* TABS (Mobile Swipeable / Desktop Clean) */}
-      <div className="flex gap-2 border-b border-slate-200 pb-0 overflow-x-auto scrollbar-none" style={{ scrollbarWidth: 'none' }}>
-        <button 
-          onClick={() => setActiveTab("korpus")} 
-          className={`pb-3 px-3 text-xs md:text-sm font-bold transition-all relative shrink-0 ${activeTab === "korpus" ? "text-indigo-600 font-extrabold" : "text-slate-500 hover:text-slate-700"}`}
-        >
-          Linguistik Korpus ({filteredKorpus.length})
-          {activeTab === "korpus" && <span className="absolute bottom-0 left-0 w-full h-1 bg-indigo-600 rounded-t-full"></span>}
-        </button>
-        <button 
-          onClick={() => setActiveTab("standar")} 
-          className={`pb-3 px-3 text-xs md:text-sm font-bold transition-all relative shrink-0 ${activeTab === "standar" ? "text-indigo-600 font-extrabold" : "text-slate-500 hover:text-slate-700"}`}
+      {/* Tabs */}
+      <div className="flex items-center gap-6 border-b border-[var(--rule)]">
+        <button
+          type="button"
+          onClick={() => setActiveTab("standar")}
+          className={`pb-3 text-[14px] font-bold border-b-2 -mb-px transition-colors ${
+            activeTab === "standar"
+              ? "border-[#15171C] text-[#15171C]"
+              : "border-transparent text-[var(--muted)] hover:text-[#15171C]"
+          }`}
         >
           Standar Kurikulum (SNP)
-          {activeTab === "standar" && <span className="absolute bottom-0 left-0 w-full h-1 bg-indigo-600 rounded-t-full"></span>}
         </button>
-        <button 
-          onClick={() => setActiveTab("batasan")} 
-          className={`pb-3 px-3 text-xs md:text-sm font-bold transition-all relative shrink-0 ${activeTab === "batasan" ? "text-indigo-600 font-extrabold" : "text-slate-500 hover:text-slate-700"}`}
+        <button
+          type="button"
+          onClick={() => setActiveTab("batasan")}
+          className={`pb-3 text-[14px] font-bold border-b-2 -mb-px transition-colors ${
+            activeTab === "batasan"
+              ? "border-[#15171C] text-[#15171C]"
+              : "border-transparent text-[var(--muted)] hover:text-[#15171C]"
+          }`}
         >
-          Batasan AI ({daftarBatasan.length})
-          {activeTab === "batasan" && <span className="absolute bottom-0 left-0 w-full h-1 bg-indigo-600 rounded-t-full"></span>}
+          Batasan AI{" "}
+          <span className="font-ljk-mono text-[11.5px] text-[var(--muted)] ml-1">
+            ({daftarBatasan.length})
+          </span>
         </button>
       </div>
 
-      <div className="pt-1">
-        {activeTab === "korpus" && (
-          <div className="space-y-5">
-            
-            {/* FORM TAMBAH KORPUS */}
-            <div className="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-slate-200">
-              <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-100">
-                <div className="p-2 bg-indigo-50 text-indigo-600 rounded-xl"><Bot size={18} /></div>
-                <div>
-                  <h2 className={`text-base font-bold text-slate-800 ${teachersFont.className}`}>Injeksi Sistem Prompt</h2>
-                  <p className="text-xs text-slate-400">Tambahkan panduan leksikon lokal untuk model bahasa.</p>
-                </div>
+      {activeTab === "standar" ? (
+        <div className="space-y-6">
+          <section className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 sm:p-6 space-y-5">
+            <div className="border-b border-[var(--rule)] pb-3">
+              <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+                FASE PEMBELAJARAN
               </div>
-
-              <form onSubmit={handleTambahKorpus} className="grid grid-cols-1 md:grid-cols-12 gap-4">
-                <div className="md:col-span-3 space-y-3">
-                  <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Frasa / Kata Lokal</label>
-                    <input type="text" name="frasaLokal" value={formData.frasaLokal} onChange={handleInputChange} placeholder="Cth: Sam" className="w-full bg-slate-50 border border-slate-200 px-3 py-2.5 rounded-xl text-xs md:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400 font-medium" required />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Bentuk Standar (Baku)</label>
-                    <input type="text" name="bentukStandar" value={formData.bentukStandar} onChange={handleInputChange} placeholder="Cth: Mas" className="w-full bg-slate-50 border border-slate-200 px-3 py-2.5 rounded-xl text-xs md:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400 font-medium" required />
-                  </div>
-                </div>
-
-                <div className="md:col-span-3 space-y-3">
-                  <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Kategori Linguistik</label>
-                    <select name="kategori" value={formData.kategori} onChange={handleInputChange} className="w-full bg-slate-50 border border-slate-200 px-3 py-2.5 rounded-xl text-xs md:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400">
-                      <option value="Dialek/Slang Lokal">Dialek/Slang Lokal</option>
-                      <option value="Etika Kesantunan (Undak-Usuk)">Etika Kesantunan</option>
-                      <option value="Bias Makna Kultural">Bias Makna Kultural</option>
-                    </select>
-                  </div>
-                  <div className="p-3 bg-indigo-50/60 rounded-xl border border-indigo-100 hidden md:block">
-                    <p className="text-[10px] text-indigo-700 font-medium leading-relaxed">
-                      AI memproses instruksi ini pada tahap pra-pemrosesan data.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="md:col-span-6 flex flex-col justify-between">
-                  <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Instruksi Mediasi AI (System Prompt)</label>
-                    <textarea name="instruksiAi" value={formData.instruksiAi} onChange={handleInputChange} className="w-full bg-slate-50 border border-slate-200 px-3 py-2.5 rounded-xl text-xs md:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400 h-24 resize-none font-mono" required />
-                  </div>
-                  
-                  <button type="submit" disabled={isSubmitting} className={`w-full mt-3 py-3 rounded-xl text-xs font-bold text-white transition-all shadow-sm flex items-center justify-center gap-2 active:scale-95 ${isSubmitting ? 'bg-indigo-400 cursor-not-allowed' : 'bg-indigo-600 hover:bg-indigo-700'}`}>
-                    {isSubmitting ? <><Loader2 size={16} className="animate-spin" /> Menginjeksi...</> : <><Plus size={16} /> Tambahkan ke Database</>}
-                  </button>
-                </div>
-              </form>
+              <h2 className="mt-1 font-ljk-sans font-bold text-[18px] text-[#15171C]">
+                Pemetaan Standar Kurikulum Nasional
+              </h2>
             </div>
 
-            {/* DAFTAR KORPUS */}
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-              <div className="px-4 md:px-5 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50">
-                <h3 className={`text-sm font-bold text-slate-800 ${teachersFont.className}`}>
-                  Daftar Instruksi Tersimpan
-                </h3>
-                <div className="flex items-center gap-2 bg-white border border-slate-200 px-3 py-2 rounded-xl w-full sm:w-60 focus-within:ring-2 focus-within:ring-indigo-100 focus-within:border-indigo-400 shadow-sm">
-                  <Search size={14} className="text-slate-400 shrink-0" />
-                  <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Cari kata atau frasa..." className="bg-transparent border-none outline-none text-xs w-full text-slate-800 placeholder:text-slate-400" />
-                  {searchQuery && <button onClick={() => setSearchQuery("")} className="text-slate-400 hover:text-slate-600"><X size={14} /></button>}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="p-4 rounded-[6px] border border-[var(--rule)] bg-[var(--paper)]/50">
+                <div className="font-ljk-mono text-[10.5px] font-semibold text-[var(--ljk-ink)]">
+                  FASE A – C
                 </div>
+                <div className="mt-1 font-bold text-[15px] text-[#15171C]">SD / MI / Sederajat</div>
+                <p className="mt-1.5 text-[13px] text-[var(--muted)] leading-relaxed">
+                  Literasi, numerasi dasar, pemahaman konsep kontekstual, dan pembentukan karakter.
+                </p>
               </div>
-              
-              <div className="w-full">
-                {/* Tampilan Mobile Card */}
-                <div className="block md:hidden p-3 space-y-3 bg-slate-50/30">
-                  <AnimatePresence>
-                    {filteredKorpus.length > 0 ? filteredKorpus.map((item) => (
-                      <motion.div key={item.id} initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm relative">
-                        <button onClick={() => handleHapusKorpus(item.id, item.frasaLokal)} className="absolute top-3.5 right-3.5 p-1.5 text-slate-400 hover:text-rose-600 bg-slate-50 rounded-xl"><Trash2 size={16} /></button>
-                        <div className="pr-8">
-                          <h4 className="font-bold text-slate-900 text-sm">{item.frasaLokal}</h4>
-                          <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-wide mt-0.5 mb-2 flex items-center gap-1"><ArrowRight size={10}/> Baku: {item.bentukStandar}</p>
-                          <span className="inline-block px-2.5 py-0.5 bg-indigo-50 text-indigo-700 rounded-lg text-[9px] font-bold uppercase border border-indigo-100 mb-2.5">{item.kategori}</span>
-                          <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                            <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">Mediasi AI</p>
-                            <p className="text-[11px] text-slate-600 font-mono leading-relaxed">{item.instruksiAi}</p>
-                          </div>
-                        </div>
-                      </motion.div>
-                    )) : (
-                      <div className="text-center py-12 bg-white rounded-2xl border border-slate-200">
-                        <p className="text-xs font-bold text-slate-400">Tidak ada data ditemukan.</p>
-                      </div>
-                    )}
-                  </AnimatePresence>
+              <div className="p-4 rounded-[6px] border border-[var(--rule)] bg-[var(--paper)]/50">
+                <div className="font-ljk-mono text-[10.5px] font-semibold text-[var(--ljk-ink)]">
+                  FASE D
                 </div>
-
-                {/* Tampilan Desktop Table */}
-                <div className="hidden md:block overflow-x-auto">
-                  <table className="w-full text-left border-collapse">
-                    <thead>
-                      <tr className="bg-slate-50/80 border-b border-slate-200 text-[10px] uppercase tracking-wider text-slate-400 font-bold">
-                        <th className="px-5 py-3.5">Kata / Frasa Lokal</th>
-                        <th className="px-5 py-3.5">Kategori</th>
-                        <th className="px-5 py-3.5">Bentuk Baku</th>
-                        <th className="px-5 py-3.5">Instruksi Mediasi AI</th>
-                        <th className="px-5 py-3.5 text-center">Aksi</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 text-xs">
-                      <AnimatePresence>
-                        {filteredKorpus.length > 0 ? filteredKorpus.map((item) => (
-                          <motion.tr key={item.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="hover:bg-slate-50/50 transition-colors">
-                            <td className="px-5 py-3.5 align-top font-bold text-slate-900">{item.frasaLokal}</td>
-                            <td className="px-5 py-3.5 align-top">
-                              <span className="inline-flex px-2.5 py-0.5 bg-indigo-50 text-indigo-700 rounded-lg text-[10px] font-bold uppercase tracking-wider border border-indigo-100">{item.kategori}</span>
-                            </td>
-                            <td className="px-5 py-3.5 align-top font-bold text-emerald-600">{item.bentukStandar}</td>
-                            <td className="px-5 py-3.5 align-top font-mono text-slate-600 bg-slate-50/60 p-2.5 rounded-xl border border-slate-100 max-w-xs">{item.instruksiAi}</td>
-                            <td className="px-5 py-3.5 align-top text-center">
-                              <button onClick={() => handleHapusKorpus(item.id, item.frasaLokal)} className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors inline-flex items-center justify-center"><Trash2 size={16} /></button>
-                            </td>
-                          </motion.tr>
-                        )) : (
-                          <tr><td colSpan={5} className="text-center py-12 text-slate-400 text-xs">Database instruksi masih kosong.</td></tr>
-                        )}
-                      </AnimatePresence>
-                    </tbody>
-                  </table>
+                <div className="mt-1 font-bold text-[15px] text-[#15171C]">
+                  SMP / MTs / Sederajat
                 </div>
+                <p className="mt-1.5 text-[13px] text-[var(--muted)] leading-relaxed">
+                  Penalaran analitis, pemecahan masalah terstruktur, dan pembelajaran mendalam.
+                </p>
+              </div>
+              <div className="p-4 rounded-[6px] border border-[var(--rule)] bg-[var(--paper)]/50">
+                <div className="font-ljk-mono text-[10.5px] font-semibold text-[var(--ljk-ink)]">
+                  FASE E – F
+                </div>
+                <div className="mt-1 font-bold text-[15px] text-[#15171C]">
+                  SMA / SMK / MA / Sederajat
+                </div>
+                <p className="mt-1.5 text-[13px] text-[var(--muted)] leading-relaxed">
+                  Kajian mendalam lintas disiplin, proyek terapan, dan kesiapan lanjut studi/karier.
+                </p>
               </div>
             </div>
 
-          </div>
-        )}
-
-        {activeTab === "standar" && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-5">
-            <div className="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-slate-200">
-              <div className="flex flex-col md:flex-row md:items-center gap-4 mb-6 border-b border-slate-100 pb-5">
-                <div className="p-3 bg-indigo-50 text-indigo-600 rounded-2xl shrink-0 w-fit">
-                  <BookMarked size={24} />
+            <div className="pt-2 border-t border-[var(--rule)]">
+              <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)] mb-3">
+                RUJUKAN REGULASI AKTIF
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)]">
+                  <div className="font-bold text-[14.5px] text-[#15171C]">Kemendikdasmen</div>
+                  <p className="mt-1 text-[13px] text-[var(--muted)] leading-relaxed">
+                    SK BSKAP No. 046/H/KR/2025 &amp; Permendikdasmen No. 13 Tahun 2025 (Pembelajaran
+                    Mendalam &amp; 8 Dimensi Profil Lulusan), serta SK BSKAP No. 032/H/KR/2024.
+                  </p>
                 </div>
-                <div>
-                  <h2 className={`text-lg font-bold text-slate-900 ${teachersFont.className}`}>Pemetaan Standar Kurikulum Nasional</h2>
-                  <p className="text-xs md:text-sm text-slate-500 mt-0.5 leading-relaxed">
-                    Parameter ini digunakan oleh modul AI Generator untuk memastikan bahwa bahan ajar selaras dengan regulasi kementerian.
+                <div className="p-4 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)]">
+                  <div className="font-bold text-[14.5px] text-[#15171C]">Kementerian Agama</div>
+                  <p className="mt-1 text-[13px] text-[var(--muted)] leading-relaxed">
+                    KMA No. 1503 Tahun 2025 (penyempurnaan KMA 450/2024) tentang Implementasi
+                    Kurikulum Madrasah, penguatan P5RA, dan Kurikulum Berbasis Cinta (Panca Cinta).
                   </p>
                 </div>
               </div>
-
-              <div className="mb-8">
-                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Fase Pembelajaran</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="bg-slate-50 border border-slate-200 p-4 rounded-2xl">
-                    <h4 className="font-bold text-indigo-700 text-xs mb-1">Fase A - C (Dasar)</h4>
-                    <p className="text-[10px] text-slate-500">SD / MI / Sederajat</p>
-                    <p className="text-[10px] text-slate-600 mt-2">Pengenalan kosa kata dasar, literasi awal, dan budi pekerti.</p>
-                  </div>
-                  <div className="bg-slate-50 border border-slate-200 p-4 rounded-2xl">
-                    <h4 className="font-bold text-indigo-700 text-xs mb-1">Fase D (Menengah)</h4>
-                    <p className="text-[10px] text-slate-500">SMP / MTs / Sederajat</p>
-                    <p className="text-[10px] text-slate-600 mt-2">Analisis teks sederhana, etika komunikasi, dan toleransi budaya.</p>
-                  </div>
-                  <div className="bg-slate-50 border border-slate-200 p-4 rounded-2xl">
-                    <h4 className="font-bold text-indigo-700 text-xs mb-1">Fase E - F (Lanjut)</h4>
-                    <p className="text-[10px] text-slate-500">SMA / SMK / MA / Sederajat</p>
-                    <p className="text-[10px] text-slate-600 mt-2">Analisis sosiolinguistik kritis, sastra daerah, dan riset terapan.</p>
-                  </div>
-                </div>
-              </div>
-
-              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Integrasi Kementerian</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl border border-blue-200 bg-blue-50/20">
-                  <h4 className="font-bold text-slate-800 text-xs mb-2 flex items-center gap-2">
-                    <GraduationCap size={16} className="text-blue-600" /> Kemendikdasmen
-                  </h4>
-                  <p className="text-[11px] text-slate-600">Implementasi Kurikulum Nasional Fase A hingga F serta penguatan muatan lokal.</p>
-                </div>
-
-                <div className="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/20">
-                  <h4 className="font-bold text-slate-800 text-xs mb-2 flex items-center gap-2">
-                    <ShieldCheck size={16} className="text-emerald-600" /> Kementerian Agama
-                  </h4>
-                  <p className="text-[11px] text-slate-600">Penyelarasan modul berlandaskan nilai moderasi beragama serta penekanan aspek adab.</p>
-                </div>
-
-                <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50/20">
-                  <h4 className="font-bold text-slate-800 text-xs mb-2 flex items-center gap-2">
-                    <Landmark size={16} className="text-amber-600" /> Kementerian Kebudayaan
-                  </h4>
-                  <p className="text-[11px] text-slate-600">Pelestarian leksikon dan dialek daerah nusantara serta validasi norma kesantunan sosial.</p>
-                </div>
-
-                <div className="p-4 rounded-2xl border border-purple-200 bg-purple-50/20">
-                  <h4 className="font-bold text-slate-800 text-xs mb-2 flex items-center gap-2">
-                    <Microscope size={16} className="text-purple-600" /> Diktisaintek
-                  </h4>
-                  <p className="text-[11px] text-slate-600">Pengembangan arsitektur model AI edukasi responsif budaya dan tata kelola korpus.</p>
-                </div>
-              </div>
             </div>
-          </motion.div>
-        )}
-
-        {activeTab === "batasan" && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-5">
-            <div className="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-slate-200">
-              <h2 className="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
-                <MessageSquareWarning size={16} className="text-amber-600" /> Tambah Aturan Pembatas AI
-              </h2>
-              <form onSubmit={handleTambahBatasan} className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <select 
-                  value={batasanForm.kategori} 
-                  onChange={(e) => setBatasanForm({...batasanForm, kategori: e.target.value})} 
-                  className="bg-slate-50 border border-slate-200 p-2.5 rounded-xl text-xs md:text-sm text-slate-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
-                >
-                  <option value="Gaya Bahasa">Gaya Bahasa</option>
-                  <option value="Topik Terlarang">Topik Terlarang</option>
-                  <option value="Cakupan Materi">Cakupan Materi</option>
-                </select>
-                
-                <input 
-                  type="text"
-                  value={batasanForm.aturan} 
-                  onChange={(e) => setBatasanForm({...batasanForm, aturan: e.target.value})} 
-                  className="bg-slate-50 border border-slate-200 p-2.5 rounded-xl text-xs md:text-sm text-slate-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100" 
-                  placeholder="Contoh: Dilarang menyebutkan topik sensitif..." 
-                  disabled={isSubmittingBatasan}
-                />
-                
-                <button 
-                  type="submit" 
-                  disabled={isSubmittingBatasan || !batasanForm.aturan.trim()}
-                  className={`text-white p-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-sm ${isSubmittingBatasan || !batasanForm.aturan.trim() ? 'bg-indigo-400 cursor-not-allowed' : 'bg-indigo-600 hover:bg-indigo-700 active:scale-95'}`}
-                >
-                  {isSubmittingBatasan ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />} 
-                  <span>{isSubmittingBatasan ? "Menyimpan..." : "Simpan Aturan"}</span>
-                </button>
-              </form>
+          </section>
+        </div>
+      ) : (
+        <div className="space-y-5">
+          <form
+            onSubmit={handleTambahBatasan}
+            className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 space-y-3"
+          >
+            <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+              TAMBAH ATURAN PEMBATAS AI
             </div>
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <select
+                value={batasanForm.kategori}
+                onChange={(e) =>
+                  setBatasanForm({ ...batasanForm, kategori: e.target.value })
+                }
+                className="ljk-input md:col-span-3"
+              >
+                <option value="Gaya Bahasa">Gaya Bahasa</option>
+                <option value="Topik Terlarang">Topik Terlarang</option>
+                <option value="Cakupan Materi">Cakupan Materi</option>
+              </select>
+              <input
+                type="text"
+                value={batasanForm.aturan}
+                onChange={(e) =>
+                  setBatasanForm({ ...batasanForm, aturan: e.target.value })
+                }
+                placeholder="Contoh: Dilarang memberikan jawaban langsung saat siswa mengerjakan ujian..."
+                className="ljk-input md:col-span-7"
+                disabled={isSubmitting}
+              />
+              <button
+                type="submit"
+                disabled={isSubmitting || !batasanForm.aturan.trim()}
+                className="ljk-btn-primary md:col-span-2 min-h-[46px] text-[13.5px] inline-flex items-center justify-center gap-1.5"
+              >
+                {isSubmitting ? <Loader2 size={15} className="animate-spin" /> : <Plus size={15} />}
+                <span>Simpan</span>
+              </button>
+            </div>
+          </form>
 
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-              {/* Mobile Card View */}
-              <div className="block md:hidden p-3 space-y-2.5 bg-slate-50/30">
-                {daftarBatasan.length > 0 ? daftarBatasan.map((item) => (
-                  <div key={item.id} className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex items-start justify-between gap-3">
-                    <div className="min-w-0 flex-1 space-y-1.5">
-                      <span className="inline-block px-2.5 py-0.5 bg-indigo-50 text-indigo-700 rounded-lg text-[10px] font-bold uppercase border border-indigo-100">
-                        {item.kategori}
-                      </span>
-                      <p className="text-xs text-slate-700 leading-relaxed break-words">{item.aturan}</p>
-                    </div>
-                    <button onClick={() => handleHapusBatasan(item.id)} className="shrink-0 p-2 text-slate-400 hover:text-rose-600 bg-slate-50 rounded-xl" aria-label="Hapus aturan">
-                      <Trash2 size={16} />
-                    </button>
-                  </div>
-                )) : (
-                  <div className="px-4 py-10 text-center text-slate-400 text-xs bg-white rounded-xl border border-slate-200">
-                    Belum ada aturan batasan AI yang tersimpan.
-                  </div>
-                )}
+          <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] overflow-x-auto">
+            {isLoading ? (
+              <div className="p-6 text-center text-[13px] text-[var(--muted)]">
+                Memuat daftar batasan AI...
               </div>
-
-              {/* Desktop Table View */}
-              <div className="hidden md:block overflow-x-auto">
-                <table className="w-full text-xs md:text-sm">
-                  <thead className="bg-slate-50/80 text-slate-400 uppercase text-[10px] font-bold border-b border-slate-200">
+            ) : (
+              <table className="w-full text-left border-collapse text-[13.5px]">
+                <thead>
+                  <tr className="border-b border-[var(--rule)] bg-[var(--paper)]/55 font-ljk-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                    <th className="py-3 px-4">Kategori</th>
+                    <th className="py-3 px-3">Detail Aturan</th>
+                    <th className="py-3 px-4 text-right">Hapus</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--rule)]">
+                  {daftarBatasan.length === 0 ? (
                     <tr>
-                      <th className="px-5 py-3 text-left">Kategori</th>
-                      <th className="px-5 py-3 text-left">Detail Aturan</th>
-                      <th className="px-5 py-3 text-center">Aksi</th>
+                      <td colSpan={3} className="py-8 text-center text-[var(--muted)]">
+                        Belum ada aturan batasan AI yang tersimpan.
+                      </td>
                     </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {daftarBatasan.length > 0 ? daftarBatasan.map((item) => (
-                      <tr key={item.id} className="hover:bg-slate-50/50 transition-colors">
-                        <td className="px-5 py-3.5 font-bold text-indigo-700 whitespace-nowrap">{item.kategori}</td>
-                        <td className="px-5 py-3.5 text-slate-700">{item.aturan}</td>
-                        <td className="px-5 py-3.5 text-center">
-                          <button onClick={() => handleHapusBatasan(item.id)} className="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-2 rounded-xl transition-all inline-flex items-center justify-center">
-                             <Trash2 size={16} />
+                  ) : (
+                    daftarBatasan.map((item) => (
+                      <tr key={item.id} className="hover:bg-[var(--paper)]/35">
+                        <td className="py-3 px-4 font-ljk-mono text-[11.5px] font-semibold text-[var(--ljk-ink)] whitespace-nowrap">
+                          {item.kategori}
+                        </td>
+                        <td className="py-3 px-3 text-[#15171C]">{item.aturan}</td>
+                        <td className="py-3 px-4 text-right">
+                          <button
+                            type="button"
+                            onClick={() => void handleHapusBatasan(item.id)}
+                            aria-label="Hapus aturan"
+                            className="p-1.5 rounded-[6px] border border-[var(--rule)] text-[var(--ljk-danger)] hover:bg-[#FEF2F2]"
+                          >
+                            <Trash2 size={14} />
                           </button>
                         </td>
                       </tr>
-                    )) : (
-                      <tr>
-                        <td colSpan={3} className="px-5 py-10 text-center text-slate-400 text-xs">
-                          Belum ada aturan batasan AI yang tersimpan.
-                        </td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </motion.div>
-        )}
-
-      </div>
-    </motion.div>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+      )}
+    </main>
   );
 }

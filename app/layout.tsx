@@ -1,18 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, IBM_Plex_Mono, Amiri } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import PwaBootstrap from "@/components/PwaBootstrap";
 import NotifikasiToast from "@/components/NotifikasiToast";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-ljk-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ljk-mono",
   subsets: ["latin"],
+  weight: ["500", "600"],
+  display: "swap",
+});
+
+const amiriArab = Amiri({
+  variable: "--font-arab",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -41,8 +52,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F5F1" },
-    { media: "(prefers-color-scheme: dark)", color: "#12151C" },
+    { media: "(prefers-color-scheme: light)", color: "#15171C" },
+    { media: "(prefers-color-scheme: dark)", color: "#15171C" },
   ],
 };
 
@@ -68,9 +79,9 @@ export default function RootLayout({
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
+      className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} ${amiriArab.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col font-sans">
         <Script id="harc-theme-bootstrap" strategy="beforeInteractive">
           {BOOTSTRAP_TEMA}
         </Script>

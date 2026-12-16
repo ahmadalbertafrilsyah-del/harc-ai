@@ -2,14 +2,12 @@
 
 import { motion } from "framer-motion";
 import { BarChart3, TrendingUp, Users, Target, BrainCircuit, Activity, Info } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase"; 
 import { collection, onSnapshot, query, where } from "firebase/firestore";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { MemuatHalaman } from "@/components/Memuat";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 export default function AnalitikGuru() {
   const [isLoading, setIsLoading] = useState(true);
@@ -74,7 +72,7 @@ export default function AnalitikGuru() {
   if (isLoading) return <MemuatHalaman label="Memuat Analitik Kemandirian..." />;
 
   return (
-    <motion.main initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`max-w-6xl mx-auto space-y-5 md:space-y-6 pb-4 ${teachersFont.className}`}>
+    <motion.main initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`max-w-6xl mx-auto space-y-5 md:space-y-6 pb-4`}>
       <header className="border-b border-slate-200 pb-4 md:pb-5">
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 flex items-center gap-2.5"><Activity className="text-blue-600 shrink-0" /> Analitik Proses Berorientasi Kemandirian</h1>
         <p className="text-slate-600 text-xs sm:text-sm mt-1.5 max-w-3xl leading-relaxed">Sesuai kerangka [x-AI], dasbor ini tidak hanya menampilkan nilai akhir, tetapi melacak jejak mediasi (scaffolding) dan tingkat ketergantungan peserta didik terhadap AI.</p>

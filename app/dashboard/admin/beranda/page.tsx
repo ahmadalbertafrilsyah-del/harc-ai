@@ -1,291 +1,403 @@
 "use client";
 
-import { motion } from "framer-motion";
-import {
-  Users, Server, BrainCircuit, Activity, AlertTriangle,
-  Database, AlertCircle,
-  BellRing, ArrowRight, Clock, HardDrive, Cpu, Check
-} from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { onAuthStateChanged } from "firebase/auth";
+import {
+  doc,
+  collection,
+  onSnapshot,
+  query,
+  orderBy,
+  limit,
+  where,
+} from "firebase/firestore";
+import { auth, db } from "@/lib/firebase";
+import { StempelStatus, WordmarkLjk } from "@/components/ljk";
 
-import { db } from "@/lib/firebase"; 
-import { doc, collection, onSnapshot, query, orderBy, limit, where } from "firebase/firestore";
-import { MemuatHalaman } from "@/components/Memuat";
-
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
+type LogAktivitas = {
+  id: string;
+  aksi?: string;
+  pengguna?: string;
+  status?: string;
+  timestamp?: { toDate?: () => Date };
+};
 
 export default function BerandaAdmin() {
   const [isLoading, setIsLoading] = useState(true);
   const [currentDate, setCurrentDate] = useState("");
-  
-  const [systemStats, setSystemStats] = useState({
+
+  const [stats, setStats] = useState({
     totalGuru: 0,
     totalSiswa: 0,
     totalModul: 0,
-    aiTokens: 0, 
+    totalPesertaCbt: 0,
+    aiTokens: 0,
+    totalRequest: 0,
   });
-  
-  const [aktivitasTerbaru, setAktivitasTerbaru] = useState<any[]>([]);
+
+  const [aktivitasTerbaru, setAktivitasTerbaru] = useState<LogAktivitas[]>([]);
   const [pengajuanPending, setPengajuanPending] = useState(0);
   const [statusEngine, setStatusEngine] = useState("Online");
 
   useEffect(() => {
-    const dateOptions: Intl.DateTimeFormatOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    setCurrentDate(new Date().toLocaleDateString('id-ID', dateOptions));
+    setCurrentDate(
+      new Date().toLocaleDateString("id-ID", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+    );
 
-    const handleError = (label: string) => (error: any) => {
-      console.error(`Gagal memuat ${label}:`, error);
-      setIsLoading(false);
-    };
+    const unsubs: Array<() => void> = [];
 
-    const qGuru = query(collection(db, "users"), where("role", "==", "guru"));
-    const unsubGuru = onSnapshot(qGuru, (snapshot) => {
-      setSystemStats(prev => ({ ...prev, totalGuru: snapshot.size }));
-    }, handleError("data guru"));
+    const unsubAuth = onAuthStateChanged(auth, (user) => {
+      unsubs.forEach((u) => u());
+      unsubs.length = 0;
 
-    const qSiswa = query(collection(db, "users"), where("role", "==", "siswa"));
-    const unsubSiswa = onSnapshot(qSiswa, (snapshot) => {
-      setSystemStats(prev => ({ ...prev, totalSiswa: snapshot.size }));
-    }, handleError("data siswa"));
-
-    const qPending = query(collection(db, "pengajuan_akun"), where("status", "==", "pending"));
-    const unsubPending = onSnapshot(qPending, (snapshot) => {
-      setPengajuanPending(snapshot.size);
-    }, handleError("data pengajuan"));
-
-    const qModul = query(collection(db, "modul_ajar"));
-    const unsubModul = onSnapshot(qModul, (snapshot) => {
-      setSystemStats(prev => ({ ...prev, totalModul: snapshot.size }));
-    }, handleError("data modul"));
-
-    const unsubToken = onSnapshot(doc(db, "ai_monitoring", "token_stats"), (docSnap) => {
-      if (docSnap.exists()) {
-        const data = docSnap.data();
-        setSystemStats(prev => ({ ...prev, aiTokens: data.tokenTerpakai || 0 }));
-        if (data.statusEngine) setStatusEngine(data.statusEngine);
+      if (!user) {
+        setIsLoading(false);
+        return;
       }
-    }, handleError("statistik token"));
 
-    const qLog = query(collection(db, "ai_logs"), orderBy("timestamp", "desc"), limit(5));
-    const unsubLog = onSnapshot(qLog, (snapshot) => {
-      const logs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      setAktivitasTerbaru(logs);
-      setIsLoading(false);
-    }, handleError("log aktivitas"));
+      const handleError = (label: string) => (error: { code?: string }) => {
+        console.warn(`Gagal memuat ${label}:`, error?.code || error);
+        setIsLoading(false);
+      };
+
+      unsubs.push(
+        onSnapshot(
+          query(collection(db, "users"), where("role", "==", "guru")),
+          (snap) => setStats((p) => ({ ...p, totalGuru: snap.size })),
+          handleError("data guru")
+        )
+      );
+
+      unsubs.push(
+        onSnapshot(
+          query(collection(db, "users"), where("role", "==", "siswa")),
+          (snap) => setStats((p) => ({ ...p, totalSiswa: snap.size })),
+          handleError("data siswa")
+        )
+      );
+
+      unsubs.push(
+        onSnapshot(
+          collection(db, "cbt_peserta"),
+          (snap) => setStats((p) => ({ ...p, totalPesertaCbt: snap.size })),
+          handleError("peserta cbt")
+        )
+      );
+
+      unsubs.push(
+        onSnapshot(
+          query(collection(db, "pengajuan_akun"), where("status", "==", "pending")),
+          (snap) => setPengajuanPending(snap.size),
+          handleError("data pengajuan")
+        )
+      );
+
+      unsubs.push(
+        onSnapshot(
+          collection(db, "modul_ajar"),
+          (snap) => setStats((p) => ({ ...p, totalModul: snap.size })),
+          handleError("data modul")
+        )
+      );
+
+      unsubs.push(
+        onSnapshot(
+          doc(db, "ai_monitoring", "token_stats"),
+          (docSnap) => {
+            if (docSnap.exists()) {
+              const data = docSnap.data();
+              setStats((p) => ({
+                ...p,
+                aiTokens: Number(data.tokenTerpakai) || 0,
+                totalRequest: Number(data.totalRequest) || 0,
+              }));
+              if (data.statusEngine) setStatusEngine(String(data.statusEngine));
+            }
+          },
+          handleError("statistik token")
+        )
+      );
+
+      unsubs.push(
+        onSnapshot(
+          query(collection(db, "ai_logs"), orderBy("timestamp", "desc"), limit(6)),
+          (snap) => {
+            setAktivitasTerbaru(
+              snap.docs.map((d) => ({ id: d.id, ...d.data() }) as LogAktivitas)
+            );
+            setIsLoading(false);
+          },
+          handleError("log aktivitas")
+        )
+      );
+    });
 
     return () => {
-      unsubGuru(); unsubSiswa(); unsubPending(); unsubModul(); unsubToken(); unsubLog();
+      unsubAuth();
+      unsubs.forEach((u) => u());
     };
   }, []);
 
   if (isLoading) {
-    return <MemuatHalaman label="Memuat Sistem..." subLabel="Menghubungkan ke database utama" />;
+    return (
+      <div className="max-w-[1160px] mx-auto space-y-6">
+        <div className="h-16 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)] animate-pulse" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {[1, 2, 3, 4].map((i) => (
+            <div
+              key={i}
+              className="h-28 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)] animate-pulse"
+            />
+          ))}
+        </div>
+      </div>
+    );
   }
 
+  const engineOnline = statusEngine.toLowerCase() === "online";
+
   return (
-    <motion.main initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="max-w-7xl mx-auto space-y-5 md:space-y-6 pb-4">
-      
-      {/* HEADER DESKTOP */}
-      <header className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+    <main className="max-w-[1160px] mx-auto space-y-6 pb-4">
+      {/* Header Ikhtisar Sistem — Tipografi & Garis (Anti AI Slop) */}
+      <header className="border-b-[2px] border-[#15171C] pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className={`text-2xl md:text-3xl font-bold text-slate-900 ${teachersFont.className}`}>Ikhtisar Sistem Admin</h1>
-          <p className="text-slate-500 text-sm mt-1 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            Terhubung ke Database • {currentDate}
+          <WordmarkLjk sublabel="IKHTISAR SISTEM ADMIN" />
+          <h1 className="mt-2 font-ljk-sans font-extrabold text-[26px] sm:text-[32px] leading-tight tracking-[-0.03em] text-[#15171C]">
+            Beranda Server Inti
+          </h1>
+          <p className="mt-1 text-[13.5px] text-[var(--muted)]">
+            Sinkronisasi database aktif · {currentDate}
           </p>
         </div>
-        <div className="bg-indigo-50 px-4 py-2 rounded-xl border border-indigo-100 text-indigo-700 text-xs font-bold flex items-center gap-2 shadow-sm">
-          <Server size={14} /> Sinkronisasi Real-time Aktif
+
+        <div className="flex items-center gap-2 flex-wrap">
+          <StempelStatus
+            status={engineOnline ? "dibuka" : "berakhir"}
+            label={`MESIN LLM: ${statusEngine.toUpperCase()}`}
+          />
+          <Link
+            href="/dashboard/admin/cbt"
+            className="ljk-btn-primary px-4 min-h-[38px] text-[13px] inline-flex items-center gap-1.5"
+          >
+            <span>Kelola CBT</span>
+            <span className="font-ljk-mono">→</span>
+          </Link>
         </div>
       </header>
 
-      {/* HEADER MOBILE (App-Like Style) */}
-      <div className="md:hidden bg-gradient-to-br from-indigo-900 to-indigo-700 rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
-        <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
-        <span className="text-xs font-medium text-indigo-200 uppercase tracking-wider">Status Server</span>
-        <h2 className={`text-2xl font-bold mt-1 ${teachersFont.className}`}>
-          {statusEngine.toLowerCase() === "online" ? `${statusEngine} & Responsif` : statusEngine}
-        </h2>
-        <div className="mt-3 flex items-center gap-2 bg-white/15 w-fit px-3 py-1 rounded-full text-xs font-bold backdrop-blur-sm">
-          {statusEngine.toLowerCase() === "online" ? (
-            <><Check size={14} className="text-emerald-400" /> Sistem Normal</>
-          ) : (
-            <><AlertTriangle size={14} className="text-amber-400" /> Sistem Terganggu</>
-          )}
-        </div>
-      </div>
-
-      {/* BANNER NOTIFIKASI PENGJUAN */}
+      {/* Banner Pengajuan Akun Pending */}
       {pengajuanPending > 0 && (
-        <motion.section initial={{ opacity: 0, scale: 0.99 }} animate={{ opacity: 1, scale: 1 }} className="bg-amber-50 border border-amber-200 rounded-2xl p-4 md:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
-          <div className="flex items-start gap-3">
-            <div className="p-2 bg-amber-100 text-amber-700 rounded-xl shrink-0 mt-0.5">
-              <BellRing size={20} />
+        <section className="bg-[var(--ragu)]/65 border border-dashed border-[var(--ragu-line)] rounded-[6px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div className="font-ljk-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A4700]">
+              PERLU VALIDASI
             </div>
-            <div>
-              <h2 className="text-sm font-bold text-amber-900">Persetujuan Akun Pending</h2>
-              <p className="text-xs text-amber-800 mt-0.5">
-                Terdapat <strong className="font-bold text-amber-950 underline">{pengajuanPending} pendaftar</strong> menunggu validasi akses.
-              </p>
-            </div>
+            <p className="mt-0.5 text-[14px] text-[#15171C]">
+              Terdapat <strong>{pengajuanPending} pengajuan akun</strong> menunggu persetujuan
+              admin.
+            </p>
           </div>
-          <Link href="/dashboard/admin/pengguna" className="w-full sm:w-auto">
-            <button className="w-full sm:w-auto px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm active:scale-95">
-              Tinjau Sekarang <ArrowRight size={14} />
-            </button>
+          <Link
+            href="/dashboard/admin/pengguna"
+            className="ljk-btn-primary px-4 min-h-[40px] text-[13px] inline-flex items-center justify-center gap-1.5 shrink-0"
+          >
+            <span>Tinjau pengajuan</span>
+            <span className="font-ljk-mono">→</span>
           </Link>
-        </motion.section>
+        </section>
       )}
 
-      {/* METRIK UTAMA: SIMETRIS DI SEMUA UKURAN LAYAR (2x2 Mobile/Tablet, 1x4 Desktop) */}
-      <section aria-label="Metrik utama sistem" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-          <div className="flex justify-between items-start gap-2 mb-2.5 sm:mb-3">
-            <div className="min-w-0">
-              <p className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider truncate">Total Pendidik</p>
-              <h3 className={`text-2xl sm:text-3xl font-black text-slate-800 mt-1 tabular-nums ${teachersFont.className}`}>{systemStats.totalGuru}</h3>
-            </div>
-            <div className="p-2 sm:p-2.5 bg-blue-50 text-blue-600 rounded-xl shrink-0"><Users size={18} /></div>
+      {/* 4 Metrik Utama — Kertas & Tipografi Mono (tanpa kotak ikon bulat warna-warni / garis tepi kiri) */}
+      <section aria-label="Metrik utama sistem" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 flex flex-col justify-between">
+          <div className="font-ljk-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+            TOTAL PENDIDIK
           </div>
-          <p className="text-[11px] sm:text-xs text-slate-500 truncate">Akun aktif terdaftar</p>
+          <div className="mt-2 font-ljk-mono text-[32px] sm:text-[36px] font-semibold leading-none text-[#15171C] tabular-nums">
+            {stats.totalGuru.toLocaleString("id-ID")}
+          </div>
+          <p className="mt-2 text-[12.5px] text-[var(--muted)]">Akun guru terdaftar</p>
         </div>
 
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-          <div className="flex justify-between items-start gap-2 mb-2.5 sm:mb-3">
-            <div className="min-w-0">
-              <p className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider truncate">Peserta Didik</p>
-              <h3 className={`text-2xl sm:text-3xl font-black text-slate-800 mt-1 tabular-nums ${teachersFont.className}`}>{systemStats.totalSiswa}</h3>
-            </div>
-            <div className="p-2 sm:p-2.5 bg-emerald-50 text-emerald-600 rounded-xl shrink-0"><Users size={18} /></div>
+        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 flex flex-col justify-between">
+          <div className="font-ljk-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+            PESERTA DIDIK
           </div>
-          <p className="text-[11px] sm:text-xs text-slate-500 truncate">Siswa tersinkronisasi</p>
+          <div className="mt-2 font-ljk-mono text-[32px] sm:text-[36px] font-semibold leading-none text-[#15171C] tabular-nums">
+            {stats.totalSiswa.toLocaleString("id-ID")}
+          </div>
+          <p className="mt-2 text-[12.5px] text-[var(--muted)]">
+            + {stats.totalPesertaCbt.toLocaleString("id-ID")} peserta CBT publik
+          </p>
         </div>
 
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-          <div className="flex justify-between items-start gap-2 mb-2.5 sm:mb-3">
-            <div className="min-w-0">
-              <p className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider truncate">Total Modul</p>
-              <h3 className={`text-2xl sm:text-3xl font-black text-slate-800 mt-1 tabular-nums ${teachersFont.className}`}>{systemStats.totalModul}</h3>
-            </div>
-            <div className="p-2 sm:p-2.5 bg-purple-50 text-purple-600 rounded-xl shrink-0"><Database size={18} /></div>
+        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 flex flex-col justify-between">
+          <div className="font-ljk-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+            TOTAL MODUL AJAR
           </div>
-          <p className="text-[11px] sm:text-xs text-slate-500 truncate">Digenerate otomatis AI</p>
+          <div className="mt-2 font-ljk-mono text-[32px] sm:text-[36px] font-semibold leading-none text-[#15171C] tabular-nums">
+            {stats.totalModul.toLocaleString("id-ID")}
+          </div>
+          <p className="mt-2 text-[12.5px] text-[var(--muted)]">Dokumen perangkat ajar</p>
         </div>
 
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-indigo-100 shadow-sm relative overflow-hidden flex flex-col justify-between">
-          <div className="absolute top-0 left-0 w-1.5 h-full bg-indigo-600"></div>
-          <div className="flex justify-between items-start gap-2 mb-2.5 sm:mb-3 pl-1.5 sm:pl-2">
-            <div className="min-w-0">
-              <p className="text-[10px] sm:text-xs font-bold text-indigo-700 uppercase tracking-wider truncate">Token AI Terpakai</p>
-              <h3 className={`text-2xl sm:text-3xl font-black text-slate-800 mt-1 tabular-nums ${teachersFont.className}`}>
-                {systemStats.aiTokens >= 1000000 ? `${(systemStats.aiTokens / 1000000).toFixed(1)}M` : systemStats.aiTokens.toLocaleString('id-ID')}
-              </h3>
-            </div>
-            <div className="p-2 sm:p-2.5 bg-indigo-50 text-indigo-600 rounded-xl shrink-0"><BrainCircuit size={18} /></div>
+        <Link
+          href="/dashboard/admin/monitoring"
+          className="bg-[var(--sheet)] border-[1.5px] border-[#15171C] rounded-[6px] p-5 flex flex-col justify-between hover:bg-[var(--paper)]/40 transition-colors"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-ljk-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+              TOKEN AI TERPAKAI
+            </span>
+            <span className="font-ljk-mono text-[11px] text-[var(--muted)]">LIVE</span>
           </div>
-          <p className="text-[11px] sm:text-xs text-slate-500 pl-1.5 sm:pl-2 truncate">Kapasitas API aktif</p>
-        </div>
+          <div className="mt-2 font-ljk-mono text-[32px] sm:text-[36px] font-semibold leading-none text-[#15171C] tabular-nums">
+            {stats.aiTokens.toLocaleString("id-ID")}
+          </div>
+          <p className="mt-2 text-[12.5px] text-[var(--muted)]">
+            {stats.totalRequest > 0
+              ? `${stats.totalRequest.toLocaleString("id-ID")} permintaan AI tercatat`
+              : "Pemakaian otomatis bertambah setiap panggilan AI"}
+          </p>
+        </Link>
       </section>
 
-      {/* QUICK ACTIONS MOBILE */}
-      <div className="md:hidden grid grid-cols-2 gap-3">
-        <Link href="/dashboard/admin/pengguna" className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3 active:scale-95 transition-transform">
-          <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl shrink-0"><Users size={19} /></div>
-          <div className="min-w-0">
-            <p className="text-xs font-bold text-slate-800 truncate">Pengguna</p>
-            <p className="text-[10px] text-slate-400 truncate">Kelola akun</p>
-          </div>
-        </Link>
-        <Link href="/dashboard/admin/korpus" className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3 active:scale-95 transition-transform">
-          <div className="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl shrink-0"><Database size={19} /></div>
-          <div className="min-w-0">
-            <p className="text-xs font-bold text-slate-800 truncate">Korpus AI</p>
-            <p className="text-[10px] text-slate-400 truncate">Database teks</p>
-          </div>
-        </Link>
-      </div>
-
-      {/* LOG AKTIVITAS & KESEHATAN SISTEM */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
-        
-        {/* LOG SISTEM */}
-        <section className="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden lg:col-span-2">
-          <header className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
-            <h2 className={`text-sm md:text-base font-bold text-slate-900 flex items-center gap-2 ${teachersFont.className}`}>
-              <Activity size={18} className="text-indigo-600" /> Log Aktivitas AI Terbaru
-            </h2>
-            <Link href="/dashboard/admin/logs" className="text-xs font-bold text-indigo-600 hover:underline shrink-0">
-              Lihat Semua
+      {/* Log Aktivitas & Status Layanan Inti */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Log Aktivitas AI Terbaru */}
+        <section className="lg:col-span-8 bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] overflow-hidden">
+          <header className="px-5 py-3.5 border-b border-[var(--rule)] flex items-center justify-between gap-3">
+            <span className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+              LOG AKTIVITAS AI TERBARU
+            </span>
+            <Link
+              href="/dashboard/admin/logs"
+              className="text-[12.5px] font-semibold text-[var(--link)] hover:underline underline-offset-4"
+            >
+              Lihat semua →
             </Link>
           </header>
-          
-          <div className="p-2 flex-1">
-            {aktivitasTerbaru.length > 0 ? (
-              <ul className="divide-y divide-slate-50">
-                {aktivitasTerbaru.map((log: any) => (
-                  <li key={log.id} className="p-3 sm:p-3.5 hover:bg-slate-50 rounded-xl transition-colors flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${log.status === "Sukses" || log.status === "sukses" ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'}`}>
-                        {log.status === "Sukses" || log.status === "sukses" ? <Check size={16} strokeWidth={3} /> : <AlertTriangle size={16} />}
+
+          {aktivitasTerbaru.length === 0 ? (
+            <div className="py-12 text-center text-[13.5px] text-[var(--muted)]">
+              Belum ada aktivitas AI terekam.
+            </div>
+          ) : (
+            <ul className="divide-y divide-[var(--rule)]">
+              {aktivitasTerbaru.map((log) => {
+                const sukses =
+                  log.status?.toLowerCase() === "sukses" || !log.status;
+                const jam = log.timestamp?.toDate
+                  ? log.timestamp
+                      .toDate()
+                      .toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+                      .replace(":", ".")
+                  : "Baru saja";
+
+                return (
+                  <li
+                    key={log.id}
+                    className="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-[var(--paper)]/40 transition-colors"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-[14px] font-semibold text-[#15171C] truncate">
+                        {log.aksi || "Permintaan AI"}
                       </div>
-                      <div className="min-w-0">
-                        <p className="text-xs md:text-sm font-bold text-slate-800 truncate">{log.aksi}</p>
-                        <p className="text-[11px] text-slate-400 truncate mt-0.5">Oleh: <span className="text-slate-600 font-medium">{log.pengguna || "Sistem"}</span></p>
+                      <div className="text-[12px] text-[var(--muted)] mt-0.5 truncate">
+                        Oleh: {log.pengguna || "Sistem"}
                       </div>
                     </div>
-                    <span className="text-[10px] font-mono text-slate-400 shrink-0">
-                      {log.timestamp ? new Date(log.timestamp.toDate()).toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'}) : 'Baru saja'}
-                    </span>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <span
+                        className={`font-ljk-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-[4px] border ${
+                          sukses
+                            ? "border-[var(--link)] text-[var(--link)]"
+                            : "border-[var(--ljk-danger)]/50 text-[var(--ljk-danger)]"
+                        }`}
+                      >
+                        {sukses ? "SUKSES" : "GALAT"}
+                      </span>
+                      <span className="font-ljk-mono text-[11.5px] text-[var(--muted)]">
+                        {jam}
+                      </span>
+                    </div>
                   </li>
-                ))}
-              </ul>
-            ) : (
-              <div className="flex flex-col items-center justify-center py-14 text-slate-400">
-                <AlertCircle size={32} className="mb-2 opacity-50" />
-                <p className="text-xs font-medium">Belum ada aktivitas terekam.</p>
-              </div>
-            )}
-          </div>
+                );
+              })}
+            </ul>
+          )}
         </section>
 
-        {/* STATUS LAYANAN (Tampil rapi di semua perangkat) */}
-        <div className="flex flex-col space-y-4">
-          <section className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex-1">
-            <header className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-100 bg-slate-50">
-              <h2 className={`text-sm md:text-base font-bold text-slate-900 flex items-center gap-2 ${teachersFont.className}`}>
-                <Activity size={18} className="text-blue-600" /> Status Layanan Inti
-              </h2>
+        {/* Status Layanan Inti & Akses Cepat */}
+        <aside className="lg:col-span-4 space-y-4">
+          <section className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] overflow-hidden">
+            <header className="px-5 py-3.5 border-b border-[var(--rule)]">
+              <span className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+                STATUS LAYANAN INTI
+              </span>
             </header>
-            <div className="p-4 sm:p-5 space-y-4 sm:space-y-5">
-              <div>
-                <div className="flex justify-between items-center gap-2">
-                  <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5"><HardDrive size={14} className="text-slate-400 shrink-0"/> Firebase Database</span>
-                  <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100 flex items-center gap-1 shrink-0"><Check size={10} strokeWidth={3}/> Terhubung</span>
-                </div>
+            <div className="divide-y divide-[var(--rule)] px-5 text-[13.5px]">
+              <div className="py-3.5 flex items-center justify-between gap-2">
+                <span className="font-medium text-[#15171C]">Firebase Firestore</span>
+                <span className="font-ljk-mono text-[10.5px] font-semibold text-[var(--link)]">
+                  TERHUBUNG
+                </span>
               </div>
-
-              <div>
-                <div className="flex justify-between items-center gap-2">
-                  <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5"><Cpu size={14} className="text-slate-400 shrink-0"/> Mesin LLM Utama</span>
-                  {statusEngine.toLowerCase() === "online" ? (
-                    <span className="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100 flex items-center gap-1 shrink-0"><Check size={10} strokeWidth={3}/> {statusEngine}</span>
-                  ) : (
-                    <span className="text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-100 flex items-center gap-1 shrink-0"><AlertTriangle size={10}/> {statusEngine}</span>
-                  )}
-                </div>
+              <div className="py-3.5 flex items-center justify-between gap-2">
+                <span className="font-medium text-[#15171C]">Mesin LLM Utama</span>
+                <span
+                  className={`font-ljk-mono text-[10.5px] font-semibold uppercase ${
+                    engineOnline ? "text-[var(--link)]" : "text-[var(--ljk-danger)]"
+                  }`}
+                >
+                  {statusEngine}
+                </span>
               </div>
-
-              <div className="flex items-center gap-2 pt-3 border-t border-slate-100 text-slate-400 text-xs">
-                <Clock size={14} className="shrink-0" />
-                <span>Sinkronisasi otomatis aktif</span>
+              <div className="py-3.5 flex items-center justify-between gap-2">
+                <span className="font-medium text-[#15171C]">Modul CBT Publik</span>
+                <span className="font-ljk-mono text-[10.5px] font-semibold text-[var(--link)]">
+                  AKTIF
+                </span>
               </div>
             </div>
           </section>
-        </div>
 
+          <section className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 space-y-2.5">
+            <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+              AKSES CEPAT
+            </div>
+            <div className="flex flex-col divide-y divide-[var(--rule)] text-[13.5px] font-semibold text-[#15171C]">
+              <Link
+                href="/dashboard/admin/cbt"
+                className="py-2.5 flex items-center justify-between hover:text-[var(--ljk-ink)]"
+              >
+                <span>Kelas &amp; Ujian CBT</span>
+                <span className="font-ljk-mono text-[12px] text-[var(--muted)]">→</span>
+              </Link>
+              <Link
+                href="/dashboard/admin/pengguna"
+                className="py-2.5 flex items-center justify-between hover:text-[var(--ljk-ink)]"
+              >
+                <span>Manajemen Pengguna</span>
+                <span className="font-ljk-mono text-[12px] text-[var(--muted)]">→</span>
+              </Link>
+              <Link
+                href="/dashboard/admin/monitoring"
+                className="py-2.5 flex items-center justify-between hover:text-[var(--ljk-ink)]"
+              >
+                <span>Monitoring Token AI</span>
+                <span className="font-ljk-mono text-[12px] text-[var(--muted)]">→</span>
+              </Link>
+            </div>
+          </section>
+        </aside>
       </div>
-    </motion.main>
+    </main>
   );
 }

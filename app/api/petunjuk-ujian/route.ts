@@ -1,6 +1,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextResponse } from "next/server";
 import { adminAuth, adminDb } from "@/lib/firebaseAdmin";
+import { catatPemakaianTokenAi } from "@/lib/catatTokenAi";
 import { FieldValue } from "firebase-admin/firestore";
 
 /**
@@ -81,6 +82,7 @@ export async function POST(req: Request) {
 
     const est = Math.round((prompt.length + teks.length) / 4);
     await userRef.update({ aiTokens: FieldValue.increment(-est) });
+    await catatPemakaianTokenAi(est);
 
     return NextResponse.json({
       petunjuk: teks,

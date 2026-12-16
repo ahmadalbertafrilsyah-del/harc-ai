@@ -1,0 +1,221 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =====================================================================
+    // 1. FUNGSI BANTUAN
+    // =====================================================================
+    function isAuth() { return request.auth != null; }
+
+    function userDoc() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+    function pesertaDoc() {
+      return /databases/$(database)/documents/cbt_peserta/$(request.auth.uid);
+    }
+
+    // Admin: lewat custom claim ATAU field role di users/{uid}.
+    // Memakai .get(..., default) agar tidak error bila claim/dokumen tidak ada.
+    function isAdmin() {
+      return isAuth() && (
+        request.auth.token.get('role', '') == 'admin' ||
+        (exists(userDoc()) && get(userDoc()).data.get('role', '') == 'admin')
+      );
+    }
+
+    // Pengguna PORTAL (guru/siswa/admin) = punya dokumen di users/{uid}.
+    // Peserta CBT TIDAK punya dokumen users, jadi tidak bisa menyentuh data portal
+    // walaupun sama-sama login di project Firebase yang sama.
+    function isPortal() {
+      return isAuth() && exists(userDoc());
+    }
+
+    // Peserta CBT aktif.
+    function isPesertaCbt() {
+      return isAuth() &&
+        exists(pesertaDoc()) &&
+        get(pesertaDoc()).data.get('aktif', true) != false;
+    }
+
+    function pesertaDiKelas(kelasId) {
+      return isPesertaCbt() &&
+        kelasId in get(pesertaDoc()).data.get('kelasIds', []);
+    }
+
+    // =====================================================================
+    // 2. MANAJEMEN PENGGUNA PORTAL (Mode OTP & Keamanan Data)
+    // =====================================================================
+    match /users/{userId} {
+      allow read: if true;
+
+      // Admin boleh membuat dokumen user saat ACC manual.
+      // Pengguna boleh membuat dokumennya sendiri, TETAPI:
+      //  - tidak boleh menjadikan dirinya admin,
+      //  - akun peserta CBT tidak boleh "menyeberang" menjadi pengguna portal.
+      allow create: if isAdmin() || (
+        isAuth() &&
+        request.auth.uid == userId &&
+        request.resource.data.get('role', '') != 'admin' &&
+        !exists(pesertaDoc())
+      );
+
+      allow update: if isAdmin() || (
+        isAuth() && request.auth.uid == userId &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'aiTokens', 'status'])
+      );
+      allow delete: if isAdmin();
+    }
+
+    // =====================================================================
+    // 3. PENGAJUAN AKUN (Jalur Manual)
+    // =====================================================================
+    match /pengajuan_akun/{userId} {
+      // 'true' karena user di-signOut DULU di frontend sebelum data dikirim.
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // =====================================================================
+    // 4. PENGATURAN GLOBAL SISTEM
+    // =====================================================================
+    match /sistem_stats/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /sistem_pengaturan/{document=**} {
+      allow read: if isPortal();
+      allow write: if isAdmin();
+    }
+
+    // =====================================================================
+    // 5. FITUR CHAT AI (khusus portal)
+    // =====================================================================
+    match /ai_chat_sessions/{docId} { allow read, write, delete: if isPortal(); }
+    match /ai_chat_siswa/{docId}    { allow read, write, delete: if isPortal(); }
+
+    // =====================================================================
+    // 6. DATA UMUM & OPERASIONAL SEKOLAH (khusus portal)
+    // =====================================================================
+    match /aktivitas_guru/{docId}        { allow read, write: if isPortal(); }
+    match /log_sistem/{docId}            { allow read, write: if isPortal(); }
+    match /korpus_budaya/{docId}         { allow read, write: if isPortal(); }
+    match /ai_constraints/{docId}        { allow read, write: if isPortal(); }
+    match /ai_logs/{docId}               { allow read, write: if isPortal(); }
+    match /ai_monitoring/{docId}         { allow read, write: if isPortal(); }
+    match /statistik/{docId}             { allow read: if isPortal(); }
+    match /antrean_validasi/{docId}      { allow read, write, delete: if isPortal(); }
+    match /grafik_nilai/{docId}          { allow read: if isPortal(); }
+    match /manajemen_kelas/{docId}       { allow read, write, delete: if isPortal(); }
+    match /bank_soal/{docId}             { allow read, write, delete: if isPortal(); }
+    match /modul_ajar/{document=**}      { allow read, write, delete: if isPortal(); }
+    match /analitik_agregat/{docId}      { allow read: if isPortal(); allow write: if isAdmin(); }
+    match /analitik_siswa/{docId}        { allow read, write, delete: if isPortal(); }
+    match /pengaturan_guru/{userId}      { allow read, write: if isPortal() && request.auth.uid == userId; }
+    match /jawaban_siswa/{document=**}   { allow read, write: if isPortal(); }
+    match /jurnal_siswa/{document=**}    { allow read, write: if isPortal(); }
+    match /rekap_nilai/{document=**}     { allow read, write: if isPortal(); }
+    match /absensi_siswa/{document=**}   { allow read, write: if isPortal(); }
+    match /jurnal_kbm/{document=**}      { allow read, write: if isPortal(); }
+    match /bank_perangkat/{id}           { allow read, write: if isPortal(); }
+
+    // =====================================================================
+    // 7. KOMERSIALISASI TOKEN
+    // =====================================================================
+    match /pesanan_token/{pesananId} {
+      allow create: if isPortal() && request.resource.data.uid == request.auth.uid;
+      allow read: if isAdmin() || (isPortal() && resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // =====================================================================
+    // 8. MODUL CBT PUBLIK (prefiks cbt_)
+    // =====================================================================
+
+    // Profil peserta: pemilik & admin membaca; penulisan lewat Admin SDK / admin.
+    match /cbt_peserta/{uid} {
+      allow read: if isAdmin() || (isAuth() && request.auth.uid == uid);
+      allow write: if isAdmin();
+    }
+
+    // Whitelist email Google Formulir: HANYA admin (klien cek lewat /api/cbt/cek-email).
+    match /cbt_whitelist/{emailLower} {
+      allow read, write: if isAdmin();
+    }
+
+    // Pengaturan CBT (pengumuman, kontak panitia): publik baca, admin tulis.
+    match /cbt_pengaturan/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Kelas CBT: peserta hanya membaca kelas yang ia ikuti; gabung via /api/cbt/gabung.
+    match /cbt_kelas/{kelasId} {
+      allow read: if isAdmin() ||
+        (isPesertaCbt() && request.auth.uid in resource.data.get('peserta', []));
+      allow write: if isAdmin();
+
+      // Database peserta (NISN) per kelas: HANYA ADMIN.
+      match /database_peserta/{nisnId} {
+        allow read, write: if isAdmin();
+      }
+    }
+
+    // Ujian CBT: peserta hanya membaca ujian dari kelas yang ia ikuti.
+    match /cbt_ujian/{ujianId} {
+      allow read: if isAdmin() || pesertaDiKelas(resource.data.kelasId);
+      allow write: if isAdmin();
+
+      // Soal TANPA kunci & pembahasan.
+      match /soal/{soalId} {
+        allow read: if isAdmin() ||
+          pesertaDiKelas(get(/databases/$(database)/documents/cbt_ujian/$(ujianId)).data.kelasId);
+        allow write: if isAdmin();
+      }
+
+      // Kunci & pembahasan: MUTLAK HANYA ADMIN (penilaian lewat /api/cbt/kumpulkan).
+      match /kunci/{soalId} {
+        allow read, write: if isAdmin();
+      }
+    }
+
+    // Sesi pengerjaan: dibuat server (/api/cbt/mulai-sesi).
+    // Peserta hanya boleh AUTOSAVE field jawaban miliknya selama sesi berjalan
+    // dan waktu belum habis (toleransi 60 detik untuk jaringan lambat).
+    match /cbt_sesi/{sesiId} {
+      allow read: if isAdmin() ||
+        (isPesertaCbt() && resource.data.uid == request.auth.uid);
+
+      allow update: if isAdmin() || (
+        isPesertaCbt() &&
+        resource.data.uid == request.auth.uid &&
+        resource.data.status == 'berjalan' &&
+        request.time.toMillis() <= resource.data.batasWaktuMs + 60000 &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'jawabanSementara', 'raguSementara', 'raguMap', 'indeksAktif', 'terakhirDisimpan', 'pelanggaran'
+        ])
+      );
+
+      allow create, delete: if isAdmin();
+    }
+
+    // Jawaban & nilai CBT: peserta hanya membaca miliknya; penulisan lewat Admin SDK.
+    match /cbt_jawaban/{jawabanId} {
+      allow read: if isAdmin() ||
+        (isPesertaCbt() && resource.data.uid == request.auth.uid);
+      allow write: if isAdmin();
+    }
+
+    // Arsip permanen hasil generate guru (bahan ajar & asesmen):
+    // Guru boleh menyimpan/memperbarui salinan arsip miliknya, TIDAK boleh menghapus.
+    // Admin memiliki akses penuh membaca & mengelola arsip.
+    match /master_dokumen/{docId} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin() || isAuth();
+    }
+
+    // =====================================================================
+    // 9. SELAIN YANG DIATUR DI ATAS: TOLAK
+    // =====================================================================
+    match /{document=**} { allow read, write: if false; }
+  }
+}

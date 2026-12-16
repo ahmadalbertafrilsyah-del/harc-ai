@@ -7,7 +7,6 @@ import {
   ShieldAlert, Maximize, Lock, RotateCcw, LayoutGrid, X,
 } from "lucide-react";
 import Link from "next/link";
-import { Teachers } from "next/font/google";
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { db } from "@/lib/firebase";
 import { collection, onSnapshot, query, where, doc, getDoc, getDocs, updateDoc, arrayUnion, arrayRemove, increment, addDoc, serverTimestamp } from "firebase/firestore";
@@ -19,7 +18,6 @@ import { soalKeHtml } from "@/lib/soal";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 /** Pelanggaran ke-N (pindah layar/tab/aplikasi) memicu pengumpulan otomatis. */
 const BATAS_PELANGGARAN = 3;
@@ -503,10 +501,10 @@ export default function RuangKelasSiswa() {
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-emerald-100">
               <Trophy size={14} className="text-amber-300" /> {hasilSelesai.autoSubmit ? (hasilSelesai.karenaPelanggaran ? "Batas Pelanggaran — Otomatis Dikumpulkan" : "Waktu Habis — Otomatis Dikumpulkan") : "Ujian Selesai Dikumpulkan"}
             </span>
-            <h1 className={`text-xl sm:text-2xl font-bold ${teachersFont.className}`}>{hasilSelesai.ujian?.pengaturan?.judul}</h1>
+            <h1 className={`text-xl sm:text-2xl font-bold`}>{hasilSelesai.ujian?.pengaturan?.judul}</h1>
 
             <div className="w-24 h-24 mx-auto rounded-full bg-white text-emerald-800 flex flex-col items-center justify-center shadow-lg ring-4 ring-emerald-400/40">
-              <span className={`text-3xl font-black leading-none tabular-nums ${teachersFont.className}`}>{nilai}</span>
+              <span className={`text-3xl font-black leading-none tabular-nums`}>{nilai}</span>
               <span className="text-[9px] font-extrabold uppercase tracking-widest text-slate-400 mt-1">Nilai CBT</span>
             </div>
 
@@ -544,7 +542,7 @@ export default function RuangKelasSiswa() {
 
         {/* Tinjauan Kunci Jawaban */}
         <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
-          <h2 className={`text-sm sm:text-base font-bold text-slate-800 ${teachersFont.className}`}>Tinjauan Jawabanmu</h2>
+          <h2 className={`text-sm sm:text-base font-bold text-slate-800`}>Tinjauan Jawabanmu</h2>
           <div className="space-y-2.5">
             {soalTotal.map((s: any, idx: number) => {
               const j = hasilSelesai.jawaban[s.id];
@@ -652,7 +650,7 @@ export default function RuangKelasSiswa() {
                 <Target size={18} />
               </div>
               <div className="min-w-0">
-                <h1 className={`font-bold text-slate-800 text-sm sm:text-base md:text-lg leading-tight truncate ${teachersFont.className}`}>{ujianAktif.pengaturan.judul}</h1>
+                <h1 className={`font-bold text-slate-800 text-sm sm:text-base md:text-lg leading-tight truncate`}>{ujianAktif.pengaturan.judul}</h1>
                 <p className="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase tracking-wider truncate">{ujianAktif.pengaturan.jenisUjian}</p>
               </div>
             </div>
@@ -1201,7 +1199,7 @@ export default function RuangKelasSiswa() {
                   <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-lg shadow-emerald-500/25 mb-3.5">
                     <Send size={24} />
                   </div>
-                  <h3 className={`text-lg sm:text-xl font-bold text-slate-800 ${teachersFont.className}`}>
+                  <h3 className={`text-lg sm:text-xl font-bold text-slate-800`}>
                     Siap Mengumpulkan Jawaban?
                   </h3>
                   <p className="text-xs sm:text-[13px] text-slate-500 mt-1.5 leading-relaxed">
@@ -1274,7 +1272,7 @@ export default function RuangKelasSiswa() {
         <div className="min-h-[7rem] md:h-40 bg-gradient-to-r from-emerald-600 to-teal-800 rounded-2xl p-5 sm:p-6 md:p-8 flex flex-col justify-end relative overflow-hidden shadow-md">
           <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
           <div className="relative z-10 min-w-0">
-            <h1 className={`text-xl sm:text-2xl md:text-4xl font-bold text-white mb-1 truncate ${teachersFont.className}`}>{activeClass.nama}</h1>
+            <h1 className={`text-xl sm:text-2xl md:text-4xl font-bold text-white mb-1 truncate`}>{activeClass.nama}</h1>
             <p className="text-emerald-100 font-medium text-xs sm:text-sm flex items-center gap-2 truncate"><BookOpen size={14} className="shrink-0"/> {activeClass.mapel}</p>
           </div>
         </div>
@@ -1425,7 +1423,7 @@ export default function RuangKelasSiswa() {
                 <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
                   <ShieldAlert size={24} />
                 </div>
-                <h3 className={`text-lg font-bold text-slate-800 leading-tight ${teachersFont.className}`}>
+                <h3 className={`text-lg font-bold text-slate-800 leading-tight`}>
                   {ujianAkanDimulai.pengaturan?.judul || "Ujian"}
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">
@@ -1489,7 +1487,7 @@ export default function RuangKelasSiswa() {
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-100 text-[10px] sm:text-[11px] font-bold tracking-wide backdrop-blur-sm">
               <BookOpen size={12} className="text-emerald-300" /> {kelasSaya.length} Kelas Terdaftar
             </span>
-            <h1 className={`text-2xl md:text-3xl font-bold text-white mt-3 leading-tight ${teachersFont.className}`}>Ruang Kelas Saya</h1>
+            <h1 className={`text-2xl md:text-3xl font-bold text-white mt-3 leading-tight`}>Ruang Kelas Saya</h1>
             <p className="text-emerald-100/85 text-[12.5px] sm:text-sm mt-2 max-w-lg leading-relaxed">
               Akses materi pelajaran serta kerjakan asesmen dari guru Anda. Masukkan kode kelas untuk bergabung ke kelas baru.
             </p>
@@ -1512,7 +1510,7 @@ export default function RuangKelasSiswa() {
               <motion.div key={kelas.id} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-emerald-300 transition-all group cursor-pointer" onClick={() => setActiveClass(kelas)}>
                 <div className="h-24 bg-gradient-to-r from-emerald-600 to-teal-800 p-5 flex flex-col justify-end relative overflow-hidden">
                   <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
-                  <h3 className={`text-xl font-bold text-white relative z-10 ${teachersFont.className}`}>{kelas.nama}</h3>
+                  <h3 className={`text-xl font-bold text-white relative z-10`}>{kelas.nama}</h3>
                 </div>
                 <div className="p-5 relative">
                   <div className="absolute -top-6 right-5 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md border border-slate-100 text-emerald-600"><BookOpen size={20}/></div>

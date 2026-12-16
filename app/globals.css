@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-ljk-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ljk-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,7 +22,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-ljk-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 /* ==================================================================
@@ -261,3 +261,203 @@ body {
 .harc-shimmer {
   animation: harcShimmer 1.6s ease-in-out infinite;
 }
+
+/* ==================================================================
+   TOKEN DESAIN LJK (LEMBAR JAWABAN KOMPUTER) — BERANDA & MODUL CBT
+   Dipakai konsisten di /, /cbt/**, dan tab CBT di dashboard admin.
+================================================================== */
+:root {
+  --paper: #F4F2EC;
+  --sheet: #FFFDF8;
+  --ljk-text: #15171C;
+  --muted: #5E6470;
+  --rule: #D9D5CB;
+  --field: #CFC9BD;
+  --ljk-ink: #B0485C;
+  --ljk-line: #D98A98;
+  --ljk-faint: #E7B4BC;
+  --graphite: #2A2D34;
+  --link: #0E6F67;
+  --ok-bg: #E3F2EC;
+  --ok-fg: #0B4F3B;
+  --ragu: #FCEBC7;
+  --ragu-line: #E9A23B;
+  --ljk-danger: #B42318;
+  /* Warna "map" per layanan (hanya untuk label bab, tab, titik, dan garis tipis) */
+  --map-ajar: #0E6F67;
+  --map-kisi: #3446A0;
+  --map-diskusi: #8A5A0B;
+  --map-cbt: #B0485C;
+  --map-dash: #15171C;
+}
+
+.ljk-surface {
+  --ink: #15171C;
+  --danger: #B42318;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ljk-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+.font-ljk-sans {
+  font-family: var(--font-ljk-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+.font-ljk-mono {
+  font-family: var(--font-ljk-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.ljk-focus:focus-visible,
+.ljk-surface button:focus-visible,
+.ljk-surface a:focus-visible,
+.ljk-surface input:focus-visible,
+.ljk-surface select:focus-visible,
+.ljk-surface textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(21, 23, 28, 0.14);
+}
+
+@layer components {
+  .ljk-btn-primary {
+    background-color: #15171C;
+    color: #F4F2EC;
+    border: 1.5px solid #15171C;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: background-color 140ms ease, transform 120ms ease, opacity 140ms ease;
+  }
+  .ljk-btn-primary:hover:not(:disabled) {
+    background-color: #2A2D34;
+  }
+  .ljk-btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .ljk-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ljk-btn-secondary {
+    background-color: transparent;
+    color: #15171C;
+    border: 1.5px solid #15171C;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: background-color 140ms ease, transform 120ms ease, opacity 140ms ease;
+  }
+  .ljk-btn-secondary:hover:not(:disabled) {
+    background-color: rgba(21, 23, 28, 0.05);
+  }
+  .ljk-btn-secondary:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .ljk-btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ljk-input {
+    width: 100%;
+    background-color: var(--sheet);
+    color: #15171C;
+    border: 1.5px solid var(--field);
+    border-radius: 10px;
+    min-height: 46px;
+    padding: 0 14px;
+    font-size: 16px;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+  .ljk-input::placeholder {
+    color: #878C96;
+  }
+  .ljk-input:focus {
+    border-color: #15171C;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(21, 23, 28, 0.12);
+  }
+}
+
+.ljk-kertas-bergaris {
+  background-color: var(--sheet);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 25px,
+    var(--ljk-faint) 25px,
+    var(--ljk-faint) 26px
+  );
+  line-height: 26px;
+}
+
+/* Penyeragaman halus seluruh sub-halaman Dashboard agar senada dengan sistem kertas LJK (anti AI slop) */
+.admin-ljk-theme {
+  font-family: var(--font-ljk-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: #15171C;
+}
+/* Sembunyikan batang scrollbar bawaan di seluruh area dashboard, tetap bisa digulir halus */
+.dashboard-scroll,
+.dashboard-scroll *,
+.admin-ljk-theme,
+.admin-ljk-theme * {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.dashboard-scroll::-webkit-scrollbar,
+.dashboard-scroll *::-webkit-scrollbar,
+.admin-ljk-theme::-webkit-scrollbar,
+.admin-ljk-theme *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.admin-ljk-theme .bg-white {
+  background-color: var(--sheet);
+}
+.admin-ljk-theme .bg-slate-50 {
+  background-color: var(--paper);
+}
+.admin-ljk-theme .border-slate-200,
+.admin-ljk-theme .border-slate-100,
+.admin-ljk-theme .border-indigo-100 {
+  border-color: var(--rule);
+}
+.admin-ljk-theme .rounded-2xl,
+.admin-ljk-theme .rounded-3xl {
+  border-radius: 6px;
+}
+.admin-ljk-theme .shadow-sm,
+.admin-ljk-theme .shadow-md {
+  box-shadow: none;
+}
+
+/* Teks Arab menggunakan Traditional Arabic (fallback Amiri di perangkat non-Windows) */
+.teks-arab {
+  font-family: "Traditional Arabic", var(--font-arab), "Amiri", "Scheherazade New", serif !important;
+  font-size: 1.35em;
+  line-height: 2;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+/* Rumus Matematika (akar, pecahan) */
+.math-root {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: baseline;
+}
+.math-radicand {
+  border-top: 1px solid currentColor;
+  padding: 0 2px;
+  line-height: 1.15;
+}
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  font-size: 0.88em;
+  line-height: 1.1;
+  margin: 0 2px;
+}
+
+

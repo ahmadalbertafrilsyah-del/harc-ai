@@ -1,20 +1,16 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { 
-  Users, GraduationCap, BookOpen, Activity, ArrowRight, 
-  CheckCircle2, Clock, AlertTriangle, FileText, FileCheck2, BellRing 
+import {
+  Users, GraduationCap, BookOpen, Activity, ArrowRight,
+  CheckCircle2, Clock, AlertTriangle, FileText, FileCheck2, BellRing
 } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect, useRef } from "react";
-import { db } from "@/lib/firebase"; 
+import { db } from "@/lib/firebase";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { collection, onSnapshot, query, where, doc } from "firebase/firestore";
 import Link from "next/link";
 import { MemuatHalaman } from "@/components/Memuat";
 import { kirimNotifikasiPwa } from "@/lib/notifikasiPwa";
-
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 export default function LembagaBeranda() {
   const [isLoading, setIsLoading] = useState(true);
@@ -153,151 +149,177 @@ export default function LembagaBeranda() {
   }
 
   return (
-    <motion.main initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-6xl mx-auto space-y-5 md:space-y-7 pb-4">
-      
-      {/* Banner Utama - Aksesibel */}
-      <header className="bg-gradient-to-br from-[#2e1065] via-purple-900 to-indigo-900 rounded-2xl md:rounded-3xl p-5 sm:p-7 md:p-10 text-white shadow-lg shadow-purple-900/20 relative overflow-hidden" tabIndex={0}>
-        <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" aria-hidden="true"></div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 md:gap-6">
-          <div className="min-w-0">
-            <p className="text-purple-200 text-xs sm:text-sm md:text-base font-medium mb-1">Pusat Komando Institusi,</p>
-            <h1 className={`text-2xl sm:text-3xl md:text-4xl font-bold mb-2 break-words ${teachersFont.className}`}>
-              Dasbor {namaInstansi}
-            </h1>
-            <p className="text-purple-200/90 max-w-xl text-xs sm:text-sm md:text-base leading-relaxed mt-2">
-              Pantau aktivitas pendidik, sebaran siswa, dan kualitas bahan ajar secara terpusat untuk memastikan ekosistem belajar yang optimal.
-            </p>
-          </div>
-          <div className="bg-white/10 backdrop-blur-md border border-white/20 px-4 sm:px-5 py-3 rounded-2xl text-center flex flex-col justify-center w-full md:w-auto md:min-w-[160px] shrink-0">
-            <p className="text-[10px] sm:text-xs text-purple-100 font-medium uppercase tracking-wider mb-0.5 sm:mb-1">Tanggal Sistem</p>
-            <p className="text-xs sm:text-sm font-bold text-white">{currentDate}</p>
-          </div>
+    <main className="max-w-6xl mx-auto space-y-5 pb-2">
+      {/* Kop Utama */}
+      <header className="pb-5 border-b-2 border-[#15171C] flex flex-col md:flex-row md:items-end justify-between gap-4" tabIndex={0}>
+        <div className="min-w-0">
+          <p className="font-ljk-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ljk-ink)] font-semibold">
+            Portal Lembaga · Pusat Komando Institusi
+          </p>
+          <h1 className="text-2xl sm:text-[28px] font-extrabold text-[#15171C] tracking-tight mt-1 break-words">
+            Dasbor {namaInstansi}
+          </h1>
+          <p className="text-sm text-[var(--muted)] max-w-2xl leading-relaxed mt-1">
+            Pantau aktivitas pendidik, sebaran siswa, dan kualitas bahan ajar secara terpusat.
+          </p>
+        </div>
+        <div className="shrink-0 md:text-right">
+          <p className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">Tanggal Sistem</p>
+          <p className="font-ljk-mono text-xs font-semibold text-[#15171C] mt-0.5">{currentDate}</p>
         </div>
       </header>
 
       {/* Notifikasi Tindakan Cepat */}
       {stats.menungguValidasi > 0 && (
-        <section aria-labelledby="alert-validasi" className="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm" role="alert" aria-live="assertive">
-          <div className="flex items-start gap-3 sm:gap-4 min-w-0">
-            <div className="p-2.5 sm:p-3 bg-amber-100 text-amber-600 rounded-xl shrink-0 mt-0.5" aria-hidden="true">
-              <BellRing size={22} />
-            </div>
+        <section
+          aria-labelledby="alert-validasi"
+          className="bg-[var(--ragu)]/50 border border-[var(--ragu-line)] rounded-[6px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          role="alert"
+          aria-live="assertive"
+        >
+          <div className="flex items-start gap-3 min-w-0">
+            <BellRing size={18} className="text-[#8A5A0B] shrink-0 mt-0.5" aria-hidden="true" />
             <div className="min-w-0">
-              <h2 id="alert-validasi" className="text-sm sm:text-base font-bold text-amber-900">Tindakan Diperlukan: Validasi Dokumen</h2>
-              <p className="text-xs sm:text-sm text-amber-800 mt-1">
-                Terdapat <strong className="text-amber-900 bg-amber-200/60 px-2 py-0.5 rounded">{stats.menungguValidasi}</strong> modul ajar / bahan ajar baru yang menunggu persetujuan (ACC) dari Anda sebelum bisa diakses siswa.
+              <h2 id="alert-validasi" className="text-sm font-bold text-[#15171C]">
+                Tindakan Diperlukan: Validasi Dokumen
+              </h2>
+              <p className="text-xs sm:text-sm text-[var(--muted)] mt-0.5">
+                Terdapat <strong className="text-[#15171C] font-semibold">{stats.menungguValidasi}</strong> modul / bahan ajar menunggu persetujuan (ACC) sebelum bisa diakses siswa.
               </p>
             </div>
           </div>
-          <Link href="/dashboard/lembaga/bahan-ajar" className="w-full sm:w-auto shrink-0 focus:outline-none focus:ring-2 focus:ring-amber-500 rounded-xl">
-            <button className="w-full sm:w-auto px-5 py-3 bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm" aria-label={`Tinjau ${stats.menungguValidasi} dokumen sekarang`}>
-              <FileCheck2 size={17} aria-hidden="true" /> Tinjau Sekarang
-            </button>
+          <Link
+            href="/dashboard/lembaga/bahan-ajar"
+            className="ljk-btn-primary px-4 py-2 text-xs inline-flex items-center justify-center gap-1.5 shrink-0"
+            aria-label={`Tinjau ${stats.menungguValidasi} dokumen sekarang`}
+          >
+            <FileCheck2 size={15} aria-hidden="true" /> Tinjau Sekarang
           </Link>
         </section>
       )}
 
-      {/* Kartu Metrik - Aksesibel & Simetris */}
-      <section aria-label="Metrik Utama Institusi" className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
-        
-        <article className="bg-white p-4 sm:p-5 md:p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-purple-300 focus-within:ring-2 focus-within:ring-purple-500 transition-all group flex flex-col h-full relative overflow-hidden" tabIndex={0}>
-          <div className="hidden sm:block absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity" aria-hidden="true"><Users size={80}/></div>
-          <div className="flex justify-between items-start gap-2 mb-3 sm:mb-4 relative z-10">
-            <div className="p-2.5 sm:p-3 bg-purple-50 text-purple-700 rounded-xl group-hover:scale-110 transition-transform shrink-0" aria-hidden="true"><Users size={20} /></div>
-            <span className="text-[9px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-widest bg-slate-100 px-2 py-1 rounded-md border border-slate-200 truncate">Pendidik</span>
+      {/* Kartu Metrik - Datar & Simetris */}
+      <section aria-label="Metrik Utama Institusi" className="grid grid-cols-1 sm:grid-cols-3 bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] divide-y sm:divide-y-0 sm:divide-x divide-[var(--rule)] overflow-hidden">
+        <article className="p-5 flex flex-col justify-between" tabIndex={0}>
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">Pendidik</span>
+              <Users size={15} className="text-[var(--muted)]" aria-hidden="true" />
+            </div>
+            <h2 className="text-3xl font-extrabold text-[#15171C] tabular-nums mt-3 leading-none">
+              <span className="sr-only">Total pendidik terdaftar adalah </span>{stats.totalGuru}
+            </h2>
+            <p className="text-xs text-[var(--muted)] mt-2">Guru terdaftar di institusi ini</p>
           </div>
-          <h2 className={`text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 mb-1 relative z-10 tabular-nums ${teachersFont.className}`}>
-            <span className="sr-only">Total pendidik terdaftar adalah </span>{stats.totalGuru}
-          </h2>
-          <p className="text-[11px] sm:text-xs text-slate-600 font-medium mb-4 sm:mb-5 relative z-10">Guru terdaftar di institusi ini</p>
-          <Link href="/dashboard/lembaga/guru" className="mt-auto flex items-center text-xs sm:text-sm font-bold text-purple-700 hover:text-purple-900 gap-1.5 pt-3 sm:pt-4 border-t border-slate-100 focus:outline-none focus:underline" aria-label="Buka halaman kelola data guru">
-            Kelola Guru <ArrowRight size={15} aria-hidden="true"/>
-          </Link>
-        </article>
-      
-        <article className="bg-white p-4 sm:p-5 md:p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-300 focus-within:ring-2 focus-within:ring-blue-500 transition-all group flex flex-col h-full relative overflow-hidden" tabIndex={0}>
-          <div className="hidden sm:block absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity" aria-hidden="true"><GraduationCap size={80}/></div>
-          <div className="flex justify-between items-start gap-2 mb-3 sm:mb-4 relative z-10">
-            <div className="p-2.5 sm:p-3 bg-blue-50 text-blue-700 rounded-xl group-hover:scale-110 transition-transform shrink-0" aria-hidden="true"><GraduationCap size={20} /></div>
-            <span className="text-[9px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-widest bg-slate-100 px-2 py-1 rounded-md border border-slate-200 truncate">Siswa</span>
-          </div>
-          <h2 className={`text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 mb-1 relative z-10 tabular-nums ${teachersFont.className}`}>
-            <span className="sr-only">Total siswa terdaftar adalah </span>{stats.totalSiswa}
-          </h2>
-          <p className="text-[11px] sm:text-xs text-slate-600 font-medium mb-4 sm:mb-5 relative z-10">Peserta didik aktif tersinkronisasi</p>
-          <Link href="/dashboard/lembaga/siswa" className="mt-auto flex items-center text-xs sm:text-sm font-bold text-blue-700 hover:text-blue-900 gap-1.5 pt-3 sm:pt-4 border-t border-slate-100 focus:outline-none focus:underline" aria-label="Buka halaman kelola data siswa">
-            Kelola Siswa <ArrowRight size={15} aria-hidden="true"/>
-          </Link>
-        </article>
-      
-        <article className="bg-white p-4 sm:p-5 md:p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-emerald-300 focus-within:ring-2 focus-within:ring-emerald-500 transition-all group flex flex-col h-full col-span-2 lg:col-span-1 relative overflow-hidden" tabIndex={0}>
-          <div className="hidden sm:block absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity" aria-hidden="true"><BookOpen size={80}/></div>
-          <div className="flex justify-between items-start gap-2 mb-3 sm:mb-4 relative z-10">
-            <div className="p-2.5 sm:p-3 bg-emerald-50 text-emerald-700 rounded-xl group-hover:scale-110 transition-transform shrink-0" aria-hidden="true"><BookOpen size={20} /></div>
-            <span className="text-[9px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-widest bg-slate-100 px-2 py-1 rounded-md border border-slate-200 truncate">Dokumen</span>
-          </div>
-          <h2 className={`text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 mb-1 relative z-10 tabular-nums ${teachersFont.className}`}>
-            <span className="sr-only">Total dokumen bahan ajar adalah </span>{stats.totalModul}
-          </h2>
-          <p className="text-[11px] sm:text-xs text-slate-600 font-medium mb-4 sm:mb-5 relative z-10">Bahan ajar & soal digenerate AI</p>
-          <Link href="/dashboard/lembaga/bahan-ajar" className="mt-auto flex items-center text-xs sm:text-sm font-bold text-emerald-700 hover:text-emerald-900 gap-1.5 pt-3 sm:pt-4 border-t border-slate-100 focus:outline-none focus:underline" aria-label="Buka halaman tinjauan dokumen">
-            Tinjau Dokumen <ArrowRight size={15} aria-hidden="true"/>
+          <Link
+            href="/dashboard/lembaga/guru"
+            className="mt-4 pt-3 border-t border-[var(--rule)] flex items-center justify-between text-xs font-semibold text-[#15171C] hover:text-[var(--link)] transition-colors"
+            aria-label="Buka halaman kelola data guru"
+          >
+            Kelola Guru <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </article>
 
+        <article className="p-5 flex flex-col justify-between" tabIndex={0}>
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">Siswa</span>
+              <GraduationCap size={15} className="text-[var(--muted)]" aria-hidden="true" />
+            </div>
+            <h2 className="text-3xl font-extrabold text-[#15171C] tabular-nums mt-3 leading-none">
+              <span className="sr-only">Total siswa terdaftar adalah </span>{stats.totalSiswa}
+            </h2>
+            <p className="text-xs text-[var(--muted)] mt-2">Peserta didik aktif tersinkronisasi</p>
+          </div>
+          <Link
+            href="/dashboard/lembaga/siswa"
+            className="mt-4 pt-3 border-t border-[var(--rule)] flex items-center justify-between text-xs font-semibold text-[#15171C] hover:text-[var(--link)] transition-colors"
+            aria-label="Buka halaman kelola data siswa"
+          >
+            Kelola Siswa <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </article>
+
+        <article className="p-5 flex flex-col justify-between" tabIndex={0}>
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">Dokumen</span>
+              <BookOpen size={15} className="text-[var(--muted)]" aria-hidden="true" />
+            </div>
+            <h2 className="text-3xl font-extrabold text-[#15171C] tabular-nums mt-3 leading-none">
+              <span className="sr-only">Total dokumen bahan ajar adalah </span>{stats.totalModul}
+            </h2>
+            <p className="text-xs text-[var(--muted)] mt-2">Bahan ajar &amp; soal digenerate AI</p>
+          </div>
+          <Link
+            href="/dashboard/lembaga/bahan-ajar"
+            className="mt-4 pt-3 border-t border-[var(--rule)] flex items-center justify-between text-xs font-semibold text-[#15171C] hover:text-[var(--link)] transition-colors"
+            aria-label="Buka halaman tinjauan dokumen"
+          >
+            Tinjau Dokumen <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </article>
       </section>
 
       {/* Bagian Log Aktivitas */}
-      <section aria-labelledby="log-heading" className="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
-        <header className="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
-          <h2 id="log-heading" className={`text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2 ${teachersFont.className}`}>
-            <Activity size={20} className="text-purple-600 shrink-0" aria-hidden="true" /> Log Aktivitas Ekosistem
-          </h2>
+      <section aria-labelledby="log-heading" className="bg-[var(--sheet)] rounded-[6px] border border-[var(--rule)] flex flex-col overflow-hidden">
+        <header className="px-5 py-4 border-b border-[var(--rule)] flex justify-between items-center">
+          <div>
+            <p className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">Riwayat Terbaru</p>
+            <h2 id="log-heading" className="text-base font-bold text-[#15171C] flex items-center gap-2 mt-0.5">
+              <Activity size={16} className="text-[var(--muted)] shrink-0" aria-hidden="true" /> Log Aktivitas Ekosistem
+            </h2>
+          </div>
         </header>
-        
-        <div className="p-2">
+
+        <div>
           {logAktivitas.length > 0 ? (
-            <ul className="divide-y divide-slate-50" role="list">
+            <ul className="divide-y divide-[var(--rule)]" role="list">
               {logAktivitas.map((log: any, idx: number) => (
-                <li key={log.id || idx} className="p-3 sm:p-4 hover:bg-slate-50 transition-colors flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4 rounded-xl focus-within:ring-2 focus-within:ring-purple-100 outline-none" tabIndex={0}>
+                <li
+                  key={log.id || idx}
+                  className="px-5 py-3.5 hover:bg-[var(--paper)]/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 outline-none"
+                  tabIndex={0}
+                >
                   <div className="flex items-start gap-3 flex-1 min-w-0">
-                    <div className="mt-0.5 shrink-0" aria-hidden="true">
-                      {log.tipe === 'guru' ? (
-                        <div className="p-2 sm:p-2.5 bg-purple-50 text-purple-600 rounded-xl border border-purple-100"><FileText size={17}/></div>
-                      ) : (
-                        <div className="p-2 sm:p-2.5 bg-blue-50 text-blue-600 rounded-xl border border-blue-100"><Users size={17}/></div>
-                      )}
+                    <div className="mt-0.5 shrink-0 text-[var(--muted)]" aria-hidden="true">
+                      {log.tipe === "guru" ? <FileText size={15} /> : <Users size={15} />}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs sm:text-sm font-bold text-slate-800 break-words">{log.aksi}</p>
-                      <p className="text-[11px] sm:text-xs text-slate-600 mt-1">
-                        Oleh: <strong className="text-slate-800">{log.aktor}</strong> • 
-                        <span className="text-slate-500 ml-1">
-                          {log.waktu ? `${new Date(log.waktu).toLocaleDateString('id-ID', {day:'2-digit', month:'short'})} • ${new Date(log.waktu).toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'})} WIB` : 'Baru saja'}
+                      <p className="text-sm font-semibold text-[#15171C] break-words">{log.aksi}</p>
+                      <p className="text-xs text-[var(--muted)] mt-0.5">
+                        Oleh <strong className="text-[#15171C] font-medium">{log.aktor}</strong> ·{" "}
+                        <span className="font-ljk-mono text-[11px]">
+                          {log.waktu
+                            ? `${new Date(log.waktu).toLocaleDateString("id-ID", { day: "2-digit", month: "short" })} ${new Date(log.waktu).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })} WIB`
+                            : "Baru saja"}
                         </span>
                       </p>
                     </div>
                   </div>
-                  <div className="shrink-0 pl-11 sm:pl-0" aria-hidden="true">
+                  <div className="shrink-0 pl-7 sm:pl-0" aria-hidden="true">
                     {log.status === "disetujui" ? (
-                       <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200 inline-flex items-center gap-1"><CheckCircle2 size={12}/> Disetujui</span>
+                      <span className="font-ljk-mono text-[10px] uppercase tracking-[0.06em] font-semibold text-[var(--ok-fg)] bg-[var(--ok-bg)] px-2 py-0.5 rounded-[4px] border border-[var(--ok-fg)]/20 inline-flex items-center gap-1">
+                        <CheckCircle2 size={11} /> Disetujui
+                      </span>
                     ) : log.status === "menunggu" ? (
-                       <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded border border-amber-200 inline-flex items-center gap-1"><Clock size={12}/> Menunggu</span>
+                      <span className="font-ljk-mono text-[10px] uppercase tracking-[0.06em] font-semibold text-[#8A5A0B] bg-[var(--ragu)] px-2 py-0.5 rounded-[4px] border border-[var(--ragu-line)] inline-flex items-center gap-1">
+                        <Clock size={11} /> Menunggu
+                      </span>
                     ) : null}
                   </div>
                 </li>
               ))}
             </ul>
           ) : (
-            <div className="flex flex-col items-center justify-center h-full min-h-[220px] text-slate-500 px-4">
-              <AlertTriangle size={36} className="mb-4 text-slate-300" aria-hidden="true" />
-              <p className="text-base font-bold text-slate-700">Belum ada aktivitas terekam.</p>
-              <p className="text-sm mt-1 text-center max-w-sm">Riwayat pembuatan modul ajar oleh guru dan pendaftaran siswa akan muncul di sini.</p>
+            <div className="flex flex-col items-center justify-center min-h-[200px] text-[var(--muted)] px-4">
+              <AlertTriangle size={28} className="mb-3 opacity-40" aria-hidden="true" />
+              <p className="text-sm font-bold text-[#15171C]">Belum ada aktivitas terekam.</p>
+              <p className="text-xs mt-1 text-center max-w-sm">Riwayat pembuatan modul ajar oleh guru dan pendaftaran siswa akan muncul di sini.</p>
             </div>
           )}
         </div>
       </section>
-
-    </motion.main>
+    </main>
   );
 }

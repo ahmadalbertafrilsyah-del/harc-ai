@@ -2,13 +2,11 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { Save, Loader2, CheckCircle2, AlertCircle, Code2, Sliders } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, FormEvent, useEffect } from "react";
 import { db } from "@/lib/firebase"; 
 import { doc, setDoc, getDoc, serverTimestamp } from "firebase/firestore";
 import { MemuatHalaman } from "@/components/Memuat";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 export default function KonfigurasiAI() {
   const [isLoading, setIsLoading] = useState(true);
@@ -67,7 +65,7 @@ export default function KonfigurasiAI() {
       {/* HEADER DESKTOP */}
       <header className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
-          <h1 className={`text-2xl md:text-3xl font-bold text-slate-900 ${teachersFont.className}`}>Konfigurasi Prompt AI</h1>
+          <h1 className={`text-2xl md:text-3xl font-bold text-slate-900`}>Konfigurasi Prompt AI</h1>
           <p className="text-slate-500 text-sm mt-1">Kendalikan parameter dan instruksi dasar Large Language Model (LLM).</p>
         </div>
       </header>
@@ -76,7 +74,7 @@ export default function KonfigurasiAI() {
       <div className="md:hidden bg-gradient-to-br from-indigo-900 to-indigo-700 rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
         <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
         <span className="text-xs font-medium text-indigo-200 uppercase tracking-wider">Engine Controller</span>
-        <h2 className={`text-xl font-bold mt-1 ${teachersFont.className}`}>Pengaturan Sistem AI</h2>
+        <h2 className={`text-xl font-bold mt-1`}>Pengaturan Sistem AI</h2>
         <p className="text-xs text-indigo-100 mt-1">Sesuaikan perilaku respon AI sesuai standar modul.</p>
       </div>
 

@@ -2,13 +2,11 @@
 
 import { motion } from "framer-motion";
 import { BrainCircuit, Coins, Loader2, Save, Bot, DollarSign, ListFilter, AlertTriangle, SlidersHorizontal, Activity } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase"; 
 import { collection, onSnapshot, doc, query, orderBy, limit, setDoc } from "firebase/firestore";
 import { MemuatHalaman } from "@/components/Memuat";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 export default function MonitoringAI() {
   const [isLoading, setIsLoading] = useState(true);
@@ -106,7 +104,7 @@ export default function MonitoringAI() {
       {/* HEADER DESKTOP */}
       <header className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
-          <h1 className={`text-2xl md:text-3xl font-bold text-slate-900 ${teachersFont.className}`}>Monitoring AI & Kuota Token</h1>
+          <h1 className={`text-2xl md:text-3xl font-bold text-slate-900`}>Monitoring AI & Kuota Token</h1>
           <p className="text-slate-500 text-sm mt-1">Pantau biaya API, atur model LLM, dan evaluasi latensi sistem.</p>
         </div>
       </header>
@@ -115,7 +113,7 @@ export default function MonitoringAI() {
       <div className="md:hidden bg-gradient-to-br from-indigo-900 to-indigo-700 rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
         <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
         <span className="text-xs font-medium text-indigo-200 uppercase tracking-wider">System Health</span>
-        <h2 className={`text-xl font-bold mt-1 ${teachersFont.className}`}>Monitoring AI</h2>
+        <h2 className={`text-xl font-bold mt-1`}>Monitoring AI</h2>
         <p className="text-xs text-indigo-100 mt-1">Pantau alokasi token dan konfigurasi model LLM terpusat.</p>
       </div>
 
@@ -131,7 +129,7 @@ export default function MonitoringAI() {
           <div className="flex items-center gap-2.5">
             <div className="p-2 bg-indigo-50 text-indigo-600 rounded-xl"><Bot size={18} /></div>
             <div>
-              <h2 className={`text-base font-bold text-slate-800 ${teachersFont.className}`}>Konfigurasi Engine AI Terpusat</h2>
+              <h2 className={`text-base font-bold text-slate-800`}>Konfigurasi Engine AI Terpusat</h2>
               <p className="text-xs text-slate-400">API Key diamankan di dalam environment server.</p>
             </div>
           </div>
@@ -175,7 +173,7 @@ export default function MonitoringAI() {
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl"><BrainCircuit size={20} /></div>
             <div>
-              <h2 className={`text-base font-bold text-slate-800 ${teachersFont.className}`}>Alokasi Token Sistem</h2>
+              <h2 className={`text-base font-bold text-slate-800`}>Alokasi Token Sistem</h2>
               <p className="text-xs text-slate-400">Siklus penagihan dan penggunaan kuota bulan ini.</p>
             </div>
           </div>
@@ -205,7 +203,7 @@ export default function MonitoringAI() {
         <div className="flex items-center gap-3 mb-5">
           <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl shrink-0"><Activity size={20} /></div>
           <div className="min-w-0">
-            <h2 className={`text-base font-bold text-slate-800 ${teachersFont.className}`}>Riwayat Aktivitas AI Terbaru</h2>
+            <h2 className={`text-base font-bold text-slate-800`}>Riwayat Aktivitas AI Terbaru</h2>
             <p className="text-xs text-slate-400">15 pemanggilan model terakhir yang tercatat.</p>
           </div>
         </div>

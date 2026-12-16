@@ -7,6 +7,7 @@ import {
 import { NextResponse } from "next/server";
 // Impor Firebase Admin SDK (Sesuaikan path file dengan struktur proyek Anda)
 import { adminAuth, adminDb } from "@/lib/firebaseAdmin";
+import { catatPemakaianTokenAi } from "@/lib/catatTokenAi";
 import { FieldValue } from "firebase-admin/firestore";
 
 export const maxDuration = 120;
@@ -131,6 +132,7 @@ export async function POST(req: Request) {
     await userRef.update({
       aiTokens: FieldValue.increment(-estimatedTokensUsed)
     });
+    await catatPemakaianTokenAi(estimatedTokensUsed);
 
     // 6. KEMBALIKAN RESPONS KE FRONTEND
     return NextResponse.json({

@@ -2,6 +2,7 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextResponse } from "next/server";
 
 import { adminAuth, adminDb } from "@/lib/firebaseAdmin";
+import { catatPemakaianTokenAi } from "@/lib/catatTokenAi";
 import { FieldValue } from "firebase-admin/firestore";
 
 export const maxDuration = 120;
@@ -88,6 +89,7 @@ export async function POST(req: Request) {
 
     const tokenDipakai = Math.round((prompt.length + hasil.length) / 4);
     await userRef.update({ aiTokens: FieldValue.increment(-tokenDipakai) });
+    await catatPemakaianTokenAi(tokenDipakai);
 
     return NextResponse.json({ hasil, tokenDipakai, sisaToken: sisaToken - tokenDipakai });
   } catch (error: any) {

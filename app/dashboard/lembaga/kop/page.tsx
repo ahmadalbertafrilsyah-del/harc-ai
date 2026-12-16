@@ -5,7 +5,6 @@ import {
   Building, Save, Loader2, ImageUp, Trash2, Eye, Info,
   MapPin, Phone, UserCog, CalendarRange, CheckCircle2
 } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
 
 import { db } from "@/lib/firebase";
@@ -18,7 +17,6 @@ import { KOP_KOSONG, normalisasiKop, type KopLembaga } from "@/lib/kop";
 import { MemuatHalaman } from "@/components/Memuat";
 import { tampilkanNotifikasi } from "@/lib/notifikasiPwa";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 const BATAS_LOGO_BYTE = 1024 * 1024; // 1 MB — logo kop tidak perlu lebih besar dari ini.
 
@@ -130,7 +128,7 @@ export default function PengaturanKopLembaga() {
       className="max-w-5xl mx-auto w-full space-y-4 md:space-y-5 pb-4"
     >
       <header className="pb-4 border-b border-slate-200">
-        <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 ${teachersFont.className}`}>
+        <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900`}>
           Kop Surat Lembaga
         </h1>
         <p className="text-slate-500 text-[12px] sm:text-sm mt-1.5 leading-relaxed">
@@ -157,7 +155,7 @@ export default function PengaturanKopLembaga() {
       <section className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="px-4 sm:px-5 py-3 border-b border-slate-100 bg-slate-50/80 flex items-center gap-2">
           <Eye size={16} className="text-slate-500" />
-          <h2 className={`text-sm font-bold text-slate-800 ${teachersFont.className}`}>Pratinjau Kop</h2>
+          <h2 className={`text-sm font-bold text-slate-800`}>Pratinjau Kop</h2>
         </div>
         <div className="p-3 sm:p-5 bg-slate-100">
           <div className="bg-white mx-auto p-4 sm:p-8 shadow-sm border border-slate-300 overflow-x-auto">
@@ -284,7 +282,7 @@ function Kartu({ judul, ikon: Ikon, children }: { judul: string; ikon: any; chil
     <section className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       <div className="px-4 sm:px-5 py-3 border-b border-slate-100 bg-slate-50/80 flex items-center gap-2">
         <Ikon size={16} className="text-purple-600" />
-        <h2 className={`text-sm font-bold text-slate-800 ${teachersFont.className}`}>{judul}</h2>
+        <h2 className={`text-sm font-bold text-slate-800`}>{judul}</h2>
       </div>
       <div className="p-4 sm:p-5">{children}</div>
     </section>

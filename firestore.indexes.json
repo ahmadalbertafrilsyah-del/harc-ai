@@ -1,0 +1,85 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "ai_chat_sessions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "userId", "order": "ASCENDING" },
+        { "fieldPath": "updatedAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "ai_chat_siswa",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "userId", "order": "ASCENDING" },
+        { "fieldPath": "updatedAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "jurnal_siswa",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "userId", "order": "ASCENDING" },
+        { "fieldPath": "timestamp", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "modul_ajar",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "userId", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "cbt_ujian",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "kelasId", "order": "ASCENDING" },
+        { "fieldPath": "dibuatPada", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "cbt_sesi",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "ujianId", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "cbt_jawaban",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "uid", "order": "ASCENDING" },
+        { "fieldPath": "dikumpulkanPada", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "cbt_jawaban",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "ujianId", "order": "ASCENDING" },
+        { "fieldPath": "dikumpulkanPada", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "cbt_jawaban",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "uid", "order": "ASCENDING" },
+        { "fieldPath": "ujianId", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "cbt_kelas",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "peserta", "arrayConfig": "CONTAINS" },
+        { "fieldPath": "aktif", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

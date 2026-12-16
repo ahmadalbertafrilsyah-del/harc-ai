@@ -5,7 +5,6 @@ import {
   FileSpreadsheet, Search, Eye, X, Loader2, Inbox, Clock,
   BookOpen, User, CheckCircle2, XCircle, Stamp,
 } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect } from "react";
 
 import { db } from "@/lib/firebase";
@@ -22,7 +21,6 @@ import KopSurat from "@/components/KopSurat";
 import { bersihkanSvg } from "@/lib/gambarAjar";
 import { tandaiTervalidasiBank } from "@/lib/bankBersama";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 interface Dok {
   id: string;
@@ -127,7 +125,7 @@ export default function ValidasiAsesmenLembaga() {
     <motion.main initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="max-w-6xl mx-auto w-full space-y-4 md:space-y-5 pb-4">
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
         <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 flex items-center gap-2 ${teachersFont.className}`}>
+          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 flex items-center gap-2`}>
             <FileSpreadsheet className="text-purple-600 shrink-0" size={24} /> Validasi Perangkat Guru
           </h1>
           <p className="text-slate-500 text-[12px] sm:text-sm mt-1.5 leading-relaxed">

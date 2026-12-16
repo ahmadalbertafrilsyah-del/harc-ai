@@ -1,5 +1,5 @@
 // lib/firebase.ts
-import { initializeApp, getApps, getApp } from "firebase/app";
+import { initializeApp, getApps } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
@@ -12,8 +12,9 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-// Mencegah inisialisasi ulang Firebase saat Next.js melakukan hot-reloading di tahap development
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+// Cek spesifik app "[DEFAULT]" agar tidak bentrok dengan instance kedua ("cbt") di lib/firebaseCbt.ts
+const app =
+  getApps().find((a) => a.name === "[DEFAULT]") ?? initializeApp(firebaseConfig);
 
 // Inisialisasi layanan Firebase
 export const auth = getAuth(app);

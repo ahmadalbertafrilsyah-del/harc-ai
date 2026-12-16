@@ -2,7 +2,6 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, Loader2, Sparkles, ChevronUp, Paperclip, CheckCircle2, User, Plus, MessageSquare, Menu, X } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -14,7 +13,6 @@ import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { doc, getDoc, getDocs, collection, addDoc, updateDoc, serverTimestamp, setDoc, onSnapshot, query, orderBy, deleteDoc, where } from "firebase/firestore";
 import { labelModel, idModel } from "@/lib/modelAI";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 interface Message {
   role: "system" | "user" | "assistant";
@@ -106,8 +104,6 @@ export default function ChatbotGuruGeminiStyle() {
         } catch { console.error("Gagal menarik konfigurasi model"); }
 
         try {
-          const snapKorpus = await getDocs(collection(db, "korpus_budaya"));
-          const korpusRules = snapKorpus.docs.map((d, index) => `${index + 1}. Jika menemukan kata/frasa lokal "${d.data().frasaLokal}", bentuk bakunya adalah "${d.data().bentukStandar}". Instruksi: ${d.data().instruksiAi}`).join("\n");
           const snapConstraints = await getDocs(collection(db, "ai_constraints"));
           const constraints = snapConstraints.docs.map(d => `- [${d.data().kategori}]: ${d.data().aturan}`).join("\n");
 
@@ -121,10 +117,8 @@ export default function ChatbotGuruGeminiStyle() {
             2. Jawab ringkas, ramah, dan mudah dipahami sesuai jenjang siswa.
             ATURAN DARI SEKOLAH:
             ${constraints || "Tidak ada batasan khusus."}
-            PANDUAN KORPUS BUDAYA:
-            ${korpusRules || "Gunakan bahasa baku."}
           `);
-        } catch { console.error("Gagal menarik korpus"); }
+        } catch { console.error("Gagal menarik aturan AI"); }
       }
     });
     return () => { unsubscribeAuth(); if (unsubProfil) unsubProfil(); };
@@ -321,7 +315,7 @@ export default function ChatbotGuruGeminiStyle() {
             {messages.length === 0 ? (
               <div className="flex flex-col items-center justify-center text-center mt-8 md:mt-16 animate-in fade-in duration-700 px-4">
                 <LogoBrand size={48} className="mb-4 shadow-md" />
-                <h2 className={`text-xl md:text-3xl font-bold text-slate-800 mb-2 ${teachersFont.className}`}>Halo, {userName}</h2>
+                <h2 className={`text-xl md:text-3xl font-bold text-slate-800 mb-2`}>Halo, {userName}</h2>
                 <p className="text-slate-500 max-w-md mx-auto leading-relaxed text-sm">
                   Mari merancang perangkat ajar. Saya telah disinkronkan dengan Korpus Kebudayaan sekolah Anda.
                 </p>

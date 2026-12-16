@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { User, ShieldCheck, Database, Trash2, AlertTriangle, Loader2, Info, Save, Hash } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase"; 
 import { doc, getDoc, updateDoc, collection, query, where, getDocs } from "firebase/firestore";
@@ -10,7 +9,6 @@ import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { MemuatHalaman } from "@/components/Memuat";
 import KartuNotifikasiPwa from "@/components/KartuNotifikasiPwa";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 export default function PengaturanSiswa() {
   const [isLoading, setIsLoading] = useState(true);
@@ -113,7 +111,7 @@ export default function PengaturanSiswa() {
   if (isLoading) return <MemuatHalaman label="Memuat Profil & Privasi..." />;
 
   return (
-    <motion.main initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`max-w-4xl mx-auto space-y-5 md:space-y-8 pb-4 ${teachersFont.className}`}>
+    <motion.main initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`max-w-4xl mx-auto space-y-5 md:space-y-8 pb-4`}>
       
       <header className="border-b border-slate-200 pb-4 md:pb-5">
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 flex items-center gap-2.5 sm:gap-3">

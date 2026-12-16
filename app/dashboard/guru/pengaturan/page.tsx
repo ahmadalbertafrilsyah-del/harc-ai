@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Save, BellRing, BrainCircuit, Loader2 } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase"; 
 import { doc, onSnapshot, setDoc } from "firebase/firestore";
@@ -10,7 +9,6 @@ import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { MemuatHalaman } from "@/components/Memuat";
 import KartuNotifikasiPwa from "@/components/KartuNotifikasiPwa";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 export default function PengaturanSistem() {
   const [isLoading, setIsLoading] = useState(true);
@@ -92,7 +90,7 @@ export default function PengaturanSistem() {
       {/* Header Halaman */}
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 border-b border-slate-200 pb-4 sm:pb-5">
         <div>
-          <h1 className={`text-xl sm:text-2xl font-bold text-slate-900 ${teachersFont.className}`}>Pengaturan Sistem</h1>
+          <h1 className={`text-xl sm:text-2xl font-bold text-slate-900`}>Pengaturan Sistem</h1>
           <p className="text-slate-500 text-xs sm:text-sm mt-1">Konfigurasi notifikasi, keamanan, dan sensitivitas AI.</p>
         </div>
         <button 
@@ -109,21 +107,21 @@ export default function PengaturanSistem() {
         
         {/* Panel Preferensi AI */}
         <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-slate-200/80">
-          <h2 className={`text-base sm:text-lg font-bold text-slate-800 mb-5 flex items-center gap-2 ${teachersFont.className}`}>
+          <h2 className={`text-base sm:text-lg font-bold text-slate-800 mb-5 flex items-center gap-2`}>
             <BrainCircuit size={20} className="text-blue-600 shrink-0" /> Preferensi Kecerdasan Buatan (AI)
           </h2>
           <div className="space-y-5">
             <div className="flex items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
               <div className="min-w-0">
-                <p className="font-bold text-slate-700 text-sm sm:text-base">Sensitivitas Sosiolinguistik Tinggi</p>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">AI akan menandai sekecil apapun perbedaan tingkat tutur (Krama/Ngoko).</p>
+                <p className="font-bold text-slate-700 text-sm sm:text-base">Ketelitian Evaluasi Akademik Tinggi</p>
+                <p className="text-xs sm:text-sm text-slate-500 mt-1">AI menandai ketidaksesuaian konsep, istilah, dan indikator soal secara lebih ketat.</p>
               </div>
               <ToggleSwitch active={pengaturan.aiStrictness} onToggle={() => handleToggle('aiStrictness')} />
             </div>
             <div className="flex items-start sm:items-center justify-between gap-4">
               <div className="min-w-0">
-                <p className="font-bold text-slate-700 text-sm sm:text-base">Otomatisasi Validasi Budaya</p>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">Sistem akan menyetujui variasi dialek umum tanpa perlu validasi manual guru.</p>
+                <p className="font-bold text-slate-700 text-sm sm:text-base">Otomatisasi Persetujuan Draft</p>
+                <p className="text-xs sm:text-sm text-slate-500 mt-1">Sistem menandai draf soal dan bahan ajar standar siap pakai tanpa tinjauan ulang manual.</p>
               </div>
               <ToggleSwitch active={pengaturan.autoApprove} onToggle={() => handleToggle('autoApprove')} />
             </div>
@@ -132,7 +130,7 @@ export default function PengaturanSistem() {
 
         {/* Panel Notifikasi */}
         <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-slate-200/80">
-          <h2 className={`text-base sm:text-lg font-bold text-slate-800 mb-5 flex items-center gap-2 ${teachersFont.className}`}>
+          <h2 className={`text-base sm:text-lg font-bold text-slate-800 mb-5 flex items-center gap-2`}>
             <BellRing size={20} className="text-amber-500 shrink-0" /> Notifikasi
           </h2>
           <div className="space-y-5">

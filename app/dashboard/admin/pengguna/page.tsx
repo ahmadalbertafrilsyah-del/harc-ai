@@ -5,7 +5,6 @@ import {
   Search, Trash2, Loader2,
   Coins, Lock, Eye, X, Building2, UserCircle, GraduationCap
 } from "lucide-react";
-import { Teachers } from "next/font/google";
 import { useState, useEffect } from "react";
 
 // IMPORT FIREBASE REAL-TIME
@@ -13,7 +12,6 @@ import { db } from "@/lib/firebase";
 import { collection, onSnapshot, doc, setDoc, deleteDoc, updateDoc, query, where, serverTimestamp } from "firebase/firestore";
 import { MemuatHalaman } from "@/components/Memuat";
 
-const teachersFont = Teachers({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
 
 export default function ManajemenPenggunaAdmin() {
   const [activeTab, setActiveTab] = useState("lembaga"); 
@@ -213,7 +211,7 @@ export default function ManajemenPenggunaAdmin() {
       {/* HEADER DESKTOP */}
       <header className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
-          <h1 className={`text-2xl md:text-3xl font-bold text-slate-900 ${teachersFont.className}`}>Manajemen Pengguna</h1>
+          <h1 className={`text-2xl md:text-3xl font-bold text-slate-900`}>Manajemen Pengguna</h1>
           <p className="text-slate-500 text-sm mt-1">Kelola akses, pembekuan akun, dan distribusi Token AI secara terpusat.</p>
         </div>
         
@@ -234,7 +232,7 @@ export default function ManajemenPenggunaAdmin() {
       <div className="md:hidden bg-gradient-to-br from-indigo-900 to-indigo-700 rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
         <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
         <span className="text-xs font-medium text-indigo-200 uppercase tracking-wider">User Directory</span>
-        <h2 className={`text-xl font-bold mt-1 ${teachersFont.className}`}>Manajemen Pengguna</h2>
+        <h2 className={`text-xl font-bold mt-1`}>Manajemen Pengguna</h2>
         <p className="text-xs text-indigo-100 mt-1">Kelola lembaga, guru, siswa, dan antrean ACC akun.</p>
       </div>
 
@@ -507,7 +505,7 @@ export default function ManajemenPenggunaAdmin() {
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-900/40 backdrop-blur-sm">
             <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} className="bg-white rounded-t-2xl sm:rounded-2xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90dvh]">
               <div className="px-5 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50 shrink-0">
-                <h3 className={`text-sm font-bold text-slate-800 flex items-center gap-2 ${teachersFont.className}`}>
+                <h3 className={`text-sm font-bold text-slate-800 flex items-center gap-2`}>
                   <UserCircle size={16} className="text-indigo-600"/> Detail Profil Pengguna
                 </h3>
                 <button onClick={() => setDetailPengguna(null)} className="text-slate-400 hover:text-slate-600 p-1.5 rounded-xl hover:bg-slate-100 transition-colors" aria-label="Tutup detail"><X size={18} /></button>
