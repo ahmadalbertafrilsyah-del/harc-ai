@@ -462,7 +462,7 @@ export default function LoginPage() {
 
       {/* Header ringkas */}
       <header className="pt-safe bg-bg border-b border-line">
-        <div className="max-w-[600px] mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-3">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 h-[64px] sm:h-[72px] flex flex-row-reverse items-center justify-between gap-3">
           <button
             type="button"
             onClick={handleBack}
@@ -479,8 +479,28 @@ export default function LoginPage() {
       </header>
 
       {/* Area kartu utama di tengah */}
-      <main className="flex-1 flex items-center justify-center px-4 py-8 sm:py-12 pb-safe">
-        <div className="w-full max-w-[480px] space-y-5">
+      <main className="flex-1 flex items-center justify-center px-4 py-6 sm:py-10 pb-safe">
+        <div className="w-full max-w-[1080px] lg:grid lg:grid-cols-[1fr_480px] lg:gap-20 lg:items-center">
+        <aside className="hidden lg:block">
+          <h2 className="text-[44px] xl:text-[52px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">
+            Siapkan pembelajaran dalam{" "}
+            <span className="ui-stabilo">hitungan menit.</span>
+          </h2>
+          <p className="mt-5 text-[18px] leading-relaxed text-text-2 max-w-[460px]">
+            Modul ajar, soal, dan ujian CBT sesuai ketentuan Kemenag dan Kemendikdasmen. Isi, periksa, langsung pakai.
+          </p>
+          <ul className="mt-8 space-y-3.5">
+            {["Modul ajar dan soal siap cetak", "Ujian CBT dengan nilai otomatis", "Validasi oleh lembaga dan pemantauan kelas"].map((t) => (
+              <li key={t} className="flex items-center gap-3 text-[16px] font-semibold text-ink">
+                <span className="w-7 h-7 rounded-full bg-mint text-brand inline-flex items-center justify-center shrink-0">
+                  <CheckCircle2 size={17} strokeWidth={2.4} />
+                </span>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </aside>
+        <div className="w-full max-w-[480px] mx-auto lg:mx-0 space-y-5">
           {/* Penunjuk langkah */}
           <div className="flex items-center gap-2" aria-hidden="true">
             {Array.from({ length: totalLangkah }, (_, i) => (
@@ -538,7 +558,7 @@ export default function LoginPage() {
                       tabIndex={aktif || (!selectedRole && i === 0) ? 0 : -1}
                       onKeyDown={(e) => onKeyPeran(e, i)}
                       onClick={() => setSelectedRole(role.id)}
-                      className={`relative rounded-[16px] border-2 p-4 text-left transition-colors ui-focus cursor-pointer flex sm:flex-col items-center sm:items-start gap-3.5 ${
+                      className={`relative rounded-[16px] border-2 p-4 text-left transition-colors ui-focus cursor-pointer flex items-center gap-3.5 ${
                         aktif
                           ? "border-primary bg-mint"
                           : "border-line bg-bg hover:border-line-strong"
@@ -919,6 +939,7 @@ export default function LoginPage() {
           <p className="text-center text-[14px] text-text-2">
             © 2026 Mahatma Academy · HARC-AI
           </p>
+        </div>
         </div>
       </main>
     </div>

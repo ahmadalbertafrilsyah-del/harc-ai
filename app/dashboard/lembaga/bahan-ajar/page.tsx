@@ -88,19 +88,19 @@ export default function BahanAjarLembaga() {
         </div>
         <div className="relative w-full md:w-64 shrink-0">
           <Search className="absolute left-3 top-1/2 [transform:translateY(-50%)] text-text-2" size={17} />
-          <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Cari mapel atau materi..." className="bg-white border border-line-strong pl-10 pr-4 py-2.5 rounded-xl text-sm w-full outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 shadow-sm" />
+          <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Cari mapel atau materi..." className="bg-bg border border-line-strong pl-10 pr-4 py-2.5 rounded-xl text-sm w-full outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 " />
         </div>
       </div>
 
       {filteredDocs.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {filteredDocs.map((doc) => (
-            <div key={doc.id} onClick={() => { setSelectedDoc(doc); setFeedback(doc.feedback || ""); }} className="bg-white border border-line p-4 sm:p-5 rounded-2xl shadow-sm cursor-pointer hover:shadow-md transition-all hover:border-purple-300 flex flex-col">
+            <div key={doc.id} onClick={() => { setSelectedDoc(doc); setFeedback(doc.feedback || ""); }} className="bg-bg border border-line p-4 sm:p-5 rounded-2xl  cursor-pointer hover:shadow-md transition-all hover:border-purple-300 flex flex-col">
                <div className="flex justify-between items-center gap-2 mb-3.5">
                  <span className="bg-purple-50 text-purple-700 text-[10px] font-bold px-2.5 py-1 rounded-lg border border-purple-100 uppercase tracking-widest truncate">{doc.tipe}</span>
                  {doc.statusValidasi === 'disetujui' ? <span className="flex items-center gap-1 text-[10px] font-bold text-primary bg-mint px-2.5 py-1 rounded-md border border-primary/30 shrink-0"><CheckCircle2 size={12}/> Tervalidasi</span> : 
-                  doc.statusValidasi === 'ditolak' ? <span className="flex items-center gap-1 text-[10px] font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-md border border-rose-100 shrink-0"><XCircle size={12}/> Revisi</span> : 
-                  <span className="flex items-center gap-1 text-[10px] font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-100 shrink-0"><Clock size={12}/> Menunggu</span>}
+                  doc.statusValidasi === 'ditolak' ? <span className="flex items-center gap-1 text-[10px] font-bold text-danger bg-danger-bg px-2.5 py-1 rounded-md border border-danger/30 shrink-0"><XCircle size={12}/> Revisi</span> : 
+                  <span className="flex items-center gap-1 text-[10px] font-bold text-gold-ink bg-gold-soft px-2.5 py-1 rounded-md border border-gold/40 shrink-0"><Clock size={12}/> Menunggu</span>}
                </div>
                <h3 className={`font-bold text-ink text-sm sm:text-base mb-3 leading-snug line-clamp-2 flex-1`}>{doc.materi || "Dokumen Tanpa Judul"}</h3>
                <div className="pt-3 border-t border-line flex justify-between items-end mt-auto">
@@ -113,7 +113,7 @@ export default function BahanAjarLembaga() {
           ))}
         </div>
       ) : (
-        <div className="py-16 bg-white rounded-2xl border border-dashed border-line-strong text-center px-4">
+        <div className="py-16 bg-bg rounded-2xl border border-dashed border-line-strong text-center px-4">
           <FileText size={38} className="mx-auto text-text-2 mb-3" />
           <p className="text-sm font-bold text-text-2">Tidak ada bahan ajar ditemukan</p>
           <p className="text-xs text-text-2 mt-1">Dokumen yang dibuat guru akan tampil di sini untuk divalidasi.</p>
@@ -124,7 +124,7 @@ export default function BahanAjarLembaga() {
       <AnimatePresence>
         {selectedDoc && (
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-ink/50 backdrop-blur-sm">
-            <motion.div initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 24, opacity: 0 }} className="bg-white rounded-t-2xl sm:rounded-2xl w-full max-w-[1200px] shadow-2xl flex flex-col h-[92dvh] sm:h-[90dvh] overflow-hidden">
+            <motion.div initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 24, opacity: 0 }} className="bg-bg rounded-t-2xl sm:rounded-2xl w-full max-w-[1200px] shadow-2xl flex flex-col h-[92dvh] sm:h-[90dvh] overflow-hidden">
               
               {/* Header Modal */}
               <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-line bg-bg-soft flex justify-between items-center gap-2 shrink-0">
@@ -142,7 +142,7 @@ export default function BahanAjarLembaga() {
                 
                 {/* Area Preview Dokumen (Kiri) */}
                 <div className="flex-1 min-h-[42dvh] md:min-h-0 overflow-y-auto p-2.5 sm:p-5 md:p-8 custom-scrollbar">
-                  <div className={`bg-white shadow-lg border border-line-strong rounded-xl sm:rounded p-3.5 sm:p-8 md:p-12 mx-auto min-h-full w-full overflow-hidden ${isLandscape ? 'max-w-none' : 'max-w-4xl'}`}>
+                  <div className={`bg-bg shadow-lg border border-line-strong rounded-xl sm:rounded p-3.5 sm:p-8 md:p-12 mx-auto min-h-full w-full overflow-hidden ${isLandscape ? 'max-w-none' : 'max-w-4xl'}`}>
                     <div className="markdown-body w-full max-w-full">
                       {/* CSS STYLE */}
                       <style>{`
@@ -210,7 +210,7 @@ export default function BahanAjarLembaga() {
                 </div>
 
                 {/* Area Form Validasi (Kanan) */}
-                <div className="w-full max-h-[40dvh] md:max-h-none md:w-[320px] bg-white border-t md:border-t-0 md:border-l border-line flex flex-col shrink-0">
+                <div className="w-full max-h-[40dvh] md:max-h-none md:w-[320px] bg-bg border-t md:border-t-0 md:border-l border-line flex flex-col shrink-0">
                   <div className="p-4 sm:p-5 flex-1 overflow-y-auto">
                     <h3 className="font-bold text-ink text-xs sm:text-sm mb-3 uppercase tracking-wider">Tindakan Validasi</h3>
                     
@@ -219,7 +219,7 @@ export default function BahanAjarLembaga() {
                       value={feedback} 
                       onChange={(e) => setFeedback(e.target.value)}
                       placeholder="Misal: Tolong sesuaikan alokasi waktu pada pertemuan ke-3..."
-                      className="w-full p-3 sm:p-4 bg-bg-soft border border-line rounded-xl text-sm outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 transition-all resize-none shadow-sm h-20 md:h-36"
+                      className="w-full p-3 sm:p-4 bg-bg-soft border border-line rounded-xl text-sm outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 transition-all resize-none  h-20 md:h-36"
                     />
                     <p className="text-[10px] text-text-2 mt-1.5 leading-relaxed">Berikan catatan khusus jika dokumen ini perlu direvisi oleh pendidik yang bersangkutan.</p>
                   </div>
@@ -228,14 +228,14 @@ export default function BahanAjarLembaga() {
                     <button 
                       onClick={() => handleValidasi('disetujui')} 
                       disabled={isSaving} 
-                      className="w-full bg-primary hover:bg-primary-hover text-white py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 shadow-sm active:scale-95 disabled:opacity-70"
+                      className="w-full bg-primary hover:bg-primary-hover text-white py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5  active:scale-95 disabled:opacity-70"
                     >
                       {isSaving ? <Loader2 size={15} className="animate-spin"/> : <CheckCircle2 size={15}/>} Setujui
                     </button>
                     <button 
                       onClick={() => handleValidasi('ditolak')} 
                       disabled={isSaving} 
-                      className="w-full bg-white hover:bg-rose-50 border border-rose-200 text-rose-600 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 active:scale-95 disabled:opacity-70"
+                      className="w-full bg-bg hover:bg-danger-bg border border-danger/30 text-danger py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 active:scale-95 disabled:opacity-70"
                     >
                       {isSaving ? <Loader2 size={15} className="animate-spin"/> : <XCircle size={15}/>} Revisi
                     </button>

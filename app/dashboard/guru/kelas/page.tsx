@@ -307,7 +307,7 @@ export default function ManajemenKelas() {
               <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink`}>Manajemen Kelas &amp; Prestasi</h1>
               <p className="text-text-2 text-xs sm:text-sm mt-1">Kelola peserta didik, pantau prestasi asesmen interaktif, dan buku nilai digital.</p>
             </div>
-            <button onClick={() => setIsModalOpen(true)} className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95 shrink-0">
+            <button onClick={() => setIsModalOpen(true)} className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2  transition-all active:scale-95 shrink-0">
               <Plus size={16} /> Buat Kelas Baru
             </button>
           </div>
@@ -316,13 +316,13 @@ export default function ManajemenKelas() {
             {kelasData.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {kelasData.map((kelas) => (
-                  <motion.div key={kelas.id} whileHover={{ y: -2 }} className="bg-white rounded-2xl shadow-sm border border-line cursor-pointer p-5 flex flex-col justify-between transition-all" onClick={() => setSelectedClass(kelas)}>
+                  <motion.div key={kelas.id} whileHover={{ y: -2 }} className="bg-bg rounded-2xl  border border-line cursor-pointer p-5 flex flex-col justify-between transition-all" onClick={() => setSelectedClass(kelas)}>
                     <div className="flex justify-between items-start mb-4">
                       <div className="min-w-0 pr-2">
                         <h3 className={`text-lg font-bold text-ink truncate`}>{kelas.nama}</h3>
                         <p className="text-xs text-text-2 mt-0.5 truncate">{kelas.mapel}</p>
                       </div>
-                      <span className="bg-indigo-50 text-indigo-700 font-mono text-xs font-bold px-2.5 py-1 rounded-xl border border-indigo-100 shrink-0">{kelas.kode}</span>
+                      <span className="bg-mint text-brand font-mono text-xs font-bold px-2.5 py-1 rounded-xl border border-primary/30 shrink-0">{kelas.kode}</span>
                     </div>
                     
                     <div className="pt-3 border-t border-line flex items-center justify-between text-xs text-text-2">
@@ -333,7 +333,7 @@ export default function ManajemenKelas() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-16 bg-white rounded-2xl border border-dashed border-line">
+              <div className="text-center py-16 bg-bg rounded-2xl border border-dashed border-line">
                 <p className="text-xs font-bold text-text-2">Belum ada kelas yang dibuat.</p>
               </div>
             )}
@@ -344,21 +344,21 @@ export default function ManajemenKelas() {
       {/* TAMPILAN 2: DETAIL KELAS & TABS */}
       {selectedClass && (
         <>
-          <button onClick={() => setSelectedClass(null)} className="inline-flex items-center gap-1.5 text-text-2 hover:text-role-blue-ink font-bold text-xs bg-white border border-line px-3 py-1.5 rounded-xl transition-all shadow-sm">
+          <button onClick={() => setSelectedClass(null)} className="inline-flex items-center gap-1.5 text-text-2 hover:text-role-blue-ink font-bold text-xs bg-bg border border-line px-3 py-1.5 rounded-xl transition-all ">
             <ArrowLeft size={15} /> Kembali ke Daftar Kelas
           </button>
 
-          <div className="bg-white rounded-2xl shadow-sm border border-line p-4 sm:p-5 md:p-6 flex flex-col md:flex-row justify-between md:items-center gap-4">
+          <div className="bg-bg rounded-2xl  border border-line p-4 sm:p-5 md:p-6 flex flex-col md:flex-row justify-between md:items-center gap-4">
             <div className="min-w-0">
               <h1 className={`text-xl md:text-2xl font-bold text-ink truncate`}>{realClassData.nama}</h1>
               <p className="text-xs text-text-2 mt-0.5 truncate">{realClassData.mapel} • {siswaKelasAsli.length} Siswa Terdaftar</p>
             </div>
-            <div className="bg-indigo-50 border border-indigo-100 px-4 py-3 rounded-2xl flex items-center justify-between gap-4 shrink-0">
+            <div className="bg-mint border border-primary/30 px-4 py-3 rounded-2xl flex items-center justify-between gap-4 shrink-0">
               <div>
-                <p className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider">Kode Akses Kelas</p>
-                <p className="text-lg font-mono font-bold text-indigo-700 tracking-widest">{realClassData.kode}</p>
+                <p className="text-[10px] font-bold text-brand uppercase tracking-wider">Kode Akses Kelas</p>
+                <p className="text-lg font-mono font-bold text-brand tracking-widest">{realClassData.kode}</p>
               </div>
-              <Key size={20} className="text-indigo-300" />
+              <Key size={20} className="text-brand" />
             </div>
           </div>
 
@@ -368,21 +368,21 @@ export default function ManajemenKelas() {
               { id: "prestasi", label: "Prestasi & Asesmen" },
               { id: "rekap", label: "Buku Nilai" },
             ] as const).map(tab => (
-              <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`min-h-[44px] pb-3 pt-1 px-3.5 text-xs md:text-sm font-bold transition-all relative shrink-0 ${activeTab === tab.id ? "text-indigo-600 font-extrabold" : "text-text-2 hover:text-ink"}`}>
+              <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`min-h-[44px] pb-3 pt-1 px-3.5 text-xs md:text-sm font-bold transition-all relative shrink-0 ${activeTab === tab.id ? "text-brand font-extrabold" : "text-text-2 hover:text-ink"}`}>
                 {tab.label}
-                {activeTab === tab.id && <span className="absolute bottom-0 left-0 w-full h-1 bg-indigo-600 rounded-t-full"></span>}
+                {activeTab === tab.id && <span className="absolute bottom-0 left-0 w-full h-1 bg-primary rounded-t-full"></span>}
               </button>
             ))}
           </div>
 
-          <div className="bg-white p-4 sm:p-5 md:p-6 rounded-2xl shadow-sm border border-line min-h-[360px]">
+          <div className="bg-bg p-4 sm:p-5 md:p-6 rounded-2xl  border border-line min-h-[360px]">
             
             {/* TAB: SISWA */}
             {activeTab === "siswa" && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
                 <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3 pb-3 border-b border-line">
                   <h3 className="font-bold text-ink text-sm md:text-base">Database Siswa</h3>
-                  <button onClick={handleDownloadCSVSiswa} className="w-full sm:w-auto bg-white hover:bg-bg-soft text-ink border border-line px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all">
+                  <button onClick={handleDownloadCSVSiswa} className="w-full sm:w-auto bg-bg hover:bg-bg-soft text-ink border border-line px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5  active:scale-95 transition-all">
                     <ArrowDownToLine size={14} /> Unduh CSV
                   </button>
                 </div>
@@ -401,7 +401,7 @@ export default function ManajemenKelas() {
                           <CheckCircle2 size={11}/> Aktif
                         </span>
                       </div>
-                      <button type="button" onClick={() => handlePrintKartuPlickers(siswa)} className="w-full py-2 text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100 rounded-lg hover:bg-indigo-100 transition-colors">
+                      <button type="button" onClick={() => handlePrintKartuPlickers(siswa)} className="w-full py-2 text-[11px] font-bold bg-mint text-brand border border-primary/30 rounded-lg hover:bg-mint transition-colors">
                         Cetak Kartu Offline
                       </button>
                     </div>
@@ -434,7 +434,7 @@ export default function ManajemenKelas() {
                               <span className="text-[9px] font-bold bg-mint text-brand border border-primary/30 px-2 py-0.5 rounded-lg inline-flex items-center gap-1">
                                 <CheckCircle2 size={11}/> Aktif
                               </span>
-                              <button type="button" onClick={() => handlePrintKartuPlickers(siswa)} className="text-[9px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100 px-2 py-1 rounded-lg hover:bg-indigo-100 transition-colors">
+                              <button type="button" onClick={() => handlePrintKartuPlickers(siswa)} className="text-[9px] font-bold bg-mint text-brand border border-primary/30 px-2 py-1 rounded-lg hover:bg-mint transition-colors">
                                 Cetak Kartu Offline
                               </button>
                             </div>
@@ -453,11 +453,11 @@ export default function ManajemenKelas() {
             {activeTab === "prestasi" && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-5">
                 <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
-                  <div className="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 sm:p-4">
-                    <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider flex items-center gap-1">
+                  <div className="bg-mint border border-primary/30 rounded-xl p-3 sm:p-4">
+                    <p className="text-[10px] font-bold text-brand uppercase tracking-wider flex items-center gap-1">
                       <Target size={13} /> Ujian CBT
                     </p>
-                    <p className={`text-xl sm:text-2xl font-black text-indigo-900 mt-1 tabular-nums`}>{ujianKelas.length}</p>
+                    <p className={`text-xl sm:text-2xl font-black text-brand mt-1 tabular-nums`}>{ujianKelas.length}</p>
                   </div>
                   <div className="bg-mint border border-primary/30 rounded-xl p-3 sm:p-4">
                     <p className="text-[10px] font-bold text-brand uppercase tracking-wider flex items-center gap-1">
@@ -465,11 +465,11 @@ export default function ManajemenKelas() {
                     </p>
                     <p className={`text-xl sm:text-2xl font-black text-brand mt-1 tabular-nums`}>{jawabanKelas.length}</p>
                   </div>
-                  <div className="bg-amber-50/70 border border-amber-100 rounded-xl p-3 sm:p-4">
-                    <p className="text-[10px] font-bold text-amber-700 uppercase tracking-wider flex items-center gap-1">
+                  <div className="bg-gold-soft border border-gold/40 rounded-xl p-3 sm:p-4">
+                    <p className="text-[10px] font-bold text-gold-ink uppercase tracking-wider flex items-center gap-1">
                       <Trophy size={13} /> Rata-rata
                     </p>
-                    <p className={`text-xl sm:text-2xl font-black text-amber-800 mt-1 tabular-nums`}>
+                    <p className={`text-xl sm:text-2xl font-black text-gold-ink mt-1 tabular-nums`}>
                       {peringkatPrestasi.length > 0 ? Math.round(peringkatPrestasi.reduce((s, p) => s + p.rataRata, 0) / peringkatPrestasi.length) : 0}
                     </p>
                   </div>
@@ -482,12 +482,12 @@ export default function ManajemenKelas() {
                       const maxXp = Math.max(1, peringkatPrestasi[0]?.xp || 1);
                       const persenXp = p.xp > 0 ? Math.max(6, Math.round((p.xp / maxXp) * 100)) : 0;
                       return (
-                      <div key={p.id} className="flex items-center gap-3 p-3.5 rounded-xl border border-line bg-bg-soft hover:bg-white transition-colors">
+                      <div key={p.id} className="flex items-center gap-3 p-3.5 rounded-xl border border-line bg-bg-soft hover:bg-bg transition-colors">
                         <span className={`w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs shrink-0 ${
-                          idx === 0 ? "bg-amber-400 text-amber-950 shadow-sm"
+                          idx === 0 ? "bg-gold text-amber-950 "
                           : idx === 1 ? "bg-line text-ink"
                           : idx === 2 ? "bg-orange-300 text-orange-950"
-                          : "bg-white border border-line text-text-2"
+                          : "bg-bg border border-line text-text-2"
                         }`}>
                           #{idx + 1}
                         </span>
@@ -501,8 +501,8 @@ export default function ManajemenKelas() {
                           </div>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs sm:text-sm font-black tabular-nums">
-                            <Sparkles size={13} className="text-amber-500" /> {p.xp.toLocaleString("id-ID")} XP
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gold-soft border border-gold/40 text-gold-ink text-xs sm:text-sm font-black tabular-nums">
+                            <Sparkles size={13} className="text-gold-ink" /> {p.xp.toLocaleString("id-ID")} XP
                           </span>
                           <p className={`text-[11px] font-bold mt-1 tabular-nums ${p.rataRata >= kkm ? "text-primary" : "text-text-2"}`}>
                             Rata-rata: {p.rataRata}
@@ -528,12 +528,12 @@ export default function ManajemenKelas() {
                 <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3 pb-3 border-b border-line">
                   <h3 className="font-bold text-ink text-sm md:text-base">Buku Nilai Digital</h3>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <button type="button" onClick={() => setIsPengaturanNilaiOpen(true)} className="bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1">
+                    <button type="button" onClick={() => setIsPengaturanNilaiOpen(true)} className="bg-gold-soft text-gold-ink border border-gold/40 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1">
                       <SlidersHorizontal size={13} /> Indikator & Bobot
                     </button>
                     <div className="flex items-center gap-1.5 bg-bg-soft border border-line px-2.5 py-1.5 rounded-xl text-xs">
                       <span className="font-bold text-text-2 uppercase text-[10px]">KKM:</span>
-                      <input type="number" value={kkm} onChange={(e) => setKkm(Number(e.target.value))} className="w-10 bg-white border border-line-strong rounded text-center font-bold outline-none" />
+                      <input type="number" value={kkm} onChange={(e) => setKkm(Number(e.target.value))} className="w-10 bg-bg border border-line-strong rounded text-center font-bold outline-none" />
                     </div>
                     <button type="button" onClick={handleDownloadExcel} className="bg-bg-soft text-ink border border-line px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1">
                       <ArrowDownToLine size={13} /> CSV
@@ -541,7 +541,7 @@ export default function ManajemenKelas() {
                   </div>
                 </div>
 
-                <div className="bg-white rounded-xl border border-line overflow-hidden">
+                <div className="bg-bg rounded-xl border border-line overflow-hidden">
                   <form onSubmit={handleSimpanRekap}>
                     {/* Mobile Card View Rekap Nilai */}
                     <div className="block md:hidden divide-y divide-line">
@@ -553,7 +553,7 @@ export default function ManajemenKelas() {
                           <div key={siswa.id} className="p-3.5 space-y-2.5">
                             <div className="flex items-center justify-between gap-2">
                               <p className="text-xs font-bold text-ink truncate">{idx + 1}. {siswa.nama}</p>
-                              <span className={`px-2.5 py-0.5 rounded-lg text-xs font-black tabular-nums border ${nilaiAkhir > 0 ? (tuntas ? 'bg-mint text-brand border-primary/30' : 'bg-rose-50 text-rose-700 border-rose-200') : 'bg-bg-soft text-text-2 border-line'}`}>
+                              <span className={`px-2.5 py-0.5 rounded-lg text-xs font-black tabular-nums border ${nilaiAkhir > 0 ? (tuntas ? 'bg-mint text-brand border-primary/30' : 'bg-danger-bg text-danger border-danger/30') : 'bg-bg-soft text-text-2 border-line'}`}>
                                 Akhir: {nilaiAkhir}
                               </span>
                             </div>
@@ -561,7 +561,7 @@ export default function ManajemenKelas() {
                               {indikatorNilai.map(ind => (
                                 <div key={ind.id} className="bg-bg-soft p-2 rounded-lg border border-line flex items-center justify-between gap-2">
                                   <span className="text-[11px] font-semibold text-text-2 truncate">{ind.nama} <span className="text-[9px] text-text-2">({ind.bobot}%)</span></span>
-                                  <input type="number" value={dataN[ind.id] || ""} onChange={(e) => handleUbahNilai(siswa.id, ind.id, e.target.value)} className="w-12 p-1 bg-white border border-line-strong rounded-md text-center font-bold outline-none focus:border-indigo-400 text-xs shrink-0" />
+                                  <input type="number" value={dataN[ind.id] || ""} onChange={(e) => handleUbahNilai(siswa.id, ind.id, e.target.value)} className="w-12 p-1 bg-bg border border-line-strong rounded-md text-center font-bold outline-none focus:border-primary/30 text-xs shrink-0" />
                                 </div>
                               ))}
                             </div>
@@ -583,7 +583,7 @@ export default function ManajemenKelas() {
                                 {ind.nama} <span className="block text-[8px] font-normal text-text-2">({ind.bobot}%)</span>
                               </th>
                             ))}
-                            <th className="px-4 py-3 text-center bg-indigo-50/50 text-indigo-900 border-l">Nilai Akhir</th>
+                            <th className="px-4 py-3 text-center bg-mint text-brand border-l">Nilai Akhir</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-line">
@@ -597,11 +597,11 @@ export default function ManajemenKelas() {
                                 <td className="px-4 py-2 font-bold text-ink truncate">{siswa.nama}</td>
                                 {indikatorNilai.map(ind => (
                                   <td key={ind.id} className="px-2 py-2 text-center">
-                                    <input type="number" value={dataN[ind.id] || ""} onChange={(e) => handleUbahNilai(siswa.id, ind.id, e.target.value)} className="w-12 mx-auto block p-1 border border-line rounded-lg text-center font-bold outline-none focus:border-indigo-400 text-xs" />
+                                    <input type="number" value={dataN[ind.id] || ""} onChange={(e) => handleUbahNilai(siswa.id, ind.id, e.target.value)} className="w-12 mx-auto block p-1 border border-line rounded-lg text-center font-bold outline-none focus:border-primary/30 text-xs" />
                                   </td>
                                 ))}
-                                <td className="px-4 py-2 text-center border-l bg-indigo-50/20">
-                                  <span className={`font-black text-sm ${nilaiAkhir > 0 ? (tuntas ? 'text-primary' : 'text-rose-600') : 'text-text-2'}`}>{nilaiAkhir}</span>
+                                <td className="px-4 py-2 text-center border-l bg-mint">
+                                  <span className={`font-black text-sm ${nilaiAkhir > 0 ? (tuntas ? 'text-primary' : 'text-danger') : 'text-text-2'}`}>{nilaiAkhir}</span>
                                 </td>
                               </tr>
                             ); 
@@ -611,9 +611,9 @@ export default function ManajemenKelas() {
                     </div>
                     <div className="p-4 border-t border-line bg-bg-soft flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
                       {statusPesanRekap ? (
-                        <span className={`text-xs font-bold text-center sm:text-left ${statusPesanRekap.tipe === "sukses" ? "text-primary" : "text-rose-600"}`}>{statusPesanRekap.teks}</span>
+                        <span className={`text-xs font-bold text-center sm:text-left ${statusPesanRekap.tipe === "sukses" ? "text-primary" : "text-danger"}`}>{statusPesanRekap.teks}</span>
                       ) : <span className="hidden sm:inline" />}
-                      <button type="submit" disabled={isSubmittingRekap} className="w-full sm:w-auto justify-center bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 sm:py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all active:scale-95 disabled:opacity-50">
+                      <button type="submit" disabled={isSubmittingRekap} className="w-full sm:w-auto justify-center bg-primary hover:bg-primary text-white px-5 py-2.5 sm:py-2 rounded-xl text-xs font-bold flex items-center gap-1.5  transition-all active:scale-95 disabled:opacity-50">
                         {isSubmittingRekap ? <Loader2 size={14} className="animate-spin"/> : <Save size={14}/>} Simpan Rekap Nilai
                       </button>
                     </div>
@@ -630,7 +630,7 @@ export default function ManajemenKelas() {
       <AnimatePresence>
         {isModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm">
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="bg-white rounded-2xl shadow-xl w-full max-w-sm overflow-hidden">
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="bg-bg rounded-2xl shadow-xl w-full max-w-sm overflow-hidden">
               <div className="px-5 py-4 border-b border-line bg-bg-soft"><h3 className="font-bold text-ink text-sm">Buat Kelas Baru</h3></div>
               <form onSubmit={handleBuatKelas} className="p-5 space-y-3 text-xs">
                 <div>
@@ -643,7 +643,7 @@ export default function ManajemenKelas() {
                 </div>
                 <div className="pt-3 flex justify-end gap-2">
                   <button type="button" onClick={() => setIsModalOpen(false)} className="px-4 py-2 font-bold text-text-2 rounded-xl">Batal</button>
-                  <button type="submit" disabled={isSubmitting} className="px-4 py-2 bg-indigo-600 text-white font-bold rounded-xl shadow-sm">Simpan</button>
+                  <button type="submit" disabled={isSubmitting} className="px-4 py-2 bg-primary text-white font-bold rounded-xl ">Simpan</button>
                 </div>
               </form>
             </motion.div>
@@ -655,9 +655,9 @@ export default function ManajemenKelas() {
       <AnimatePresence>
         {isPengaturanNilaiOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm">
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]">
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="bg-bg rounded-2xl shadow-xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]">
               <div className="px-5 py-4 border-b border-line flex justify-between items-center bg-bg-soft shrink-0">
-                <h3 className="font-bold text-ink text-sm flex items-center gap-1.5"><SlidersHorizontal size={16} className="text-amber-600"/> Pengaturan Bobot Indikator</h3>
+                <h3 className="font-bold text-ink text-sm flex items-center gap-1.5"><SlidersHorizontal size={16} className="text-gold-ink"/> Pengaturan Bobot Indikator</h3>
                 <button onClick={() => setIsPengaturanNilaiOpen(false)} className="text-text-2 hover:text-ink p-1 rounded-lg"><X size={18}/></button>
               </div>
               <div className="p-5 overflow-y-auto space-y-3 text-xs">
@@ -665,18 +665,18 @@ export default function ManajemenKelas() {
                   <div key={ind.id} className="flex items-center gap-3 bg-bg-soft p-2.5 rounded-xl border border-line">
                     <input type="text" value={ind.nama} onChange={(e) => { const newInd = [...indikatorNilai]; newInd[idx].nama = e.target.value; setIndikatorNilai(newInd); }} className="flex-1 bg-transparent font-bold text-ink outline-none" />
                     <div className="flex items-center gap-1">
-                      <input type="number" value={ind.bobot} onChange={(e) => { const newInd = [...indikatorNilai]; newInd[idx].bobot = Number(e.target.value); setIndikatorNilai(newInd); }} className="w-12 bg-white border border-line rounded-lg text-center font-bold p-1 outline-none" />
+                      <input type="number" value={ind.bobot} onChange={(e) => { const newInd = [...indikatorNilai]; newInd[idx].bobot = Number(e.target.value); setIndikatorNilai(newInd); }} className="w-12 bg-bg border border-line rounded-lg text-center font-bold p-1 outline-none" />
                       <span className="text-text-2 font-bold">%</span>
                     </div>
-                    <button type="button" onClick={() => handleHapusIndikator(ind.id)} className="text-text-2 hover:text-rose-500 p-1"><Trash2 size={15}/></button>
+                    <button type="button" onClick={() => handleHapusIndikator(ind.id)} className="text-text-2 hover:text-danger p-1"><Trash2 size={15}/></button>
                   </div>
                 ))}
-                <button type="button" onClick={handleTambahIndikator} className="w-full border-2 border-dashed border-line text-text-2 hover:text-indigo-600 hover:border-indigo-300 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
+                <button type="button" onClick={handleTambahIndikator} className="w-full border-2 border-dashed border-line text-text-2 hover:text-brand hover:border-primary/30 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
                   <Plus size={15}/> Tambah Indikator Baru
                 </button>
               </div>
               <div className="px-5 py-3 border-t border-line flex justify-end bg-bg-soft shrink-0">
-                <button onClick={() => setIsPengaturanNilaiOpen(false)} className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all">Selesai</button>
+                <button onClick={() => setIsPengaturanNilaiOpen(false)} className="px-5 py-2 bg-primary hover:bg-primary text-white text-xs font-bold rounded-xl  transition-all">Selesai</button>
               </div>
             </motion.div>
           </div>

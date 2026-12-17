@@ -217,11 +217,11 @@ export default function ArenaLatihanSiswa() {
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="max-w-6xl mx-auto w-full space-y-5 pb-4">
       {/* HEADER BANNER */}
       <section className="relative overflow-hidden rounded-2xl md:rounded-2xl bg-primary    text-white p-5 sm:p-7 shadow-lg border border-primary">
-        <div className="pointer-events-none absolute -top-16 -right-16 w-60 h-60 rounded-full bg-amber-400/20 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -top-16 -right-16 w-60 h-60 rounded-full bg-gold blur-3xl" aria-hidden="true" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="min-w-0">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-amber-200 text-[10px] sm:text-[11px] font-bold tracking-wide">
-              <Zap size={12} className="text-amber-300" /> Tingkatkan Prestasi &amp; Peringkat
+              <Zap size={12} className="text-gold-ink" /> Tingkatkan Prestasi &amp; Peringkat
             </span>
             <h1 className={`text-2xl sm:text-3xl font-bold mt-2.5`}>Arena Latihan Mandiri</h1>
             <p className="text-mint/85 text-xs sm:text-sm mt-1.5 max-w-xl leading-relaxed">
@@ -234,7 +234,7 @@ export default function ArenaLatihanSiswa() {
               <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-primary text-white ${gelarSaya.warna}`}>
                 {gelarSaya.nama}
               </span>
-              <span className="text-xs font-black text-amber-300 tabular-nums">{xpSaatIni} XP</span>
+              <span className="text-xs font-black text-gold-ink tabular-nums">{xpSaatIni} XP</span>
             </div>
             <div className="w-full h-2 rounded-full bg-black/25 overflow-hidden">
               <div className="h-full bg-primary   transition-all duration-500" style={{ width: `${persenLevel}%` }} />
@@ -248,12 +248,12 @@ export default function ArenaLatihanSiswa() {
       </section>
 
       {/* TAB KONTROL */}
-      <div className="flex gap-2 bg-white p-1.5 rounded-2xl border border-line shadow-sm w-full sm:w-fit">
+      <div className="flex gap-2 bg-bg p-1.5 rounded-2xl border border-line  w-full sm:w-fit">
         <button
           type="button"
           onClick={() => setTab("kuis")}
           className={`flex-1 sm:flex-initial min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
-            tab === "kuis" ? "bg-primary text-white shadow-sm" : "text-text-2 hover:bg-bg-soft"
+            tab === "kuis" ? "bg-primary text-white " : "text-text-2 hover:bg-bg-soft"
           }`}
         >
           <BrainCircuit size={16} /> Kuis Interaktif
@@ -262,7 +262,7 @@ export default function ArenaLatihanSiswa() {
           type="button"
           onClick={() => setTab("peringkat")}
           className={`flex-1 sm:flex-initial min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
-            tab === "peringkat" ? "bg-amber-500 text-white shadow-sm" : "text-text-2 hover:bg-bg-soft"
+            tab === "peringkat" ? "bg-gold text-white " : "text-text-2 hover:bg-bg-soft"
           }`}
         >
           <Trophy size={16} /> Papan Peringkat
@@ -273,25 +273,25 @@ export default function ArenaLatihanSiswa() {
       {tab === "kuis" && (
         <div className="relative">
           {isGenerating && (
-            <div className="bg-white rounded-2xl border border-line shadow-sm min-h-[340px] relative overflow-hidden">
+            <div className="bg-bg rounded-2xl border border-line  min-h-[340px] relative overflow-hidden">
               <OverlayProses judul="Menyiapkan Soal Latihan..." keterangan={`Merancang ${jumlahSoal} soal interaktif materi ${topik}`} />
             </div>
           )}
 
           {!isGenerating && soalList.length === 0 && (
-            <form onSubmit={mulaiKuis} className="bg-white rounded-2xl border border-line shadow-sm p-4 sm:p-6 space-y-5">
+            <form onSubmit={mulaiKuis} className="bg-bg rounded-2xl border border-line  p-4 sm:p-6 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3.5">
                 <div>
                   <h2 className={`text-base sm:text-lg font-bold text-ink`}>Pilih Tantangan Belajar</h2>
                   <p className="text-xs text-text-2 mt-0.5">AI akan membuat soal latihan baru beserta pembahasan langsung di tiap nomor.</p>
                 </div>
-                <Link href="/dashboard/siswa/beli-token" className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full text-xs font-bold text-amber-700 hover:bg-amber-100 transition-colors">
-                  <Coins size={13} className="text-amber-500" /> {(profil.aiTokens || 0).toLocaleString("id-ID")} Token AI
+                <Link href="/dashboard/siswa/beli-token" className="inline-flex items-center gap-1.5 bg-gold-soft border border-gold/40 px-3 py-1.5 rounded-full text-xs font-bold text-gold-ink hover:bg-gold-soft transition-colors">
+                  <Coins size={13} className="text-gold-ink" /> {(profil.aiTokens || 0).toLocaleString("id-ID")} Token AI
                 </Link>
               </div>
 
               {pesanError && (
-                <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700">
+                <div className="p-3.5 rounded-xl bg-danger-bg border border-danger/30 text-xs font-bold text-danger">
                   {pesanError}
                 </div>
               )}
@@ -302,7 +302,7 @@ export default function ArenaLatihanSiswa() {
                   <input
                     type="text" required value={mapel} onChange={(e) => setMapel(e.target.value)}
                     placeholder="Cth: Matematika / IPA / Bahasa Indonesia / Fikih"
-                    className="w-full min-h-[44px] px-3.5 bg-bg-soft border border-line-strong rounded-xl text-sm font-medium outline-none focus:bg-white focus:border-primary"
+                    className="w-full min-h-[44px] px-3.5 bg-bg-soft border border-line-strong rounded-xl text-sm font-medium outline-none focus:bg-bg focus:border-primary"
                   />
                 </div>
                 <div>
@@ -310,7 +310,7 @@ export default function ArenaLatihanSiswa() {
                   <input
                     type="text" value={kelas} onChange={(e) => setKelas(e.target.value)}
                     placeholder="Cth: Kelas 8 / VII MTs / Kelas 11 SMA"
-                    className="w-full min-h-[44px] px-3.5 bg-bg-soft border border-line-strong rounded-xl text-sm font-medium outline-none focus:bg-white focus:border-primary"
+                    className="w-full min-h-[44px] px-3.5 bg-bg-soft border border-line-strong rounded-xl text-sm font-medium outline-none focus:bg-bg focus:border-primary"
                   />
                 </div>
               </div>
@@ -320,14 +320,14 @@ export default function ArenaLatihanSiswa() {
                 <input
                   type="text" required value={topik} onChange={(e) => setTopik(e.target.value)}
                   placeholder="Cth: Teorema Pythagoras / Fotosintesis / Teks Eksplanasi"
-                  className="w-full min-h-[44px] px-3.5 bg-bg-soft border border-line-strong rounded-xl text-sm font-medium outline-none focus:bg-white focus:border-primary"
+                  className="w-full min-h-[44px] px-3.5 bg-bg-soft border border-line-strong rounded-xl text-sm font-medium outline-none focus:bg-bg focus:border-primary"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[11px] font-bold text-text-2 uppercase tracking-wider mb-1.5">Tingkat Kesulitan</label>
-                  <select value={kesulitan} onChange={(e) => setKesulitan(e.target.value)} className="w-full min-h-[44px] px-3.5 bg-bg-soft border border-line-strong rounded-xl text-sm font-bold text-ink outline-none focus:bg-white focus:border-primary">
+                  <select value={kesulitan} onChange={(e) => setKesulitan(e.target.value)} className="w-full min-h-[44px] px-3.5 bg-bg-soft border border-line-strong rounded-xl text-sm font-bold text-ink outline-none focus:bg-bg focus:border-primary">
                     <option value="Dasar (Pemahaman Awal)">Dasar (Pemahaman Awal)</option>
                     <option value="Sedang (Konseptual)">Sedang (Konseptual)</option>
                     <option value="HOTS (Penalaran Tinggi)">HOTS (Penalaran Tinggi)</option>
@@ -340,7 +340,7 @@ export default function ArenaLatihanSiswa() {
                       <button
                         key={n} type="button" onClick={() => setJumlahSoal(n)}
                         className={`min-h-[44px] rounded-xl text-xs font-bold border transition-all ${
-                          jumlahSoal === n ? "bg-primary text-white border-primary shadow-sm" : "bg-bg-soft text-text-2 border-line-strong hover:bg-white"
+                          jumlahSoal === n ? "bg-primary text-white border-primary " : "bg-bg-soft text-text-2 border-line-strong hover:bg-bg"
                         }`}
                       >
                         {n} Soal Pilihan Ganda
@@ -361,7 +361,7 @@ export default function ArenaLatihanSiswa() {
 
           {/* MODE BERMAIN KUIS */}
           {!isGenerating && soalList.length > 0 && !selesai && (
-            <div className="bg-white rounded-2xl border border-line shadow-sm p-4 sm:p-6 space-y-5">
+            <div className="bg-bg rounded-2xl border border-line  p-4 sm:p-6 space-y-5">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-xs font-bold text-text-2 bg-bg-soft px-3 py-1.5 rounded-full">
                   Soal <strong className="text-ink">{indeks + 1}</strong> / {soalList.length}
@@ -372,7 +372,7 @@ export default function ArenaLatihanSiswa() {
                       <Flame size={14} className="fill-orange-500 text-orange-500" /> Combo x{streak}
                     </span>
                   )}
-                  <button type="button" onClick={resetKuis} className="text-xs font-bold text-text-2 hover:text-rose-600 px-2 py-1">
+                  <button type="button" onClick={resetKuis} className="text-xs font-bold text-text-2 hover:text-danger px-2 py-1">
                     Keluar
                   </button>
                 </div>
@@ -398,10 +398,10 @@ export default function ArenaLatihanSiswa() {
                       const benar = huruf === soalList[indeks].kunci;
                       const dipilih = jawab?.dipilih === huruf;
 
-                      let gaya = "border-line bg-white hover:border-primary/30 hover:bg-mint text-ink";
+                      let gaya = "border-line bg-bg hover:border-primary/30 hover:bg-mint text-ink";
                       if (jawab) {
                         if (benar) gaya = "border-primary bg-mint text-brand ring-1 ring-primary/20";
-                        else if (dipilih) gaya = "border-rose-400 bg-rose-50 text-rose-900";
+                        else if (dipilih) gaya = "border-danger/30 bg-danger-bg text-danger";
                         else gaya = "border-line bg-bg-soft text-text-2 opacity-75";
                       }
 
@@ -415,14 +415,14 @@ export default function ArenaLatihanSiswa() {
                         >
                           <span className={`w-7 h-7 rounded-full text-xs font-black flex items-center justify-center shrink-0 border ${
                             jawab && benar ? "bg-primary text-white border-primary"
-                            : jawab && dipilih ? "bg-rose-600 text-white border-rose-600"
+                            : jawab && dipilih ? "bg-danger text-white border-danger/30"
                             : "bg-bg-soft text-text-2 border-line"
                           }`}>
                             {huruf}
                           </span>
                           <span className="text-sm font-medium flex-1">{soalList[indeks].opsi[huruf]}</span>
                           {jawab && benar && <CheckCircle2 size={18} className="text-primary shrink-0" />}
-                          {jawab && dipilih && !benar && <XCircle size={18} className="text-rose-600 shrink-0" />}
+                          {jawab && dipilih && !benar && <XCircle size={18} className="text-danger shrink-0" />}
                         </button>
                       );
                     })}
@@ -431,7 +431,7 @@ export default function ArenaLatihanSiswa() {
                   {riwayatJawab[indeks] && (
                     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-4 pt-2">
                       <div className={`p-4 rounded-xl border ${
-                        riwayatJawab[indeks].benar ? "bg-mint border-primary/30 text-brand" : "bg-amber-50 border-amber-200 text-amber-900"
+                        riwayatJawab[indeks].benar ? "bg-mint border-primary/30 text-brand" : "bg-gold-soft border-gold/40 text-gold-ink"
                       }`}>
                         <p className="text-xs font-black uppercase tracking-wider mb-1 flex items-center gap-1.5">
                           <BookOpen size={14} /> {riwayatJawab[indeks].benar ? "Tepat Sekali! Pembahasan:" : `Kunci: ${soalList[indeks].kunci} — Pembahasan:`}
@@ -455,7 +455,7 @@ export default function ArenaLatihanSiswa() {
 
           {/* HASIL AKHIR KUIS */}
           {!isGenerating && selesai && (
-            <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="bg-white rounded-2xl border border-line shadow-sm p-5 sm:p-7 space-y-6">
+            <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="bg-bg rounded-2xl border border-line  p-5 sm:p-7 space-y-6">
               <div className="text-center space-y-3">
                 <div className="w-20 h-20 mx-auto rounded-full bg-primary   text-white flex flex-col items-center justify-center shadow-lg">
                   <span className={`text-2xl font-black leading-none`}>{skorPersen}</span>
@@ -464,8 +464,8 @@ export default function ArenaLatihanSiswa() {
                 <h2 className={`text-xl sm:text-2xl font-bold text-ink`}>
                   {skorPersen >= 80 ? "Luar Biasa! Penguasaan Sangat Baik" : skorPersen >= 60 ? "Bagus! Terus Pertajam Pemahamanmu" : "Tetap Semangat! Ulangi untuk Skor Lebih Tinggi"}
                 </h2>
-                <div className="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 px-4 py-1.5 rounded-full text-xs font-black">
-                  <Sparkles size={15} className="text-amber-500" /> +{xpBaru} XP Prestasi Ditambahkan!
+                <div className="inline-flex items-center gap-2 bg-gold-soft border border-gold/40 text-gold-ink px-4 py-1.5 rounded-full text-xs font-black">
+                  <Sparkles size={15} className="text-gold-ink" /> +{xpBaru} XP Prestasi Ditambahkan!
                 </div>
               </div>
 
@@ -489,10 +489,10 @@ export default function ArenaLatihanSiswa() {
                 {soalList.map((s, i) => {
                   const r = riwayatJawab[i];
                   return (
-                    <div key={i} className={`p-3.5 rounded-xl border text-xs space-y-1 ${r?.benar ? "bg-mint border-primary/30" : "bg-rose-50/40 border-rose-200"}`}>
+                    <div key={i} className={`p-3.5 rounded-xl border text-xs space-y-1 ${r?.benar ? "bg-mint border-primary/30" : "bg-danger-bg border-danger/30"}`}>
                       <p className="font-bold text-ink">{i + 1}. {s.pertanyaan}</p>
                       <p className="text-[11px] font-semibold">
-                        Jawabanmu: <span className={r?.benar ? "text-brand" : "text-rose-700"}>{r?.dipilih || "-"}</span> • Kunci: <span className="text-brand font-bold">{s.kunci}</span>
+                        Jawabanmu: <span className={r?.benar ? "text-brand" : "text-danger"}>{r?.dipilih || "-"}</span> • Kunci: <span className="text-brand font-bold">{s.kunci}</span>
                       </p>
                       <p className="text-[11px] text-text-2">{s.pembahasan}</p>
                     </div>
@@ -504,7 +504,7 @@ export default function ArenaLatihanSiswa() {
                 <button type="button" onClick={resetKuis} className="min-h-[46px] bg-primary hover:bg-primary-hover text-white rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors">
                   <RotateCcw size={16} /> Latihan Topik Lain
                 </button>
-                <button type="button" onClick={() => setTab("peringkat")} className="min-h-[46px] bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors">
+                <button type="button" onClick={() => setTab("peringkat")} className="min-h-[46px] bg-gold-soft hover:bg-gold-soft text-gold-ink border border-gold/40 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors">
                   <Trophy size={16} /> Lihat Papan Peringkat
                 </button>
               </div>
@@ -522,13 +522,13 @@ export default function ArenaLatihanSiswa() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {papanPeringkat.slice(0, 3).map((siswa, i) => {
                   const tema = [
-                    { badge: "bg-amber-400 text-amber-950", box: "border-amber-300 bg-primary  ", ikon: Crown },
+                    { badge: "bg-gold text-amber-950", box: "border-gold/40 bg-primary  ", ikon: Crown },
                     { badge: "bg-line text-ink", box: "border-line-strong bg-primary  ", ikon: Medal },
                     { badge: "bg-orange-300 text-orange-950", box: "border-orange-200 bg-primary  ", ikon: Medal },
                   ][i];
                   const Ikon = tema.ikon;
                   return (
-                    <div key={siswa.id} className={`rounded-2xl border p-4 shadow-sm flex sm:flex-col items-center justify-between sm:justify-center text-left sm:text-center gap-3 ${tema.box}`}>
+                    <div key={siswa.id} className={`rounded-2xl border p-4  flex sm:flex-col items-center justify-between sm:justify-center text-left sm:text-center gap-3 ${tema.box}`}>
                       <span className={`px-3 py-1 rounded-full text-[11px] font-black inline-flex items-center gap-1 shrink-0 ${tema.badge}`}>
                         <Ikon size={13} /> Juara {i + 1}
                       </span>
@@ -545,7 +545,7 @@ export default function ArenaLatihanSiswa() {
               </div>
 
               {/* Daftar Lengkap */}
-              <div className="bg-white rounded-2xl border border-line shadow-sm overflow-hidden">
+              <div className="bg-bg rounded-2xl border border-line  overflow-hidden">
                 <div className="px-4 sm:px-5 py-3.5 border-b border-line bg-bg-soft flex items-center justify-between">
                   <h3 className={`text-sm font-bold text-ink`}>Peringkat Sekolah</h3>
                   {peringkatSaya > 0 && (
@@ -561,7 +561,7 @@ export default function ArenaLatihanSiswa() {
                     return (
                       <div key={siswa.id} className={`flex items-center gap-3 px-4 py-3 ${adalahSaya ? "bg-mint" : ""}`}>
                         <span className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${
-                          idx < 3 ? "bg-amber-100 text-amber-800" : "bg-bg-soft text-text-2"
+                          idx < 3 ? "bg-gold-soft text-gold-ink" : "bg-bg-soft text-text-2"
                         }`}>
                           {idx + 1}
                         </span>
@@ -581,7 +581,7 @@ export default function ArenaLatihanSiswa() {
               </div>
             </>
           ) : (
-            <div className="bg-white rounded-2xl border border-dashed border-line-strong p-12 text-center">
+            <div className="bg-bg rounded-2xl border border-dashed border-line-strong p-12 text-center">
               <Trophy size={36} className="mx-auto text-text-2 mb-3" />
               <p className="text-sm font-bold text-ink">Papan Peringkat Belum Tersedia</p>
               <p className="text-xs text-text-2 mt-1">Pastikan NPSN sekolah sudah terhubung di Pengaturan Profil untuk melihat peringkat se-sekolah.</p>

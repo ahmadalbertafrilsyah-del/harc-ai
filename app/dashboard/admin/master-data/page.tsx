@@ -973,7 +973,7 @@ export default function MasterDataArsipAdmin() {
             {/* Area Isi Dokumen Berkop */}
             <div className="p-4 sm:p-6 overflow-y-auto custom-scrollbar bg-[var(--bg-soft)]/45">
               {dokumenBuka.soal.length > 0 ? (
-                <div className="bg-white border border-[var(--ui-line)] rounded-[6px] p-5 sm:p-7 space-y-4 text-[14px] leading-relaxed text-[#15171C]">
+                <div className="bg-bg border border-[var(--ui-line)] rounded-[6px] p-5 sm:p-7 space-y-4 text-[14px] leading-relaxed text-[#15171C]">
                   {kopTerisi(kopDokumenBuka) && (
                     <KopSurat
                       kop={kopDokumenBuka}
@@ -992,7 +992,7 @@ export default function MasterDataArsipAdmin() {
                       </div>
                       {s.wacana && (
                         <div
-                          className="p-3 rounded-[4px] border border-[var(--ui-line)] bg-white text-[13.5px] leading-relaxed"
+                          className="p-3 rounded-[4px] border border-[var(--ui-line)] bg-bg text-[13.5px] leading-relaxed"
                           dangerouslySetInnerHTML={{ __html: soalKeHtml(s.wacana) }}
                         />
                       )}
@@ -1015,7 +1015,7 @@ export default function MasterDataArsipAdmin() {
                           {s.pasangan.map((p, pi) => (
                             <div
                               key={pi}
-                              className="px-2.5 py-1.5 rounded border border-[var(--ui-line)] bg-white flex items-center justify-between gap-2"
+                              className="px-2.5 py-1.5 rounded border border-[var(--ui-line)] bg-bg flex items-center justify-between gap-2"
                             >
                               <span>{p.kiri}</span>
                               <span className="tabular-angka text-[var(--ui-brand)]">→</span>
@@ -1033,7 +1033,7 @@ export default function MasterDataArsipAdmin() {
                   ))}
                 </div>
               ) : (
-                <div className="bg-white border border-[var(--ui-line)] rounded-[6px] p-5 sm:p-8 mx-auto w-full overflow-x-auto">
+                <div className="bg-bg border border-[var(--ui-line)] rounded-[6px] p-5 sm:p-8 mx-auto w-full overflow-x-auto">
                   <div ref={previewRef} className="pdf-container w-full max-w-full">
                     <style>{`
                       .pdf-container { font-family: 'Times New Roman', Times, serif !important; font-size: 12pt; line-height: 1.55 !important; color: #000; max-width: 100%; overflow-wrap: break-word; }

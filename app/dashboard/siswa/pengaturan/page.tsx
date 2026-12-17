@@ -123,7 +123,7 @@ export default function PengaturanSiswa() {
       </header>
 
       {/* Bagian 1: Profil Dasar & NISN */}
-      <section className="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-line">
+      <section className="bg-bg p-5 md:p-8 rounded-2xl  border border-line">
         <h2 className="text-lg md:text-xl font-bold text-ink mb-6 flex items-center gap-2 border-b border-line pb-4">
           <User size={20} className="text-role-blue-ink"/> Informasi Akun Akademik
         </h2>
@@ -151,7 +151,7 @@ export default function PengaturanSiswa() {
                   value={formData.nisn} 
                   onChange={(e) => setFormData({...formData, nisn: e.target.value})}
                   placeholder="Masukkan 10 digit NISN"
-                  className="w-full pl-10 pr-4 py-3 bg-white border border-line-strong rounded-xl text-ink text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" 
+                  className="w-full pl-10 pr-4 py-3 bg-bg border border-line-strong rounded-xl text-ink text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" 
                 />
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function PengaturanSiswa() {
               <p className="text-xs md:text-sm text-text-2 leading-relaxed">Mengizinkan sistem merekam jumlah petunjuk (scaffolding) yang kamu minta untuk memberikan rekomendasi belajar.</p>
             </div>
             <button onClick={handleToggleConsent} disabled={isSaving} className={`relative inline-flex h-8 w-16 items-center rounded-full transition-colors focus:outline-none shrink-0 ${isConsented ? 'bg-primary' : 'bg-text-2'}`}>
-              <span className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${isConsented ? '[transform:translateX(2.25rem)]' : '[transform:translateX(0.25rem)]'}`} />
+              <span className={`inline-block h-6 w-6 transform rounded-full bg-bg transition-transform ${isConsented ? '[transform:translateX(2.25rem)]' : '[transform:translateX(0.25rem)]'}`} />
             </button>
           </div>
 

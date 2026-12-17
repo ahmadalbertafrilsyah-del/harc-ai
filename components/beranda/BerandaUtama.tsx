@@ -167,7 +167,7 @@ export default function BerandaUtama() {
             Masuk sebagai
           </h2>
 
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             {DAFTAR_PERAN_MASUK.map((item) => {
               const cfg = IKON_PERAN[item.id];
               const Ikon = cfg.ikon;
@@ -176,28 +176,28 @@ export default function BerandaUtama() {
                 <Link
                   key={item.id}
                   href={item.href}
-                  className={`group rounded-[18px] p-5 border transition-transform duration-150 hover:[transform:translateY(-2px)] ui-focus flex sm:flex-col items-center sm:items-start gap-4 ${
+                  className={`group rounded-[16px] p-4 sm:p-5 border transition-colors duration-150 ui-focus flex flex-row lg:flex-col items-center lg:items-start gap-3.5 lg:gap-4 ${
                     sorot
-                      ? "bg-primary border-primary text-white"
+                      ? "bg-primary border-primary text-white hover:bg-primary-hover"
                       : "bg-bg border-line text-ink hover:border-primary"
                   }`}
                 >
                   <span
-                    className={`w-13 h-13 rounded-[14px] inline-flex items-center justify-center shrink-0 ${cfg.kotak}`}
+                    className={`w-12 h-12 rounded-[12px] inline-flex items-center justify-center shrink-0 ${cfg.kotak}`}
                   >
-                    <Ikon size={26} strokeWidth={2.2} />
+                    <Ikon size={24} strokeWidth={2.2} />
                   </span>
 
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 lg:flex-none">
                     <div
-                      className={`text-[18px] font-extrabold leading-snug ${
+                      className={`text-[17px] font-extrabold leading-snug ${
                         sorot ? "text-white" : "text-ink"
                       }`}
                     >
                       {item.judul}
                     </div>
                     <p
-                      className={`mt-1 text-[15px] leading-snug ${
+                      className={`mt-0.5 text-[14px] leading-snug ${
                         sorot ? "text-white/90" : "text-text-2"
                       }`}
                     >
@@ -205,10 +205,19 @@ export default function BerandaUtama() {
                     </p>
                   </div>
 
+                  <span
+                    className={`hidden lg:inline-flex items-center gap-1 text-[16px] font-extrabold mt-1 ${
+                      sorot ? "text-white" : "text-brand"
+                    }`}
+                  >
+                    {item.id === "cbt" ? "Masuk CBT" : "Masuk"}
+                    <ChevronRight size={18} strokeWidth={2.4} aria-hidden="true" />
+                  </span>
+
                   <ChevronRight
                     size={22}
                     strokeWidth={2.2}
-                    className={`sm:hidden shrink-0 ${sorot ? "text-white" : "text-text-2"}`}
+                    className={`lg:hidden shrink-0 ${sorot ? "text-white" : "text-text-2"}`}
                     aria-hidden="true"
                   />
                 </Link>
@@ -219,29 +228,24 @@ export default function BerandaUtama() {
       </motion.section>
 
       {/* BAGIAN 3 — SEMUDAH TIGA LANGKAH */}
-      <motion.section id="panduan" {...animMasuk} className="scroll-mt-20 py-14 sm:py-16 bg-bg">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-[26px] sm:text-[32px] font-extrabold tracking-[-0.025em] text-ink">
+      <motion.section id="panduan" {...animMasuk} className="scroll-mt-20 py-12 sm:py-16 bg-bg">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <h2 className="lg:col-span-4 text-[26px] sm:text-[32px] font-extrabold leading-tight tracking-[-0.025em] text-ink">
             Semudah tiga langkah
           </h2>
 
-          <ol className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <ol className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
             {TIGA_LANGKAH.map((step) => (
-              <li
-                key={step.nomor}
-                className="rounded-[18px] border border-line bg-bg p-6 flex items-start gap-4"
-              >
-                <span className="tabular-angka w-11 h-11 rounded-full bg-primary text-white text-[18px] font-extrabold inline-flex items-center justify-center shrink-0">
+              <li key={step.nomor} className="flex flex-col items-start gap-2">
+                <span className="tabular-angka w-10 h-10 rounded-full bg-primary text-white text-[17px] font-extrabold inline-flex items-center justify-center shrink-0">
                   {step.nomor}
                 </span>
-                <div>
-                  <h3 className="text-[20px] font-extrabold text-ink leading-snug">
-                    {step.judul}
-                  </h3>
-                  <p className="mt-1.5 text-[16px] text-text-2 leading-relaxed">
-                    {step.keterangan}
-                  </p>
-                </div>
+                <h3 className="text-[19px] font-extrabold text-ink leading-snug">
+                  {step.judul}
+                </h3>
+                <p className="text-[15px] text-text-2 leading-relaxed">
+                  {step.keterangan}
+                </p>
               </li>
             ))}
           </ol>
@@ -249,28 +253,30 @@ export default function BerandaUtama() {
       </motion.section>
 
       {/* BAGIAN 4 — PENUTUP */}
-      <motion.footer id="kontak" {...animMasuk} className="scroll-mt-20 bg-brand text-white py-14 sm:py-16">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-start gap-6">
-          <div className="max-w-[640px]">
-            <h2 className="text-[26px] sm:text-[34px] font-extrabold leading-tight tracking-[-0.025em] text-white">
-              {PENUTUP_BERANDA.judul}
-            </h2>
-            <p className="mt-2.5 text-[17px] text-white/90 leading-relaxed">
-              {PENUTUP_BERANDA.keterangan}
-            </p>
+      <motion.footer id="kontak" {...animMasuk} className="scroll-mt-20 bg-brand text-white py-12 sm:py-14">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+            <div className="max-w-[640px]">
+              <h2 className="text-[26px] sm:text-[30px] font-extrabold leading-tight tracking-[-0.025em] text-white">
+                {PENUTUP_BERANDA.judul}
+              </h2>
+              <p className="mt-2 text-[16px] text-white/90 leading-relaxed">
+                {PENUTUP_BERANDA.keterangan}
+              </p>
+            </div>
+
+            <a
+              href={tautanWa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[52px] px-6 rounded-[12px] bg-white text-brand hover:bg-mint font-extrabold text-[16px] inline-flex items-center justify-center gap-2.5 transition-colors ui-focus active:[transform:translateY(1px)] w-full sm:w-auto shrink-0"
+            >
+              <MessageCircle size={21} strokeWidth={2.2} />
+              <span>{PENUTUP_BERANDA.tombol}</span>
+            </a>
           </div>
 
-          <a
-            href={tautanWa}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[56px] px-6 rounded-[14px] bg-white text-brand hover:bg-mint font-extrabold text-[16px] inline-flex items-center justify-center gap-2.5 transition-colors ui-focus active:[transform:translateY(1px)] w-full sm:w-auto"
-          >
-            <MessageCircle size={22} strokeWidth={2.2} />
-            <span>{PENUTUP_BERANDA.tombol}</span>
-          </a>
-
-          <div className="w-full pt-8 mt-2 border-t border-white/20 text-[14px] font-semibold text-white/80">
+          <div className="w-full pt-6 mt-8 border-t border-white/20 text-[14px] font-semibold text-white/80">
             {PENUTUP_BERANDA.hakCipta}
           </div>
         </div>

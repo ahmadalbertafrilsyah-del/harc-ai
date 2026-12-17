@@ -1145,7 +1145,7 @@ export default function ModulAsesmenGuru() {
       <AnimatePresence>
         {isExportingGoogle && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-white/85 backdrop-blur-sm p-4">
-            <div className="flex flex-col items-center text-center p-6 bg-white shadow-2xl rounded-2xl border border-line max-w-sm">
+            <div className="flex flex-col items-center text-center p-6 bg-bg shadow-2xl rounded-2xl border border-line max-w-sm">
               <Loader2 size={40} className={`animate-spin mb-4 ${googleExportType === "Docs" ? "text-role-blue-ink" : "text-primary"}`} />
               <h3 className={`font-bold text-base text-ink`}>Menyiapkan Format...</h3>
             </div>
@@ -1207,11 +1207,11 @@ export default function ModulAsesmenGuru() {
           </p>
         </div>
         <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
-          <button onClick={() => setShowKoleksi(true)} className="flex-1 sm:flex-none min-h-[40px] flex items-center justify-center gap-2 bg-white border border-line-strong text-ink hover:bg-bg-soft px-3.5 rounded-xl text-xs font-bold shadow-sm transition-colors">
+          <button onClick={() => setShowKoleksi(true)} className="flex-1 sm:flex-none min-h-[40px] flex items-center justify-center gap-2 bg-bg border border-line-strong text-ink hover:bg-bg-soft px-3.5 rounded-xl text-xs font-bold  transition-colors">
             <History size={14} /> Koleksi
           </button>
-          <div className="flex-1 sm:flex-none min-h-[40px] flex items-center justify-center gap-2 bg-amber-50 border border-amber-200 text-amber-700 px-3.5 rounded-xl text-xs font-bold shadow-sm">
-            <Coins size={14} className="text-amber-500" /> {aiTokens.toLocaleString("id-ID")}
+          <div className="flex-1 sm:flex-none min-h-[40px] flex items-center justify-center gap-2 bg-gold-soft border border-gold/40 text-gold-ink px-3.5 rounded-xl text-xs font-bold ">
+            <Coins size={14} className="text-gold-ink" /> {aiTokens.toLocaleString("id-ID")}
           </div>
         </div>
       </header>
@@ -1238,12 +1238,12 @@ export default function ModulAsesmenGuru() {
       {/* ---------------------- TAB: GENERATOR ---------------------- */}
       {activeTab === "generator" && (
         <div className="space-y-4 md:space-y-5">
-          <section className="bg-white rounded-2xl shadow-sm border border-line overflow-hidden">
+          <section className="bg-bg rounded-2xl  border border-line overflow-hidden">
             <div className="px-4 sm:px-5 py-3.5 border-b border-line bg-bg-soft flex flex-wrap items-center justify-between gap-2">
               <h2 className={`text-sm font-bold text-ink uppercase tracking-wide flex items-center gap-2`}>
                 <FileQuestion size={17} className="text-text-2" /> Parameter Asesmen
               </h2>
-              <button type="button" onClick={() => setShowModulModal(true)} className="min-h-[38px] flex items-center gap-1.5 px-3 bg-white text-ink hover:text-role-blue-ink hover:border-line-strong rounded-lg text-[11px] font-bold border border-line transition-colors">
+              <button type="button" onClick={() => setShowModulModal(true)} className="min-h-[38px] flex items-center gap-1.5 px-3 bg-bg text-ink hover:text-role-blue-ink hover:border-line-strong rounded-lg text-[11px] font-bold border border-line transition-colors">
                 <BookOpen size={14} /> Ambil dari Modul Ajar
               </button>
             </div>
@@ -1272,7 +1272,7 @@ export default function ModulAsesmenGuru() {
                         <FileText size={13} className="text-role-blue-ink" /> Upload File Kisi-Kisi <span className="text-[10px] font-medium text-text-2">(Opsional)</span>
                       </span>
                       {kisiKisiFile && (
-                        <button type="button" onClick={hapusKisiKisi} className="text-[11px] font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1">
+                        <button type="button" onClick={hapusKisiKisi} className="text-[11px] font-bold text-danger hover:text-danger flex items-center gap-1">
                           <X size={12} /> Hapus
                         </button>
                       )}
@@ -1300,7 +1300,7 @@ export default function ModulAsesmenGuru() {
                           const file = e.dataTransfer.files?.[0];
                           if (file && !sedangBacaKisi) void handleUploadKisiKisi(file);
                         }}
-                        className="w-full px-3.5 py-3 border-2 border-dashed border-line-strong hover:border-primary bg-white hover:bg-role-blue-bg rounded-xl transition-colors flex flex-col items-center justify-center text-center gap-1 disabled:opacity-60"
+                        className="w-full px-3.5 py-3 border-2 border-dashed border-line-strong hover:border-primary bg-bg hover:bg-role-blue-bg rounded-xl transition-colors flex flex-col items-center justify-center text-center gap-1 disabled:opacity-60"
                       >
                         {sedangBacaKisi ? (
                           <>
@@ -1316,7 +1316,7 @@ export default function ModulAsesmenGuru() {
                         )}
                       </button>
                     ) : (
-                      <div className="bg-white border border-primary/30 rounded-xl p-3 space-y-2">
+                      <div className="bg-bg border border-primary/30 rounded-xl p-3 space-y-2">
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-2 min-w-0">
                             <CheckCircle2 size={16} className="text-primary shrink-0" />
@@ -1384,7 +1384,7 @@ export default function ModulAsesmenGuru() {
                     )}
 
                     {kisiKisiError && (
-                      <p className="mt-1.5 text-[11px] font-medium text-rose-600 flex items-center gap-1">
+                      <p className="mt-1.5 text-[11px] font-medium text-danger flex items-center gap-1">
                         <AlertTriangle size={12} className="shrink-0" /> {kisiKisiError}
                       </p>
                     )}
@@ -1435,7 +1435,7 @@ export default function ModulAsesmenGuru() {
                         type="number" min="0" max={MAKSIMAL_SOAL_PER_INSTRUMEN} step="1" inputMode="numeric"
                         value={jumlah[kunci]}
                         onChange={(e) => setJumlah({ ...jumlah, [kunci]: e.target.value })}
-                        className="w-full min-h-[42px] px-1 text-center border border-line-strong rounded-lg text-[13px] font-bold outline-none focus:border-primary bg-white"
+                        className="w-full min-h-[42px] px-1 text-center border border-line-strong rounded-lg text-[13px] font-bold outline-none focus:border-primary bg-bg"
                       />
                     </div>
                   ))}
@@ -1456,7 +1456,7 @@ export default function ModulAsesmenGuru() {
           </section>
 
           {/* KANVAS */}
-          <section className="bg-white rounded-2xl shadow-sm border border-line overflow-hidden">
+          <section className="bg-bg rounded-2xl  border border-line overflow-hidden">
             <div className="px-4 sm:px-5 py-3.5 border-b border-line bg-bg-soft flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <BookOpen size={18} className="text-text-2 shrink-0" />
@@ -1496,7 +1496,7 @@ export default function ModulAsesmenGuru() {
                   />
                   <button
                     onClick={() => setEditorBuka(true)}
-                    className="col-span-2 sm:col-span-1 shrink-0 min-h-[40px] px-3.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors border shadow-sm bg-ink hover:bg-ink text-white border-ink"
+                    className="col-span-2 sm:col-span-1 shrink-0 min-h-[40px] px-3.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors border  bg-ink hover:bg-ink text-white border-ink"
                   >
                     <Pencil size={15} /> Edit Dokumen
                   </button>
@@ -1505,7 +1505,7 @@ export default function ModulAsesmenGuru() {
             </div>
 
             {catatanGambar.length > 0 && (
-              <div className="mx-4 mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800">
+              <div className="mx-4 mt-4 p-3 rounded-xl bg-gold-soft border border-gold/40 text-[11px] text-gold-ink">
                 <p className="font-bold flex items-center gap-1.5 mb-1"><AlertTriangle size={13} /> Sebagian ilustrasi gagal dibuat</p>
                 <ul className="list-disc pl-4 space-y-0.5">{catatanGambar.map((p, i) => <li key={i}>{p}</li>)}</ul>
               </div>
@@ -1521,7 +1521,7 @@ export default function ModulAsesmenGuru() {
                   progres={progresGambar}
                 />
               ) : hasil ? (
-                <div className="bg-white shadow-lg border border-line-strong rounded-xl sm:rounded-none p-3.5 sm:p-8 md:p-12 mx-auto w-full max-w-4xl overflow-hidden">
+                <div className="bg-bg shadow-lg border border-line-strong rounded-xl sm:rounded-none p-3.5 sm:p-8 md:p-12 mx-auto w-full max-w-4xl overflow-hidden">
                   <div ref={pdfRef} className="markdown-body w-full max-w-full">
                     <style>{gayaKanvas}</style>
                     {kontenHtml ? (
@@ -1581,7 +1581,7 @@ export default function ModulAsesmenGuru() {
                 <p className="text-[12px] font-bold text-ink">
                   {ujianList.length} ujian pada {kelasAktif?.nama}
                 </p>
-                <button onClick={() => setShowModalUjian(true)} className="min-h-[42px] px-4 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors active:scale-[0.98]">
+                <button onClick={() => setShowModalUjian(true)} className="min-h-[42px] px-4 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-bold flex items-center gap-1.5  transition-colors active:scale-[0.98]">
                   <Plus size={15} /> Ujian Baru
                 </button>
               </div>
@@ -1603,7 +1603,7 @@ export default function ModulAsesmenGuru() {
             </>
           ) : (
             <div className="space-y-4">
-              <div className="bg-white rounded-2xl border border-line shadow-sm p-4">
+              <div className="bg-bg rounded-2xl border border-line  p-4">
                 <button onClick={() => setUjianAktifId("")} className="text-[11px] font-bold text-text-2 hover:text-ink flex items-center gap-1 mb-2.5">
                   <ChevronLeft size={14} /> Kembali ke daftar ujian
                 </button>
@@ -1621,7 +1621,7 @@ export default function ModulAsesmenGuru() {
                       className={`min-h-[36px] px-3 rounded-xl text-[11px] font-bold border flex items-center gap-1.5 transition-colors ${
                         ujianAktif.pengaturan?.dibuka !== false
                           ? "bg-mint border-primary/30 text-brand hover:bg-mint"
-                          : "bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100"
+                          : "bg-danger-bg border-danger/30 text-danger hover:bg-danger-bg"
                       }`}
                     >
                       {ujianAktif.pengaturan?.dibuka !== false ? <Unlock size={13} /> : <Lock size={13} />}
@@ -1644,7 +1644,7 @@ export default function ModulAsesmenGuru() {
                       onClick={() => void toggleIzinkanAI(ujianAktif.id, ujianAktif.pengaturan?.izinkanBantuanAI !== false)}
                       className={`min-h-[36px] px-3 rounded-xl text-[11px] font-bold border flex items-center gap-1.5 transition-colors ${
                         ujianAktif.pengaturan?.izinkanBantuanAI !== false
-                          ? "bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100"
+                          ? "bg-gold-soft border-gold/40 text-gold-ink hover:bg-gold-soft"
                           : "bg-bg-soft border-line text-text-2 hover:bg-bg-soft"
                       }`}
                     >
@@ -1710,7 +1710,7 @@ export default function ModulAsesmenGuru() {
         <div className="space-y-4">
           <PemilihKelas kelasList={kelasList} kelasAktifId={kelasAktifId} onPilih={(id) => { setKelasAktifId(id); setUjianAktifId(""); }} />
 
-          <div className="bg-white rounded-2xl border border-line shadow-sm p-4">
+          <div className="bg-bg rounded-2xl border border-line  p-4">
             <label className="block text-[11px] font-bold text-text-2 uppercase tracking-wider mb-1.5">Ujian yang Dikoreksi</label>
             <select value={ujianAktifId} onChange={(e) => setUjianAktifId(e.target.value)} className={gayaInput}>
               <option value="">Pilih ujian</option>
@@ -1766,11 +1766,11 @@ export default function ModulAsesmenGuru() {
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/50 backdrop-blur-sm sm:p-4">
             <motion.div
               initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }}
-              className="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[90dvh] overflow-hidden"
+              className="bg-bg w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[90dvh] overflow-hidden"
             >
               <div className="flex justify-between items-center p-4 border-b border-line bg-bg-soft">
                 <h3 className="text-sm font-bold text-ink flex items-center gap-2"><ClipboardList size={16} className="text-role-blue-ink" /> Ujian Baru</h3>
-                <button onClick={() => setShowModalUjian(false)} aria-label="Tutup" className="text-text-2 hover:text-rose-600 bg-white p-2 rounded-lg border border-line"><X size={15} /></button>
+                <button onClick={() => setShowModalUjian(false)} aria-label="Tutup" className="text-text-2 hover:text-danger bg-bg p-2 rounded-lg border border-line"><X size={15} /></button>
               </div>
 
               <div className="p-4 space-y-3.5 overflow-y-auto custom-scrollbar">
@@ -1884,7 +1884,7 @@ export default function ModulAsesmenGuru() {
               </div>
 
               <div className="p-4 border-t border-line bg-bg-soft flex gap-2">
-                <button onClick={() => setShowModalUjian(false)} className="flex-1 min-h-[46px] bg-white border border-line-strong text-ink rounded-xl text-[12px] font-bold hover:bg-bg-soft transition-colors">
+                <button onClick={() => setShowModalUjian(false)} className="flex-1 min-h-[46px] bg-bg border border-line-strong text-ink rounded-xl text-[12px] font-bold hover:bg-bg-soft transition-colors">
                   Batal
                 </button>
                 <button onClick={buatUjian} className="flex-1 min-h-[46px] bg-primary hover:bg-primary-hover text-white rounded-xl text-[12px] font-bold transition-colors active:scale-[0.98]">
@@ -1931,7 +1931,7 @@ function ModalBank({
         <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-ink/50 backdrop-blur-sm sm:p-4">
           <motion.div
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }}
-            className="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[85dvh] overflow-hidden"
+            className="bg-bg w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[85dvh] overflow-hidden"
           >
             <div className="p-4 border-b border-line bg-primary   flex items-start justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
@@ -1941,11 +1941,11 @@ function ModalBank({
                   <p className="text-[11px] text-text-2">Muat tanpa token, lalu revisi sebagian saja.</p>
                 </div>
               </div>
-              <button onClick={onTutup} aria-label="Tutup" className="text-text-2 hover:text-rose-600 bg-white p-2 rounded-lg border border-line"><X size={15} /></button>
+              <button onClick={onTutup} aria-label="Tutup" className="text-text-2 hover:text-danger bg-bg p-2 rounded-lg border border-line"><X size={15} /></button>
             </div>
             <div className="p-3 overflow-y-auto custom-scrollbar flex-1 space-y-2">
               {hasil.map((e) => (
-                <button key={e.id} onClick={() => onMuat(e)} className="w-full text-left p-3 rounded-xl border border-line bg-white hover:border-primary hover:bg-mint transition-colors">
+                <button key={e.id} onClick={() => onMuat(e)} className="w-full text-left p-3 rounded-xl border border-line bg-bg hover:border-primary hover:bg-mint transition-colors">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[13px] font-bold text-ink line-clamp-1">{e.materi || e.topik}</span>
                     <span className="text-[10px] font-bold text-brand bg-mint px-1.5 py-0.5 rounded shrink-0">{Math.round((e.skor ?? 0) * 100)}% cocok</span>
@@ -1973,7 +1973,7 @@ function ModalBank({
 /* ================================ UI ================================ */
 
 const gayaInput =
-  "w-full min-h-[44px] px-3 bg-white border border-line-strong rounded-xl text-[13px] font-medium text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all";
+  "w-full min-h-[44px] px-3 bg-bg border border-line-strong rounded-xl text-[13px] font-medium text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all";
 
 const gayaKanvas = `
   .markdown-body { font-family: 'Times New Roman', Times, serif !important; font-size: 11.5px; line-height: 1.5 !important; color: #000; text-align: left; max-width: 100%; overflow-wrap: break-word; word-break: normal; }

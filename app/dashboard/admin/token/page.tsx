@@ -277,12 +277,12 @@ export default function AdminTokenPage() {
       );
     if (s === "ditolak")
       return (
-        <span className="inline-flex items-center gap-1 text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full text-xs font-bold">
+        <span className="inline-flex items-center gap-1 text-danger bg-danger-bg border border-danger/30 px-2.5 py-1 rounded-full text-xs font-bold">
           <XCircle size={13} /> Ditolak
         </span>
       );
     return (
-      <span className="inline-flex items-center gap-1 text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full text-xs font-bold">
+      <span className="inline-flex items-center gap-1 text-gold-ink bg-gold-soft border border-gold/40 px-2.5 py-1 rounded-full text-xs font-bold">
         <Clock3 size={13} /> Menunggu
       </span>
     );
@@ -295,22 +295,22 @@ export default function AdminTokenPage() {
     <div className="w-full max-w-6xl mx-auto space-y-5 pb-4">
       <div>
         <h1 className="text-xl md:text-2xl font-bold text-ink flex items-center gap-2">
-          <Coins className="text-amber-500 shrink-0" /> Komersialisasi Token
+          <Coins className="text-gold-ink shrink-0" /> Komersialisasi Token
         </h1>
         <p className="text-sm text-text-2 mt-0.5">Kelola pesanan pembelian token dan konfigurasi pembayaran.</p>
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-2 bg-white border border-line rounded-xl p-1 w-full sm:w-fit">
+      <div className="flex gap-2 bg-bg border border-line rounded-xl p-1 w-full sm:w-fit">
         <button
           onClick={() => setTab("pesanan")}
           className={`flex-1 sm:flex-none justify-center flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
-            tab === "pesanan" ? "bg-indigo-600 text-white" : "text-text-2 hover:bg-bg-soft"
+            tab === "pesanan" ? "bg-primary text-white" : "text-text-2 hover:bg-bg-soft"
           }`}
         >
           <ReceiptText size={16} /> Pesanan
           {jumlahMenunggu > 0 && (
-            <span className="bg-amber-400 text-amber-900 text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+            <span className="bg-gold text-gold-ink text-[10px] font-bold px-1.5 py-0.5 rounded-full">
               {jumlahMenunggu}
             </span>
           )}
@@ -318,7 +318,7 @@ export default function AdminTokenPage() {
         <button
           onClick={() => setTab("konfigurasi")}
           className={`flex-1 sm:flex-none justify-center flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
-            tab === "konfigurasi" ? "bg-indigo-600 text-white" : "text-text-2 hover:bg-bg-soft"
+            tab === "konfigurasi" ? "bg-primary text-white" : "text-text-2 hover:bg-bg-soft"
           }`}
         >
           <Settings2 size={16} /> Konfigurasi
@@ -330,7 +330,7 @@ export default function AdminTokenPage() {
           className={`rounded-xl px-4 py-3 text-sm font-medium border ${
             pesan.tipe === "ok"
               ? "bg-mint border-primary/30 text-brand"
-              : "bg-rose-50 border-rose-200 text-rose-700"
+              : "bg-danger-bg border-danger/30 text-danger"
           }`}
         >
           {pesan.teks}
@@ -355,7 +355,7 @@ export default function AdminTokenPage() {
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                   filter === val
                     ? "bg-ink text-white border-ink"
-                    : "bg-white text-text-2 border-line hover:bg-bg-soft"
+                    : "bg-bg text-text-2 border-line hover:bg-bg-soft"
                 }`}
               >
                 {label}
@@ -364,13 +364,13 @@ export default function AdminTokenPage() {
           </div>
 
           {pesananTampil.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-line-strong bg-white p-10 text-center text-text-2">
+            <div className="rounded-2xl border border-dashed border-line-strong bg-bg p-10 text-center text-text-2">
               Tidak ada pesanan pada kategori ini.
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {pesananTampil.map((p) => (
-                <div key={p.id} className="bg-white border border-line rounded-2xl p-4">
+                <div key={p.id} className="bg-bg border border-line rounded-2xl p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-bold text-ink truncate">{p.nama || "Tanpa nama"}</p>
@@ -386,7 +386,7 @@ export default function AdminTokenPage() {
                     <div className="bg-bg-soft rounded-lg p-2">
                       <p className="text-[11px] text-text-2">Jumlah Token</p>
                       <p className="font-bold text-ink flex items-center gap-1">
-                        <Coins size={13} className="text-amber-500" />
+                        <Coins size={13} className="text-gold-ink" />
                         {(p.jumlahToken || 0).toLocaleString("id-ID")}
                       </p>
                     </div>
@@ -402,7 +402,7 @@ export default function AdminTokenPage() {
                       href={p.buktiUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 flex items-center gap-2 text-xs text-indigo-600 font-semibold hover:underline"
+                      className="mt-3 flex items-center gap-2 text-xs text-brand font-semibold hover:underline"
                     >
                       <ExternalLink size={14} /> Lihat bukti pembayaran
                     </a>
@@ -425,7 +425,7 @@ export default function AdminTokenPage() {
                       <button
                         onClick={() => handleTolak(p)}
                         disabled={memproses === p.id}
-                        className="flex-1 flex items-center justify-center gap-1.5 bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 disabled:opacity-50 text-sm font-bold py-2 rounded-lg transition-colors"
+                        className="flex-1 flex items-center justify-center gap-1.5 bg-bg border border-danger/30 text-danger hover:bg-danger-bg disabled:opacity-50 text-sm font-bold py-2 rounded-lg transition-colors"
                       >
                         <XCircle size={15} /> Tolak
                       </button>
@@ -443,7 +443,7 @@ export default function AdminTokenPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div className="lg:col-span-2 space-y-4">
             {/* Status layanan */}
-            <div className="bg-white border border-line rounded-2xl p-5 flex items-center justify-between">
+            <div className="bg-bg border border-line rounded-2xl p-5 flex items-center justify-between">
               <div>
                 <p className="font-bold text-ink flex items-center gap-2">
                   <Power size={16} className={konfig.aktif ? "text-primary" : "text-text-2"} />
@@ -461,7 +461,7 @@ export default function AdminTokenPage() {
                 aria-label="Aktifkan layanan token"
               >
                 <span
-                  className={`absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full shadow transition-transform ${
+                  className={`absolute top-0.5 left-0.5 w-6 h-6 bg-bg rounded-full shadow transition-transform ${
                     konfig.aktif ? "[transform:translateX(1.75rem)]" : ""
                   }`}
                 />
@@ -469,7 +469,7 @@ export default function AdminTokenPage() {
             </div>
 
             {/* QRIS & harga */}
-            <div className="bg-white border border-line rounded-2xl p-5 space-y-4">
+            <div className="bg-bg border border-line rounded-2xl p-5 space-y-4">
               <h3 className="font-bold text-ink">Pembayaran & Harga</h3>
               <div>
                 <label className="text-sm font-semibold text-ink">Kode QRIS Statis (ID QRIS)</label>
@@ -525,12 +525,12 @@ export default function AdminTokenPage() {
             </div>
 
             {/* Paket */}
-            <div className="bg-white border border-line rounded-2xl p-5">
+            <div className="bg-bg border border-line rounded-2xl p-5">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-bold text-ink">Paket Token</h3>
                 <button
                   onClick={tambahPaket}
-                  className="flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 px-2.5 py-1.5 rounded-lg transition-colors"
+                  className="flex items-center gap-1 text-sm font-semibold text-brand hover:bg-mint px-2.5 py-1.5 rounded-lg transition-colors"
                 >
                   <Plus size={15} /> Tambah
                 </button>
@@ -557,7 +557,7 @@ export default function AdminTokenPage() {
                           value={p.nama}
                           onChange={(e) => ubahPaket(p.id, "nama", e.target.value)}
                           placeholder="Nama"
-                          className="w-full bg-white border border-line-strong rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                          className="w-full bg-bg border border-line-strong rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                         />
                       </div>
                       <div className="col-span-4 md:col-span-3">
@@ -568,7 +568,7 @@ export default function AdminTokenPage() {
                           value={p.jumlahToken || ""}
                           onChange={(e) => ubahPaket(p.id, "jumlahToken", e.target.value)}
                           placeholder="Token"
-                          className="w-full bg-white border border-line-strong rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                          className="w-full bg-bg border border-line-strong rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                         />
                       </div>
                       <div className="col-span-3 md:col-span-2">
@@ -579,7 +579,7 @@ export default function AdminTokenPage() {
                           value={p.bonus || ""}
                           onChange={(e) => ubahPaket(p.id, "bonus", e.target.value)}
                           placeholder="Bonus"
-                          className="w-full bg-white border border-line-strong rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                          className="w-full bg-bg border border-line-strong rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                         />
                       </div>
                       <div className="col-span-4 md:col-span-2">
@@ -590,12 +590,12 @@ export default function AdminTokenPage() {
                           value={p.harga || ""}
                           onChange={(e) => ubahPaket(p.id, "harga", e.target.value)}
                           placeholder="Harga"
-                          className="w-full bg-white border border-line-strong rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                          className="w-full bg-bg border border-line-strong rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                         />
                       </div>
                       <button
                         onClick={() => hapusPaket(p.id)}
-                        className="col-span-1 flex justify-center items-center h-9 text-text-2 hover:text-rose-600"
+                        className="col-span-1 flex justify-center items-center h-9 text-text-2 hover:text-danger"
                         aria-label="Hapus paket"
                       >
                         <Trash2 size={16} />
@@ -607,7 +607,7 @@ export default function AdminTokenPage() {
             </div>
 
             {/* Email tim */}
-            <div className="bg-white border border-line rounded-2xl p-5">
+            <div className="bg-bg border border-line rounded-2xl p-5">
               <h3 className="font-bold text-ink">Email Tim Perantara</h3>
               <p className="text-xs text-text-2 mb-2">
                 Tiap ada pesanan baru, notifikasi dikirim ke email ini dari email official sistem.
@@ -624,7 +624,7 @@ export default function AdminTokenPage() {
             <button
               onClick={handleSimpan}
               disabled={menyimpan}
-              className="w-full md:w-auto flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-line text-white font-bold px-6 py-3 rounded-xl transition-colors"
+              className="w-full md:w-auto flex items-center justify-center gap-2 bg-primary hover:bg-primary disabled:bg-line text-white font-bold px-6 py-3 rounded-xl transition-colors"
             >
               {menyimpan ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
               Simpan Konfigurasi
@@ -633,7 +633,7 @@ export default function AdminTokenPage() {
 
           {/* Preview QRIS */}
           <div className="lg:col-span-1">
-            <div className="bg-white border border-line rounded-2xl p-5 lg:sticky lg:top-4">
+            <div className="bg-bg border border-line rounded-2xl p-5 lg:sticky lg:top-4">
               <h3 className="font-bold text-ink flex items-center gap-2 mb-3">
                 <QrCode size={16} /> Pratinjau QRIS
               </h3>
@@ -645,7 +645,7 @@ export default function AdminTokenPage() {
                     alt="Pratinjau QRIS"
                     width={220}
                     height={220}
-                    className="w-full max-w-[220px] aspect-square bg-white rounded-lg border border-line"
+                    className="w-full max-w-[220px] aspect-square bg-bg rounded-lg border border-line"
                   />
                   <p className="text-[11px] text-text-2 mt-2 text-center">
                     Contoh untuk nominal {formatRupiah(10000)}. Nominal asli mengikuti pesanan.

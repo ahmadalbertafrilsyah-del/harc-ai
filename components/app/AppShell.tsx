@@ -115,7 +115,7 @@ export default function AppShell({
       <aside className="hidden lg:flex lg:w-[248px] shrink-0 flex-col bg-bg border-r border-line z-30">
         <div className="h-[72px] px-5 border-b border-line flex items-center shrink-0">
           <Link href={berandaHref} className="ui-focus rounded-[10px]">
-            <Brand ukuran="sm" sublabel={sublabelPeran} />
+            <Brand ukuran="sm" />
           </Link>
         </div>
 
@@ -213,13 +213,9 @@ export default function AppShell({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/logo-mark.png"
+              src="/logo.png"
               alt="HARC-AI"
-              onError={(e) => {
-                const el = e.currentTarget;
-                if (!el.src.endsWith("/logo.png")) el.src = "/logo.png";
-              }}
-              className="h-[34px] w-auto object-contain"
+              className="w-[56px] h-[34px] object-cover"
             />
           </Link>
         </div>
@@ -268,9 +264,9 @@ export default function AppShell({
       ================================================================ */}
       <div className="relative flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
         {/* Header Atas — Tampil di HP & Tablet (< lg) */}
-        <header className="lg:hidden min-h-[64px] pt-safe bg-bg border-b border-line px-4 md:px-6 flex items-center justify-between gap-2 shrink-0 z-20">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <Link href={berandaHref} className="md:hidden ui-focus rounded-[10px] shrink-0">
+        <header className="lg:hidden min-h-[60px] pt-safe bg-bg border-b border-line px-3.5 sm:px-6 flex items-center justify-between gap-2 shrink-0 z-20">
+          <div className="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
+            <Link href={berandaHref} className="md:hidden ui-focus rounded-[10px] min-w-0 max-w-full">
               <Brand ukuran="sm" />
             </Link>
             <div className="hidden md:block min-w-0">

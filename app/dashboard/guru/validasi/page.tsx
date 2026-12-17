@@ -176,7 +176,7 @@ export default function StatusKoleksiGuru() {
             placeholder="Cari mapel, tipe, atau materi..."
             value={cari}
             onChange={(e) => setCari(e.target.value)}
-            className="w-full min-h-[42px] pl-9 pr-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 shadow-sm"
+            className="w-full min-h-[42px] pl-9 pr-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 "
           />
         </div>
       </header>
@@ -217,7 +217,7 @@ export default function StatusKoleksiGuru() {
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                className="bg-white border border-line rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-line-strong transition-all flex flex-col"
+                className="bg-bg border border-line rounded-2xl p-4  hover:shadow-md hover:border-line-strong transition-all flex flex-col"
               >
                 <div className="flex justify-between items-start gap-2 mb-2.5">
                   <span className="bg-bg-soft text-ink text-[10px] font-bold px-2 py-1 rounded-md border border-line truncate">{d.tipe}</span>
@@ -256,7 +256,7 @@ export default function StatusKoleksiGuru() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 24 }}
-              className="bg-white w-full sm:max-w-6xl h-[92dvh] sm:h-[90dvh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+              className="bg-bg w-full sm:max-w-6xl h-[92dvh] sm:h-[90dvh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden"
             >
               {/* Header modal */}
               <div className="flex justify-between items-center gap-2 p-3 sm:p-4 border-b border-line bg-bg-soft shrink-0">
@@ -273,7 +273,7 @@ export default function StatusKoleksiGuru() {
                   >
                     <Pencil size={14} /> Revisi
                   </button>
-                  <button onClick={() => setDipilih(null)} aria-label="Tutup" className="min-h-[38px] w-10 flex items-center justify-center text-text-2 hover:text-rose-600 bg-white border border-line rounded-lg">
+                  <button onClick={() => setDipilih(null)} aria-label="Tutup" className="min-h-[38px] w-10 flex items-center justify-center text-text-2 hover:text-danger bg-bg border border-line rounded-lg">
                     <X size={16} />
                   </button>
                 </div>
@@ -284,7 +284,7 @@ export default function StatusKoleksiGuru() {
                 <div className="flex-1 min-h-[42dvh] lg:min-h-0 overflow-y-auto custom-scrollbar bg-bg-soft p-2.5 sm:p-6">
                   <div
                     ref={previewRef}
-                    className={`bg-white shadow-lg border border-line-strong rounded-xl sm:rounded p-3.5 sm:p-8 md:p-12 mx-auto w-full overflow-hidden ${isLanskap ? "" : "max-w-4xl"}`}
+                    className={`bg-bg shadow-lg border border-line-strong rounded-xl sm:rounded p-3.5 sm:p-8 md:p-12 mx-auto w-full overflow-hidden ${isLanskap ? "" : "max-w-4xl"}`}
                   >
                     <div className="markdown-body w-full max-w-full">
                       <style>{gayaPreview}</style>
@@ -313,15 +313,15 @@ export default function StatusKoleksiGuru() {
                 </div>
 
                 {/* Sisi info */}
-                <aside className="w-full max-h-[38dvh] lg:max-h-none lg:w-[320px] bg-white border-t lg:border-t-0 lg:border-l border-line flex flex-col shrink-0">
+                <aside className="w-full max-h-[38dvh] lg:max-h-none lg:w-[320px] bg-bg border-t lg:border-t-0 lg:border-l border-line flex flex-col shrink-0">
                   <div className="p-4 sm:p-5 flex-1 overflow-y-auto custom-scrollbar space-y-5">
                     <div className={`p-3.5 rounded-xl border ${
                       dipilih.statusValidasi === "disetujui" ? "bg-mint border-primary/30" :
-                      dipilih.statusValidasi === "ditolak" ? "bg-rose-50 border-rose-200" : "bg-amber-50 border-amber-200"
+                      dipilih.statusValidasi === "ditolak" ? "bg-danger-bg border-danger/30" : "bg-gold-soft border-gold/40"
                     }`}>
                       <p className={`text-[11px] font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5 ${
                         dipilih.statusValidasi === "disetujui" ? "text-brand" :
-                        dipilih.statusValidasi === "ditolak" ? "text-rose-700" : "text-amber-700"
+                        dipilih.statusValidasi === "ditolak" ? "text-danger" : "text-gold-ink"
                       }`}>
                         {dipilih.statusValidasi === "ditolak" ? <XCircle size={14} /> : dipilih.statusValidasi === "disetujui" ? <CheckCircle2 size={14} /> : <Clock size={14} />}
                         {dipilih.statusValidasi === "ditolak" ? "Perlu Revisi" : dipilih.statusValidasi || "Menunggu Tinjauan"}
@@ -362,7 +362,7 @@ export default function StatusKoleksiGuru() {
       <AnimatePresence>
         {isExportingGoogle && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-white/85 backdrop-blur-sm p-4">
-            <div className="flex flex-col items-center text-center p-6 bg-white shadow-2xl rounded-2xl border border-line max-w-sm">
+            <div className="flex flex-col items-center text-center p-6 bg-bg shadow-2xl rounded-2xl border border-line max-w-sm">
               <Loader2 size={40} className={`animate-spin mb-4 ${googleType === "Docs" ? "text-role-blue-ink" : "text-primary"}`} />
               <h3 className={`font-bold text-base text-ink`}>Menyiapkan Format...</h3>
               <p className="text-xs text-text-2 mt-2">Menyalin dokumen ke memori untuk ditempel ke Google {googleType}.</p>
@@ -417,12 +417,12 @@ const gayaPreview = `
 
 function KartuStat({ ikon: Ikon, label, nilai, nuansa }: { ikon: any; label: string; nilai: number; nuansa: "amber" | "emerald" | "rose" }) {
   const gaya = {
-    amber: "bg-amber-50 text-amber-600 border-amber-100",
+    amber: "bg-gold-soft text-gold-ink border-gold/40",
     emerald: "bg-mint text-primary border-primary/30",
-    rose: "bg-rose-50 text-rose-600 border-rose-100",
+    rose: "bg-danger-bg text-danger border-danger/30",
   }[nuansa];
   return (
-    <div className="bg-white border border-line rounded-2xl p-2.5 sm:p-4 shadow-sm flex flex-col sm:flex-row items-center text-center sm:text-left gap-1.5 sm:gap-3">
+    <div className="bg-bg border border-line rounded-2xl p-2.5 sm:p-4  flex flex-col sm:flex-row items-center text-center sm:text-left gap-1.5 sm:gap-3">
       <span className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center border shrink-0 ${gaya}`}>
         <Ikon size={17} />
       </span>
@@ -436,13 +436,13 @@ function KartuStat({ ikon: Ikon, label, nilai, nuansa }: { ikon: any; label: str
 
 function LencanaStatus({ status }: { status?: string }) {
   if (status === "disetujui") return <span className="bg-mint text-brand text-[10px] font-bold px-2 py-1 rounded-md flex items-center gap-1 shrink-0"><CheckCircle2 size={11} /> Disetujui</span>;
-  if (status === "ditolak") return <span className="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-1 rounded-md flex items-center gap-1 shrink-0"><XCircle size={11} /> Revisi</span>;
-  return <span className="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-1 rounded-md flex items-center gap-1 shrink-0"><Clock size={11} /> Menunggu</span>;
+  if (status === "ditolak") return <span className="bg-danger-bg text-danger text-[10px] font-bold px-2 py-1 rounded-md flex items-center gap-1 shrink-0"><XCircle size={11} /> Revisi</span>;
+  return <span className="bg-gold-soft text-gold-ink text-[10px] font-bold px-2 py-1 rounded-md flex items-center gap-1 shrink-0"><Clock size={11} /> Menunggu</span>;
 }
 
 function TombolAksi({ onClick, ikon: Ikon, label, nuansa = "netral" }: { onClick: () => void; ikon: any; label: string; nuansa?: "netral" | "blue" | "emerald" }) {
   const gaya = {
-    netral: "bg-white hover:bg-bg-soft text-ink border-line-strong",
+    netral: "bg-bg hover:bg-bg-soft text-ink border-line-strong",
     blue: "bg-role-blue-bg hover:bg-role-blue-bg text-role-blue-ink border-line-strong",
     emerald: "bg-mint hover:bg-mint text-brand border-primary/30",
   }[nuansa];

@@ -94,7 +94,7 @@ export default function PengaturanLembaga() {
         </p>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-line overflow-hidden">
+      <div className="bg-bg rounded-2xl  border border-line overflow-hidden">
         <div className="p-4 sm:p-6 border-b border-line bg-bg-soft flex items-center gap-3">
           <Building className="text-purple-600 shrink-0" size={20} />
           <h2 className={`text-base sm:text-lg font-bold text-ink`}>Identitas Lembaga</h2>
@@ -109,7 +109,7 @@ export default function PengaturanLembaga() {
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><Building size={16} className="text-text-2" /></div>
                 <input 
                   type="text" name="namaLembaga" value={formData.namaLembaga} onChange={handleChange} required
-                  className="w-full pl-10 pr-4 py-2.5 bg-white border border-line-strong rounded-xl text-sm focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all"
+                  className="w-full pl-10 pr-4 py-2.5 bg-bg border border-line-strong rounded-xl text-sm focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all"
                 />
               </div>
             </div>
@@ -131,7 +131,7 @@ export default function PengaturanLembaga() {
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><User size={16} className="text-text-2" /></div>
                 <input 
                   type="text" name="nama" value={formData.nama} onChange={handleChange} required
-                  className="w-full pl-10 pr-4 py-2.5 bg-white border border-line-strong rounded-xl text-sm focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all"
+                  className="w-full pl-10 pr-4 py-2.5 bg-bg border border-line-strong rounded-xl text-sm focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all"
                 />
               </div>
             </div>
@@ -153,7 +153,7 @@ export default function PengaturanLembaga() {
             <button 
               type="submit" 
               disabled={isSaving}
-              className="bg-purple-700 hover:bg-purple-800 text-white px-6 py-2.5 rounded-xl text-sm font-bold shadow-sm flex items-center gap-2 transition-all active:scale-95 disabled:opacity-70 w-full sm:w-auto justify-center"
+              className="bg-purple-700 hover:bg-purple-800 text-white px-6 py-2.5 rounded-xl text-sm font-bold  flex items-center gap-2 transition-all active:scale-95 disabled:opacity-70 w-full sm:w-auto justify-center"
             >
               {isSaving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} 
               Simpan Perubahan

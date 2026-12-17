@@ -91,13 +91,13 @@ export default function ManajemenLogs() {
               placeholder="Cari guru atau aksi..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 bg-white border border-line rounded-xl text-xs focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none shadow-sm"
+              className="w-full pl-9 pr-3 py-2 bg-bg border border-line rounded-xl text-xs focus:border-primary/30 focus:ring-2 focus:ring-indigo-100 outline-none "
             />
           </div>
           <button 
             onClick={bersihkanSemuaLog} 
             disabled={isDeletingAll || logs.length === 0}
-            className="flex items-center gap-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-4 py-2 rounded-xl text-xs font-bold transition-all disabled:opacity-50 active:scale-95"
+            className="flex items-center gap-2 bg-danger-bg hover:bg-danger-bg text-danger border border-danger/30 px-4 py-2 rounded-xl text-xs font-bold transition-all disabled:opacity-50 active:scale-95"
           >
             {isDeletingAll ? <Loader2 size={16} className="animate-spin"/> : <Trash2 size={16} />} 
             <span>Hapus Semua</span>
@@ -108,9 +108,9 @@ export default function ManajemenLogs() {
       {/* HEADER MOBILE (App-Like Card) */}
       <div className="md:hidden bg-primary   rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
         <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
-        <span className="text-xs font-medium text-indigo-200 uppercase tracking-wider">Audit Trail</span>
+        <span className="text-xs font-medium text-brand uppercase tracking-wider">Audit Trail</span>
         <h2 className={`text-xl font-bold mt-1`}>Log Aktivitas AI</h2>
-        <p className="text-xs text-indigo-100 mt-1">Total {logs.length} riwayat tercatat di sistem.</p>
+        <p className="text-xs text-brand mt-1">Total {logs.length} riwayat tercatat di sistem.</p>
       </div>
 
       {/* SEARCH & ACTION MOBILE */}
@@ -122,13 +122,13 @@ export default function ManajemenLogs() {
             placeholder="Cari aktivitas atau pengguna..." 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-white border border-line rounded-xl text-xs focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none shadow-sm"
+            className="w-full pl-10 pr-4 py-2.5 bg-bg border border-line rounded-xl text-xs focus:border-primary/30 focus:ring-2 focus:ring-indigo-100 outline-none "
           />
         </div>
         <button 
           onClick={bersihkanSemuaLog} 
           disabled={isDeletingAll || logs.length === 0}
-          className="w-full flex items-center justify-center gap-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 py-2.5 rounded-xl text-xs font-bold transition-all disabled:opacity-50 active:scale-95"
+          className="w-full flex items-center justify-center gap-2 bg-danger-bg hover:bg-danger-bg text-danger border border-danger/30 py-2.5 rounded-xl text-xs font-bold transition-all disabled:opacity-50 active:scale-95"
         >
           {isDeletingAll ? <Loader2 size={16} className="animate-spin"/> : <Trash2 size={16} />} 
           <span>Sapu Bersih Log</span>
@@ -136,28 +136,28 @@ export default function ManajemenLogs() {
       </div>
 
       {/* RINGKASAN STATUS */}
-      <div className="flex items-center gap-3 bg-indigo-50/60 border border-indigo-100 p-4 rounded-2xl shadow-sm">
-        <ShieldAlert size={20} className="text-indigo-600 shrink-0" />
+      <div className="flex items-center gap-3 bg-mint border border-primary/30 p-4 rounded-2xl ">
+        <ShieldAlert size={20} className="text-brand shrink-0" />
         <div>
-          <p className="text-xs font-bold text-indigo-900">Total Terekam: {logs.length} Aktivitas</p>
-          <p className="text-[11px] text-indigo-700 mt-0.5">Lakukan pembersihan secara berkala agar performa database tetap optimal.</p>
+          <p className="text-xs font-bold text-brand">Total Terekam: {logs.length} Aktivitas</p>
+          <p className="text-[11px] text-brand mt-0.5">Lakukan pembersihan secara berkala agar performa database tetap optimal.</p>
         </div>
       </div>
 
       {/* TABEL / KARTU LOG */}
-      <div className="bg-white rounded-2xl shadow-sm border border-line overflow-hidden">
+      <div className="bg-bg rounded-2xl  border border-line overflow-hidden">
         
         {/* Tampilan Mobile Card */}
         <div className="block md:hidden p-3 space-y-3 bg-bg-soft">
           <AnimatePresence>
             {filteredLogs.length > 0 ? (
               filteredLogs.map((log) => (
-                <motion.div key={log.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-white p-4 rounded-2xl border border-line shadow-sm relative">
-                  <button onClick={() => hapusLogTunggal(log.id)} className="absolute top-3.5 right-3.5 p-1.5 text-text-2 hover:text-rose-600 bg-bg-soft rounded-xl"><Trash2 size={16} /></button>
+                <motion.div key={log.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-bg p-4 rounded-2xl border border-line  relative">
+                  <button onClick={() => hapusLogTunggal(log.id)} className="absolute top-3.5 right-3.5 p-1.5 text-text-2 hover:text-danger bg-bg-soft rounded-xl"><Trash2 size={16} /></button>
                   
                   <div className="pr-8 space-y-2">
                     <div>
-                      <p className="text-xs font-bold text-indigo-700">{log.pengguna || "Anonim"}</p>
+                      <p className="text-xs font-bold text-brand">{log.pengguna || "Anonim"}</p>
                       <p className="text-[10px] uppercase text-text-2 font-bold">{log.role || "Sistem"}</p>
                     </div>
                     
@@ -168,7 +168,7 @@ export default function ManajemenLogs() {
 
                     <div className="flex flex-wrap items-center gap-2 pt-1">
                       <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[9px] font-bold uppercase rounded-lg border ${
-                        (log.status === "Sukses" || log.status === "sukses") ? "bg-mint text-brand border-primary/30" : "bg-rose-50 text-rose-700 border-rose-200"
+                        (log.status === "Sukses" || log.status === "sukses") ? "bg-mint text-brand border-primary/30" : "bg-danger-bg text-danger border-danger/30"
                       }`}>
                         {(log.status === "Sukses" || log.status === "sukses") ? <CheckCircle2 size={10}/> : <AlertTriangle size={10}/>}
                         {log.status}
@@ -178,7 +178,7 @@ export default function ManajemenLogs() {
                         <Clock size={10}/> {log.latensi ? `${(log.latensi / 1000).toFixed(1)}s` : '-'}
                       </span>
 
-                      <span className="flex items-center gap-1 text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-100">
+                      <span className="flex items-center gap-1 text-[10px] font-bold text-gold-ink bg-gold-soft px-2 py-0.5 rounded-lg border border-gold/40">
                         <Zap size={10}/> {log.tokenDipakai ? log.tokenDipakai.toLocaleString('id-ID') : 0} Token
                       </span>
                     </div>
@@ -190,7 +190,7 @@ export default function ManajemenLogs() {
                 </motion.div>
               ))
             ) : (
-              <div className="text-center py-12 bg-white rounded-2xl border border-line">
+              <div className="text-center py-12 bg-bg rounded-2xl border border-line">
                 <Activity size={32} className="mx-auto text-text-2 mb-2" />
                 <p className="text-xs font-bold text-text-2">Tidak Ada Log</p>
               </div>
@@ -226,7 +226,7 @@ export default function ManajemenLogs() {
                         </p>
                       </td>
                       <td className="px-5 py-3.5">
-                        <p className="font-bold text-indigo-700">{log.pengguna || "Anonim"}</p>
+                        <p className="font-bold text-brand">{log.pengguna || "Anonim"}</p>
                         <p className="text-[10px] uppercase text-text-2 font-bold mt-0.5">{log.role || "Sistem"}</p>
                       </td>
                       <td className="px-5 py-3.5">
@@ -237,7 +237,7 @@ export default function ManajemenLogs() {
                       </td>
                       <td className="px-5 py-3.5 text-center">
                         <span className={`inline-flex items-center gap-1 px-2.5 py-1 text-[9px] font-bold uppercase rounded-lg border ${
-                          (log.status === "Sukses" || log.status === "sukses") ? "bg-mint text-brand border-primary/30" : "bg-rose-50 text-rose-700 border-rose-200"
+                          (log.status === "Sukses" || log.status === "sukses") ? "bg-mint text-brand border-primary/30" : "bg-danger-bg text-danger border-danger/30"
                         }`}>
                           {(log.status === "Sukses" || log.status === "sukses") ? <CheckCircle2 size={10}/> : <AlertTriangle size={10}/>}
                           {log.status}
@@ -246,11 +246,11 @@ export default function ManajemenLogs() {
                       <td className="px-5 py-3.5 text-center font-medium text-text-2">
                         {log.latensi ? `${(log.latensi / 1000).toFixed(1)}s` : '-'}
                       </td>
-                      <td className="px-5 py-3.5 text-center font-bold text-amber-600">
+                      <td className="px-5 py-3.5 text-center font-bold text-gold-ink">
                         {log.tokenDipakai ? log.tokenDipakai.toLocaleString('id-ID') : 0}
                       </td>
                       <td className="px-5 py-3.5 text-center">
-                        <button onClick={() => hapusLogTunggal(log.id)} className="p-2 text-text-2 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors inline-flex items-center justify-center">
+                        <button onClick={() => hapusLogTunggal(log.id)} className="p-2 text-text-2 hover:text-danger hover:bg-danger-bg rounded-xl transition-colors inline-flex items-center justify-center">
                           <Trash2 size={16} />
                         </button>
                       </td>

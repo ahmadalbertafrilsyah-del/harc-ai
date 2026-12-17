@@ -215,7 +215,7 @@ export default function ManajemenPenggunaAdmin() {
           <p className="text-text-2 text-sm mt-1">Kelola akses, pembekuan akun, dan distribusi Token AI secara terpusat.</p>
         </div>
         
-        <div className="flex items-center gap-2 bg-white border border-line px-3 py-2 rounded-xl w-64 shadow-sm">
+        <div className="flex items-center gap-2 bg-bg border border-line px-3 py-2 rounded-xl w-64 ">
           <Search size={15} className="text-text-2 shrink-0" />
           <input 
             type="text" 
@@ -231,14 +231,14 @@ export default function ManajemenPenggunaAdmin() {
       {/* HEADER MOBILE (App-Like Card) */}
       <div className="md:hidden bg-primary   rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
         <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
-        <span className="text-xs font-medium text-indigo-200 uppercase tracking-wider">User Directory</span>
+        <span className="text-xs font-medium text-brand uppercase tracking-wider">User Directory</span>
         <h2 className={`text-xl font-bold mt-1`}>Manajemen Pengguna</h2>
-        <p className="text-xs text-indigo-100 mt-1">Kelola lembaga, guru, siswa, dan antrean ACC akun.</p>
+        <p className="text-xs text-brand mt-1">Kelola lembaga, guru, siswa, dan antrean ACC akun.</p>
       </div>
 
       {/* PENCARIAN MOBILE */}
       <div className="md:hidden">
-        <div className="flex items-center gap-2 bg-white border border-line px-3 py-2.5 rounded-xl w-full shadow-sm">
+        <div className="flex items-center gap-2 bg-bg border border-line px-3 py-2.5 rounded-xl w-full ">
           <Search size={16} className="text-text-2 shrink-0" />
           <input 
             type="text" 
@@ -253,38 +253,38 @@ export default function ManajemenPenggunaAdmin() {
 
       {/* TABS KONTROL */}
       <div className="flex gap-2 border-b border-line overflow-x-auto scrollbar-none pb-0" style={{ scrollbarWidth: 'none' }}>
-        <button onClick={() => setActiveTab("lembaga")} className={`pb-3 px-3 text-xs md:text-sm font-bold transition-all relative flex items-center gap-1.5 shrink-0 ${activeTab === "lembaga" ? "text-indigo-600 font-extrabold" : "text-text-2 hover:text-ink"}`}>
+        <button onClick={() => setActiveTab("lembaga")} className={`pb-3 px-3 text-xs md:text-sm font-bold transition-all relative flex items-center gap-1.5 shrink-0 ${activeTab === "lembaga" ? "text-brand font-extrabold" : "text-text-2 hover:text-ink"}`}>
           <Building2 size={15} /> Lembaga ({countLembaga})
-          {activeTab === "lembaga" && <span className="absolute bottom-0 left-0 w-full h-1 bg-indigo-600 rounded-t-full"></span>}
+          {activeTab === "lembaga" && <span className="absolute bottom-0 left-0 w-full h-1 bg-primary rounded-t-full"></span>}
         </button>
-        <button onClick={() => setActiveTab("guru")} className={`pb-3 px-3 text-xs md:text-sm font-bold transition-all relative flex items-center gap-1.5 shrink-0 ${activeTab === "guru" ? "text-indigo-600 font-extrabold" : "text-text-2 hover:text-ink"}`}>
+        <button onClick={() => setActiveTab("guru")} className={`pb-3 px-3 text-xs md:text-sm font-bold transition-all relative flex items-center gap-1.5 shrink-0 ${activeTab === "guru" ? "text-brand font-extrabold" : "text-text-2 hover:text-ink"}`}>
           <UserCircle size={15} /> Guru ({countGuru})
-          {activeTab === "guru" && <span className="absolute bottom-0 left-0 w-full h-1 bg-indigo-600 rounded-t-full"></span>}
+          {activeTab === "guru" && <span className="absolute bottom-0 left-0 w-full h-1 bg-primary rounded-t-full"></span>}
         </button>
-        <button onClick={() => setActiveTab("siswa")} className={`pb-3 px-3 text-xs md:text-sm font-bold transition-all relative flex items-center gap-1.5 shrink-0 ${activeTab === "siswa" ? "text-indigo-600 font-extrabold" : "text-text-2 hover:text-ink"}`}>
+        <button onClick={() => setActiveTab("siswa")} className={`pb-3 px-3 text-xs md:text-sm font-bold transition-all relative flex items-center gap-1.5 shrink-0 ${activeTab === "siswa" ? "text-brand font-extrabold" : "text-text-2 hover:text-ink"}`}>
           <GraduationCap size={15} /> Siswa ({countSiswa})
-          {activeTab === "siswa" && <span className="absolute bottom-0 left-0 w-full h-1 bg-indigo-600 rounded-t-full"></span>}
+          {activeTab === "siswa" && <span className="absolute bottom-0 left-0 w-full h-1 bg-primary rounded-t-full"></span>}
         </button>
-        <button onClick={() => setActiveTab("pengajuan")} className={`pb-3 px-3 text-xs md:text-sm font-bold transition-all relative flex items-center gap-1.5 shrink-0 ${activeTab === "pengajuan" ? "text-indigo-600 font-extrabold" : "text-text-2 hover:text-ink"}`}>
+        <button onClick={() => setActiveTab("pengajuan")} className={`pb-3 px-3 text-xs md:text-sm font-bold transition-all relative flex items-center gap-1.5 shrink-0 ${activeTab === "pengajuan" ? "text-brand font-extrabold" : "text-text-2 hover:text-ink"}`}>
           <span>ACC Akun</span>
-          {filteredPengajuan.length > 0 && <span className="bg-amber-500 text-white text-[9px] px-1.5 py-0.2 rounded-full font-bold">{filteredPengajuan.length}</span>}
-          {activeTab === "pengajuan" && <span className="absolute bottom-0 left-0 w-full h-1 bg-indigo-600 rounded-t-full"></span>}
+          {filteredPengajuan.length > 0 && <span className="bg-gold text-white text-[9px] px-1.5 py-0.2 rounded-full font-bold">{filteredPengajuan.length}</span>}
+          {activeTab === "pengajuan" && <span className="absolute bottom-0 left-0 w-full h-1 bg-primary rounded-t-full"></span>}
         </button>
       </div>
 
       {/* TAB: DAFTAR PENGGUNA */}
       {(activeTab === "lembaga" || activeTab === "guru" || activeTab === "siswa") && (
-        <div className="bg-white rounded-2xl shadow-sm border border-line overflow-hidden">
+        <div className="bg-bg rounded-2xl  border border-line overflow-hidden">
           
           {/* Mobile Card View */}
           <div className="block md:hidden p-3 space-y-3 bg-bg-soft">
             <AnimatePresence>
               {filteredTabUsers.length > 0 ? filteredTabUsers.map((user) => (
-                <motion.div key={user.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-white p-4 rounded-2xl border border-line shadow-sm space-y-3">
+                <motion.div key={user.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-bg p-4 rounded-2xl border border-line  space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
-                        user.status === 'Dibekukan' ? 'bg-bg-soft text-text-2' : 'bg-indigo-50 text-indigo-600'
+                        user.status === 'Dibekukan' ? 'bg-bg-soft text-text-2' : 'bg-mint text-brand'
                       }`}>
                         {user.role === 'lembaga' ? <Building2 size={14} /> : user.role === 'siswa' ? <GraduationCap size={14} /> : (user.nama ? user.nama.charAt(0).toUpperCase() : "U")}
                       </div>
@@ -297,7 +297,7 @@ export default function ManajemenPenggunaAdmin() {
                     </div>
                     
                     <span className={`inline-flex px-2 py-0.5 text-[9px] font-bold uppercase rounded-lg border ${
-                      user.status === 'Dibekukan' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-mint text-brand border-primary/30'
+                      user.status === 'Dibekukan' ? 'bg-danger-bg text-danger border-danger/30' : 'bg-mint text-brand border-primary/30'
                     }`}>
                       {user.status || "Aktif"}
                     </span>
@@ -310,24 +310,24 @@ export default function ManajemenPenggunaAdmin() {
                           {user.kelas || user.fase || "Siswa Aktif"}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2 py-1 bg-amber-50 border border-amber-100 rounded-lg text-amber-700 font-mono text-[11px] font-bold">
+                        <span className="inline-flex items-center gap-1 px-2 py-1 bg-gold-soft border border-gold/40 rounded-lg text-gold-ink font-mono text-[11px] font-bold">
                           <Coins size={12} /> {(user.aiTokens || 0).toLocaleString('id-ID')}
                         </span>
                       )}
                     </div>
 
                     <div className="flex items-center gap-1">
-                      <button onClick={() => setDetailPengguna(user)} className="p-2 text-text-2 hover:text-indigo-600 bg-bg-soft rounded-xl" title="Detail"><Eye size={15} /></button>
+                      <button onClick={() => setDetailPengguna(user)} className="p-2 text-text-2 hover:text-brand bg-bg-soft rounded-xl" title="Detail"><Eye size={15} /></button>
                       {user.role !== "siswa" && (
-                        <button onClick={() => handleUpdateToken(user.id, user.aiTokens, user.nama)} className="p-2 text-text-2 hover:text-amber-600 bg-bg-soft rounded-xl" title="Token"><Coins size={15} /></button>
+                        <button onClick={() => handleUpdateToken(user.id, user.aiTokens, user.nama)} className="p-2 text-text-2 hover:text-gold-ink bg-bg-soft rounded-xl" title="Token"><Coins size={15} /></button>
                       )}
-                      <button onClick={() => handleToggleStatus(user.id, user.status || 'Aktif', user.nama)} className="p-2 text-text-2 hover:text-rose-600 bg-bg-soft rounded-xl" title="Status"><Lock size={15} /></button>
-                      <button onClick={() => handleHapusPengguna(user.id, user.nama)} className="p-2 text-text-2 hover:text-rose-600 bg-bg-soft rounded-xl" title="Hapus"><Trash2 size={15} /></button>
+                      <button onClick={() => handleToggleStatus(user.id, user.status || 'Aktif', user.nama)} className="p-2 text-text-2 hover:text-danger bg-bg-soft rounded-xl" title="Status"><Lock size={15} /></button>
+                      <button onClick={() => handleHapusPengguna(user.id, user.nama)} className="p-2 text-text-2 hover:text-danger bg-bg-soft rounded-xl" title="Hapus"><Trash2 size={15} /></button>
                     </div>
                   </div>
                 </motion.div>
               )) : (
-                <div className="text-center py-10 bg-white rounded-2xl border border-line">
+                <div className="text-center py-10 bg-bg rounded-2xl border border-line">
                   <p className="text-xs font-bold text-text-2">Tidak ada data ditemukan.</p>
                 </div>
               )}
@@ -352,7 +352,7 @@ export default function ManajemenPenggunaAdmin() {
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-3">
                           <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
-                            user.status === 'Dibekukan' ? 'bg-bg-soft text-text-2' : 'bg-indigo-50 text-indigo-600'
+                            user.status === 'Dibekukan' ? 'bg-bg-soft text-text-2' : 'bg-mint text-brand'
                           }`}>
                             {user.role === 'lembaga' ? <Building2 size={15} /> : user.role === 'siswa' ? <GraduationCap size={15} /> : (user.nama ? user.nama.charAt(0).toUpperCase() : "U")}
                           </div>
@@ -367,7 +367,7 @@ export default function ManajemenPenggunaAdmin() {
                       
                       <td className="px-5 py-3.5 text-center">
                         <span className={`inline-flex px-2.5 py-0.5 text-[9px] font-bold uppercase rounded-lg border ${
-                          user.status === 'Dibekukan' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-mint text-brand border-primary/30'
+                          user.status === 'Dibekukan' ? 'bg-danger-bg text-danger border-danger/30' : 'bg-mint text-brand border-primary/30'
                         }`}>
                           {user.status || "Aktif"}
                         </span>
@@ -379,7 +379,7 @@ export default function ManajemenPenggunaAdmin() {
                             {user.kelas || user.fase || "Siswa Aktif"}
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 border border-amber-100 rounded-lg text-amber-700 font-mono text-xs font-bold">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gold-soft border border-gold/40 rounded-lg text-gold-ink font-mono text-xs font-bold">
                             <Coins size={13} /> {(user.aiTokens || 0).toLocaleString('id-ID')}
                           </span>
                         )}
@@ -387,12 +387,12 @@ export default function ManajemenPenggunaAdmin() {
                       
                       <td className="px-5 py-3.5 text-center">
                         <div className="flex items-center justify-center gap-1">
-                          <button onClick={() => setDetailPengguna(user)} className="p-2 text-text-2 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-colors" title="Detail"><Eye size={16} /></button>
+                          <button onClick={() => setDetailPengguna(user)} className="p-2 text-text-2 hover:text-brand hover:bg-mint rounded-xl transition-colors" title="Detail"><Eye size={16} /></button>
                           {user.role !== "siswa" && (
-                            <button onClick={() => handleUpdateToken(user.id, user.aiTokens, user.nama)} className="p-2 text-text-2 hover:text-amber-600 hover:bg-amber-50 rounded-xl transition-colors" title="Token"><Coins size={16} /></button>
+                            <button onClick={() => handleUpdateToken(user.id, user.aiTokens, user.nama)} className="p-2 text-text-2 hover:text-gold-ink hover:bg-gold-soft rounded-xl transition-colors" title="Token"><Coins size={16} /></button>
                           )}
-                          <button onClick={() => handleToggleStatus(user.id, user.status || 'Aktif', user.nama)} className="p-2 text-text-2 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors" title="Status"><Lock size={16} /></button>
-                          <button onClick={() => handleHapusPengguna(user.id, user.nama)} className="p-2 text-text-2 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors" title="Hapus"><Trash2 size={16} /></button>
+                          <button onClick={() => handleToggleStatus(user.id, user.status || 'Aktif', user.nama)} className="p-2 text-text-2 hover:text-danger hover:bg-danger-bg rounded-xl transition-colors" title="Status"><Lock size={16} /></button>
+                          <button onClick={() => handleHapusPengguna(user.id, user.nama)} className="p-2 text-text-2 hover:text-danger hover:bg-danger-bg rounded-xl transition-colors" title="Hapus"><Trash2 size={16} /></button>
                         </div>
                       </td>
                     </motion.tr>
@@ -408,16 +408,16 @@ export default function ManajemenPenggunaAdmin() {
 
       {/* TAB: ANTREAN PENGAJUAN */}
       {activeTab === "pengajuan" && (
-        <div className="bg-white rounded-2xl shadow-sm border border-line overflow-hidden">
+        <div className="bg-bg rounded-2xl  border border-line overflow-hidden">
           
           {/* Mobile Card View */}
           <div className="block md:hidden p-3 space-y-3 bg-bg-soft">
             <AnimatePresence>
               {filteredPengajuan.length > 0 ? filteredPengajuan.map((pengajuan) => (
-                <motion.div key={pengajuan.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-white p-4 rounded-2xl border border-line shadow-sm space-y-3">
+                <motion.div key={pengajuan.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-bg p-4 rounded-2xl border border-line  space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-gold-soft text-gold-ink flex items-center justify-center font-bold text-xs shrink-0">
                         {pengajuan.role === 'lembaga' ? <Building2 size={14} /> : <UserCircle size={14} />}
                       </div>
                       <div className="min-w-0">
@@ -425,7 +425,7 @@ export default function ManajemenPenggunaAdmin() {
                         <p className="text-[10px] text-text-2 truncate">{pengajuan.email}</p>
                       </div>
                     </div>
-                    <span className="px-2 py-0.5 rounded-lg text-[9px] font-bold uppercase bg-amber-50 text-amber-700 border border-amber-200">
+                    <span className="px-2 py-0.5 rounded-lg text-[9px] font-bold uppercase bg-gold-soft text-gold-ink border border-gold/40">
                       {pengajuan.role || "Guru"}
                     </span>
                   </div>
@@ -435,13 +435,13 @@ export default function ManajemenPenggunaAdmin() {
                       {pengajuan.timestamp ? new Date(pengajuan.timestamp.toDate()).toLocaleDateString('id-ID') : "Baru saja"}
                     </span>
                     <div className="flex items-center gap-2">
-                      <button onClick={() => handleTolakAkun(pengajuan.id)} disabled={isProcessingAcc} className="px-3 py-1 text-[11px] font-bold text-rose-600 bg-rose-50 rounded-xl">Tolak</button>
-                      <button onClick={() => handleAccAkun(pengajuan)} disabled={isProcessingAcc} className="px-3 py-1 text-[11px] font-bold text-white bg-indigo-600 rounded-xl shadow-sm">ACC</button>
+                      <button onClick={() => handleTolakAkun(pengajuan.id)} disabled={isProcessingAcc} className="px-3 py-1 text-[11px] font-bold text-danger bg-danger-bg rounded-xl">Tolak</button>
+                      <button onClick={() => handleAccAkun(pengajuan)} disabled={isProcessingAcc} className="px-3 py-1 text-[11px] font-bold text-white bg-primary rounded-xl ">ACC</button>
                     </div>
                   </div>
                 </motion.div>
               )) : (
-                <div className="text-center py-12 bg-white rounded-2xl border border-line">
+                <div className="text-center py-12 bg-bg rounded-2xl border border-line">
                   <p className="text-xs font-bold text-text-2">Tidak ada pengajuan akun baru.</p>
                 </div>
               )}
@@ -465,7 +465,7 @@ export default function ManajemenPenggunaAdmin() {
                     <motion.tr key={pengajuan.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="hover:bg-bg-soft transition-colors">
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0">
+                          <div className="w-8 h-8 rounded-full bg-gold-soft text-gold-ink flex items-center justify-center font-bold text-xs shrink-0">
                             {pengajuan.role === 'lembaga' ? <Building2 size={15} /> : <UserCircle size={15} />}
                           </div>
                           <div>
@@ -475,7 +475,7 @@ export default function ManajemenPenggunaAdmin() {
                         </div>
                       </td>
                       <td className="px-5 py-3.5 text-center">
-                        <span className="inline-block px-2 py-0.5 rounded-lg text-[9px] font-bold uppercase bg-amber-50 text-amber-700 border border-amber-200">
+                        <span className="inline-block px-2 py-0.5 rounded-lg text-[9px] font-bold uppercase bg-gold-soft text-gold-ink border border-gold/40">
                           {pengajuan.role || "Guru"}
                         </span>
                       </td>
@@ -484,8 +484,8 @@ export default function ManajemenPenggunaAdmin() {
                       </td>
                       <td className="px-5 py-3.5 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <button onClick={() => handleTolakAkun(pengajuan.id)} disabled={isProcessingAcc} className="px-3 py-1.5 text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl transition-all">Tolak</button>
-                          <button onClick={() => handleAccAkun(pengajuan)} disabled={isProcessingAcc} className="px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-all shadow-sm">ACC Akses</button>
+                          <button onClick={() => handleTolakAkun(pengajuan.id)} disabled={isProcessingAcc} className="px-3 py-1.5 text-xs font-bold text-danger bg-danger-bg hover:bg-danger-bg rounded-xl transition-all">Tolak</button>
+                          <button onClick={() => handleAccAkun(pengajuan)} disabled={isProcessingAcc} className="px-3 py-1.5 text-xs font-bold text-white bg-primary hover:bg-primary rounded-xl transition-all ">ACC Akses</button>
                         </div>
                       </td>
                     </motion.tr>
@@ -503,17 +503,17 @@ export default function ManajemenPenggunaAdmin() {
       <AnimatePresence>
         {detailPengguna && (
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-ink/50 backdrop-blur-sm">
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} className="bg-white rounded-t-2xl sm:rounded-2xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90dvh]">
+            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} className="bg-bg rounded-t-2xl sm:rounded-2xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90dvh]">
               <div className="px-5 py-4 border-b border-line flex justify-between items-center bg-bg-soft shrink-0">
                 <h3 className={`text-sm font-bold text-ink flex items-center gap-2`}>
-                  <UserCircle size={16} className="text-indigo-600"/> Detail Profil Pengguna
+                  <UserCircle size={16} className="text-brand"/> Detail Profil Pengguna
                 </h3>
                 <button onClick={() => setDetailPengguna(null)} className="text-text-2 hover:text-text-2 p-1.5 rounded-xl hover:bg-bg-soft transition-colors" aria-label="Tutup detail"><X size={18} /></button>
               </div>
               
               <div className="p-5 space-y-4 overflow-y-auto">
                 <div className="flex items-center gap-3.5 border-b border-line pb-4">
-                  <div className="w-12 h-12 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-lg shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-mint text-brand flex items-center justify-center font-bold text-lg shrink-0">
                     {(detailPengguna.nama || "U").charAt(0).toUpperCase()}
                   </div>
                   <div className="min-w-0">
@@ -525,11 +525,11 @@ export default function ManajemenPenggunaAdmin() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div className="bg-bg-soft p-3 rounded-xl border border-line">
                     <p className="text-[10px] uppercase text-text-2 font-bold mb-0.5">Role Sistem</p>
-                    <p className="font-bold text-indigo-700 uppercase">{detailPengguna.role}</p>
+                    <p className="font-bold text-brand uppercase">{detailPengguna.role}</p>
                   </div>
                   <div className="bg-bg-soft p-3 rounded-xl border border-line">
                     <p className="text-[10px] uppercase text-text-2 font-bold mb-0.5">Status Akun</p>
-                    <p className={`font-bold ${detailPengguna.status === 'Dibekukan' ? 'text-rose-600' : 'text-primary'}`}>{detailPengguna.status || 'Aktif'}</p>
+                    <p className={`font-bold ${detailPengguna.status === 'Dibekukan' ? 'text-danger' : 'text-primary'}`}>{detailPengguna.status || 'Aktif'}</p>
                   </div>
                   <div className="bg-bg-soft p-3 rounded-xl border border-line sm:col-span-2">
                     <p className="text-[10px] uppercase text-text-2 font-bold mb-0.5">Instansi / Sekolah</p>
@@ -538,12 +538,12 @@ export default function ManajemenPenggunaAdmin() {
                 </div>
 
                 {detailPengguna.role !== 'siswa' && (
-                  <div className="bg-amber-50 border border-amber-100 rounded-xl p-4 flex items-center justify-between">
+                  <div className="bg-gold-soft border border-gold/40 rounded-xl p-4 flex items-center justify-between">
                     <div>
-                      <p className="text-[10px] font-bold text-amber-800 uppercase tracking-wide">Sisa Kuota Token AI</p>
-                      <p className="text-xl font-bold text-amber-600 mt-0.5">{(detailPengguna.aiTokens || 0).toLocaleString('id-ID')}</p>
+                      <p className="text-[10px] font-bold text-gold-ink uppercase tracking-wide">Sisa Kuota Token AI</p>
+                      <p className="text-xl font-bold text-gold-ink mt-0.5">{(detailPengguna.aiTokens || 0).toLocaleString('id-ID')}</p>
                     </div>
-                    <Coins size={28} className="text-amber-400 opacity-60" />
+                    <Coins size={28} className="text-gold-ink opacity-60" />
                   </div>
                 )}
               </div>

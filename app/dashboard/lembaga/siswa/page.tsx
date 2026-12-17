@@ -64,7 +64,7 @@ export default function ManajemenSiswaLembaga() {
             Daftar seluruh peserta didik yang terasosiasi dengan <strong>{namaInstansi}</strong>.
           </p>
         </div>
-        <div className="flex items-center gap-2 bg-white border border-line-strong px-3 py-2.5 rounded-xl w-full md:w-72 shadow-sm">
+        <div className="flex items-center gap-2 bg-bg border border-line-strong px-3 py-2.5 rounded-xl w-full md:w-72 ">
           <Search size={16} className="text-text-2 shrink-0" />
           <input 
             type="text" 
@@ -76,11 +76,11 @@ export default function ManajemenSiswaLembaga() {
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-line overflow-hidden">
+      <div className="bg-bg rounded-2xl  border border-line overflow-hidden">
         {/* Mobile Card View */}
         <div className="block md:hidden p-3 space-y-3 bg-bg-soft">
           {filteredSiswa.length > 0 ? filteredSiswa.map((siswa) => (
-            <div key={siswa.id} className="bg-white p-3.5 rounded-xl border border-line shadow-sm space-y-2.5">
+            <div key={siswa.id} className="bg-bg p-3.5 rounded-xl border border-line  space-y-2.5">
               <div className="flex items-start justify-between gap-2.5">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-10 h-10 bg-purple-100 text-purple-700 font-bold rounded-lg flex items-center justify-center shrink-0">
@@ -96,7 +96,7 @@ export default function ManajemenSiswaLembaga() {
                     <UserCheck size={11}/> Aktif
                   </span>
                 ) : (
-                  <span className="px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded-md border bg-rose-50 text-rose-700 border-rose-200 inline-flex items-center gap-1 shrink-0">
+                  <span className="px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded-md border bg-danger-bg text-danger border-danger/30 inline-flex items-center gap-1 shrink-0">
                     <UserX size={11}/> Diblokir
                   </span>
                 )}
@@ -104,7 +104,7 @@ export default function ManajemenSiswaLembaga() {
               <p className="text-[11px] text-text-2 pt-2 border-t border-line truncate">{namaInstansi}</p>
             </div>
           )) : (
-            <div className="py-12 px-4 text-center text-text-2 bg-white rounded-xl border border-line">
+            <div className="py-12 px-4 text-center text-text-2 bg-bg rounded-xl border border-line">
               <GraduationCap size={36} className="mx-auto text-text-2 mb-2.5" />
               <p className="font-bold text-sm text-text-2">Tidak ada siswa ditemukan</p>
               <p className="text-xs mt-1">Belum ada siswa yang mendaftar menggunakan NPSN yang sama dengan lembaga Anda.</p>
@@ -148,7 +148,7 @@ export default function ManajemenSiswaLembaga() {
                             <UserCheck size={12}/> Aktif
                           </span>
                         ) : (
-                          <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md border bg-rose-50 text-rose-700 border-rose-200 flex items-center gap-1 w-max">
+                          <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md border bg-danger-bg text-danger border-danger/30 flex items-center gap-1 w-max">
                             <UserX size={12}/> Diblokir
                           </span>
                         )}

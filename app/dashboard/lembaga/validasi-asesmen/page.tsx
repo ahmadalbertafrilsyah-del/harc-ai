@@ -138,13 +138,13 @@ export default function ValidasiAsesmenLembaga() {
             value={cari}
             onChange={(e) => setCari(e.target.value)}
             placeholder="Cari mapel / tipe / materi..."
-            className="w-full min-h-[42px] pl-9 pr-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 shadow-sm"
+            className="w-full min-h-[42px] pl-9 pr-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 "
           />
         </div>
       </header>
 
       <div className="flex items-center gap-2 text-[12px] font-bold text-text-2">
-        <span className="inline-flex items-center gap-1.5 bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-lg">
+        <span className="inline-flex items-center gap-1.5 bg-gold-soft text-gold-ink border border-gold/40 px-2.5 py-1 rounded-lg">
           <Clock size={13} /> {pending.length} menunggu tinjauan
         </span>
       </div>
@@ -158,10 +158,10 @@ export default function ValidasiAsesmenLembaga() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
           {terfilter.map((d) => (
-            <article key={d.id} className="bg-white border border-line rounded-2xl p-4 shadow-sm hover:border-purple-300 transition-colors flex flex-col">
+            <article key={d.id} className="bg-bg border border-line rounded-2xl p-4  hover:border-purple-300 transition-colors flex flex-col">
               <div className="flex items-start justify-between gap-2 mb-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider bg-bg-soft text-text-2 px-2 py-1 rounded border border-line truncate">{d.tipe || "Dokumen"}</span>
-                <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-1 rounded flex items-center gap-1 shrink-0"><Clock size={11} /> Menunggu</span>
+                <span className="text-[10px] font-bold text-gold-ink bg-gold-soft border border-gold/40 px-2 py-1 rounded flex items-center gap-1 shrink-0"><Clock size={11} /> Menunggu</span>
               </div>
               <h3 className="font-bold text-ink text-[14px] leading-snug line-clamp-2 mb-3 flex-1">{d.materi || d.topik || "Tanpa Judul"}</h3>
               <div className="space-y-1.5 pt-3 border-t border-line">
@@ -185,7 +185,7 @@ export default function ValidasiAsesmenLembaga() {
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/50 backdrop-blur-sm sm:p-4">
             <motion.div
               initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }}
-              className="bg-white w-full sm:max-w-5xl h-[92dvh] sm:h-[88dvh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+              className="bg-bg w-full sm:max-w-5xl h-[92dvh] sm:h-[88dvh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden"
             >
               <div className="flex justify-between items-center gap-2 p-3 sm:p-4 border-b border-line bg-bg-soft shrink-0">
                 <div className="min-w-0">
@@ -194,11 +194,11 @@ export default function ValidasiAsesmenLembaga() {
                   </h3>
                   <p className="text-[11px] text-text-2 mt-0.5">{dipilih.tipe} • {dipilih.mapel} • oleh {dipilih.namaGuru || dipilih.pembuat || "Guru"}</p>
                 </div>
-                <button onClick={() => setDipilih(null)} aria-label="Tutup" className="min-h-[38px] w-10 flex items-center justify-center text-text-2 hover:text-rose-600 bg-white border border-line rounded-lg shrink-0"><X size={16} /></button>
+                <button onClick={() => setDipilih(null)} aria-label="Tutup" className="min-h-[38px] w-10 flex items-center justify-center text-text-2 hover:text-danger bg-bg border border-line rounded-lg shrink-0"><X size={16} /></button>
               </div>
 
               <div className="flex-1 overflow-y-auto custom-scrollbar bg-bg-soft p-2.5 sm:p-6">
-                <div className={`bg-white shadow-lg border border-line-strong rounded-xl sm:rounded p-3.5 sm:p-8 md:p-12 mx-auto w-full overflow-hidden ${isLanskap ? "" : "max-w-4xl"}`}>
+                <div className={`bg-bg shadow-lg border border-line-strong rounded-xl sm:rounded p-3.5 sm:p-8 md:p-12 mx-auto w-full overflow-hidden ${isLanskap ? "" : "max-w-4xl"}`}>
                   <div className="markdown-body w-full max-w-full">
                     <style>{gaya}</style>
                     {dipilih.kontenHtml ? (
@@ -224,7 +224,7 @@ export default function ValidasiAsesmenLembaga() {
               </div>
 
               {/* Aksi validasi */}
-              <div className="shrink-0 border-t border-line bg-white p-3 sm:p-4 space-y-2.5">
+              <div className="shrink-0 border-t border-line bg-bg p-3 sm:p-4 space-y-2.5">
                 <input
                   value={catatan}
                   onChange={(e) => setCatatan(e.target.value)}
@@ -235,7 +235,7 @@ export default function ValidasiAsesmenLembaga() {
                   <button
                     onClick={() => validasi(dipilih, "tolak")}
                     disabled={proses}
-                    className="flex-1 min-h-[46px] bg-white border border-rose-300 text-rose-600 hover:bg-rose-50 rounded-xl text-[12px] font-bold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-60"
+                    className="flex-1 min-h-[46px] bg-bg border border-danger/30 text-danger hover:bg-danger-bg rounded-xl text-[12px] font-bold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-60"
                   >
                     {proses ? <Loader2 size={15} className="animate-spin" /> : <XCircle size={15} />} Perlu Revisi
                   </button>

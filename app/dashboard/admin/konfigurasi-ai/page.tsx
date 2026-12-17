@@ -73,15 +73,15 @@ export default function KonfigurasiAI() {
       {/* HEADER MOBILE (App-Like Card) */}
       <div className="md:hidden bg-primary   rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
         <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
-        <span className="text-xs font-medium text-indigo-200 uppercase tracking-wider">Engine Controller</span>
+        <span className="text-xs font-medium text-brand uppercase tracking-wider">Engine Controller</span>
         <h2 className={`text-xl font-bold mt-1`}>Pengaturan Sistem AI</h2>
-        <p className="text-xs text-indigo-100 mt-1">Sesuaikan perilaku respon AI sesuai standar modul.</p>
+        <p className="text-xs text-brand mt-1">Sesuaikan perilaku respon AI sesuai standar modul.</p>
       </div>
 
       {/* NOTIFIKASI */}
       <AnimatePresence>
         {statusPesan && (
-          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className={`p-4 rounded-2xl flex items-center gap-3 border shadow-sm ${statusPesan.tipe === 'sukses' ? 'bg-mint border-primary/30 text-brand' : 'bg-rose-50 border-rose-200 text-rose-800'}`} role="alert">
+          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className={`p-4 rounded-2xl flex items-center gap-3 border  ${statusPesan.tipe === 'sukses' ? 'bg-mint border-primary/30 text-brand' : 'bg-danger-bg border-danger/30 text-danger'}`} role="alert">
             {statusPesan.tipe === 'sukses' ? <CheckCircle2 size={18} className="shrink-0"/> : <AlertCircle size={18} className="shrink-0"/>}
             <p className="text-xs font-bold">{statusPesan.teks}</p>
           </motion.div>
@@ -99,9 +99,9 @@ export default function KonfigurasiAI() {
                 <button
                   key={tab} 
                   onClick={() => setActiveTab(tab)}
-                  className={`shrink-0 lg:w-full text-left px-4 py-3 rounded-2xl text-xs font-bold flex items-center gap-2.5 transition-all ${activeTab === tab ? 'bg-indigo-600 text-white shadow-md' : 'bg-white text-text-2 hover:bg-bg-soft border border-line'}`}
+                  className={`shrink-0 lg:w-full text-left px-4 py-3 rounded-2xl text-xs font-bold flex items-center gap-2.5 transition-all ${activeTab === tab ? 'bg-primary text-white shadow-md' : 'bg-bg text-text-2 hover:bg-bg-soft border border-line'}`}
                 >
-                  <Code2 size={16} className={activeTab === tab ? 'text-indigo-200' : 'text-text-2'}/> 
+                  <Code2 size={16} className={activeTab === tab ? 'text-brand' : 'text-text-2'}/> 
                   <span>{tab === 'modul' ? 'Modul Ajar' : tab === 'asesmen' ? 'Asesmen & Kisi' : 'Feedback Naratif'}</span>
                 </button>
               ))}
@@ -109,12 +109,12 @@ export default function KonfigurasiAI() {
           </div>
           
           {/* SLIDER KREATIVITAS */}
-          <div className="bg-white p-4 rounded-2xl border border-line shadow-sm">
+          <div className="bg-bg p-4 rounded-2xl border border-line ">
             <div className="flex justify-between items-center mb-3">
               <label htmlFor="temp-slider" className="text-xs font-bold text-ink flex items-center gap-2">
-                <Sliders size={14} className="text-indigo-600"/> Kreativitas AI
+                <Sliders size={14} className="text-brand"/> Kreativitas AI
               </label>
-              <span className="bg-indigo-50 text-indigo-700 text-xs font-mono font-bold px-2 py-0.5 rounded-lg border border-indigo-100">{prompts.temperature}</span>
+              <span className="bg-mint text-brand text-xs font-mono font-bold px-2 py-0.5 rounded-lg border border-primary/30">{prompts.temperature}</span>
             </div>
             <input 
               id="temp-slider" 
@@ -131,12 +131,12 @@ export default function KonfigurasiAI() {
         </aside>
 
         {/* EDITOR PROMPT */}
-        <section className="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-line overflow-hidden flex flex-col">
+        <section className="lg:col-span-3 bg-bg rounded-2xl  border border-line overflow-hidden flex flex-col">
           <form onSubmit={handleSimpan} className="flex flex-col h-[55vh] lg:h-[500px]">
             <div className="bg-ink text-text-2 px-4 py-3.5 flex justify-between items-center border-b border-ink">
               <div className="flex items-center gap-2 min-w-0">
-                <Code2 size={16} className="text-indigo-400 shrink-0" />
-                <span className="text-xs font-mono font-bold text-indigo-300 truncate">system_instructions_{activeTab}.txt</span>
+                <Code2 size={16} className="text-brand shrink-0" />
+                <span className="text-xs font-mono font-bold text-brand truncate">system_instructions_{activeTab}.txt</span>
               </div>
               <span className="text-[10px] font-bold uppercase tracking-wider bg-ink text-text-2 px-2.5 py-1 rounded-lg">Active Editor</span>
             </div>
@@ -153,7 +153,7 @@ export default function KonfigurasiAI() {
               <button 
                 type="submit" 
                 disabled={isSaving}
-                className="w-full lg:w-auto bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-all disabled:opacity-50 active:scale-95"
+                className="w-full lg:w-auto bg-primary hover:bg-primary text-white px-6 py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2  transition-all disabled:opacity-50 active:scale-95"
               >
                 {isSaving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
                 Simpan Perubahan

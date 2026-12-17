@@ -143,7 +143,7 @@ export default function PengaturanKopLembaga() {
           className={`flex items-start gap-2 p-3 rounded-xl text-xs font-semibold border ${
             pesan.tipe === "sukses"
               ? "bg-mint border-primary/30 text-brand"
-              : "bg-rose-50 border-rose-200 text-rose-800"
+              : "bg-danger-bg border-danger/30 text-danger"
           }`}
         >
           {pesan.tipe === "sukses" ? <CheckCircle2 size={15} className="shrink-0 mt-0.5" /> : <Info size={15} className="shrink-0 mt-0.5" />}
@@ -152,13 +152,13 @@ export default function PengaturanKopLembaga() {
       )}
 
       {/* PRATINJAU */}
-      <section className="bg-white rounded-2xl border border-line shadow-sm overflow-hidden">
+      <section className="bg-bg rounded-2xl border border-line  overflow-hidden">
         <div className="px-4 sm:px-5 py-3 border-b border-line bg-bg-soft flex items-center gap-2">
           <Eye size={16} className="text-text-2" />
           <h2 className={`text-sm font-bold text-ink`}>Pratinjau Kop</h2>
         </div>
         <div className="p-3 sm:p-5 bg-bg-soft">
-          <div className="bg-white mx-auto p-4 sm:p-8 shadow-sm border border-line-strong overflow-x-auto">
+          <div className="bg-bg mx-auto p-4 sm:p-8  border border-line-strong overflow-x-auto">
             <div style={{ fontFamily: "'Times New Roman', Times, serif", color: "#000", minWidth: "520px" }}>
               <KopSurat kop={kop} judulDokumen="MODUL AJAR" subJudul="Contoh penempatan kop pada dokumen" />
             </div>
@@ -247,7 +247,7 @@ export default function PengaturanKopLembaga() {
               <select
                 value={kop.semester}
                 onChange={(e) => ubah("semester", e.target.value)}
-                className="w-full min-h-[44px] px-3 bg-white border border-line-strong rounded-xl text-sm outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 transition-all"
+                className="w-full min-h-[44px] px-3 bg-bg border border-line-strong rounded-xl text-sm outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 transition-all"
               >
                 <option>Ganjil</option>
                 <option>Genap</option>
@@ -264,7 +264,7 @@ export default function PengaturanKopLembaga() {
           <button
             type="submit"
             disabled={isSaving}
-            className="w-full md:w-auto md:ml-auto md:flex min-h-[48px] bg-purple-700 hover:bg-purple-800 text-white px-6 rounded-xl text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.98] disabled:opacity-60"
+            className="w-full md:w-auto md:ml-auto md:flex min-h-[48px] bg-purple-700 hover:bg-purple-800 text-white px-6 rounded-xl text-sm font-bold  flex items-center justify-center gap-2 transition-colors active:scale-[0.98] disabled:opacity-60"
           >
             {isSaving ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}
             Simpan Kop Lembaga
@@ -279,7 +279,7 @@ export default function PengaturanKopLembaga() {
 
 function Kartu({ judul, ikon: Ikon, children }: { judul: string; ikon: any; children: React.ReactNode }) {
   return (
-    <section className="bg-white rounded-2xl border border-line shadow-sm overflow-hidden">
+    <section className="bg-bg rounded-2xl border border-line  overflow-hidden">
       <div className="px-4 sm:px-5 py-3 border-b border-line bg-bg-soft flex items-center gap-2">
         <Ikon size={16} className="text-purple-600" />
         <h2 className={`text-sm font-bold text-ink`}>{judul}</h2>
@@ -298,7 +298,7 @@ function Medan({
   return (
     <div className="space-y-1.5">
       <label className="text-[11px] font-bold text-text-2 uppercase tracking-wider">
-        {label} {wajib && <span className="text-rose-500">*</span>}
+        {label} {wajib && <span className="text-danger">*</span>}
       </label>
       <input
         type="text"
@@ -306,7 +306,7 @@ function Medan({
         required={wajib}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full min-h-[44px] px-3 bg-white border border-line-strong rounded-xl text-sm outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 transition-all ${
+        className={`w-full min-h-[44px] px-3 bg-bg border border-line-strong rounded-xl text-sm outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 transition-all ${
           mono ? "font-mono" : ""
         }`}
       />
@@ -324,7 +324,7 @@ function KotakLogo({
     <div className="border border-line rounded-xl p-3 bg-bg-soft">
       <p className="text-[11px] font-bold text-text-2 uppercase tracking-wider mb-2.5">{label}</p>
       <div className="flex items-center gap-3">
-        <div className="w-16 h-16 shrink-0 rounded-lg border border-line bg-white flex items-center justify-center overflow-hidden">
+        <div className="w-16 h-16 shrink-0 rounded-lg border border-line bg-bg flex items-center justify-center overflow-hidden">
           {sedangUnggah ? (
             <Loader2 size={18} className="animate-spin text-purple-600" />
           ) : url ? (
@@ -339,7 +339,7 @@ function KotakLogo({
             type="button"
             onClick={onPilih}
             disabled={sedangUnggah}
-            className="min-h-[38px] px-3 bg-white border border-line-strong rounded-lg text-[11px] font-bold text-ink hover:bg-bg-soft transition-colors disabled:opacity-60"
+            className="min-h-[38px] px-3 bg-bg border border-line-strong rounded-lg text-[11px] font-bold text-ink hover:bg-bg-soft transition-colors disabled:opacity-60"
           >
             {url ? "Ganti Logo" : "Pilih Logo"}
           </button>
@@ -347,7 +347,7 @@ function KotakLogo({
             <button
               type="button"
               onClick={onHapus}
-              className="min-h-[38px] px-3 bg-white border border-rose-200 rounded-lg text-[11px] font-bold text-rose-600 hover:bg-rose-50 transition-colors flex items-center justify-center gap-1.5"
+              className="min-h-[38px] px-3 bg-bg border border-danger/30 rounded-lg text-[11px] font-bold text-danger hover:bg-danger-bg transition-colors flex items-center justify-center gap-1.5"
             >
               <Trash2 size={13} /> Hapus
             </button>

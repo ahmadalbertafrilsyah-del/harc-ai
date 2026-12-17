@@ -92,7 +92,7 @@ export default function EditorSoal({ soal, onUbah, jumlahOpsiPG }: Props) {
   return (
     <div className="space-y-4">
       {/* Ringkasan & tombol tambah per jenis */}
-      <div className="bg-white rounded-2xl border border-line shadow-sm p-4">
+      <div className="bg-bg rounded-2xl border border-line  p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div className="min-w-0">
             <p className="text-[12px] font-bold text-ink">{soal.length} butir soal</p>
@@ -110,7 +110,7 @@ export default function EditorSoal({ soal, onUbah, jumlahOpsiPG }: Props) {
               key={t}
               type="button"
               onClick={() => tambah(t)}
-              className="shrink-0 min-h-[40px] px-3 bg-white border border-line-strong rounded-xl text-[11px] font-bold text-ink hover:border-primary hover:text-role-blue-ink transition-colors flex items-center gap-1.5 active:scale-[0.97]"
+              className="shrink-0 min-h-[40px] px-3 bg-bg border border-line-strong rounded-xl text-[11px] font-bold text-ink hover:border-primary hover:text-role-blue-ink transition-colors flex items-center gap-1.5 active:scale-[0.97]"
             >
               <Plus size={13} /> {LABEL_TIPE[t]}
             </button>
@@ -119,14 +119,14 @@ export default function EditorSoal({ soal, onUbah, jumlahOpsiPG }: Props) {
       </div>
 
       {kelompok.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-line-strong bg-white py-12 px-6 text-center">
+        <div className="rounded-2xl border border-dashed border-line-strong bg-bg py-12 px-6 text-center">
           <KeyRound size={28} className="mx-auto text-text-2 mb-2" />
           <p className="text-xs font-bold text-text-2">Belum ada butir soal</p>
           <p className="text-[11px] text-text-2 mt-0.5">Tambahkan butir melalui tombol di atas, atau tarik dari Koleksi Asesmen.</p>
         </div>
       ) : (
         kelompok.map((k) => (
-          <section key={k.tipe} className="bg-white rounded-2xl border border-line shadow-sm overflow-hidden">
+          <section key={k.tipe} className="bg-bg rounded-2xl border border-line  overflow-hidden">
             <div className="px-3.5 sm:px-4 py-3 bg-bg-soft border-b border-line flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
                 <h3 className="text-[12px] font-bold text-ink uppercase tracking-wide">
@@ -139,7 +139,7 @@ export default function EditorSoal({ soal, onUbah, jumlahOpsiPG }: Props) {
               <button
                 type="button"
                 onClick={() => tambah(k.tipe)}
-                className="shrink-0 min-h-[36px] px-3 bg-white border border-line-strong rounded-lg text-[11px] font-bold text-text-2 hover:border-primary hover:text-role-blue-ink transition-colors flex items-center gap-1"
+                className="shrink-0 min-h-[36px] px-3 bg-bg border border-line-strong rounded-lg text-[11px] font-bold text-text-2 hover:border-primary hover:text-role-blue-ink transition-colors flex items-center gap-1"
               >
                 <Plus size={12} /> Tambah
               </button>
@@ -237,7 +237,7 @@ function KartuSoal({
               value={soal.pertanyaan}
               onChange={(e) => onUbah({ pertanyaan: e.target.value })}
               placeholder="Tulis pertanyaan. Kode <svg>...</svg> dari generator akan tampil sebagai gambar."
-              className="w-full p-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-y"
+              className="w-full p-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-y"
             />
             {/^[\s\S]*<svg[\s\S]*<\/svg>/i.test(soal.pertanyaan) && (
               <div className="mt-2 rounded-xl border border-line bg-bg-soft p-3">
@@ -270,7 +270,7 @@ function KartuSoal({
                     onClick={() => onUbah({ kunci: o.id })}
                     aria-label={`Jadikan ${o.id} kunci jawaban`}
                     className={`shrink-0 w-8 h-8 rounded-lg text-[11px] font-bold border-2 transition-colors ${
-                      soal.kunci === o.id ? "bg-primary border-primary text-white" : "bg-white border-line-strong text-text-2 hover:border-primary"
+                      soal.kunci === o.id ? "bg-primary border-primary text-white" : "bg-bg border-line-strong text-text-2 hover:border-primary"
                     }`}
                   >
                     {o.id}
@@ -280,7 +280,7 @@ function KartuSoal({
                     value={o.teks}
                     onChange={(e) => ubahOpsi(idx, e.target.value)}
                     placeholder={`Teks pilihan ${o.id}`}
-                    className="flex-1 min-w-0 min-h-[40px] px-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary"
+                    className="flex-1 min-w-0 min-h-[40px] px-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary"
                   />
                 </div>
               ))}
@@ -298,7 +298,7 @@ function KartuSoal({
                     type="button"
                     onClick={() => onUbah({ kunci: v })}
                     className={`min-h-[42px] rounded-xl text-[12px] font-bold border-2 transition-colors ${
-                      soal.kunci === v ? "bg-primary border-primary text-white" : "bg-white border-line-strong text-text-2 hover:border-primary"
+                      soal.kunci === v ? "bg-primary border-primary text-white" : "bg-bg border-line-strong text-text-2 hover:border-primary"
                     }`}
                   >
                     {v}
@@ -318,20 +318,20 @@ function KartuSoal({
                     value={p.kiri}
                     onChange={(e) => ubahPasangan(idx, "kiri", e.target.value)}
                     placeholder={`Lajur kiri ${idx + 1}`}
-                    className="flex-1 min-h-[40px] px-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary"
+                    className="flex-1 min-h-[40px] px-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary"
                   />
                   <input
                     type="text"
                     value={p.kanan}
                     onChange={(e) => ubahPasangan(idx, "kanan", e.target.value)}
                     placeholder={`Pasangan benar ${idx + 1}`}
-                    className="flex-1 min-h-[40px] px-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary"
+                    className="flex-1 min-h-[40px] px-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary"
                   />
                   <button
                     type="button"
                     onClick={() => onUbah({ pasangan: soal.pasangan.filter((_, i) => i !== idx) })}
                     aria-label="Hapus pasangan"
-                    className="shrink-0 min-h-[40px] px-3 bg-white border border-rose-200 text-rose-600 rounded-xl hover:bg-rose-50"
+                    className="shrink-0 min-h-[40px] px-3 bg-bg border border-danger/30 text-danger rounded-xl hover:bg-danger-bg"
                   >
                     <Trash2 size={14} />
                   </button>
@@ -340,7 +340,7 @@ function KartuSoal({
               <button
                 type="button"
                 onClick={() => onUbah({ pasangan: [...soal.pasangan, { kiri: "", kanan: "" }] })}
-                className="min-h-[38px] px-3 bg-white border border-line-strong rounded-lg text-[11px] font-bold text-text-2 hover:border-primary flex items-center gap-1.5"
+                className="min-h-[38px] px-3 bg-bg border border-line-strong rounded-lg text-[11px] font-bold text-text-2 hover:border-primary flex items-center gap-1.5"
               >
                 <Plus size={12} /> Tambah Pasangan
               </button>
@@ -362,7 +362,7 @@ function KartuSoal({
                   soal.tipe === "Isian Singkat" ? onUbah({ kunci: e.target.value }) : onUbah({ panduanAI: e.target.value })
                 }
                 placeholder={soal.tipe === "Isian Singkat" ? "Jawaban benar" : "Uraikan aspek yang dinilai dan pembagian skornya"}
-                className="w-full p-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary resize-y"
+                className="w-full p-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary resize-y"
               />
             </div>
           )}
@@ -375,14 +375,14 @@ function KartuSoal({
                 min={1}
                 value={soal.bobot || BOBOT_DEFAULT[soal.tipe]}
                 onChange={(e) => onUbah({ bobot: Math.max(1, Number(e.target.value) || 1) })}
-                className="w-16 min-h-[38px] px-2 text-center bg-white border border-line-strong rounded-lg text-[12px] font-bold outline-none focus:border-primary"
+                className="w-16 min-h-[38px] px-2 text-center bg-bg border border-line-strong rounded-lg text-[12px] font-bold outline-none focus:border-primary"
               />
             </div>
             <div className="flex-1" />
-            <button type="button" onClick={onGandakan} className="min-h-[38px] px-3 bg-white border border-line-strong rounded-lg text-[11px] font-bold text-text-2 hover:border-line-strong flex items-center gap-1.5">
+            <button type="button" onClick={onGandakan} className="min-h-[38px] px-3 bg-bg border border-line-strong rounded-lg text-[11px] font-bold text-text-2 hover:border-line-strong flex items-center gap-1.5">
               <Copy size={12} /> Gandakan
             </button>
-            <button type="button" onClick={onHapus} className="min-h-[38px] px-3 bg-white border border-rose-200 rounded-lg text-[11px] font-bold text-rose-600 hover:bg-rose-50 flex items-center gap-1.5">
+            <button type="button" onClick={onHapus} className="min-h-[38px] px-3 bg-bg border border-danger/30 rounded-lg text-[11px] font-bold text-danger hover:bg-danger-bg flex items-center gap-1.5">
               <Trash2 size={12} /> Hapus
             </button>
           </div>

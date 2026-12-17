@@ -63,8 +63,8 @@ export default function MonitoringAI() {
 
   const getProgressColor = () => {
     if (persentaseToken < 60) return "bg-primary";
-    if (persentaseToken < 85) return "bg-amber-500";
-    return "bg-rose-500 animate-pulse";
+    if (persentaseToken < 85) return "bg-gold";
+    return "bg-danger animate-pulse";
   };
 
   const handleUpdateLimit = async () => {
@@ -112,28 +112,28 @@ export default function MonitoringAI() {
       {/* HEADER MOBILE (App-Like Card) */}
       <div className="md:hidden bg-primary   rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
         <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
-        <span className="text-xs font-medium text-indigo-200 uppercase tracking-wider">System Health</span>
+        <span className="text-xs font-medium text-brand uppercase tracking-wider">System Health</span>
         <h2 className={`text-xl font-bold mt-1`}>Monitoring AI</h2>
-        <p className="text-xs text-indigo-100 mt-1">Pantau alokasi token dan konfigurasi model LLM terpusat.</p>
+        <p className="text-xs text-brand mt-1">Pantau alokasi token dan konfigurasi model LLM terpusat.</p>
       </div>
 
       {errorMessage && (
-        <div role="alert" className="flex items-start gap-2 p-3 rounded-xl text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-800">
+        <div role="alert" className="flex items-start gap-2 p-3 rounded-xl text-xs font-semibold bg-danger-bg border border-danger/30 text-danger">
           <AlertTriangle size={15} className="shrink-0 mt-0.5" /> {errorMessage}
         </div>
       )}
 
       {/* KONFIGURASI ENGINE AI */}
-      <div className="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-line">
+      <div className="bg-bg p-5 md:p-6 rounded-2xl  border border-line">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-5 pb-4 border-b border-line gap-4">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-indigo-50 text-indigo-600 rounded-xl"><Bot size={18} /></div>
+            <div className="p-2 bg-mint text-brand rounded-xl"><Bot size={18} /></div>
             <div>
               <h2 className={`text-base font-bold text-ink`}>Konfigurasi Engine AI Terpusat</h2>
               <p className="text-xs text-text-2">API Key diamankan di dalam environment server.</p>
             </div>
           </div>
-          <button onClick={handleSaveAiConfig} disabled={isSavingConfig} className="w-full md:w-auto px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-50">
+          <button onClick={handleSaveAiConfig} disabled={isSavingConfig} className="w-full md:w-auto px-5 py-2.5 bg-primary hover:bg-primary text-white rounded-xl text-xs font-bold  flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-50">
             {isSavingConfig ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} 
             <span>Simpan Konfigurasi</span>
           </button>
@@ -144,7 +144,7 @@ export default function MonitoringAI() {
             <label className="block text-[10px] font-bold text-text-2 uppercase tracking-wider mb-1">Model Default (Fallback)</label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><Bot size={15} className="text-text-2" /></div>
-              <input type="text" value={aiConfig.modelName} onChange={(e) => setAiConfig({...aiConfig, modelName: e.target.value})} className="w-full pl-9 pr-3 py-2.5 bg-bg-soft border border-line rounded-xl text-xs md:text-sm font-mono text-ink focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400" />
+              <input type="text" value={aiConfig.modelName} onChange={(e) => setAiConfig({...aiConfig, modelName: e.target.value})} className="w-full pl-9 pr-3 py-2.5 bg-bg-soft border border-line rounded-xl text-xs md:text-sm font-mono text-ink focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-primary/30" />
             </div>
           </div>
 
@@ -152,7 +152,7 @@ export default function MonitoringAI() {
             <label className="block text-[10px] font-bold text-text-2 uppercase tracking-wider mb-1">Pilihan Model (Pisahkan dgn koma)</label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><ListFilter size={15} className="text-text-2" /></div>
-              <input type="text" value={aiConfig.availableModels} onChange={(e) => setAiConfig({...aiConfig, availableModels: e.target.value})} placeholder="gemini-2.5-flash=Harc-AI Flash, gemini-2.5-pro=Harc-AI Pro" className="w-full pl-9 pr-3 py-2.5 bg-bg-soft border border-line rounded-xl text-xs md:text-sm font-mono text-ink focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400" />
+              <input type="text" value={aiConfig.availableModels} onChange={(e) => setAiConfig({...aiConfig, availableModels: e.target.value})} placeholder="gemini-2.5-flash=Harc-AI Flash, gemini-2.5-pro=Harc-AI Pro" className="w-full pl-9 pr-3 py-2.5 bg-bg-soft border border-line rounded-xl text-xs md:text-sm font-mono text-ink focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-primary/30" />
             </div>
             <p className="text-[10px] text-text-2 mt-1 leading-snug">Nama tampilan ke pengguna otomatis jadi &quot;Harc-AI ...&quot;. Untuk mengatur sendiri, pakai format <span className="font-mono">id=Nama</span>, mis. <span className="font-mono">gemini-2.5-flash=Harc-AI Flash</span>.</p>
           </div>
@@ -161,17 +161,17 @@ export default function MonitoringAI() {
             <label className="block text-[10px] font-bold text-text-2 uppercase tracking-wider mb-1">Tarif per 1 Juta</label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><DollarSign size={15} className="text-text-2" /></div>
-              <input type="number" step="0.01" min="0" value={aiConfig.costPerMillion} onChange={(e) => setAiConfig({...aiConfig, costPerMillion: parseFloat(e.target.value) || 0})} className="w-full pl-9 pr-3 py-2.5 bg-bg-soft border border-line rounded-xl text-xs md:text-sm font-mono text-ink focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400" />
+              <input type="number" step="0.01" min="0" value={aiConfig.costPerMillion} onChange={(e) => setAiConfig({...aiConfig, costPerMillion: parseFloat(e.target.value) || 0})} className="w-full pl-9 pr-3 py-2.5 bg-bg-soft border border-line rounded-xl text-xs md:text-sm font-mono text-ink focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-primary/30" />
             </div>
           </div>
         </div>
       </div>
 
       {/* ALOKASI TOKEN */}
-      <div className="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-line">
+      <div className="bg-bg p-5 md:p-6 rounded-2xl  border border-line">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-5 gap-3">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl"><BrainCircuit size={20} /></div>
+            <div className="p-2.5 bg-mint text-brand rounded-xl"><BrainCircuit size={20} /></div>
             <div>
               <h2 className={`text-base font-bold text-ink`}>Alokasi Token Sistem</h2>
               <p className="text-xs text-text-2">Siklus penagihan dan penggunaan kuota bulan ini.</p>
@@ -185,8 +185,8 @@ export default function MonitoringAI() {
 
         <div className="space-y-2">
           <div className="flex flex-wrap justify-between items-center gap-2 text-xs">
-            <span className="font-bold text-ink flex items-center gap-1.5"><Coins size={14} className="text-amber-500 shrink-0"/> Penggunaan ({(tokenStats.tokenTerpakai / 1000).toFixed(1)}K / {(tokenStats.limitBulanan / 1000).toFixed(0)}K)</span>
-            <span className="font-mono font-bold text-indigo-600">{persentaseToken.toFixed(1)}%</span>
+            <span className="font-bold text-ink flex items-center gap-1.5"><Coins size={14} className="text-gold-ink shrink-0"/> Penggunaan ({(tokenStats.tokenTerpakai / 1000).toFixed(1)}K / {(tokenStats.limitBulanan / 1000).toFixed(0)}K)</span>
+            <span className="font-mono font-bold text-brand">{persentaseToken.toFixed(1)}%</span>
           </div>
           <div className="w-full h-3 bg-bg-soft rounded-full overflow-hidden shadow-inner">
             <motion.div initial={{ width: 0 }} animate={{ width: `${persentaseToken}%` }} transition={{ duration: 1 }} className={`h-full ${getProgressColor()}`} />
@@ -199,9 +199,9 @@ export default function MonitoringAI() {
       </div>
 
       {/* RIWAYAT PENGGUNAAN AI */}
-      <div className="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-line">
+      <div className="bg-bg p-5 md:p-6 rounded-2xl  border border-line">
         <div className="flex items-center gap-3 mb-5">
-          <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl shrink-0"><Activity size={20} /></div>
+          <div className="p-2.5 bg-mint text-brand rounded-xl shrink-0"><Activity size={20} /></div>
           <div className="min-w-0">
             <h2 className={`text-base font-bold text-ink`}>Riwayat Aktivitas AI Terbaru</h2>
             <p className="text-xs text-text-2">15 pemanggilan model terakhir yang tercatat.</p>

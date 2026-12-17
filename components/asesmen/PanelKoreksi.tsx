@@ -247,7 +247,7 @@ export default function PanelKoreksi({ ujianId, judulUjian, kelasNama, soal, daf
         <div
           role="status"
           className={`flex items-start gap-2 p-3 rounded-xl text-[11px] sm:text-xs font-semibold border ${
-            pesan.tipe === "sukses" ? "bg-mint border-primary/30 text-brand" : "bg-rose-50 border-rose-200 text-rose-800"
+            pesan.tipe === "sukses" ? "bg-mint border-primary/30 text-brand" : "bg-danger-bg border-danger/30 text-danger"
           }`}
         >
           {pesan.tipe === "sukses" ? <CheckCircle2 size={14} className="shrink-0 mt-0.5" /> : <AlertTriangle size={14} className="shrink-0 mt-0.5" />}
@@ -257,7 +257,7 @@ export default function PanelKoreksi({ ujianId, judulUjian, kelasNama, soal, daf
 
       {/* Sumber lembar */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <section className="bg-white rounded-2xl border border-line shadow-sm overflow-hidden">
+        <section className="bg-bg rounded-2xl border border-line  overflow-hidden">
           <div className="px-4 py-3 bg-bg-soft border-b border-line flex items-center gap-2">
             <Camera size={16} className="text-text-2" />
             <h3 className="text-[12px] font-bold text-ink uppercase tracking-wide">Pindai Kamera</h3>
@@ -305,7 +305,7 @@ export default function PanelKoreksi({ ujianId, judulUjian, kelasNama, soal, daf
           </div>
         </section>
 
-        <section className="bg-white rounded-2xl border border-line shadow-sm overflow-hidden">
+        <section className="bg-bg rounded-2xl border border-line  overflow-hidden">
           <div className="px-4 py-3 bg-bg-soft border-b border-line flex items-center gap-2">
             <UploadCloud size={16} className="text-text-2" />
             <h3 className="text-[12px] font-bold text-ink uppercase tracking-wide">Unggah Berkas</h3>
@@ -327,27 +327,27 @@ export default function PanelKoreksi({ ujianId, judulUjian, kelasNama, soal, daf
       </div>
 
       {memproses && (
-        <div className="flex items-center justify-center gap-2.5 p-5 bg-white rounded-2xl border border-line text-[12px] font-bold text-text-2">
+        <div className="flex items-center justify-center gap-2.5 p-5 bg-bg rounded-2xl border border-line text-[12px] font-bold text-text-2">
           <Loader2 size={17} className="animate-spin text-role-blue-ink" /> Membaca lembar jawaban...
         </div>
       )}
 
       {/* Hasil pembacaan */}
       {bacaan && (
-        <section className="bg-white rounded-2xl border border-line shadow-sm overflow-hidden">
+        <section className="bg-bg rounded-2xl border border-line  overflow-hidden">
           <div className="px-4 py-3 bg-bg-soft border-b border-line flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-[12px] font-bold text-ink uppercase tracking-wide">Hasil Pembacaan</h3>
             <button
               type="button"
               onClick={() => { setBacaan(null); setSkorManual({}); }}
-              className="text-[11px] font-bold text-text-2 hover:text-rose-600 flex items-center gap-1"
+              className="text-[11px] font-bold text-text-2 hover:text-danger flex items-center gap-1"
             >
               <RefreshCw size={12} /> Ulangi
             </button>
           </div>
 
           <div className="p-4 space-y-4">
-            <div className="flex items-start gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800">
+            <div className="flex items-start gap-2 p-3 rounded-xl bg-gold-soft border border-gold/40 text-[11px] text-gold-ink">
               <AlertTriangle size={14} className="shrink-0 mt-0.5" />
               <p className="leading-relaxed">
                 Hasil di bawah adalah <b>bacaan mesin</b>, bukan keputusan nilai. Periksa dan perbaiki bila ada yang keliru sebelum menyimpan.
@@ -365,7 +365,7 @@ export default function PanelKoreksi({ ujianId, judulUjian, kelasNama, soal, daf
                 <select
                   value={siswaId}
                   onChange={(e) => setSiswaId(e.target.value)}
-                  className="w-full min-h-[44px] px-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary"
+                  className="w-full min-h-[44px] px-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary"
                 >
                   <option value="">
                     {bacaan.nama ? `Terbaca: ${bacaan.nama} — pilih untuk memastikan` : "Pilih peserta didik"}
@@ -381,7 +381,7 @@ export default function PanelKoreksi({ ujianId, judulUjian, kelasNama, soal, daf
                   type="text"
                   value={bacaan.nomorInduk}
                   onChange={(e) => setBacaan({ ...bacaan, nomorInduk: e.target.value })}
-                  className="w-full min-h-[44px] px-3 bg-white border border-line-strong rounded-xl text-[13px] font-mono outline-none focus:border-primary"
+                  className="w-full min-h-[44px] px-3 bg-bg border border-line-strong rounded-xl text-[13px] font-mono outline-none focus:border-primary"
                 />
               </div>
             </div>
@@ -409,12 +409,12 @@ export default function PanelKoreksi({ ujianId, judulUjian, kelasNama, soal, daf
                               onChange={(e) => ubahJawaban(nomor, e.target.value.toUpperCase())}
                               className={`w-full min-h-[38px] px-2 text-center rounded-lg border text-[12px] font-bold uppercase outline-none ${
                                 ragu
-                                  ? "border-amber-400 bg-amber-50"
+                                  ? "border-gold/40 bg-gold-soft"
                                   : !jawab
                                   ? "border-line bg-bg-soft"
                                   : benar
                                   ? "border-primary/30 bg-mint text-brand"
-                                  : "border-rose-300 bg-rose-50 text-rose-700"
+                                  : "border-danger/30 bg-danger-bg text-danger"
                               }`}
                             />
                           </div>
@@ -436,7 +436,7 @@ export default function PanelKoreksi({ ujianId, judulUjian, kelasNama, soal, daf
                               value={bacaan.jawaban[nomor] || ""}
                               onChange={(e) => ubahJawaban(nomor, e.target.value)}
                               placeholder="Jawaban peserta (hasil baca mesin)"
-                              className="w-full p-2.5 bg-white border border-line-strong rounded-lg text-[12px] outline-none focus:border-primary resize-y"
+                              className="w-full p-2.5 bg-bg border border-line-strong rounded-lg text-[12px] outline-none focus:border-primary resize-y"
                             />
                             <div className="flex items-center gap-2">
                               <label className="text-[11px] font-bold text-text-2">Skor (maks {bobot})</label>
@@ -448,7 +448,7 @@ export default function PanelKoreksi({ ujianId, judulUjian, kelasNama, soal, daf
                                 onChange={(e) =>
                                   setSkorManual({ ...skorManual, [s.id]: Math.min(bobot, Math.max(0, Number(e.target.value) || 0)) })
                                 }
-                                className="w-16 min-h-[36px] px-2 text-center bg-white border border-line-strong rounded-lg text-[12px] font-bold outline-none focus:border-primary"
+                                className="w-16 min-h-[36px] px-2 text-center bg-bg border border-line-strong rounded-lg text-[12px] font-bold outline-none focus:border-primary"
                               />
                               {s.panduanAI && <span className="text-[10px] text-text-2 line-clamp-1">Pedoman: {s.panduanAI}</span>}
                             </div>

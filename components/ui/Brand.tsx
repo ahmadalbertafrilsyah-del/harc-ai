@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 export type BrandUkuran = "sm" | "md" | "lg";
 
 type BrandProps = {
@@ -13,24 +11,24 @@ type BrandProps = {
 
 const UKURAN_CONFIG: Record<
   BrandUkuran,
-  { tinggiLogo: string; teksUtama: string; teksSub: string; jarak: string }
+  { kotakLogo: string; teksUtama: string; teksSub: string; jarak: string }
 > = {
   sm: {
-    tinggiLogo: "h-[30px]",
-    teksUtama: "text-[17px]",
-    teksSub: "text-[13px]",
-    jarak: "gap-2.5",
+    kotakLogo: "w-[50px] h-[32px]",
+    teksUtama: "text-[16px] sm:text-[17px]",
+    teksSub: "text-[11.5px] sm:text-[12.5px]",
+    jarak: "gap-2",
   },
   md: {
-    tinggiLogo: "h-[34px]",
-    teksUtama: "text-[19px]",
-    teksSub: "text-[13px]",
-    jarak: "gap-3",
+    kotakLogo: "w-[58px] h-[36px]",
+    teksUtama: "text-[18px] sm:text-[19px]",
+    teksSub: "text-[12.5px] sm:text-[13px]",
+    jarak: "gap-2.5",
   },
   lg: {
-    tinggiLogo: "h-[36px]",
-    teksUtama: "text-[21px]",
-    teksSub: "text-[14px]",
+    kotakLogo: "w-[64px] h-[40px]",
+    teksUtama: "text-[20px] sm:text-[21px]",
+    teksSub: "text-[13px] sm:text-[14px]",
     jarak: "gap-3",
   },
 };
@@ -41,24 +39,22 @@ export function Brand({
   terang = false,
   className = "",
 }: BrandProps) {
-  const [srcLogo, setSrcLogo] = useState("/logo-mark.png");
   const cfg = UKURAN_CONFIG[ukuran];
 
   return (
-    <span className={`inline-flex items-center select-none ${cfg.jarak} ${className}`}>
+    <span
+      className={`inline-flex items-center select-none min-w-0 max-w-full ${cfg.jarak} ${className}`}
+    >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={srcLogo}
-        alt="Logo HARC-AI Mahatma Academy"
-        onError={() => {
-          if (srcLogo !== "/logo.png") setSrcLogo("/logo.png");
-        }}
-        className={`${cfg.tinggiLogo} w-auto object-contain shrink-0`}
+        src="/logo.png"
+        alt="HARC-AI"
+        className={`${cfg.kotakLogo} object-cover shrink-0`}
       />
       <span className="flex flex-col leading-tight min-w-0">
-        <span className="inline-flex items-center gap-2">
+        <span className="inline-flex items-center gap-1.5 min-w-0">
           <span
-            className={`font-extrabold tracking-[-0.025em] leading-none ${cfg.teksUtama} ${
+            className={`font-extrabold tracking-[-0.025em] leading-none whitespace-nowrap ${cfg.teksUtama} ${
               terang ? "text-white" : "text-ink"
             }`}
           >
@@ -66,10 +62,8 @@ export function Brand({
           </span>
           {sublabel && (
             <span
-              className={`rounded-full px-2.5 py-0.5 text-[13px] font-bold leading-none ${
-                terang
-                  ? "bg-white/15 text-white"
-                  : "bg-mint text-brand"
+              className={`rounded-full px-2 py-0.5 text-[11.5px] font-bold leading-none whitespace-nowrap shrink-0 ${
+                terang ? "bg-white/15 text-white" : "bg-mint text-brand"
               }`}
             >
               {sublabel}
@@ -77,7 +71,7 @@ export function Brand({
           )}
         </span>
         <span
-          className={`font-semibold leading-tight mt-0.5 ${cfg.teksSub} ${
+          className={`font-semibold leading-tight mt-0.5 truncate ${cfg.teksSub} ${
             terang ? "text-white/80" : "text-text-2"
           }`}
         >

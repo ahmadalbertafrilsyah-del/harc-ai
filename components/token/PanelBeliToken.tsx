@@ -77,14 +77,14 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
       ? {
           grad: " ",
           btn: "bg-primary hover:bg-primary-hover",
-          sel: "border-primary bg-role-blue-bg shadow-sm",
+          sel: "border-primary bg-role-blue-bg ",
           text: "text-role-blue-ink",
         }
       : {
           grad: " ",
-          btn: "bg-indigo-600 hover:bg-indigo-700",
-          sel: "border-indigo-500 bg-indigo-50 shadow-sm",
-          text: "text-indigo-700",
+          btn: "bg-primary hover:bg-primary",
+          sel: "border-primary/30 bg-mint ",
+          text: "text-brand",
         };
 
   const [uid, setUid] = useState<string | null>(null);
@@ -300,12 +300,12 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
       );
     if (status === "ditolak")
       return (
-        <span className="inline-flex items-center gap-1 text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full text-xs font-bold">
+        <span className="inline-flex items-center gap-1 text-danger bg-danger-bg border border-danger/30 px-2.5 py-1 rounded-full text-xs font-bold">
           <XCircle size={13} /> Ditolak
         </span>
       );
     return (
-      <span className="inline-flex items-center gap-1 text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full text-xs font-bold">
+      <span className="inline-flex items-center gap-1 text-gold-ink bg-gold-soft border border-gold/40 px-2.5 py-1 rounded-full text-xs font-bold">
         <Clock3 size={13} /> Menunggu Verifikasi
       </span>
     );
@@ -323,7 +323,7 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
           <div>
             <p className="text-white/70 text-xs sm:text-sm">Saldo Token AI Anda</p>
             <p className="text-3xl md:text-4xl font-extrabold mt-1 flex items-center gap-2 tabular-nums">
-              <Coins className="text-amber-300 shrink-0" size={28} /> {saldoToken.toLocaleString("id-ID")}
+              <Coins className="text-gold-ink shrink-0" size={28} /> {saldoToken.toLocaleString("id-ID")}
             </p>
           </div>
           <div className="text-left sm:text-right text-xs text-white/75 sm:max-w-[230px] leading-relaxed">
@@ -341,7 +341,7 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
             pesan.tipe === "ok"
               ? "bg-mint border-primary/30 text-brand"
               : pesan.tipe === "err"
-                ? "bg-rose-50 border-rose-200 text-rose-700"
+                ? "bg-danger-bg border-danger/30 text-danger"
                 : "bg-role-blue-bg border-line-strong text-role-blue-ink"
           }`}
         >
@@ -350,7 +350,7 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
       )}
 
       {!siapJual ? (
-        <div className="rounded-2xl border border-dashed border-line-strong bg-white p-10 text-center text-text-2">
+        <div className="rounded-2xl border border-dashed border-line-strong bg-bg p-10 text-center text-text-2">
           <Info className="mx-auto mb-3 text-text-2" size={28} />
           <p className="font-semibold text-ink">Pembelian token belum tersedia</p>
           <p className="text-sm mt-1">
@@ -362,7 +362,7 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
           {/* Kiri: pilih paket */}
           <div className="lg:col-span-3 space-y-4">
-            <div className="bg-white rounded-2xl border border-line p-5">
+            <div className="bg-bg rounded-2xl border border-line p-5">
               <h3 className="font-bold text-ink mb-3">1. Pilih Paket Token</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {paketList.map((p) => {
@@ -376,12 +376,12 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
                         setBuktiUrl("");
                       }}
                       className={`text-left rounded-xl border-2 p-3 transition-all ${
-                        aktif ? C.sel : "border-line hover:border-line-strong bg-white"
+                        aktif ? C.sel : "border-line hover:border-line-strong bg-bg"
                       }`}
                     >
                       <p className="font-bold text-ink text-sm">{p.nama}</p>
                       <p className="text-xs text-text-2 mt-0.5 flex items-center gap-1">
-                        <Coins size={12} className="text-amber-500" />
+                        <Coins size={12} className="text-gold-ink" />
                         {p.jumlahToken.toLocaleString("id-ID")}
                         {p.bonus ? ` +${p.bonus.toLocaleString("id-ID")}` : ""}
                       </p>
@@ -425,7 +425,7 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
             </div>
 
             {/* Email notifikasi */}
-            <div className="bg-white rounded-2xl border border-line p-5">
+            <div className="bg-bg rounded-2xl border border-line p-5">
               <h3 className="font-bold text-ink mb-3">2. Email Konfirmasi</h3>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 [transform:translateY(-50%)] text-text-2" size={16} />
@@ -445,7 +445,7 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
 
           {/* Kanan: pembayaran */}
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-2xl border border-line p-5 lg:sticky lg:top-4">
+            <div className="bg-bg rounded-2xl border border-line p-5 lg:sticky lg:top-4">
               <h3 className="font-bold text-ink mb-3">3. Bayar via QRIS</h3>
 
               {!pesananAktif ? (
@@ -476,10 +476,10 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
                         alt="QRIS Pembayaran"
                         width={220}
                         height={220}
-                        className="w-full max-w-[220px] aspect-square bg-white rounded-lg"
+                        className="w-full max-w-[220px] aspect-square bg-bg rounded-lg"
                       />
                     ) : (
-                      <p className="text-xs text-rose-600 py-8 text-center">
+                      <p className="text-xs text-danger py-8 text-center">
                         QRIS gagal dibuat. Periksa konfigurasi QRIS di admin.
                       </p>
                     )}
@@ -497,7 +497,7 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
                         <CheckCircle2 size={16} /> Bukti terunggah
                         <button
                           onClick={() => setBuktiUrl("")}
-                          className="ml-auto text-xs text-text-2 hover:text-rose-600 underline"
+                          className="ml-auto text-xs text-text-2 hover:text-danger underline"
                         >
                           Ganti
                         </button>
@@ -557,7 +557,7 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
 
       {/* Riwayat pesanan */}
       {pesananSaya.length > 0 && (
-        <div className="bg-white rounded-2xl border border-line p-5">
+        <div className="bg-bg rounded-2xl border border-line p-5">
           <h3 className="font-bold text-ink mb-3">Riwayat Pesanan Saya</h3>
           <div className="space-y-2">
             {pesananSaya.map((p) => (

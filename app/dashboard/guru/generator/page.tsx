@@ -586,7 +586,7 @@ export default function GeneratorBahanAjar() {
       <AnimatePresence>
         {isExportingGoogle && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-white/85 backdrop-blur-sm p-4">
-            <div className="flex flex-col items-center text-center p-6 sm:p-8 bg-white shadow-2xl rounded-2xl border border-line max-w-sm">
+            <div className="flex flex-col items-center text-center p-6 sm:p-8 bg-bg shadow-2xl rounded-2xl border border-line max-w-sm">
               <div className="w-16 h-16 relative flex items-center justify-center mb-4">
                 <Loader2 size={44} className={`${googleExportType === "Docs" ? "text-role-blue-ink" : "text-primary"} animate-spin absolute`} />
                 <Cloud size={20} className={googleExportType === "Docs" ? "text-role-blue-ink" : "text-primary"} />
@@ -611,12 +611,12 @@ export default function GeneratorBahanAjar() {
         <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
           <button
             onClick={() => setShowKoleksi(true)}
-            className="flex-1 sm:flex-none min-h-[40px] flex items-center justify-center gap-2 bg-white border border-line-strong text-ink hover:bg-bg-soft px-3.5 rounded-xl text-xs font-bold shadow-sm transition-colors"
+            className="flex-1 sm:flex-none min-h-[40px] flex items-center justify-center gap-2 bg-bg border border-line-strong text-ink hover:bg-bg-soft px-3.5 rounded-xl text-xs font-bold  transition-colors"
           >
             <History size={14} /> Koleksi
           </button>
-          <div className="flex-1 sm:flex-none min-h-[40px] flex items-center justify-center gap-2 bg-amber-50 border border-amber-200 text-amber-700 px-3.5 rounded-xl text-xs font-bold shadow-sm">
-            <Coins size={14} className="text-amber-500" /> {aiTokens.toLocaleString("id-ID")}
+          <div className="flex-1 sm:flex-none min-h-[40px] flex items-center justify-center gap-2 bg-gold-soft border border-gold/40 text-gold-ink px-3.5 rounded-xl text-xs font-bold ">
+            <Coins size={14} className="text-gold-ink" /> {aiTokens.toLocaleString("id-ID")}
           </div>
         </div>
       </header>
@@ -632,13 +632,13 @@ export default function GeneratorBahanAjar() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 24 }}
-              className="bg-white w-full sm:max-w-2xl rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[85dvh] overflow-hidden"
+              className="bg-bg w-full sm:max-w-2xl rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[85dvh] overflow-hidden"
             >
               <div className="flex justify-between items-center p-4 sm:p-5 border-b border-line bg-bg-soft">
                 <h3 className="text-sm sm:text-base font-bold text-ink flex items-center gap-2">
                   <History size={17} className="text-role-blue-ink" /> Koleksi Dokumen Saya
                 </h3>
-                <button onClick={() => setShowKoleksi(false)} aria-label="Tutup" className="text-text-2 hover:text-rose-600 bg-white p-2 rounded-lg border border-line">
+                <button onClick={() => setShowKoleksi(false)} aria-label="Tutup" className="text-text-2 hover:text-danger bg-bg p-2 rounded-lg border border-line">
                   <X size={16} />
                 </button>
               </div>
@@ -650,12 +650,12 @@ export default function GeneratorBahanAjar() {
                         key={riwayat.id}
                         onClick={() => handleOpenRiwayat(riwayat)}
                         className={`flex flex-col p-3.5 rounded-xl border transition-all cursor-pointer ${
-                          docId === riwayat.id ? "bg-role-blue-bg border-line-strong" : "bg-white border-line hover:border-line-strong"
+                          docId === riwayat.id ? "bg-role-blue-bg border-line-strong" : "bg-bg border-line hover:border-line-strong"
                         }`}
                       >
                         <div className="flex justify-between items-start gap-2 mb-2">
                           <span className="text-[10px] font-bold text-text-2 bg-bg-soft px-2 py-0.5 rounded border border-line truncate">{riwayat.tipe}</span>
-                          <button onClick={(e) => hapusRiwayat(e, riwayat.id)} aria-label="Hapus dokumen" className="text-text-2 hover:text-rose-500 p-1 shrink-0">
+                          <button onClick={(e) => hapusRiwayat(e, riwayat.id)} aria-label="Hapus dokumen" className="text-text-2 hover:text-danger p-1 shrink-0">
                             <Trash2 size={14} />
                           </button>
                         </div>
@@ -677,7 +677,7 @@ export default function GeneratorBahanAjar() {
       </AnimatePresence>
 
       {/* FORM PARAMETER */}
-      <section className="bg-white rounded-2xl shadow-sm border border-line overflow-hidden">
+      <section className="bg-bg rounded-2xl  border border-line overflow-hidden">
         <div className="px-4 sm:px-5 py-3.5 border-b border-line bg-bg-soft flex items-center gap-2">
           <Settings size={17} className="text-text-2" />
           <h2 className={`text-sm font-bold text-ink uppercase tracking-wide`}>Parameter Dokumen</h2>
@@ -694,7 +694,7 @@ export default function GeneratorBahanAjar() {
                   type="button"
                   onClick={() => setTipe(item)}
                   className={`shrink-0 min-h-[40px] py-2 px-3.5 text-xs font-bold rounded-xl transition-colors border ${
-                    tipe === item ? "bg-ink text-white border-ink" : "bg-white text-text-2 border-line-strong hover:border-line-strong"
+                    tipe === item ? "bg-ink text-white border-ink" : "bg-bg text-text-2 border-line-strong hover:border-line-strong"
                   }`}
                 >
                   {item}
@@ -745,7 +745,7 @@ export default function GeneratorBahanAjar() {
                   value={capaianPembelajaran}
                   onChange={(e) => setCapaianPembelajaran(e.target.value)}
                   placeholder="Tempel rumusan CP resmi jika ada, atau kosongkan agar dirujuk otomatis sesuai SK BSKAP / KMA..."
-                  className="w-full px-3 py-2 bg-white border border-line-strong rounded-xl text-[12.5px] font-medium text-ink outline-none focus:border-ink transition-colors resize-y"
+                  className="w-full px-3 py-2 bg-bg border border-line-strong rounded-xl text-[12.5px] font-medium text-ink outline-none focus:border-ink transition-colors resize-y"
                 />
               </Bidang>
               <Bidang label="Materi Pokok / Tujuan Pembelajaran">
@@ -956,7 +956,7 @@ export default function GeneratorBahanAjar() {
       </section>
 
       {/* KANVAS HASIL */}
-      <section className="bg-white rounded-2xl border border-line shadow-sm flex flex-col overflow-hidden">
+      <section className="bg-bg rounded-2xl border border-line  flex flex-col overflow-hidden">
         <div className="px-4 sm:px-5 py-3.5 border-b border-line bg-bg-soft flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <BookOpen size={18} className="text-text-2 shrink-0" />
@@ -982,7 +982,7 @@ export default function GeneratorBahanAjar() {
               <TombolEkspor onClick={handlePrintPDF} ikon={Printer} label="Cetak PDF" />
               <button
                 onClick={() => setEditorBuka(true)}
-                className="shrink-0 min-h-[40px] px-3.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors border shadow-sm bg-ink hover:bg-ink text-white border-ink"
+                className="shrink-0 min-h-[40px] px-3.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors border  bg-ink hover:bg-ink text-white border-ink"
               >
                 <Pencil size={15} /> Edit Dokumen
               </button>
@@ -991,7 +991,7 @@ export default function GeneratorBahanAjar() {
         </div>
 
         {catatanGambar.length > 0 && (
-          <div className="mx-4 mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800">
+          <div className="mx-4 mt-4 p-3 rounded-xl bg-gold-soft border border-gold/40 text-[11px] text-gold-ink">
             <p className="font-bold flex items-center gap-1.5 mb-1"><AlertTriangle size={13} /> Sebagian ilustrasi gagal dibuat</p>
             <ul className="list-disc pl-4 space-y-0.5">
               {catatanGambar.map((p, i) => <li key={i}>{p}</li>)}
@@ -1009,7 +1009,7 @@ export default function GeneratorBahanAjar() {
               progres={progresGambar}
             />
           ) : hasil ? (
-            <div className={`bg-white shadow-lg border border-line-strong rounded-xl sm:rounded-none p-3.5 sm:p-8 md:p-12 mx-auto w-full overflow-hidden ${isLandscape ? "" : "max-w-4xl"}`}>
+            <div className={`bg-bg shadow-lg border border-line-strong rounded-xl sm:rounded-none p-3.5 sm:p-8 md:p-12 mx-auto w-full overflow-hidden ${isLandscape ? "" : "max-w-4xl"}`}>
               <div ref={pdfRef} className="pdf-container w-full max-w-full">
                 <style>{`
                   .pdf-container { font-family: 'Times New Roman', Times, serif !important; font-size: 11.5px; line-height: 1.5 !important; color: #000; max-width: 100%; overflow-wrap: break-word; }
@@ -1156,7 +1156,7 @@ export default function GeneratorBahanAjar() {
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center text-center py-14 sm:py-20">
-              <div className="w-16 h-16 bg-white border-2 border-line-strong rounded-2xl flex items-center justify-center mb-4 shadow-sm">
+              <div className="w-16 h-16 bg-bg border-2 border-line-strong rounded-2xl flex items-center justify-center mb-4 ">
                 <FileText size={28} className="text-text-2" />
               </div>
               <h3 className="font-bold text-ink text-sm sm:text-base uppercase tracking-widest mb-2">Area Tinjau Dokumen</h3>
@@ -1203,7 +1203,7 @@ function ModalBank({
         <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-ink/50 backdrop-blur-sm sm:p-4">
           <motion.div
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }}
-            className="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[85dvh] overflow-hidden"
+            className="bg-bg w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[85dvh] overflow-hidden"
           >
             <div className="p-4 border-b border-line bg-primary  ">
               <div className="flex items-start justify-between gap-2">
@@ -1214,7 +1214,7 @@ function ModalBank({
                     <p className="text-[11px] text-text-2">Muat tanpa token, lalu revisi sebagian saja.</p>
                   </div>
                 </div>
-                <button onClick={onTutup} aria-label="Tutup" className="text-text-2 hover:text-rose-600 bg-white p-2 rounded-lg border border-line"><X size={15} /></button>
+                <button onClick={onTutup} aria-label="Tutup" className="text-text-2 hover:text-danger bg-bg p-2 rounded-lg border border-line"><X size={15} /></button>
               </div>
             </div>
 
@@ -1223,7 +1223,7 @@ function ModalBank({
                 <button
                   key={e.id}
                   onClick={() => onMuat(e)}
-                  className="w-full text-left p-3 rounded-xl border border-line bg-white hover:border-primary hover:bg-mint transition-colors"
+                  className="w-full text-left p-3 rounded-xl border border-line bg-bg hover:border-primary hover:bg-mint transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[13px] font-bold text-ink line-clamp-1">{e.materi || e.topik}</span>
@@ -1260,7 +1260,7 @@ function ModalBank({
 /* ---------------------------------- UI ---------------------------------- */
 
 const kelasInput =
-  "w-full min-h-[44px] px-3 bg-white border border-line-strong rounded-xl text-[13px] font-medium text-ink outline-none focus:border-ink focus:ring-2 focus:ring-line-strong transition-all";
+  "w-full min-h-[44px] px-3 bg-bg border border-line-strong rounded-xl text-[13px] font-medium text-ink outline-none focus:border-ink focus:ring-2 focus:ring-line-strong transition-all";
 
 function Bidang({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -1278,7 +1278,7 @@ function IndikatorSimpan({ status }: { status: StatusSimpan }) {
   const peta = {
     menyimpan: { ikon: <Loader2 size={11} className="animate-spin" />, teks: "Menyimpan...", warna: "text-text-2" },
     tersimpan: { ikon: <CheckCircle2 size={11} />, teks: "Tersimpan otomatis", warna: "text-primary" },
-    gagal: { ikon: <CloudOff size={11} />, teks: "Gagal menyimpan — periksa koneksi", warna: "text-rose-600" },
+    gagal: { ikon: <CloudOff size={11} />, teks: "Gagal menyimpan — periksa koneksi", warna: "text-danger" },
   }[status];
   return (
     <p className={`text-[10px] font-bold uppercase tracking-widest mt-0.5 flex items-center gap-1 ${peta.warna}`}>
@@ -1291,12 +1291,12 @@ function TombolEkspor({
   onClick, ikon: Ikon, label, nuansa = "netral",
 }: { onClick: () => void; ikon: any; label: string; nuansa?: "netral" | "blue" | "emerald" }) {
   const gaya = {
-    netral: "bg-white hover:bg-bg-soft text-ink border-line-strong",
+    netral: "bg-bg hover:bg-bg-soft text-ink border-line-strong",
     blue: "bg-role-blue-bg hover:bg-role-blue-bg text-role-blue-ink border-line-strong",
     emerald: "bg-mint hover:bg-mint text-brand border-primary/30",
   }[nuansa];
   return (
-    <button onClick={onClick} className={`shrink-0 min-h-[40px] px-3.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors border shadow-sm ${gaya}`}>
+    <button onClick={onClick} className={`shrink-0 min-h-[40px] px-3.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors border  ${gaya}`}>
       <Ikon size={15} /> {label}
     </button>
   );
@@ -1309,7 +1309,7 @@ function SaklarOpsi({
   judul: string; keterangan: string; disarankan?: boolean;
 }) {
   return (
-    <label className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${aktif ? "bg-white border-line-strong" : "bg-white/60 border-line hover:bg-white"}`}>
+    <label className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${aktif ? "bg-bg border-line-strong" : "bg-white/60 border-line hover:bg-bg"}`}>
       <input type="checkbox" checked={aktif} onChange={(e) => onUbah(e.target.checked)} className="mt-0.5 w-4 h-4 text-role-blue-ink rounded cursor-pointer shrink-0" />
       <div className="min-w-0">
         <p className="text-[12px] font-bold text-ink flex items-center gap-1.5 flex-wrap">
@@ -1325,7 +1325,7 @@ function SaklarOpsi({
 function StatusKop({ kop, npsn, lembagaDitemukan }: { kop: any; npsn: string; lembagaDitemukan: boolean }) {
   if (!npsn) {
     return (
-      <div className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] sm:text-xs text-amber-800">
+      <div className="flex items-start gap-2.5 p-3 rounded-xl bg-gold-soft border border-gold/40 text-[11px] sm:text-xs text-gold-ink">
         <AlertTriangle size={15} className="shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           <span className="font-bold">NPSN belum terisi pada profil Anda.</span> Dokumen akan dicetak tanpa kop lembaga.
@@ -1337,7 +1337,7 @@ function StatusKop({ kop, npsn, lembagaDitemukan }: { kop: any; npsn: string; le
 
   if (!lembagaDitemukan || !kop.namaLembaga) {
     return (
-      <div className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] sm:text-xs text-amber-800">
+      <div className="flex items-start gap-2.5 p-3 rounded-xl bg-gold-soft border border-gold/40 text-[11px] sm:text-xs text-gold-ink">
         <AlertTriangle size={15} className="shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           <span className="font-bold">Kop lembaga NPSN {npsn} belum disiapkan.</span> Minta admin lembaga mengisi menu

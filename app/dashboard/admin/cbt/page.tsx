@@ -782,7 +782,7 @@ export default function AdminCbtPage() {
               QR GABUNG KELAS CBT
             </div>
             <h3 className="mt-1 font-bold text-[17px] text-[#15171C]">{qrKelas.nama}</h3>
-            <div className="mt-4 inline-block p-3 bg-white border border-[var(--ui-line)] rounded-[6px]">
+            <div className="mt-4 inline-block p-3 bg-bg border border-[var(--ui-line)] rounded-[6px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(

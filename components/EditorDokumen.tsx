@@ -167,7 +167,7 @@ export default function EditorDokumen({
   return (
     <div className="fixed inset-0 z-[80] bg-ink/50 backdrop-blur-sm flex flex-col">
       {/* Bilah judul */}
-      <div className="shrink-0 bg-white border-b border-line px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+      <div className="shrink-0 bg-bg border-b border-line px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <Type size={16} className="text-role-blue-ink shrink-0" />
           <h3 className="text-sm font-bold text-ink truncate">{judul}</h3>
@@ -183,7 +183,7 @@ export default function EditorDokumen({
           <button
             onClick={onTutup}
             aria-label="Tutup editor"
-            className="min-h-[38px] w-10 flex items-center justify-center text-text-2 hover:text-rose-600 bg-white border border-line rounded-lg"
+            className="min-h-[38px] w-10 flex items-center justify-center text-text-2 hover:text-danger bg-bg border border-line rounded-lg"
           >
             <X size={16} />
           </button>
@@ -191,11 +191,11 @@ export default function EditorDokumen({
       </div>
 
       {/* Toolbar */}
-      <div className="shrink-0 bg-white border-b border-line px-2 sm:px-3 py-1.5 flex items-center gap-0.5 overflow-x-auto no-scrollbar">
+      <div className="shrink-0 bg-bg border-b border-line px-2 sm:px-3 py-1.5 flex items-center gap-0.5 overflow-x-auto no-scrollbar">
         <select
           onMouseDown={(e) => e.preventDefault()}
           onChange={(e) => { perintah("formatBlock", e.target.value); e.target.selectedIndex = 0; }}
-          className="min-h-[34px] px-2 mr-1 bg-white border border-line rounded-lg text-[11px] font-bold text-text-2 outline-none cursor-pointer shrink-0"
+          className="min-h-[34px] px-2 mr-1 bg-bg border border-line rounded-lg text-[11px] font-bold text-text-2 outline-none cursor-pointer shrink-0"
           aria-label="Gaya paragraf"
         >
           <option value="">Gaya</option>
@@ -246,7 +246,7 @@ export default function EditorDokumen({
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => jalankanAI(a.id)}
                   disabled={sedangAI}
-                  className="min-h-[34px] px-3 bg-white border border-line-strong rounded-lg text-[11px] font-bold text-role-blue-ink hover:bg-role-blue-bg transition-colors disabled:opacity-50"
+                  className="min-h-[34px] px-3 bg-bg border border-line-strong rounded-lg text-[11px] font-bold text-role-blue-ink hover:bg-role-blue-bg transition-colors disabled:opacity-50"
                 >
                   {a.label}
                 </button>
@@ -258,7 +258,7 @@ export default function EditorDokumen({
                 onChange={(e) => setPromptKustom(e.target.value)}
                 onMouseDown={(e) => e.stopPropagation()}
                 placeholder="Atau tulis instruksi sendiri, mis. 'ubah ke bentuk soal cerita'"
-                className="flex-1 min-h-[38px] px-3 bg-white border border-line-strong rounded-lg text-[12px] outline-none focus:border-primary"
+                className="flex-1 min-h-[38px] px-3 bg-bg border border-line-strong rounded-lg text-[12px] outline-none focus:border-primary"
               />
               <button
                 onMouseDown={(e) => e.preventDefault()}
@@ -269,7 +269,7 @@ export default function EditorDokumen({
                 {sedangAI ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />} Jalankan
               </button>
             </div>
-            {pesanAI && <p className="text-[11px] text-rose-600 font-semibold mt-2">{pesanAI}</p>}
+            {pesanAI && <p className="text-[11px] text-danger font-semibold mt-2">{pesanAI}</p>}
             {sedangAI && <p className="text-[11px] text-role-blue-ink font-semibold mt-2">AI sedang memperbaiki bagian terpilih…</p>}
           </div>
         </div>
@@ -283,7 +283,7 @@ export default function EditorDokumen({
             contentEditable
             suppressContentEditableWarning
             spellCheck={false}
-            className="editor-dokumen bg-white shadow-lg border border-line-strong rounded p-5 sm:p-10 md:p-14 min-h-[60vh] outline-none focus:ring-2 focus:ring-primary/20"
+            className="editor-dokumen bg-bg shadow-lg border border-line-strong rounded p-5 sm:p-10 md:p-14 min-h-[60vh] outline-none focus:ring-2 focus:ring-primary/20"
           />
         </div>
       </div>
@@ -378,10 +378,10 @@ function DialogGambar({
 
   return (
     <div className="fixed inset-0 z-[90] bg-ink/50 backdrop-blur-sm flex items-center justify-center p-4" onClick={onTutup}>
-      <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
+      <div className="bg-bg w-full max-w-md rounded-2xl shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between px-4 py-3 border-b border-line bg-bg-soft">
           <h4 className="text-sm font-bold text-ink flex items-center gap-2"><ImagePlus size={16} className="text-role-blue-ink" /> Sisipkan Gambar</h4>
-          <button onClick={onTutup} aria-label="Tutup" className="text-text-2 hover:text-rose-600"><X size={16} /></button>
+          <button onClick={onTutup} aria-label="Tutup" className="text-text-2 hover:text-danger"><X size={16} /></button>
         </div>
 
         <div className="flex gap-1 p-2 border-b border-line">
@@ -401,9 +401,9 @@ function DialogGambar({
                 value={deskripsi}
                 onChange={(e) => setDeskripsi(e.target.value)}
                 placeholder="Deskripsikan gambar, mis. 'ilustrasi siklus air di alam'"
-                className="w-full p-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary resize-y"
+                className="w-full p-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary resize-y"
               />
-              {error && <p className="text-[11px] text-rose-600 font-semibold">{error}</p>}
+              {error && <p className="text-[11px] text-danger font-semibold">{error}</p>}
               <button
                 onClick={buatGambar}
                 disabled={membuat || !deskripsi.trim()}
@@ -419,7 +419,7 @@ function DialogGambar({
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://... alamat gambar"
-                className="w-full min-h-[44px] px-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary"
+                className="w-full min-h-[44px] px-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary"
               />
               <button
                 onClick={() => url.trim() && onSisip(url.trim(), "")}

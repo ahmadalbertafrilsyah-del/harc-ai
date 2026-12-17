@@ -118,7 +118,7 @@ export default function PengaturanBotAdmin() {
     <div className="max-w-5xl mx-auto space-y-5 pb-4">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <div className="p-3 sm:p-3.5 bg-amber-100 text-amber-600 rounded-2xl shadow-sm border border-amber-200 shrink-0">
+          <div className="p-3 sm:p-3.5 bg-gold-soft text-gold-ink rounded-2xl  border border-gold/40 shrink-0">
             <Bot size={28} />
           </div>
           <div className="min-w-0">
@@ -145,7 +145,7 @@ export default function PengaturanBotAdmin() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* KOLOM KIRI: Pengaturan Teks & Limit */}
         <div className="lg:col-span-2 flex flex-col gap-6">
-          <div className="bg-white rounded-2xl border border-line shadow-sm p-6">
+          <div className="bg-bg rounded-2xl border border-line  p-6">
             <label htmlFor="systemPrompt" className="flex items-center gap-2 text-sm font-bold text-ink mb-3">
               <Bot size={18} className="text-role-blue-ink" />
               Instruksi Sistem (System Prompt)
@@ -166,13 +166,13 @@ export default function PengaturanBotAdmin() {
             />
           </div>
 
-          <div className="bg-white rounded-2xl border border-line shadow-sm p-6">
+          <div className="bg-bg rounded-2xl border border-line  p-6">
             <label htmlFor="tokenLimit" className="flex items-center gap-2 text-sm font-bold text-ink mb-3">
               <Battery size={18} className="text-primary" />
               Batas Maksimal Token Harian
             </label>
-            <div className="flex gap-2 items-start p-3 bg-amber-50 text-amber-800 rounded-xl text-xs mb-4 border border-amber-100">
-              <Info size={16} className="shrink-0 mt-0.5 text-amber-600" />
+            <div className="flex gap-2 items-start p-3 bg-gold-soft text-gold-ink rounded-xl text-xs mb-4 border border-gold/40">
+              <Info size={16} className="shrink-0 mt-0.5 text-gold-ink" />
               <p>Mencegah biaya tagihan API membengkak akibat <i>spam</i> pertanyaan dari pengunjung publik.</p>
             </div>
             <div className="relative max-w-xs">
@@ -190,9 +190,9 @@ export default function PengaturanBotAdmin() {
         </div>
 
         {/* KOLOM KANAN: Upload Referensi Dokumen */}
-        <div className="bg-white rounded-2xl border border-line shadow-sm p-6 h-fit">
+        <div className="bg-bg rounded-2xl border border-line  p-6 h-fit">
           <label className="flex items-center gap-2 text-sm font-bold text-ink mb-3">
-            <FileText size={18} className="text-indigo-500" />
+            <FileText size={18} className="text-brand" />
             Basis Pengetahuan (Referensi AI)
           </label>
           <p className="text-xs text-text-2 mb-4 leading-relaxed">
@@ -229,7 +229,7 @@ export default function PengaturanBotAdmin() {
               <p className="text-xs text-text-2 italic text-center py-4 bg-bg-soft rounded-lg border border-line">Belum ada dokumen referensi.</p>
             ) : (
               uploadedDocs.map((doc, idx) => (
-                <div key={idx} className="flex items-center justify-between p-3 bg-white border border-line rounded-xl hover:border-line-strong transition-colors group">
+                <div key={idx} className="flex items-center justify-between p-3 bg-bg border border-line rounded-xl hover:border-line-strong transition-colors group">
                   <div className="flex items-center gap-3 overflow-hidden">
                     <FileText size={16} className="text-role-blue-ink shrink-0" />
                     <a href={doc.url} target="_blank" rel="noreferrer" className="text-xs font-semibold text-ink truncate hover:text-role-blue-ink">
