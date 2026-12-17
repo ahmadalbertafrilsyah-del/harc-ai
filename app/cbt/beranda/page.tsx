@@ -833,15 +833,15 @@ function BerandaPesertaInner() {
       </aside>
 
       {/* AREA KONTEN UTAMA */}
-      <main className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+      <main className="relative flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
         {/* Header Mobile (< md) */}
-        <header className="md:hidden pt-safe bg-bg border-b border-line px-4 h-16 flex items-center justify-between gap-3 shrink-0">
+        <header className="md:hidden pt-safe bg-bg border-b border-line px-4 min-h-[64px] flex items-center justify-between gap-2 shrink-0 z-20">
           <Brand sublabel="Ujian CBT" ukuran="sm" />
           <button
             type="button"
             onClick={() => setAkunSheetTerbuka(true)}
             aria-label="Buka menu akun"
-            className="ui-focus flex items-center gap-2 rounded-full p-1 hover:bg-bg-soft"
+            className="ui-focus flex items-center gap-2 rounded-full p-1 hover:bg-bg-soft shrink-0"
           >
             {profil?.fotoUrl ? (
               /* eslint-disable-next-line @next/next/no-img-element */
@@ -859,7 +859,7 @@ function BerandaPesertaInner() {
         </header>
 
         {/* Konten Scrollable */}
-        <div className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-4 py-6 sm:px-6 lg:px-8">
+        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain px-4 pt-5 pb-[calc(84px+env(safe-area-inset-bottom,0px))] sm:px-6 sm:pt-6 md:pb-6 lg:px-8">
           <div className="max-w-4xl mx-auto w-full space-y-6 pb-4">
             {/* Pengumuman Panitia */}
             {infoCbt?.pengumuman && (
@@ -1286,7 +1286,7 @@ function BerandaPesertaInner() {
         {/* BOTTOM NAVIGATION MOBILE (< md) */}
         <nav
           aria-label="Navigasi bawah CBT"
-          className="md:hidden shrink-0 bg-bg border-t border-line flex items-stretch pb-safe z-40"
+          className="md:hidden fixed bottom-0 inset-x-0 bg-bg border-t border-line shadow-[0_-2px_10px_rgba(17,24,39,0.06)] grid grid-cols-4 pb-safe z-40"
         >
           {menuNav.map((item) => {
             const aktif = tabAktif === item.id;
@@ -1295,17 +1295,23 @@ function BerandaPesertaInner() {
                 key={item.id}
                 type="button"
                 onClick={() => setTabAktif(item.id)}
-                className={`relative flex-1 min-w-0 flex flex-col justify-center items-center py-2.5 px-1 gap-1 transition-colors ${
-                  aktif ? "text-primary font-semibold" : "text-text-2 font-medium"
+                className={`relative min-h-[60px] flex flex-col justify-center items-center py-2 px-1 gap-1 transition-colors ${
+                  aktif ? "text-primary font-extrabold" : "text-text-2 font-semibold"
                 }`}
               >
+                {aktif && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 inset-x-3 h-[2.5px] rounded-b-full bg-primary"
+                  />
+                )}
                 <span className="relative">
-                  <item.icon size={20} strokeWidth={aktif ? 2.2 : 1.9} />
+                  <item.icon size={21} strokeWidth={aktif ? 2.4 : 2} />
                   {item.badge === "!" && (
                     <span className="absolute -top-1 -right-1.5 w-2 h-2 rounded-full bg-danger" />
                   )}
                 </span>
-                <span className="text-[12px] truncate">{item.labelPendek}</span>
+                <span className="text-[11px] leading-none truncate">{item.labelPendek}</span>
               </button>
             );
           })}

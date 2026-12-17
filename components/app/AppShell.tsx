@@ -266,11 +266,11 @@ export default function AppShell({
       {/* ================================================================
           AREA KONTEN UTAMA
       ================================================================ */}
-      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+      <div className="relative flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
         {/* Header Atas — Tampil di HP & Tablet (< lg) */}
-        <header className="lg:hidden min-h-[64px] pt-safe bg-bg border-b border-line px-4 md:px-6 flex items-center justify-between gap-3 shrink-0 z-20">
-          <div className="flex items-center gap-3 min-w-0">
-            <Link href={berandaHref} className="md:hidden ui-focus rounded-[10px]">
+        <header className="lg:hidden min-h-[64px] pt-safe bg-bg border-b border-line px-4 md:px-6 flex items-center justify-between gap-2 shrink-0 z-20">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Link href={berandaHref} className="md:hidden ui-focus rounded-[10px] shrink-0">
               <Brand ukuran="sm" />
             </Link>
             <div className="hidden md:block min-w-0">
@@ -280,13 +280,13 @@ export default function AppShell({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             {tokenInfo && (
               <Link
                 href={tokenInfo.href || berandaHref}
-                className="min-h-[40px] px-3 rounded-full bg-gold-soft text-gold-ink font-extrabold text-[14px] tabular-angka inline-flex items-center gap-1.5 ui-focus"
+                className="min-h-[38px] px-2.5 sm:px-3 rounded-full bg-gold-soft text-gold-ink font-extrabold text-[13px] sm:text-[14px] tabular-angka inline-flex items-center gap-1.5 ui-focus"
               >
-                <Coins size={17} strokeWidth={2.2} className="text-gold shrink-0" />
+                <Coins size={16} strokeWidth={2.2} className="text-gold shrink-0" />
                 <span>{tokenInfo.jumlah.toLocaleString("id-ID")}</span>
               </Link>
             )}
@@ -297,20 +297,20 @@ export default function AppShell({
               aria-label="Buka menu akun"
               className="min-w-[44px] min-h-[44px] rounded-full inline-flex items-center justify-center ui-focus cursor-pointer"
             >
-              {renderAvatar("w-10 h-10 text-[13px]")}
+              {renderAvatar("w-9 h-9 sm:w-10 sm:h-10 text-[13px]")}
             </button>
           </div>
         </header>
 
         {/* Konten Scrollable */}
-        <div className="dashboard-scroll flex-1 overflow-y-auto overflow-x-hidden overscroll-contain p-4 sm:p-6 lg:p-8 bg-bg-soft">
+        <div className="dashboard-scroll flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain px-4 pt-4 pb-[calc(84px+env(safe-area-inset-bottom,0px))] sm:px-6 sm:pt-6 md:pb-6 lg:p-8 bg-bg-soft">
           {children}
         </div>
 
-        {/* NAV BAWAH HP (< 768px) — 5 Item: 4 Menu + Akun */}
+        {/* NAV BAWAH HP (< 768px) — 5 Item: 4 Menu + Akun (selalu menempel di bawah layar) */}
         <nav
           aria-label="Navigasi bawah"
-          className="md:hidden shrink-0 bg-bg border-t border-line z-30 grid grid-cols-5 pb-safe"
+          className="md:hidden fixed bottom-0 inset-x-0 bg-bg border-t border-line shadow-[0_-2px_10px_rgba(17,24,39,0.06)] z-40 grid grid-cols-5 pb-safe"
         >
           {navBawahHp.slice(0, 4).map((item) => {
             const aktif = cekAktif(pathname, item);
@@ -319,12 +319,18 @@ export default function AppShell({
               <Link
                 key={item.href + item.nama}
                 href={item.href}
-                className={`min-h-[60px] py-2 px-1 flex flex-col items-center justify-center gap-1 transition-colors ui-focus ${
+                className={`min-h-[60px] py-2 px-1 flex flex-col items-center justify-center gap-1 transition-colors ui-focus relative ${
                   aktif ? "text-brand font-extrabold" : "text-text-2 font-semibold"
                 }`}
               >
-                <Ikon size={24} strokeWidth={2.2} />
-                <span className="text-[12px] leading-none truncate max-w-full">
+                {aktif && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 inset-x-3 h-[2.5px] rounded-b-full bg-primary"
+                  />
+                )}
+                <Ikon size={22} strokeWidth={aktif ? 2.4 : 2} />
+                <span className="text-[11px] leading-none truncate max-w-full">
                   {item.labelPendek || item.nama}
                 </span>
               </Link>
@@ -334,12 +340,18 @@ export default function AppShell({
           <button
             type="button"
             onClick={() => setSheetAkunBuka(true)}
-            className={`min-h-[60px] py-2 px-1 flex flex-col items-center justify-center gap-1 transition-colors ui-focus cursor-pointer ${
+            className={`min-h-[60px] py-2 px-1 flex flex-col items-center justify-center gap-1 transition-colors ui-focus cursor-pointer relative ${
               sheetAkunBuka ? "text-brand font-extrabold" : "text-text-2 font-semibold"
             }`}
           >
-            <UserCircle size={24} strokeWidth={2.2} />
-            <span className="text-[12px] leading-none">Akun</span>
+            {sheetAkunBuka && (
+              <span
+                aria-hidden="true"
+                className="absolute top-0 inset-x-3 h-[2.5px] rounded-b-full bg-primary"
+              />
+            )}
+            <UserCircle size={22} strokeWidth={sheetAkunBuka ? 2.4 : 2} />
+            <span className="text-[11px] leading-none">Akun</span>
           </button>
         </nav>
       </div>

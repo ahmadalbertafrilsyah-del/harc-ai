@@ -94,7 +94,7 @@ export default function BerandaUtama() {
   return (
     <main className="flex-1 bg-bg text-ink">
       {/* BAGIAN 1 — SLOGAN & TOMBOL */}
-      <section className="py-12 sm:py-16 lg:py-20">
+      <section className="py-8 sm:py-16 lg:py-20">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7">
             <h1 className="text-[36px] sm:text-[56px] lg:text-[64px] font-extrabold leading-[1.06] tracking-[-0.03em] text-ink">
@@ -176,7 +176,7 @@ export default function BerandaUtama() {
                 <Link
                   key={item.id}
                   href={item.href}
-                  className={`group rounded-[18px] p-5 border transition-transform duration-150 hover:-[transform:translateY(0)].5 ui-focus flex sm:flex-col items-center sm:items-start gap-4 ${
+                  className={`group rounded-[18px] p-5 border transition-transform duration-150 hover:[transform:translateY(-2px)] ui-focus flex sm:flex-col items-center sm:items-start gap-4 ${
                     sorot
                       ? "bg-primary border-primary text-white"
                       : "bg-bg border-line text-ink hover:border-primary"

@@ -279,10 +279,10 @@ export default function ChatbotGuruGeminiStyle() {
   };
 
   return (
-    <div className="absolute top-16 left-0 right-0 bottom-[calc(68px+env(safe-area-inset-bottom))] md:bottom-0 flex overflow-hidden bg-white md:bg-[#f8fafc] z-20">
+    <div className="absolute top-16 lg:top-0 left-0 right-0 bottom-[calc(64px+env(safe-area-inset-bottom))] md:bottom-0 flex overflow-hidden bg-bg md:bg-bg-soft z-20">
       
       {/* SIDEBAR RIWAYAT CHAT */}
-      <div className={`absolute md:relative z-40 bg-white/95 backdrop-blur-md md:bg-white border-r border-line h-full flex flex-col w-64 shrink-0 transition-transform duration-300 shadow-xl md:shadow-none ${isSidebarOpen ? '[transform:translateX(0)] md:ml-0' : '-[transform:translateX(100%)] md:[transform:translateX(0)] md:-ml-64'}`}>
+      <div className={`absolute md:relative z-40 bg-bg border-r border-line h-full flex flex-col w-64 shrink-0 transition-transform duration-300 shadow-xl md:shadow-none ${isSidebarOpen ? '[transform:translateX(0)] md:ml-0' : '[transform:translateX(-100%)] md:[transform:translateX(0)] md:-ml-64'}`}>
         <div className="p-4 border-b border-line flex justify-between items-center bg-white shrink-0">
           <button onClick={handleNewChat} className="flex-1 bg-role-blue-bg hover:bg-role-blue-bg text-role-blue-ink font-bold text-sm py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 transition-colors">
             <Plus size={16} /> Chat Baru
