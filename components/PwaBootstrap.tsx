@@ -3,7 +3,11 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { BellRing, X } from "lucide-react";
-import { kirimNotifikasiPwa, mintaIzinNotifikasi, tampilkanNotifikasi } from "@/lib/notifikasiPwa";
+import {
+  kirimNotifikasiPwa,
+  mintaIzinNotifikasi,
+  tampilkanNotifikasi,
+} from "@/lib/notifikasiPwa";
 
 const KUNCI_TUNDA = "harc-notif-tunda";
 
@@ -31,7 +35,9 @@ export default function PwaBootstrap() {
     }
     try {
       if (localStorage.getItem(KUNCI_TUNDA) === "1") return;
-    } catch { /* abaikan */ }
+    } catch {
+      /* abaikan */
+    }
 
     const timer = window.setTimeout(() => setTampilPrompt(true), 1200);
     return () => window.clearTimeout(timer);
@@ -43,8 +49,9 @@ export default function PwaBootstrap() {
     if (hasil === "granted") {
       tampilkanNotifikasi({
         tipe: "sukses",
-        judul: "Notifikasi Aplikasi Aktif",
-        pesan: "Kamu akan menerima pemberitahuan asesmen, validasi modul, dan pembaruan penting langsung di HP.",
+        judul: "Notifikasi aplikasi aktif",
+        pesan:
+          "Kamu akan menerima pemberitahuan asesmen, validasi modul, dan pembaruan penting langsung di HP.",
       });
       void kirimNotifikasiPwa({
         judul: "Notifikasi HARC-AI Aktif",
@@ -54,8 +61,9 @@ export default function PwaBootstrap() {
     } else if (hasil === "denied") {
       tampilkanNotifikasi({
         tipe: "error",
-        judul: "Izin Notifikasi Ditolak",
-        pesan: "Aktifkan izin notifikasi melalui pengaturan situs/aplikasi di browser HP bila ingin menerimanya.",
+        judul: "Izin notifikasi ditolak",
+        pesan:
+          "Aktifkan izin notifikasi melalui pengaturan situs/aplikasi di browser HP bila ingin menerimanya.",
       });
     }
   };
@@ -64,37 +72,41 @@ export default function PwaBootstrap() {
     setTampilPrompt(false);
     try {
       localStorage.setItem(KUNCI_TUNDA, "1");
-    } catch { /* abaikan */ }
+    } catch {
+      /* abaikan */
+    }
   };
 
   if (!tampilPrompt) return null;
 
   return (
-    <div className="fixed bottom-[calc(76px+env(safe-area-inset-bottom,0px)+0.5rem)] md:bottom-5 left-1/2 -translate-x-1/2 md:left-auto md:right-5 md:translate-x-0 z-50 w-[calc(100%-1.5rem)] max-w-sm">
-      <div className="bg-slate-900/95 backdrop-blur-md text-white border border-slate-700/80 rounded-2xl shadow-xl p-3.5 flex items-center gap-3">
-        <span className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
-          <BellRing size={17} />
+    <div className="fixed bottom-[calc(76px+env(safe-area-inset-bottom,0px)+0.5rem)] md:bottom-5 inset-x-3 md:left-auto md:right-5 md:w-full max-w-sm mx-auto md:mx-0 z-50">
+      <div className="bg-bg text-ink border border-line-strong rounded-2xl shadow-lg p-3.5 flex items-center gap-3">
+        <span className="w-10 h-10 rounded-xl bg-mint text-brand flex items-center justify-center shrink-0">
+          <BellRing size={18} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold leading-tight">Aktifkan Notifikasi Aplikasi</p>
-          <p className="text-[11px] text-slate-300 mt-0.5 leading-snug">
+          <p className="text-[14px] font-bold leading-tight">
+            Aktifkan notifikasi aplikasi
+          </p>
+          <p className="text-[13px] text-text-2 mt-0.5 leading-snug">
             Terima info asesmen baru &amp; validasi modul langsung di HP.
           </p>
         </div>
         <button
           type="button"
           onClick={aktifkan}
-          className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shrink-0 transition-colors"
+          className="px-3.5 py-2 min-h-[38px] rounded-[10px] bg-primary hover:bg-primary-hover text-white text-[13px] font-bold shrink-0 transition-colors"
         >
           Aktifkan
         </button>
         <button
           type="button"
           onClick={tunda}
-          className="p-1 text-slate-400 hover:text-white rounded-lg shrink-0"
+          className="p-1.5 text-text-2 hover:text-ink rounded-lg shrink-0"
           aria-label="Nanti saja"
         >
-          <X size={15} />
+          <X size={16} />
         </button>
       </div>
     </div>

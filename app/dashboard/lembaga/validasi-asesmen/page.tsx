@@ -123,27 +123,27 @@ export default function ValidasiAsesmenLembaga() {
 
   return (
     <motion.main initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="max-w-6xl mx-auto w-full space-y-4 md:space-y-5 pb-4">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-line pb-4">
         <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 flex items-center gap-2`}>
+          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink flex items-center gap-2`}>
             <FileSpreadsheet className="text-purple-600 shrink-0" size={24} /> Validasi Perangkat Guru
           </h1>
-          <p className="text-slate-500 text-[12px] sm:text-sm mt-1.5 leading-relaxed">
+          <p className="text-text-2 text-[12px] sm:text-sm mt-1.5 leading-relaxed">
             Tinjau dan setujui perangkat ajar serta instrumen asesmen yang diajukan guru sebelum digunakan.
           </p>
         </div>
         <div className="relative w-full sm:w-64 shrink-0">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
+          <Search className="absolute left-3 top-1/2 [transform:translateY(-50%)] text-text-2" size={16} />
           <input
             value={cari}
             onChange={(e) => setCari(e.target.value)}
             placeholder="Cari mapel / tipe / materi..."
-            className="w-full min-h-[42px] pl-9 pr-3 bg-white border border-slate-300 rounded-xl text-[13px] outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 shadow-sm"
+            className="w-full min-h-[42px] pl-9 pr-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 shadow-sm"
           />
         </div>
       </header>
 
-      <div className="flex items-center gap-2 text-[12px] font-bold text-slate-600">
+      <div className="flex items-center gap-2 text-[12px] font-bold text-text-2">
         <span className="inline-flex items-center gap-1.5 bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-lg">
           <Clock size={13} /> {pending.length} menunggu tinjauan
         </span>
@@ -151,22 +151,22 @@ export default function ValidasiAsesmenLembaga() {
 
       {terfilter.length === 0 ? (
         <div className="py-16 flex flex-col items-center justify-center text-center">
-          <Inbox size={44} className="mb-3 text-slate-300" />
-          <h3 className="text-sm font-bold text-slate-600">Tidak ada antrean</h3>
-          <p className="text-[12px] text-slate-400 mt-1">Semua perangkat guru sudah ditinjau.</p>
+          <Inbox size={44} className="mb-3 text-text-2" />
+          <h3 className="text-sm font-bold text-text-2">Tidak ada antrean</h3>
+          <p className="text-[12px] text-text-2 mt-1">Semua perangkat guru sudah ditinjau.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
           {terfilter.map((d) => (
-            <article key={d.id} className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm hover:border-purple-300 transition-colors flex flex-col">
+            <article key={d.id} className="bg-white border border-line rounded-2xl p-4 shadow-sm hover:border-purple-300 transition-colors flex flex-col">
               <div className="flex items-start justify-between gap-2 mb-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 px-2 py-1 rounded border border-slate-200 truncate">{d.tipe || "Dokumen"}</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-bg-soft text-text-2 px-2 py-1 rounded border border-line truncate">{d.tipe || "Dokumen"}</span>
                 <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-1 rounded flex items-center gap-1 shrink-0"><Clock size={11} /> Menunggu</span>
               </div>
-              <h3 className="font-bold text-slate-800 text-[14px] leading-snug line-clamp-2 mb-3 flex-1">{d.materi || d.topik || "Tanpa Judul"}</h3>
-              <div className="space-y-1.5 pt-3 border-t border-slate-100">
-                <p className="text-[11px] text-slate-500 flex items-center gap-1.5"><BookOpen size={12} className="text-slate-400" /> {d.mapel} {d.kelas && `• ${d.kelas}`}</p>
-                <p className="text-[11px] text-slate-400 flex items-center gap-1.5"><User size={12} /> {d.namaGuru || d.pembuat || "Guru"}</p>
+              <h3 className="font-bold text-ink text-[14px] leading-snug line-clamp-2 mb-3 flex-1">{d.materi || d.topik || "Tanpa Judul"}</h3>
+              <div className="space-y-1.5 pt-3 border-t border-line">
+                <p className="text-[11px] text-text-2 flex items-center gap-1.5"><BookOpen size={12} className="text-text-2" /> {d.mapel} {d.kelas && `• ${d.kelas}`}</p>
+                <p className="text-[11px] text-text-2 flex items-center gap-1.5"><User size={12} /> {d.namaGuru || d.pembuat || "Guru"}</p>
               </div>
               <button
                 onClick={() => { setDipilih(d); setCatatan(""); }}
@@ -182,23 +182,23 @@ export default function ValidasiAsesmenLembaga() {
       {/* MODAL TINJAUAN */}
       <AnimatePresence>
         {dipilih && (
-          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm sm:p-4">
+          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/50 backdrop-blur-sm sm:p-4">
             <motion.div
               initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }}
               className="bg-white w-full sm:max-w-5xl h-[92dvh] sm:h-[88dvh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden"
             >
-              <div className="flex justify-between items-center gap-2 p-3 sm:p-4 border-b border-slate-200 bg-slate-50 shrink-0">
+              <div className="flex justify-between items-center gap-2 p-3 sm:p-4 border-b border-line bg-bg-soft shrink-0">
                 <div className="min-w-0">
-                  <h3 className="text-sm font-bold text-slate-800 truncate flex items-center gap-2">
+                  <h3 className="text-sm font-bold text-ink truncate flex items-center gap-2">
                     <FileSpreadsheet size={16} className="text-purple-600 shrink-0" /> {dipilih.materi || dipilih.topik}
                   </h3>
-                  <p className="text-[11px] text-slate-500 mt-0.5">{dipilih.tipe} • {dipilih.mapel} • oleh {dipilih.namaGuru || dipilih.pembuat || "Guru"}</p>
+                  <p className="text-[11px] text-text-2 mt-0.5">{dipilih.tipe} • {dipilih.mapel} • oleh {dipilih.namaGuru || dipilih.pembuat || "Guru"}</p>
                 </div>
-                <button onClick={() => setDipilih(null)} aria-label="Tutup" className="min-h-[38px] w-10 flex items-center justify-center text-slate-500 hover:text-rose-600 bg-white border border-slate-200 rounded-lg shrink-0"><X size={16} /></button>
+                <button onClick={() => setDipilih(null)} aria-label="Tutup" className="min-h-[38px] w-10 flex items-center justify-center text-text-2 hover:text-rose-600 bg-white border border-line rounded-lg shrink-0"><X size={16} /></button>
               </div>
 
-              <div className="flex-1 overflow-y-auto custom-scrollbar bg-slate-100 p-2.5 sm:p-6">
-                <div className={`bg-white shadow-lg border border-slate-300 rounded-xl sm:rounded p-3.5 sm:p-8 md:p-12 mx-auto w-full overflow-hidden ${isLanskap ? "" : "max-w-4xl"}`}>
+              <div className="flex-1 overflow-y-auto custom-scrollbar bg-bg-soft p-2.5 sm:p-6">
+                <div className={`bg-white shadow-lg border border-line-strong rounded-xl sm:rounded p-3.5 sm:p-8 md:p-12 mx-auto w-full overflow-hidden ${isLanskap ? "" : "max-w-4xl"}`}>
                   <div className="markdown-body w-full max-w-full">
                     <style>{gaya}</style>
                     {dipilih.kontenHtml ? (
@@ -224,12 +224,12 @@ export default function ValidasiAsesmenLembaga() {
               </div>
 
               {/* Aksi validasi */}
-              <div className="shrink-0 border-t border-slate-200 bg-white p-3 sm:p-4 space-y-2.5">
+              <div className="shrink-0 border-t border-line bg-white p-3 sm:p-4 space-y-2.5">
                 <input
                   value={catatan}
                   onChange={(e) => setCatatan(e.target.value)}
                   placeholder="Catatan untuk guru (opsional saat menyetujui, disarankan saat menolak)..."
-                  className="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-xl text-[13px] outline-none focus:border-purple-500"
+                  className="w-full min-h-[44px] px-3 bg-bg-soft border border-line-strong rounded-xl text-[13px] outline-none focus:border-purple-500"
                 />
                 <div className="flex gap-2">
                   <button
@@ -242,12 +242,12 @@ export default function ValidasiAsesmenLembaga() {
                   <button
                     onClick={() => validasi(dipilih, "setuju")}
                     disabled={proses}
-                    className="flex-1 min-h-[46px] bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-[12px] font-bold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-60"
+                    className="flex-1 min-h-[46px] bg-primary hover:bg-primary-hover text-white rounded-xl text-[12px] font-bold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-60"
                   >
                     {proses ? <Loader2 size={15} className="animate-spin" /> : <CheckCircle2 size={15} />} Setujui (ACC)
                   </button>
                 </div>
-                <p className="text-[11px] text-slate-400 text-center flex items-center justify-center gap-1.5">
+                <p className="text-[11px] text-text-2 text-center flex items-center justify-center gap-1.5">
                   <Stamp size={12} /> Dokumen yang disetujui otomatis ditandai tervalidasi di Bank Bersama.
                 </p>
               </div>

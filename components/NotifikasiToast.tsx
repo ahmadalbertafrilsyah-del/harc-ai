@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { AlertCircle, CheckCircle2, Info, X } from "lucide-react";
 import type { MuatanToast, TipeToast } from "@/lib/notifikasiPwa";
 
 type ItemToast = {
@@ -15,54 +15,41 @@ type ItemToast = {
 
 function tebakTipePesan(teks: string): TipeToast {
   const lower = teks.toLowerCase();
-  if (/gagal|salah|error|habis|ditolak|tidak ditemukan|tidak valid|kesalahan|kosong|maksimal|harus berupa|izinkan/.test(lower)) {
+  if (
+    /gagal|salah|error|habis|ditolak|tidak ditemukan|tidak valid|kesalahan|kosong|maksimal|harus berupa|izinkan/.test(
+      lower
+    )
+  ) {
     return "error";
   }
-  if (/berhasil|tersimpan|sukses|disetujui|diperbarui|terkirim|bergabung|terunggah/.test(lower)) {
+  if (
+    /berhasil|tersimpan|sukses|disetujui|diperbarui|terkirim|bergabung|terunggah/.test(
+      lower
+    )
+  ) {
     return "sukses";
   }
   return "info";
 }
 
-function IkonAnimasi({ tipe }: { tipe: TipeToast }) {
+function IkonToast({ tipe }: { tipe: TipeToast }) {
   if (tipe === "sukses") {
     return (
-      <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md shadow-emerald-500/25 shrink-0">
-        <motion.span
-          initial={{ scale: 0.7, opacity: 0.6 }}
-          animate={{ scale: [1, 1.35, 1.45], opacity: [0.55, 0.2, 0] }}
-          transition={{ duration: 0.9, ease: "easeOut" }}
-          className="absolute inset-0 rounded-2xl bg-emerald-400"
-          aria-hidden="true"
-        />
-        <svg viewBox="0 0 24 24" className="w-6 h-6 text-white relative z-10" fill="none" stroke="currentColor" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round">
-          <motion.path
-            d="M5 13l4 4L19 7"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.38, delay: 0.08, ease: "easeOut" }}
-          />
-        </svg>
+      <div className="w-10 h-10 rounded-xl bg-mint text-brand flex items-center justify-center shrink-0">
+        <CheckCircle2 size={20} strokeWidth={2.2} />
       </div>
     );
   }
-
   if (tipe === "error") {
     return (
-      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center shadow-md shadow-rose-500/25 shrink-0">
-        <svg viewBox="0 0 24 24" className="w-6 h-6 text-white" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round">
-          <motion.path d="M12 8v4" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.25 }} />
-          <motion.circle cx="12" cy="16" r="0.8" fill="currentColor" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2 }} />
-        </svg>
+      <div className="w-10 h-10 rounded-xl bg-danger-bg text-danger flex items-center justify-center shrink-0">
+        <AlertCircle size={20} strokeWidth={2.2} />
       </div>
     );
   }
-
   return (
-    <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-md shadow-blue-500/25 shrink-0">
-      <svg viewBox="0 0 24 24" className="w-6 h-6 text-white" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
-        <motion.path d="M12 16v-4M12 8h.01" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.3 }} />
-      </svg>
+    <div className="w-10 h-10 rounded-xl bg-role-blue-bg text-role-blue-ink flex items-center justify-center shrink-0">
+      <Info size={20} strokeWidth={2.2} />
     </div>
   );
 }
@@ -75,19 +62,29 @@ export default function NotifikasiToast() {
     setDaftar((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
-  const tambah = useCallback((muatan: MuatanToast) => {
-    const teks = String(muatan.pesan || "").replace(/✅\s*/g, "").trim();
-    if (!teks) return;
-    const tipe: TipeToast = muatan.tipe || tebakTipePesan(teks);
-    const judul =
-      muatan.judul ||
-      (tipe === "sukses" ? "Berhasil Tersimpan" : tipe === "error" ? "Perlu Perhatian" : "Informasi");
-    const durasiMs = muatan.durasiMs || (tipe === "error" ? 4600 : 3400);
-    const id = ++seqRef.current;
+  const tambah = useCallback(
+    (muatan: MuatanToast) => {
+      const teks = String(muatan.pesan || "").replace(/✅\s*/g, "").trim();
+      if (!teks) return;
+      const tipe: TipeToast = muatan.tipe || tebakTipePesan(teks);
+      const judul =
+        muatan.judul ||
+        (tipe === "sukses"
+          ? "Berhasil tersimpan"
+          : tipe === "error"
+            ? "Perlu perhatian"
+            : "Informasi");
+      const durasiMs = muatan.durasiMs || (tipe === "error" ? 4600 : 3400);
+      const id = ++seqRef.current;
 
-    setDaftar((prev) => [...prev.slice(-2), { id, tipe, judul, pesan: teks, durasiMs }]);
-    window.setTimeout(() => hapus(id), durasiMs);
-  }, [hapus]);
+      setDaftar((prev) => [
+        ...prev.slice(-2),
+        { id, tipe, judul, pesan: teks, durasiMs },
+      ]);
+      window.setTimeout(() => hapus(id), durasiMs);
+    },
+    [hapus]
+  );
 
   useEffect(() => {
     const onCustomToast = (ev: Event) => {
@@ -96,9 +93,8 @@ export default function NotifikasiToast() {
     };
     window.addEventListener("harc:toast", onCustomToast);
 
-    // Ganti dialog alert bawaan browser dengan kotak ACC/notifikasi animasi.
     const alertAsli = window.alert;
-    window.alert = (pesan?: any) => {
+    window.alert = (pesan?: unknown) => {
       tambah({ pesan: String(pesan ?? "") });
     };
 
@@ -110,7 +106,7 @@ export default function NotifikasiToast() {
 
   return (
     <div
-      className="fixed top-[calc(env(safe-area-inset-top,0px)+1rem)] left-1/2 -translate-x-1/2 sm:left-auto sm:right-5 sm:translate-x-0 z-[120] w-[calc(100%-1.5rem)] max-w-sm pointer-events-none flex flex-col gap-2.5"
+      className="fixed top-[calc(env(safe-area-inset-top,0px)+1rem)] inset-x-3 sm:left-auto sm:right-5 sm:w-full max-w-sm mx-auto sm:mx-0 z-[120] pointer-events-none flex flex-col gap-2.5"
       aria-live="polite"
       aria-atomic="true"
     >
@@ -118,26 +114,28 @@ export default function NotifikasiToast() {
         {daftar.map((item) => {
           const aksen =
             item.tipe === "sukses"
-              ? { border: "border-emerald-200/90", bar: "bg-emerald-500", title: "text-emerald-900" }
+              ? { border: "border-primary/30", bar: "bg-primary", title: "text-brand" }
               : item.tipe === "error"
-                ? { border: "border-rose-200/90", bar: "bg-rose-500", title: "text-rose-900" }
-                : { border: "border-blue-200/90", bar: "bg-blue-600", title: "text-slate-900" };
+                ? { border: "border-danger/30", bar: "bg-danger", title: "text-danger" }
+                : { border: "border-line-strong", bar: "bg-primary", title: "text-ink" };
 
           return (
             <motion.div
               key={item.id}
               layout
-              initial={{ opacity: 0, y: -24, scale: 0.92 }}
+              initial={{ opacity: 0, y: -18, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -16, scale: 0.94 }}
-              transition={{ type: "spring", stiffness: 360, damping: 24 }}
-              className={`pointer-events-auto relative overflow-hidden rounded-2xl bg-white/95 backdrop-blur-md border ${aksen.border} shadow-xl shadow-slate-900/10 p-3.5 pr-9 flex items-start gap-3`}
+              exit={{ opacity: 0, y: -12, scale: 0.96 }}
+              transition={{ duration: 0.2 }}
+              className={`pointer-events-auto relative overflow-hidden rounded-2xl bg-bg border ${aksen.border} shadow-lg p-3.5 pr-10 flex items-start gap-3`}
             >
-              <IkonAnimasi tipe={item.tipe} />
+              <IkonToast tipe={item.tipe} />
 
               <div className="min-w-0 flex-1 pt-0.5">
-                <p className={`text-xs font-extrabold tracking-tight ${aksen.title}`}>{item.judul}</p>
-                <p className="text-[12px] text-slate-600 leading-snug mt-0.5 whitespace-pre-line break-words">
+                <p className={`text-[14px] font-bold leading-snug ${aksen.title}`}>
+                  {item.judul}
+                </p>
+                <p className="text-[14px] text-text-2 leading-snug mt-0.5 whitespace-pre-line break-words">
                   {item.pesan}
                 </p>
               </div>
@@ -145,13 +143,12 @@ export default function NotifikasiToast() {
               <button
                 type="button"
                 onClick={() => hapus(item.id)}
-                className="absolute top-2.5 right-2.5 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                className="absolute top-2 right-2 p-1.5 rounded-lg text-text-2 hover:text-ink hover:bg-bg-soft transition-colors"
                 aria-label="Tutup notifikasi"
               >
-                <X size={14} />
+                <X size={16} />
               </button>
 
-              {/* Bilah waktu otomatis */}
               <motion.span
                 initial={{ scaleX: 1 }}
                 animate={{ scaleX: 0 }}

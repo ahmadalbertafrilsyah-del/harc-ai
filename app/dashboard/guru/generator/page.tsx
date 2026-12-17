@@ -267,7 +267,7 @@ export default function GeneratorBahanAjar() {
       console.error("Gagal menyimpan otomatis:", error);
       setStatusSimpan("gagal");
     }
-  }, [docId]);
+  }, [docId, namaGuru]);
 
   // Setiap perubahan konten/hasil-edit disimpan sendiri setelah jeda singkat —
   // guru tidak perlu menekan tombol simpan sama sekali.
@@ -586,32 +586,32 @@ export default function GeneratorBahanAjar() {
       <AnimatePresence>
         {isExportingGoogle && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-white/85 backdrop-blur-sm p-4">
-            <div className="flex flex-col items-center text-center p-6 sm:p-8 bg-white shadow-2xl rounded-2xl border border-slate-200 max-w-sm">
+            <div className="flex flex-col items-center text-center p-6 sm:p-8 bg-white shadow-2xl rounded-2xl border border-line max-w-sm">
               <div className="w-16 h-16 relative flex items-center justify-center mb-4">
-                <Loader2 size={44} className={`${googleExportType === "Docs" ? "text-blue-500" : "text-emerald-500"} animate-spin absolute`} />
-                <Cloud size={20} className={googleExportType === "Docs" ? "text-blue-600" : "text-emerald-600"} />
+                <Loader2 size={44} className={`${googleExportType === "Docs" ? "text-role-blue-ink" : "text-primary"} animate-spin absolute`} />
+                <Cloud size={20} className={googleExportType === "Docs" ? "text-role-blue-ink" : "text-primary"} />
               </div>
-              <h3 className={`font-bold text-base sm:text-lg text-slate-800`}>Menyiapkan Format Dokumen</h3>
-              <p className="text-xs text-slate-500 mt-2">Menyalin tabel dan struktur teks ke memori perangkat.</p>
+              <h3 className={`font-bold text-base sm:text-lg text-ink`}>Menyiapkan Format Dokumen</h3>
+              <p className="text-xs text-text-2 mt-2">Menyalin tabel dan struktur teks ke memori perangkat.</p>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* HEADER */}
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-line pb-4">
         <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900`}>
+          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink`}>
             Generator Perangkat Ajar
           </h1>
-          <p className="text-slate-500 text-[12px] sm:text-sm mt-1.5 leading-relaxed">
+          <p className="text-text-2 text-[12px] sm:text-sm mt-1.5 leading-relaxed">
             Modul Ajar, RPP, LKPD, dan dokumen pedagogi lain. Soal & kisi-kisi ada di menu Asesmen.
           </p>
         </div>
         <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
           <button
             onClick={() => setShowKoleksi(true)}
-            className="flex-1 sm:flex-none min-h-[40px] flex items-center justify-center gap-2 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 px-3.5 rounded-xl text-xs font-bold shadow-sm transition-colors"
+            className="flex-1 sm:flex-none min-h-[40px] flex items-center justify-center gap-2 bg-white border border-line-strong text-ink hover:bg-bg-soft px-3.5 rounded-xl text-xs font-bold shadow-sm transition-colors"
           >
             <History size={14} /> Koleksi
           </button>
@@ -627,18 +627,18 @@ export default function GeneratorBahanAjar() {
       {/* KOLEKSI */}
       <AnimatePresence>
         {showKoleksi && (
-          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/40 backdrop-blur-sm sm:p-4">
+          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/50 backdrop-blur-sm sm:p-4">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 24 }}
               className="bg-white w-full sm:max-w-2xl rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[85dvh] overflow-hidden"
             >
-              <div className="flex justify-between items-center p-4 sm:p-5 border-b border-slate-200 bg-slate-50">
-                <h3 className="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
-                  <History size={17} className="text-blue-600" /> Koleksi Dokumen Saya
+              <div className="flex justify-between items-center p-4 sm:p-5 border-b border-line bg-bg-soft">
+                <h3 className="text-sm sm:text-base font-bold text-ink flex items-center gap-2">
+                  <History size={17} className="text-role-blue-ink" /> Koleksi Dokumen Saya
                 </h3>
-                <button onClick={() => setShowKoleksi(false)} aria-label="Tutup" className="text-slate-400 hover:text-rose-600 bg-white p-2 rounded-lg border border-slate-200">
+                <button onClick={() => setShowKoleksi(false)} aria-label="Tutup" className="text-text-2 hover:text-rose-600 bg-white p-2 rounded-lg border border-line">
                   <X size={16} />
                 </button>
               </div>
@@ -650,23 +650,23 @@ export default function GeneratorBahanAjar() {
                         key={riwayat.id}
                         onClick={() => handleOpenRiwayat(riwayat)}
                         className={`flex flex-col p-3.5 rounded-xl border transition-all cursor-pointer ${
-                          docId === riwayat.id ? "bg-blue-50 border-blue-300" : "bg-white border-slate-200 hover:border-blue-300"
+                          docId === riwayat.id ? "bg-role-blue-bg border-line-strong" : "bg-white border-line hover:border-line-strong"
                         }`}
                       >
                         <div className="flex justify-between items-start gap-2 mb-2">
-                          <span className="text-[10px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 truncate">{riwayat.tipe}</span>
-                          <button onClick={(e) => hapusRiwayat(e, riwayat.id)} aria-label="Hapus dokumen" className="text-slate-300 hover:text-rose-500 p-1 shrink-0">
+                          <span className="text-[10px] font-bold text-text-2 bg-bg-soft px-2 py-0.5 rounded border border-line truncate">{riwayat.tipe}</span>
+                          <button onClick={(e) => hapusRiwayat(e, riwayat.id)} aria-label="Hapus dokumen" className="text-text-2 hover:text-rose-500 p-1 shrink-0">
                             <Trash2 size={14} />
                           </button>
                         </div>
-                        <span className="font-bold text-slate-800 text-[13px] leading-snug line-clamp-2">{riwayat.materi || riwayat.topik || "Dokumen Tanpa Judul"}</span>
-                        <span className="text-[11px] text-slate-500 mt-2.5 border-t border-slate-100 pt-2 truncate">{riwayat.mapel} • {riwayat.kelas}</span>
+                        <span className="font-bold text-ink text-[13px] leading-snug line-clamp-2">{riwayat.materi || riwayat.topik || "Dokumen Tanpa Judul"}</span>
+                        <span className="text-[11px] text-text-2 mt-2.5 border-t border-line pt-2 truncate">{riwayat.mapel} • {riwayat.kelas}</span>
                       </div>
                     ))
                   ) : (
                     <div className="col-span-full text-center py-12">
-                      <FileText size={36} className="mx-auto text-slate-300 mb-3" />
-                      <p className="text-sm text-slate-500 font-medium">Belum ada dokumen tersimpan.</p>
+                      <FileText size={36} className="mx-auto text-text-2 mb-3" />
+                      <p className="text-sm text-text-2 font-medium">Belum ada dokumen tersimpan.</p>
                     </div>
                   )}
                 </div>
@@ -677,16 +677,16 @@ export default function GeneratorBahanAjar() {
       </AnimatePresence>
 
       {/* FORM PARAMETER */}
-      <section className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div className="px-4 sm:px-5 py-3.5 border-b border-slate-100 bg-slate-50/80 flex items-center gap-2">
-          <Settings size={17} className="text-slate-600" />
-          <h2 className={`text-sm font-bold text-slate-800 uppercase tracking-wide`}>Parameter Dokumen</h2>
+      <section className="bg-white rounded-2xl shadow-sm border border-line overflow-hidden">
+        <div className="px-4 sm:px-5 py-3.5 border-b border-line bg-bg-soft flex items-center gap-2">
+          <Settings size={17} className="text-text-2" />
+          <h2 className={`text-sm font-bold text-ink uppercase tracking-wide`}>Parameter Dokumen</h2>
         </div>
 
         <form onSubmit={mulaiGenerate} className="p-4 sm:p-5 md:p-6 space-y-5 md:space-y-6">
           {/* Jenis dokumen */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-2.5">1. Jenis Dokumen</label>
+            <label className="block text-[11px] font-bold text-text-2 uppercase tracking-widest mb-2.5">1. Jenis Dokumen</label>
             <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible">
               {opsiTipeDokumen.map((item) => (
                 <button
@@ -694,7 +694,7 @@ export default function GeneratorBahanAjar() {
                   type="button"
                   onClick={() => setTipe(item)}
                   className={`shrink-0 min-h-[40px] py-2 px-3.5 text-xs font-bold rounded-xl transition-colors border ${
-                    tipe === item ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-300 hover:border-slate-500"
+                    tipe === item ? "bg-ink text-white border-ink" : "bg-white text-text-2 border-line-strong hover:border-line-strong"
                   }`}
                 >
                   {item}
@@ -705,8 +705,8 @@ export default function GeneratorBahanAjar() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-5">
             {/* Kurikulum & materi */}
-            <div className="bg-slate-50/80 p-4 sm:p-5 rounded-xl border border-slate-200 space-y-4">
-              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-widest border-b border-slate-200 pb-2">
+            <div className="bg-bg-soft p-4 sm:p-5 rounded-xl border border-line space-y-4">
+              <p className="text-[11px] font-bold text-text-2 uppercase tracking-widest border-b border-line pb-2">
                 2. Kurikulum & Materi
               </p>
 
@@ -726,7 +726,7 @@ export default function GeneratorBahanAjar() {
                   </select>
                 </Bidang>
                 <Bidang label="Kelas / Kelompok">
-                  <select value={kelas} onChange={(e) => setKelas(e.target.value)} disabled={!fase} required className={`${kelasInput} disabled:bg-slate-100 disabled:text-slate-400`}>
+                  <select value={kelas} onChange={(e) => setKelas(e.target.value)} disabled={!fase} required className={`${kelasInput} disabled:bg-bg-soft disabled:text-text-2`}>
                     <option value="">Pilih Kelas</option>
                     {fase && opsiKelas[fase]?.map((k) => <option key={k} value={k}>{k}</option>)}
                   </select>
@@ -745,7 +745,7 @@ export default function GeneratorBahanAjar() {
                   value={capaianPembelajaran}
                   onChange={(e) => setCapaianPembelajaran(e.target.value)}
                   placeholder="Tempel rumusan CP resmi jika ada, atau kosongkan agar dirujuk otomatis sesuai SK BSKAP / KMA..."
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-[12.5px] font-medium text-slate-800 outline-none focus:border-slate-800 transition-colors resize-y"
+                  className="w-full px-3 py-2 bg-white border border-line-strong rounded-xl text-[12.5px] font-medium text-ink outline-none focus:border-ink transition-colors resize-y"
                 />
               </Bidang>
               <Bidang label="Materi Pokok / Tujuan Pembelajaran">
@@ -755,8 +755,8 @@ export default function GeneratorBahanAjar() {
 
             {/* Identitas & gambar */}
             <div className="flex flex-col gap-4 md:gap-5">
-              <div className="bg-slate-50/80 p-4 sm:p-5 rounded-xl border border-slate-200 space-y-4">
-                <p className="text-[11px] font-bold text-slate-500 uppercase tracking-widest border-b border-slate-200 pb-2">
+              <div className="bg-bg-soft p-4 sm:p-5 rounded-xl border border-line space-y-4">
+                <p className="text-[11px] font-bold text-text-2 uppercase tracking-widest border-b border-line pb-2">
                   3. Identitas Penyusun
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -771,7 +771,7 @@ export default function GeneratorBahanAjar() {
                   </Bidang>
                   <Bidang label="Semester">
                     {tipe === "PROTA" ? (
-                      <div className={`${kelasInput} flex items-center bg-slate-100 text-slate-500 text-xs`}>
+                      <div className={`${kelasInput} flex items-center bg-bg-soft text-text-2 text-xs`}>
                         1 Tahun Penuh (Ganjil &amp; Genap)
                       </div>
                     ) : (
@@ -782,14 +782,14 @@ export default function GeneratorBahanAjar() {
                     )}
                   </Bidang>
                 </div>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
+                <p className="text-[11px] text-text-2 leading-relaxed">
                   Nama sekolah/madrasah, kepala lembaga, dan kota penandatanganan diambil otomatis dari Kop Lembaga.
                 </p>
               </div>
 
               {/* Gambar & diagram */}
-              <div className="bg-blue-50/40 p-4 sm:p-5 rounded-xl border border-blue-100 space-y-3">
-                <p className="text-[11px] font-bold text-blue-800 uppercase tracking-widest border-b border-blue-100 pb-2 flex items-center gap-1.5">
+              <div className="bg-role-blue-bg p-4 sm:p-5 rounded-xl border border-line-strong space-y-3">
+                <p className="text-[11px] font-bold text-role-blue-ink uppercase tracking-widest border-b border-line-strong pb-2 flex items-center gap-1.5">
                   <ImageIcon size={13} /> 4. Gambar & Diagram
                 </p>
 
@@ -816,9 +816,9 @@ export default function GeneratorBahanAjar() {
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
-                    className="p-4 sm:p-5 bg-emerald-50/50 border border-emerald-100 rounded-xl space-y-3 overflow-hidden"
+                    className="p-4 sm:p-5 bg-mint border border-primary/30 rounded-xl space-y-3 overflow-hidden"
                   >
-                    <p className="text-[11px] font-bold text-emerald-800 uppercase tracking-widest border-b border-emerald-100 pb-2">5. Pengaturan Pembelajaran</p>
+                    <p className="text-[11px] font-bold text-brand uppercase tracking-widest border-b border-primary/30 pb-2">5. Pengaturan Pembelajaran</p>
                     <Bidang label="Model / Pendekatan Pembelajaran">
                       <select value={metode} onChange={(e) => setMetode(e.target.value)} className={kelasInput}>
                         <option value="">Rekomendasi AI (Pembelajaran Mendalam)</option>
@@ -858,9 +858,9 @@ export default function GeneratorBahanAjar() {
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
-                    className="p-4 sm:p-5 bg-emerald-50/50 border border-emerald-100 rounded-xl space-y-3 overflow-hidden"
+                    className="p-4 sm:p-5 bg-mint border border-primary/30 rounded-xl space-y-3 overflow-hidden"
                   >
-                    <p className="text-[11px] font-bold text-emerald-800 uppercase tracking-widest border-b border-emerald-100 pb-2 flex items-center gap-1.5">
+                    <p className="text-[11px] font-bold text-brand uppercase tracking-widest border-b border-primary/30 pb-2 flex items-center gap-1.5">
                       <CalendarDays size={13} /> 5. Pengaturan Kaldik &amp; Alokasi JP
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -885,7 +885,7 @@ export default function GeneratorBahanAjar() {
                         </Bidang>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-text-2 leading-relaxed">
                       {tipe === "PROTA"
                         ? "Disusun untuk 1 Tahun Pelajaran penuh (Semester Ganjil + Genap) beserta rekapitulasi jam efektif & kokurikuler."
                         : tipe === "PROMES"
@@ -900,9 +900,9 @@ export default function GeneratorBahanAjar() {
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
-                    className="p-4 sm:p-5 bg-emerald-50/50 border border-emerald-100 rounded-xl space-y-3 overflow-hidden"
+                    className="p-4 sm:p-5 bg-mint border border-primary/30 rounded-xl space-y-3 overflow-hidden"
                   >
-                    <p className="text-[11px] font-bold text-emerald-800 uppercase tracking-widest border-b border-emerald-100 pb-2">
+                    <p className="text-[11px] font-bold text-brand uppercase tracking-widest border-b border-primary/30 pb-2">
                       5. Pengaturan Tambahan ({tipe})
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -929,11 +929,11 @@ export default function GeneratorBahanAjar() {
           </div>
 
           {dokumenTerakhir && (
-            <label className="flex items-start gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-100 transition-colors">
-              <input type="checkbox" checked={gunakanKonteks} onChange={(e) => setGunakanKonteks(e.target.checked)} className="mt-0.5 w-5 h-5 text-slate-800 rounded border-slate-300 cursor-pointer" />
+            <label className="flex items-start gap-3 p-4 bg-bg-soft rounded-xl border border-line cursor-pointer hover:bg-bg-soft transition-colors">
+              <input type="checkbox" checked={gunakanKonteks} onChange={(e) => setGunakanKonteks(e.target.checked)} className="mt-0.5 w-5 h-5 text-ink rounded border-line-strong cursor-pointer" />
               <div>
-                <p className="text-[13px] font-bold text-slate-800 flex items-center gap-2"><Link2 size={15} /> Selaraskan dengan Dokumen Sebelumnya</p>
-                <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">Agar materi nyambung dengan dokumen yang baru saja dibuat.</p>
+                <p className="text-[13px] font-bold text-ink flex items-center gap-2"><Link2 size={15} /> Selaraskan dengan Dokumen Sebelumnya</p>
+                <p className="text-[11px] text-text-2 mt-1 leading-relaxed">Agar materi nyambung dengan dokumen yang baru saja dibuat.</p>
               </div>
             </label>
           )}
@@ -942,26 +942,26 @@ export default function GeneratorBahanAjar() {
             type="submit"
             disabled={isGenerating || bankMemeriksa}
             className={`w-full min-h-[52px] rounded-xl text-sm font-black tracking-wider uppercase text-white transition-colors shadow-md flex items-center justify-center gap-2 active:scale-[0.98] ${
-              isGenerating || bankMemeriksa ? "bg-slate-400 cursor-not-allowed" : "bg-slate-900 hover:bg-slate-800"
+              isGenerating || bankMemeriksa ? "bg-text-2 cursor-not-allowed" : "bg-ink hover:bg-ink"
             }`}
           >
             {bankMemeriksa ? <><Loader2 size={20} className="animate-spin" /> Memeriksa Bank Bersama...</>
               : isGenerating ? <><Loader2 size={20} className="animate-spin" /> Menyusun Dokumen...</>
               : <><Bot size={20} /> Generate Dokumen AI</>}
           </button>
-          <p className="text-[11px] text-slate-400 text-center flex items-center justify-center gap-1.5">
+          <p className="text-[11px] text-text-2 text-center flex items-center justify-center gap-1.5">
             <Library size={12} /> Sistem memeriksa Bank Bersama dulu — jika ada yang cocok, Anda bisa memuatnya tanpa token.
           </p>
         </form>
       </section>
 
       {/* KANVAS HASIL */}
-      <section className="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden">
-        <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <section className="bg-white rounded-2xl border border-line shadow-sm flex flex-col overflow-hidden">
+        <div className="px-4 sm:px-5 py-3.5 border-b border-line bg-bg-soft flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <BookOpen size={18} className="text-slate-600 shrink-0" />
+            <BookOpen size={18} className="text-text-2 shrink-0" />
             <div className="min-w-0">
-              <h2 className={`font-bold text-slate-800 text-sm uppercase tracking-wide`}>Kanvas Tinjauan</h2>
+              <h2 className={`font-bold text-ink text-sm uppercase tracking-wide`}>Kanvas Tinjauan</h2>
               <IndikatorSimpan status={statusSimpan} />
             </div>
           </div>
@@ -982,7 +982,7 @@ export default function GeneratorBahanAjar() {
               <TombolEkspor onClick={handlePrintPDF} ikon={Printer} label="Cetak PDF" />
               <button
                 onClick={() => setEditorBuka(true)}
-                className="shrink-0 min-h-[40px] px-3.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors border shadow-sm bg-slate-900 hover:bg-slate-800 text-white border-slate-900"
+                className="shrink-0 min-h-[40px] px-3.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors border shadow-sm bg-ink hover:bg-ink text-white border-ink"
               >
                 <Pencil size={15} /> Edit Dokumen
               </button>
@@ -999,7 +999,7 @@ export default function GeneratorBahanAjar() {
           </div>
         )}
 
-        <div className="bg-slate-100 p-2 sm:p-5 md:p-8 relative min-h-[360px]">
+        <div className="bg-bg-soft p-2 sm:p-5 md:p-8 relative min-h-[360px]">
           {isGenerating ? (
             <OverlayProses
               judul={progresGambar ? "Membuat Ilustrasi..." : "Menyusun Dokumen..."}
@@ -1009,7 +1009,7 @@ export default function GeneratorBahanAjar() {
               progres={progresGambar}
             />
           ) : hasil ? (
-            <div className={`bg-white shadow-lg border border-slate-300 rounded-xl sm:rounded-none p-3.5 sm:p-8 md:p-12 mx-auto w-full overflow-hidden ${isLandscape ? "" : "max-w-4xl"}`}>
+            <div className={`bg-white shadow-lg border border-line-strong rounded-xl sm:rounded-none p-3.5 sm:p-8 md:p-12 mx-auto w-full overflow-hidden ${isLandscape ? "" : "max-w-4xl"}`}>
               <div ref={pdfRef} className="pdf-container w-full max-w-full">
                 <style>{`
                   .pdf-container { font-family: 'Times New Roman', Times, serif !important; font-size: 11.5px; line-height: 1.5 !important; color: #000; max-width: 100%; overflow-wrap: break-word; }
@@ -1156,11 +1156,11 @@ export default function GeneratorBahanAjar() {
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center text-center py-14 sm:py-20">
-              <div className="w-16 h-16 bg-white border-2 border-slate-300 rounded-2xl flex items-center justify-center mb-4 shadow-sm">
-                <FileText size={28} className="text-slate-400" />
+              <div className="w-16 h-16 bg-white border-2 border-line-strong rounded-2xl flex items-center justify-center mb-4 shadow-sm">
+                <FileText size={28} className="text-text-2" />
               </div>
-              <h3 className="font-bold text-slate-700 text-sm sm:text-base uppercase tracking-widest mb-2">Area Tinjau Dokumen</h3>
-              <p className="text-[12px] sm:text-sm max-w-md text-slate-500 leading-relaxed px-4">
+              <h3 className="font-bold text-ink text-sm sm:text-base uppercase tracking-widest mb-2">Area Tinjau Dokumen</h3>
+              <p className="text-[12px] sm:text-sm max-w-md text-text-2 leading-relaxed px-4">
                 Dokumen hasil generate tampil di sini lengkap dengan kop lembaga, siap diunduh Word/PDF/Excel — dan tersimpan otomatis.
               </p>
             </div>
@@ -1200,21 +1200,21 @@ function ModalBank({
   return (
     <AnimatePresence>
       {buka && (
-        <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-slate-900/40 backdrop-blur-sm sm:p-4">
+        <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-ink/50 backdrop-blur-sm sm:p-4">
           <motion.div
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }}
             className="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[85dvh] overflow-hidden"
           >
-            <div className="p-4 border-b border-slate-200 bg-gradient-to-br from-emerald-50 to-white">
+            <div className="p-4 border-b border-line bg-primary  ">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><Library size={18} /></span>
+                  <span className="w-9 h-9 rounded-xl bg-mint text-brand flex items-center justify-center shrink-0"><Library size={18} /></span>
                   <div className="min-w-0">
-                    <h3 className="text-sm font-bold text-slate-800">Ditemukan di Bank Bersama</h3>
-                    <p className="text-[11px] text-slate-500">Muat tanpa token, lalu revisi sebagian saja.</p>
+                    <h3 className="text-sm font-bold text-ink">Ditemukan di Bank Bersama</h3>
+                    <p className="text-[11px] text-text-2">Muat tanpa token, lalu revisi sebagian saja.</p>
                   </div>
                 </div>
-                <button onClick={onTutup} aria-label="Tutup" className="text-slate-400 hover:text-rose-600 bg-white p-2 rounded-lg border border-slate-200"><X size={15} /></button>
+                <button onClick={onTutup} aria-label="Tutup" className="text-text-2 hover:text-rose-600 bg-white p-2 rounded-lg border border-line"><X size={15} /></button>
               </div>
             </div>
 
@@ -1223,29 +1223,29 @@ function ModalBank({
                 <button
                   key={e.id}
                   onClick={() => onMuat(e)}
-                  className="w-full text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 hover:bg-emerald-50/40 transition-colors"
+                  className="w-full text-left p-3 rounded-xl border border-line bg-white hover:border-primary hover:bg-mint transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[13px] font-bold text-slate-800 line-clamp-1">{e.materi || e.topik}</span>
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded shrink-0">
+                    <span className="text-[13px] font-bold text-ink line-clamp-1">{e.materi || e.topik}</span>
+                    <span className="text-[10px] font-bold text-brand bg-mint px-1.5 py-0.5 rounded shrink-0">
                       {Math.round((e.skor ?? 0) * 100)}% cocok
                     </span>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 mt-1.5 text-[11px] text-slate-500">
+                  <div className="flex flex-wrap items-center gap-2 mt-1.5 text-[11px] text-text-2">
                     <span>{e.tipe}</span>
                     <span>•</span>
                     <span>{e.mapel} {e.kelas}</span>
                     <span className="flex items-center gap-1"><Users2 size={11} /> {e.dipakai || 0}x dipakai</span>
-                    {e.tervalidasi && <span className="text-emerald-600 font-bold flex items-center gap-0.5"><CheckCircle2 size={11} /> tervalidasi</span>}
+                    {e.tervalidasi && <span className="text-primary font-bold flex items-center gap-0.5"><CheckCircle2 size={11} /> tervalidasi</span>}
                   </div>
                 </button>
               ))}
             </div>
 
-            <div className="p-3 border-t border-slate-200 bg-slate-50">
+            <div className="p-3 border-t border-line bg-bg-soft">
               <button
                 onClick={onGenerate}
-                className="w-full min-h-[46px] bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-[12px] font-bold flex items-center justify-center gap-2 transition-colors"
+                className="w-full min-h-[46px] bg-ink hover:bg-ink text-white rounded-xl text-[12px] font-bold flex items-center justify-center gap-2 transition-colors"
               >
                 <Zap size={15} /> Tetap Generate Baru dengan AI (pakai token)
               </button>
@@ -1260,12 +1260,12 @@ function ModalBank({
 /* ---------------------------------- UI ---------------------------------- */
 
 const kelasInput =
-  "w-full min-h-[44px] px-3 bg-white border border-slate-300 rounded-xl text-[13px] font-medium text-slate-800 outline-none focus:border-slate-800 focus:ring-2 focus:ring-slate-100 transition-all";
+  "w-full min-h-[44px] px-3 bg-white border border-line-strong rounded-xl text-[13px] font-medium text-ink outline-none focus:border-ink focus:ring-2 focus:ring-line-strong transition-all";
 
 function Bidang({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="space-y-1.5">
-      <label className="block text-[11px] font-bold text-slate-600">{label}</label>
+      <label className="block text-[11px] font-bold text-text-2">{label}</label>
       {children}
     </div>
   );
@@ -1273,11 +1273,11 @@ function Bidang({ label, children }: { label: string; children: React.ReactNode 
 
 function IndikatorSimpan({ status }: { status: StatusSimpan }) {
   if (status === "kosong") {
-    return <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-0.5">Belum ada dokumen</p>;
+    return <p className="text-[10px] text-text-2 font-bold uppercase tracking-widest mt-0.5">Belum ada dokumen</p>;
   }
   const peta = {
-    menyimpan: { ikon: <Loader2 size={11} className="animate-spin" />, teks: "Menyimpan...", warna: "text-slate-500" },
-    tersimpan: { ikon: <CheckCircle2 size={11} />, teks: "Tersimpan otomatis", warna: "text-emerald-600" },
+    menyimpan: { ikon: <Loader2 size={11} className="animate-spin" />, teks: "Menyimpan...", warna: "text-text-2" },
+    tersimpan: { ikon: <CheckCircle2 size={11} />, teks: "Tersimpan otomatis", warna: "text-primary" },
     gagal: { ikon: <CloudOff size={11} />, teks: "Gagal menyimpan — periksa koneksi", warna: "text-rose-600" },
   }[status];
   return (
@@ -1291,9 +1291,9 @@ function TombolEkspor({
   onClick, ikon: Ikon, label, nuansa = "netral",
 }: { onClick: () => void; ikon: any; label: string; nuansa?: "netral" | "blue" | "emerald" }) {
   const gaya = {
-    netral: "bg-white hover:bg-slate-100 text-slate-700 border-slate-300",
-    blue: "bg-blue-50 hover:bg-blue-100 text-blue-700 border-blue-200",
-    emerald: "bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200",
+    netral: "bg-white hover:bg-bg-soft text-ink border-line-strong",
+    blue: "bg-role-blue-bg hover:bg-role-blue-bg text-role-blue-ink border-line-strong",
+    emerald: "bg-mint hover:bg-mint text-brand border-primary/30",
   }[nuansa];
   return (
     <button onClick={onClick} className={`shrink-0 min-h-[40px] px-3.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors border shadow-sm ${gaya}`}>
@@ -1309,14 +1309,14 @@ function SaklarOpsi({
   judul: string; keterangan: string; disarankan?: boolean;
 }) {
   return (
-    <label className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${aktif ? "bg-white border-blue-300" : "bg-white/60 border-slate-200 hover:bg-white"}`}>
-      <input type="checkbox" checked={aktif} onChange={(e) => onUbah(e.target.checked)} className="mt-0.5 w-4 h-4 text-blue-600 rounded cursor-pointer shrink-0" />
+    <label className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${aktif ? "bg-white border-line-strong" : "bg-white/60 border-line hover:bg-white"}`}>
+      <input type="checkbox" checked={aktif} onChange={(e) => onUbah(e.target.checked)} className="mt-0.5 w-4 h-4 text-role-blue-ink rounded cursor-pointer shrink-0" />
       <div className="min-w-0">
-        <p className="text-[12px] font-bold text-slate-800 flex items-center gap-1.5 flex-wrap">
-          <Ikon size={13} className="text-blue-600" /> {judul}
-          {disarankan && <span className="text-[9px] font-bold bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded">Disarankan</span>}
+        <p className="text-[12px] font-bold text-ink flex items-center gap-1.5 flex-wrap">
+          <Ikon size={13} className="text-role-blue-ink" /> {judul}
+          {disarankan && <span className="text-[9px] font-bold bg-role-blue-bg text-role-blue-ink px-1.5 py-0.5 rounded">Disarankan</span>}
         </p>
-        <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">{keterangan}</p>
+        <p className="text-[11px] text-text-2 mt-0.5 leading-relaxed">{keterangan}</p>
       </div>
     </label>
   );
@@ -1348,14 +1348,14 @@ function StatusKop({ kop, npsn, lembagaDitemukan }: { kop: any; npsn: string; le
   }
 
   return (
-    <div className="flex items-start sm:items-center gap-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] sm:text-xs text-emerald-800">
+    <div className="flex items-start sm:items-center gap-2.5 p-3 rounded-xl bg-mint border border-primary/30 text-[11px] sm:text-xs text-brand">
       <Stamp size={15} className="shrink-0 mt-0.5 sm:mt-0" />
       <p className="leading-relaxed min-w-0 flex-1">
         Kop resmi <span className="font-bold">{kop.namaLembaga}</span> (NPSN {kop.npsn || npsn}) terpasang otomatis pada setiap dokumen.
       </p>
       <Link
         href="/dashboard/guru/profil"
-        className="hidden sm:flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:text-emerald-900 shrink-0"
+        className="hidden sm:flex items-center gap-1 text-[11px] font-bold text-brand hover:text-brand shrink-0"
       >
         Profil <ExternalLink size={11} />
       </Link>

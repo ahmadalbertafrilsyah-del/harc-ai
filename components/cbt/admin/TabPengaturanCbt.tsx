@@ -54,22 +54,22 @@ export default function TabPengaturanCbt() {
 
   if (memuat) {
     return (
-      <div className="h-44 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)] animate-pulse" />
+      <div className="h-44 rounded-[6px] border border-[var(--ui-line)] bg-[var(--ui-bg)] animate-pulse" />
     );
   }
 
   return (
     <form onSubmit={simpan} className="max-w-[680px] space-y-6">
-      <div className="border-b border-[var(--rule)] pb-4">
-        <p className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+      <div className="border-b border-[var(--ui-line)] pb-4">
+        <p className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
           PENGATURAN CBT
         </p>
-        <h2 className="font-ljk-sans font-extrabold text-[22px] text-[#15171C]">
+        <h2 className=" font-extrabold text-[22px] text-[#15171C]">
           Pengumuman, kontak panitia &amp; tautan formulir
         </h2>
       </div>
 
-      <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 sm:p-6 space-y-4">
+      <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-5 sm:p-6 space-y-4">
         <div>
           <label className="block text-[13px] font-semibold text-[#15171C] mb-1.5">
             Teks pengumuman (tampil di beranda &amp; halaman masuk CBT)
@@ -79,7 +79,7 @@ export default function TabPengaturanCbt() {
             value={form.pengumuman}
             onChange={(e) => setForm({ ...form, pengumuman: e.target.value })}
             placeholder="Contoh: Ujian Gelombang 1 dibuka pukul 08.00–15.00 WIB. Pastikan email sama dengan Google Formulir."
-            className="ljk-input py-2.5 min-h-[90px]"
+            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2.5 min-h-[90px]"
           />
         </div>
 
@@ -93,7 +93,7 @@ export default function TabPengaturanCbt() {
               value={form.kontakPanitia}
               onChange={(e) => setForm({ ...form, kontakPanitia: e.target.value })}
               placeholder="0812-xxxx-xxxx"
-              className="ljk-input"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
             />
           </div>
 
@@ -106,7 +106,7 @@ export default function TabPengaturanCbt() {
               value={form.emailPanitia}
               onChange={(e) => setForm({ ...form, emailPanitia: e.target.value })}
               placeholder="panitia@mahatma.id"
-              className="ljk-input"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
             />
           </div>
         </div>
@@ -120,7 +120,7 @@ export default function TabPengaturanCbt() {
             value={form.tautanFormulir}
             onChange={(e) => setForm({ ...form, tautanFormulir: e.target.value })}
             placeholder="https://forms.gle/..."
-            className="ljk-input"
+            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
           />
         </div>
 
@@ -139,13 +139,13 @@ export default function TabPengaturanCbt() {
                 batasPelanggaranDefault: Math.max(1, Number(e.target.value) || 3),
               })
             }
-            className="ljk-input font-ljk-mono"
+            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka"
           />
         </div>
 
         <div className="pt-2 flex items-center justify-between gap-3">
           {tersimpan ? (
-            <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[var(--ok-fg)]">
+            <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[var(--ui-brand)]">
               <Check size={16} /> Pengaturan tersimpan.
             </span>
           ) : (
@@ -155,7 +155,7 @@ export default function TabPengaturanCbt() {
           <button
             type="submit"
             disabled={menyimpan}
-            className="ljk-btn-primary px-6 min-h-[44px] text-[14px]"
+            className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-6 min-h-[44px] text-[14px]"
           >
             {menyimpan ? "Menyimpan..." : "Simpan pengaturan"}
           </button>

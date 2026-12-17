@@ -1,98 +1,73 @@
 @import "tailwindcss";
 
+/* ==================================================================
+   TOKEN DESAIN OPSI 3: SEGAR & JELAS — SUMBER TUNGGAL WARNA HARC-AI
+================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ui-bg: #FFFFFF;
+  --bg-soft: #F7F9F8;
+  --mint: #EAF4EE;
+  --mint-2: #EEF6F0;
+  --ui-ink: #111827;
+  --text-2: #4B5563;
+  --ui-line: #E5E7EB;
+  --line-strong: #D1D5DB;
+  --ui-brand: #275F3A;
+  --primary: #2B7A4B;
+  --primary-hover: #23653E;
+  --gold: #CFA344;
+  --gold-soft: #FBF1D9;
+  --gold-ink: #6E5212;
+  --mark: #F3D58A;
+  --warn-bg: #FFF1D6;
+  --warn-ink: #8A4B00;
+  --ragu-bg: #FFE9A8;
+  --ragu-line: #E0A100;
+  --ragu-ink: #5C3D00;
+  --ui-danger: #B42318;
+  --danger-bg: #FEECEB;
+  --role-blue-bg: #E8F0FE;
+  --role-blue-ink: #1D4ED8;
+  --role-orange-bg: #FEF3E2;
+  --role-orange-ink: #B45309;
+  --role-purple-bg: #F3E8FF;
+  --role-purple-ink: #7E22CE;
+  --focus-ring: rgba(43, 122, 75, 0.35);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-ljk-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-ljk-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-}
+  --font-sans: var(--font-sans-ui), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-bg: var(--ui-bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-mint: var(--mint);
+  --color-mint-2: var(--mint-2);
+  --color-ink: var(--ui-ink);
+  --color-text-2: var(--text-2);
+  --color-line: var(--ui-line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--ui-brand);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-ink: var(--gold-ink);
+  --color-mark: var(--mark);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-ink: var(--warn-ink);
+  --color-ragu-bg: var(--ragu-bg);
+  --color-ragu-line: var(--ragu-line);
+  --color-ragu-ink: var(--ragu-ink);
+  --color-danger: var(--ui-danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-role-blue-bg: var(--role-blue-bg);
+  --color-role-blue-ink: var(--role-blue-ink);
+  --color-role-orange-bg: var(--role-orange-bg);
+  --color-role-orange-ink: var(--role-orange-ink);
+  --color-role-purple-bg: var(--role-purple-bg);
+  --color-role-purple-ink: var(--role-purple-ink);
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-ljk-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-}
-
-/* ==================================================================
-   TOKEN DESAIN HARC-AI
-   Sumber tunggal untuk warna terang/gelap. Dipakai oleh <html>
-   (disetel skrip bootstrap di layout) maupun oleh pembungkus
-   halaman yang menyetel data-theme sendiri.
-================================================================== */
-[data-theme="light"] {
-  --bg: #f7f5f1;
-  --bg-2: #f1ede6;
-  --surface: #fffdfa;
-  --surface-2: #f3f0ea;
-  --ink: #1a1f2e;
-  --ink-2: #5b6274;
-  --ink-3: #8e93a1;
-  --line: #e3ded4;
-  --line-soft: #ede9e1;
-  --brand: #1f3053;
-  --brand-soft: #e8ebf2;
-  --brand-ink: #ffffff;
-  --accent: #146a5e;
-  --accent-soft: #e4efec;
-  --focus: #1f3053;
-  --danger: #9b2c2c;
-  --danger-soft: #fbeaea;
-  --shadow-soft: 0 1px 2px rgba(26, 31, 46, 0.04), 0 8px 24px -12px rgba(26, 31, 46, 0.14);
-  --shadow-lift: 0 2px 4px rgba(26, 31, 46, 0.05), 0 18px 40px -18px rgba(26, 31, 46, 0.22);
-  --texture: rgba(26, 31, 46, 0.022);
-  --glow-a: rgba(31, 48, 83, 0.16);
-  --glow-b: rgba(20, 106, 94, 0.15);
-  --ring: rgba(31, 48, 83, 0.12);
-}
-
-[data-theme="dark"] {
-  --bg: #12151c;
-  --bg-2: #161a23;
-  --surface: #1a1f2a;
-  --surface-2: #222735;
-  --ink: #edeef1;
-  --ink-2: #a5aab8;
-  --ink-3: #757b8b;
-  --line: #2c3340;
-  --line-soft: #242a35;
-  --brand: #b9c7e8;
-  --brand-soft: #232a3a;
-  --brand-ink: #12151c;
-  --accent: #6fc3b4;
-  --accent-soft: #1b2a2a;
-  --focus: #b9c7e8;
-  --danger: #f2a0a0;
-  --danger-soft: #2e1d1d;
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
-  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 40px -18px rgba(0, 0, 0, 0.7);
-  --texture: rgba(255, 255, 255, 0.018);
-  --glow-a: rgba(120, 150, 210, 0.16);
-  --glow-b: rgba(80, 180, 165, 0.14);
-  --ring: rgba(185, 199, 232, 0.16);
-}
-
-/* Latar dokumen ikut tema, termasuk saat layar dipantulkan (overscroll). */
-html[data-theme] body {
-  background: var(--bg);
-  color: var(--ink);
-}
-
-/* ==================================================================
-   UTILITAS DASHBOARD & MEDIA QUERY RESPONSIF
-   Dipakai oleh seluruh halaman dashboard dan navigasi mobile.
-================================================================== */
 
 html {
   max-width: 100%;
@@ -101,19 +76,55 @@ html {
 }
 
 body {
+  background: var(--ui-bg);
+  color: var(--ui-ink);
+  font-family: var(--font-sans-ui), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   max-width: 100%;
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Matikan pull-to-refresh & efek pantulan browser di area scroll aplikasi */
+.ui-focus:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.tabular-angka {
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-stabilo {
+  background-image: linear-gradient(
+    transparent 58%,
+    var(--mark) 58%,
+    var(--mark) 92%,
+    transparent 92%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* ==================================================================
+   UTILITAS DASHBOARD, PWA & RESPONSIF
+================================================================== */
 .dashboard-scroll {
   overscroll-behavior: none !important;
   overscroll-behavior-y: none !important;
   -webkit-overflow-scrolling: touch;
 }
 
-/* Saat terinstal di HP (mode standalone PWA), hilangkan kesan web browser pada kontrol navigasi */
+.dashboard-scroll,
+.dashboard-scroll * {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.dashboard-scroll::-webkit-scrollbar,
+.dashboard-scroll *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 @media (display-mode: standalone) {
   html,
   body {
@@ -130,7 +141,6 @@ body {
   }
 }
 
-/* Ruang aman untuk bilah gestur iOS / notch pada bottom navigation. */
 .pb-safe {
   padding-bottom: max(0.375rem, env(safe-area-inset-bottom, 0px));
 }
@@ -139,7 +149,6 @@ body {
   padding-top: env(safe-area-inset-top, 0px);
 }
 
-/* Optimasi sentuhan & responsivitas media query untuk layar ponsel/tablet */
 @media (max-width: 767px) {
   button,
   a,
@@ -153,22 +162,13 @@ body {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   select,
   textarea {
-    font-size: max(14px, 1em);
+    font-size: max(16px, 1em);
   }
 }
 
-/* Penyesuaian simetri tablet (md) agar container tetap proporsional */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .dashboard-scroll {
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
-  }
-}
-
-/* Scrollbar tipis untuk panel daftar (antrean tugas, dsb.). */
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-color: #D1D5DB transparent;
 }
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
@@ -178,14 +178,13 @@ body {
   background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #cbd5e1;
+  background-color: #D1D5DB;
   border-radius: 9999px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: #94a3b8;
+  background-color: #9CA3AF;
 }
 
-/* Geser horizontal tanpa scrollbar (baris aksi cepat di mobile). */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -194,9 +193,8 @@ body {
   display: none;
 }
 
-/* Hormati preferensi pengguna yang meminimalkan animasi, kecuali indikator pemuatan agar pengguna tahu proses AI sedang berjalan. */
 @media (prefers-reduced-motion: reduce) {
-  *:not(.harc-orbit-slow):not(.harc-orbit-reverse):not(.harc-shimmer):not(.animate-spin),
+  *:not(.harc-orbit-slow):not(.harc-shimmer):not(.animate-spin),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
@@ -207,7 +205,7 @@ body {
 }
 
 /* ==================================================================
-   ANIMASI LOADING LOGO HARC-AI (MAHATMA ACADEMY)
+   ANIMASI LOADING LOGO HARC-AI
 ================================================================== */
 @keyframes harcOrbitSlow {
   from {
@@ -215,25 +213,6 @@ body {
   }
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes harcOrbitReverse {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-@keyframes harcLogoFloat {
-  0%,
-  100% {
-    transform: translateY(0px) scale(1);
-  }
-  50% {
-    transform: translateY(-3px) scale(1.04);
   }
 }
 
@@ -247,15 +226,7 @@ body {
 }
 
 .harc-orbit-slow {
-  animation: harcOrbitSlow 3.2s linear infinite;
-}
-
-.harc-orbit-reverse {
-  animation: harcOrbitReverse 2.2s linear infinite;
-}
-
-.harc-logo-float {
-  animation: harcLogoFloat 2.4s ease-in-out infinite;
+  animation: harcOrbitSlow 2.6s linear infinite;
 }
 
 .harc-shimmer {
@@ -263,174 +234,8 @@ body {
 }
 
 /* ==================================================================
-   TOKEN DESAIN LJK (LEMBAR JAWABAN KOMPUTER) — BERANDA & MODUL CBT
-   Dipakai konsisten di /, /cbt/**, dan tab CBT di dashboard admin.
+   TEKS ARAB & RUMUS MATEMATIKA (DOKUMEN & SOAL)
 ================================================================== */
-:root {
-  --paper: #F4F2EC;
-  --sheet: #FFFDF8;
-  --ljk-text: #15171C;
-  --muted: #5E6470;
-  --rule: #D9D5CB;
-  --field: #CFC9BD;
-  --ljk-ink: #B0485C;
-  --ljk-line: #D98A98;
-  --ljk-faint: #E7B4BC;
-  --graphite: #2A2D34;
-  --link: #0E6F67;
-  --ok-bg: #E3F2EC;
-  --ok-fg: #0B4F3B;
-  --ragu: #FCEBC7;
-  --ragu-line: #E9A23B;
-  --ljk-danger: #B42318;
-  /* Warna "map" per layanan (hanya untuk label bab, tab, titik, dan garis tipis) */
-  --map-ajar: #0E6F67;
-  --map-kisi: #3446A0;
-  --map-diskusi: #8A5A0B;
-  --map-cbt: #B0485C;
-  --map-dash: #15171C;
-}
-
-.ljk-surface {
-  --ink: #15171C;
-  --danger: #B42318;
-  background-color: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-ljk-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-}
-
-.font-ljk-sans {
-  font-family: var(--font-ljk-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-}
-
-.font-ljk-mono {
-  font-family: var(--font-ljk-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-}
-
-.ljk-focus:focus-visible,
-.ljk-surface button:focus-visible,
-.ljk-surface a:focus-visible,
-.ljk-surface input:focus-visible,
-.ljk-surface select:focus-visible,
-.ljk-surface textarea:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(21, 23, 28, 0.14);
-}
-
-@layer components {
-  .ljk-btn-primary {
-    background-color: #15171C;
-    color: #F4F2EC;
-    border: 1.5px solid #15171C;
-    border-radius: 10px;
-    font-weight: 700;
-    transition: background-color 140ms ease, transform 120ms ease, opacity 140ms ease;
-  }
-  .ljk-btn-primary:hover:not(:disabled) {
-    background-color: #2A2D34;
-  }
-  .ljk-btn-primary:active:not(:disabled) {
-    transform: translateY(1px);
-  }
-  .ljk-btn-primary:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  .ljk-btn-secondary {
-    background-color: transparent;
-    color: #15171C;
-    border: 1.5px solid #15171C;
-    border-radius: 10px;
-    font-weight: 700;
-    transition: background-color 140ms ease, transform 120ms ease, opacity 140ms ease;
-  }
-  .ljk-btn-secondary:hover:not(:disabled) {
-    background-color: rgba(21, 23, 28, 0.05);
-  }
-  .ljk-btn-secondary:active:not(:disabled) {
-    transform: translateY(1px);
-  }
-  .ljk-btn-secondary:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  .ljk-input {
-    width: 100%;
-    background-color: var(--sheet);
-    color: #15171C;
-    border: 1.5px solid var(--field);
-    border-radius: 10px;
-    min-height: 46px;
-    padding: 0 14px;
-    font-size: 16px;
-    transition: border-color 140ms ease, box-shadow 140ms ease;
-  }
-  .ljk-input::placeholder {
-    color: #878C96;
-  }
-  .ljk-input:focus {
-    border-color: #15171C;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(21, 23, 28, 0.12);
-  }
-}
-
-.ljk-kertas-bergaris {
-  background-color: var(--sheet);
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 25px,
-    var(--ljk-faint) 25px,
-    var(--ljk-faint) 26px
-  );
-  line-height: 26px;
-}
-
-/* Penyeragaman halus seluruh sub-halaman Dashboard agar senada dengan sistem kertas LJK (anti AI slop) */
-.admin-ljk-theme {
-  font-family: var(--font-ljk-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  color: #15171C;
-}
-/* Sembunyikan batang scrollbar bawaan di seluruh area dashboard, tetap bisa digulir halus */
-.dashboard-scroll,
-.dashboard-scroll *,
-.admin-ljk-theme,
-.admin-ljk-theme * {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.dashboard-scroll::-webkit-scrollbar,
-.dashboard-scroll *::-webkit-scrollbar,
-.admin-ljk-theme::-webkit-scrollbar,
-.admin-ljk-theme *::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.admin-ljk-theme .bg-white {
-  background-color: var(--sheet);
-}
-.admin-ljk-theme .bg-slate-50 {
-  background-color: var(--paper);
-}
-.admin-ljk-theme .border-slate-200,
-.admin-ljk-theme .border-slate-100,
-.admin-ljk-theme .border-indigo-100 {
-  border-color: var(--rule);
-}
-.admin-ljk-theme .rounded-2xl,
-.admin-ljk-theme .rounded-3xl {
-  border-radius: 6px;
-}
-.admin-ljk-theme .shadow-sm,
-.admin-ljk-theme .shadow-md {
-  box-shadow: none;
-}
-
-/* Teks Arab menggunakan Traditional Arabic (fallback Amiri di perangkat non-Windows) */
 .teks-arab {
   font-family: "Traditional Arabic", var(--font-arab), "Amiri", "Scheherazade New", serif !important;
   font-size: 1.35em;
@@ -439,7 +244,6 @@ body {
   unicode-bidi: isolate;
 }
 
-/* Rumus Matematika (akar, pecahan) */
 .math-root {
   white-space: nowrap;
   display: inline-flex;
@@ -459,5 +263,3 @@ body {
   line-height: 1.1;
   margin: 0 2px;
 }
-
-

@@ -57,42 +57,42 @@ export default function ManajemenSiswaLembaga() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-6xl mx-auto space-y-5 md:space-y-6 pb-4">
       
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4 md:pb-5">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-4 md:pb-5">
         <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900`}>Data Siswa Terdaftar</h1>
-          <p className="text-slate-500 text-xs sm:text-sm mt-1.5">
+          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink`}>Data Siswa Terdaftar</h1>
+          <p className="text-text-2 text-xs sm:text-sm mt-1.5">
             Daftar seluruh peserta didik yang terasosiasi dengan <strong>{namaInstansi}</strong>.
           </p>
         </div>
-        <div className="flex items-center gap-2 bg-white border border-slate-300 px-3 py-2.5 rounded-xl w-full md:w-72 shadow-sm">
-          <Search size={16} className="text-slate-400 shrink-0" />
+        <div className="flex items-center gap-2 bg-white border border-line-strong px-3 py-2.5 rounded-xl w-full md:w-72 shadow-sm">
+          <Search size={16} className="text-text-2 shrink-0" />
           <input 
             type="text" 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari nama atau email siswa..." 
-            className="bg-transparent border-none outline-none text-sm w-full font-medium text-slate-700" 
+            className="bg-transparent border-none outline-none text-sm w-full font-medium text-ink" 
           />
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-sm border border-line overflow-hidden">
         {/* Mobile Card View */}
-        <div className="block md:hidden p-3 space-y-3 bg-slate-50/30">
+        <div className="block md:hidden p-3 space-y-3 bg-bg-soft">
           {filteredSiswa.length > 0 ? filteredSiswa.map((siswa) => (
-            <div key={siswa.id} className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+            <div key={siswa.id} className="bg-white p-3.5 rounded-xl border border-line shadow-sm space-y-2.5">
               <div className="flex items-start justify-between gap-2.5">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-10 h-10 bg-purple-100 text-purple-700 font-bold rounded-lg flex items-center justify-center shrink-0">
                     {siswa.nama ? siswa.nama.charAt(0).toUpperCase() : "S"}
                   </div>
                   <div className="min-w-0">
-                    <p className="font-bold text-slate-800 text-sm truncate">{siswa.nama}</p>
-                    <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5 truncate"><Mail size={10} className="shrink-0"/> {siswa.email}</p>
+                    <p className="font-bold text-ink text-sm truncate">{siswa.nama}</p>
+                    <p className="text-[11px] text-text-2 flex items-center gap-1 mt-0.5 truncate"><Mail size={10} className="shrink-0"/> {siswa.email}</p>
                   </div>
                 </div>
                 {siswa.status === 'Aktif' || !siswa.status ? (
-                  <span className="px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded-md border bg-emerald-50 text-emerald-700 border-emerald-200 inline-flex items-center gap-1 shrink-0">
+                  <span className="px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded-md border bg-mint text-brand border-primary/30 inline-flex items-center gap-1 shrink-0">
                     <UserCheck size={11}/> Aktif
                   </span>
                 ) : (
@@ -101,12 +101,12 @@ export default function ManajemenSiswaLembaga() {
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-slate-500 pt-2 border-t border-slate-100 truncate">{namaInstansi}</p>
+              <p className="text-[11px] text-text-2 pt-2 border-t border-line truncate">{namaInstansi}</p>
             </div>
           )) : (
-            <div className="py-12 px-4 text-center text-slate-400 bg-white rounded-xl border border-slate-200">
-              <GraduationCap size={36} className="mx-auto text-slate-300 mb-2.5" />
-              <p className="font-bold text-sm text-slate-600">Tidak ada siswa ditemukan</p>
+            <div className="py-12 px-4 text-center text-text-2 bg-white rounded-xl border border-line">
+              <GraduationCap size={36} className="mx-auto text-text-2 mb-2.5" />
+              <p className="font-bold text-sm text-text-2">Tidak ada siswa ditemukan</p>
               <p className="text-xs mt-1">Belum ada siswa yang mendaftar menggunakan NPSN yang sama dengan lembaga Anda.</p>
             </div>
           )}
@@ -116,20 +116,20 @@ export default function ManajemenSiswaLembaga() {
         <div className="hidden md:block overflow-x-auto custom-scrollbar">
           <table className="w-full text-left border-collapse min-w-[600px]">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-[10px] uppercase tracking-widest text-slate-500 font-bold">
+              <tr className="bg-bg-soft border-b border-line text-[10px] uppercase tracking-widest text-text-2 font-bold">
                 <th className="px-6 py-4 whitespace-nowrap">Profil Siswa</th>
                 <th className="px-6 py-4 whitespace-nowrap">Status Akun</th>
                 <th className="px-6 py-4 whitespace-nowrap">Asal Instansi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line">
               <AnimatePresence>
                 {filteredSiswa.length > 0 ? (
                   filteredSiswa.map((siswa) => (
                     <motion.tr 
                       key={siswa.id} 
                       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                      className="hover:bg-slate-50/80 transition-colors"
+                      className="hover:bg-bg-soft transition-colors"
                     >
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center gap-3">
@@ -137,14 +137,14 @@ export default function ManajemenSiswaLembaga() {
                             {siswa.nama ? siswa.nama.charAt(0).toUpperCase() : "S"}
                           </div>
                           <div>
-                            <p className="font-bold text-slate-800 text-sm">{siswa.nama}</p>
-                            <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5"><Mail size={10}/> {siswa.email}</p>
+                            <p className="font-bold text-ink text-sm">{siswa.nama}</p>
+                            <p className="text-[11px] text-text-2 flex items-center gap-1 mt-0.5"><Mail size={10}/> {siswa.email}</p>
                           </div>
                         </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         {siswa.status === 'Aktif' || !siswa.status ? (
-                          <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md border bg-emerald-50 text-emerald-700 border-emerald-200 flex items-center gap-1 w-max">
+                          <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md border bg-mint text-brand border-primary/30 flex items-center gap-1 w-max">
                             <UserCheck size={12}/> Aktif
                           </span>
                         ) : (
@@ -154,15 +154,15 @@ export default function ManajemenSiswaLembaga() {
                         )}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                         <p className="text-xs font-medium text-slate-600">{namaInstansi}</p>
+                         <p className="text-xs font-medium text-text-2">{namaInstansi}</p>
                       </td>
                     </motion.tr>
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={3} className="px-6 py-16 text-center text-slate-400">
-                      <GraduationCap size={40} className="mx-auto text-slate-300 mb-3" />
-                      <p className="font-bold text-sm text-slate-600">Tidak ada siswa ditemukan</p>
+                    <td colSpan={3} className="px-6 py-16 text-center text-text-2">
+                      <GraduationCap size={40} className="mx-auto text-text-2 mb-3" />
+                      <p className="font-bold text-sm text-text-2">Tidak ada siswa ditemukan</p>
                       <p className="text-xs mt-1">Belum ada siswa yang mendaftar menggunakan NPSN yang sama dengan lembaga Anda.</p>
                     </td>
                   </tr>

@@ -1,6 +1,14 @@
 "use client";
 
-import { Suspense, useEffect, useState, type FormEvent } from "react";
+import {
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type ClipboardEvent,
+  type FormEvent,
+  type KeyboardEvent,
+} from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -10,7 +18,7 @@ import {
   signInWithPopup,
 } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
-import { Check, Eye, EyeOff, Loader2 } from "lucide-react";
+import { ArrowLeft, Check, Eye, EyeOff, Info, Loader2 } from "lucide-react";
 import { authCbt, dbCbt } from "@/lib/firebaseCbt";
 import { useCbtAuth } from "@/lib/useCbtAuth";
 import {
@@ -18,7 +26,15 @@ import {
   pesanErrorFirebaseCbt,
   type PengaturanUmumCbt,
 } from "@/lib/cbtTypes";
-import { KotakOtp, WordmarkLjk } from "@/components/ljk";
+import {
+  Brand,
+  Button,
+  Card,
+  Input,
+  Label,
+  Spinner,
+  Tabs,
+} from "@/components/ui";
 
 function IkonGoogle() {
   return (
@@ -40,6 +56,78 @@ function IkonGoogle() {
         d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
       />
     </svg>
+  );
+}
+
+function InputOtpEnamKotak({
+  value,
+  onChange,
+  disabled,
+}: {
+  value: string;
+  onChange: (next: string) => void;
+  disabled?: boolean;
+}) {
+  const refs = useRef<Array<HTMLInputElement | null>>([]);
+  const digits = Array.from({ length: 6 }, (_, i) => value[i] || "");
+
+  const updateAt = (idx: number, raw: string) => {
+    const clean = raw.replace(/\D/g, "");
+    if (!clean) {
+      const next = digits.slice();
+      next[idx] = "";
+      onChange(next.join(""));
+      return;
+    }
+    const next = digits.slice();
+    for (let i = 0; i < clean.length && idx + i < 6; i++) {
+      next[idx + i] = clean[i];
+    }
+    onChange(next.join(""));
+    const fokusBerikut = Math.min(5, idx + clean.length);
+    refs.current[fokusBerikut]?.focus();
+  };
+
+  const handleKeyDown = (idx: number, e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Backspace" && !digits[idx] && idx > 0) {
+      refs.current[idx - 1]?.focus();
+    } else if (e.key === "ArrowLeft" && idx > 0) {
+      refs.current[idx - 1]?.focus();
+    } else if (e.key === "ArrowRight" && idx < 5) {
+      refs.current[idx + 1]?.focus();
+    }
+  };
+
+  const handlePaste = (e: ClipboardEvent<HTMLInputElement>) => {
+    e.preventDefault();
+    const pasted = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, 6);
+    if (!pasted) return;
+    onChange(pasted);
+    refs.current[Math.min(5, pasted.length - 1)]?.focus();
+  };
+
+  return (
+    <div className="grid grid-cols-6 gap-2">
+      {digits.map((d, idx) => (
+        <input
+          key={idx}
+          ref={(el) => {
+            refs.current[idx] = el;
+          }}
+          type="text"
+          inputMode="numeric"
+          autoComplete={idx === 0 ? "one-time-code" : "off"}
+          maxLength={6}
+          disabled={disabled}
+          value={d}
+          aria-label={`Angka OTP ke-${idx + 1}`}
+          onChange={(e) => updateAt(idx, e.target.value)}
+          onKeyDown={(e) => handleKeyDown(idx, e)}
+          onPaste={handlePaste}
+          className="h-12 w-full rounded-[10px] border border-line-strong bg-bg text-center tabular-angka text-[18px] font-bold text-ink focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-bg-soft disabled:opacity-60"
+        />
+      ))}
+    </div>
   );
 }
 
@@ -94,14 +182,12 @@ function HalamanMasukDaftarCbtInner() {
       .catch(() => {});
   }, []);
 
-  // Hitung mundur tombol kirim ulang OTP
   useEffect(() => {
     if (hitungMundurOtp <= 0) return;
     const t = window.setTimeout(() => setHitungMundurOtp((s) => s - 1), 1000);
     return () => window.clearTimeout(t);
   }, [hitungMundurOtp]);
 
-  // Jika sudah masuk sebagai peserta CBT aktif, langsung ke /cbt/beranda
   useEffect(() => {
     if (!loading && user && profil && profil.aktif !== false) {
       const q = kodeDariUrl ? `?kode=${encodeURIComponent(kodeDariUrl)}` : "";
@@ -167,7 +253,9 @@ function HalamanMasukDaftarCbtInner() {
 
       if (!res.ok) {
         await authCbt.signOut();
-        setGalatMasuk(data?.error || "Akun Google belum terdaftar sebagai peserta CBT.");
+        setGalatMasuk(
+          data?.error || "Akun Google belum terdaftar sebagai peserta CBT."
+        );
         if (data?.belumTerdaftar && data?.email) {
           setEmailGoogleBelumDaftar(data.email);
         }
@@ -181,9 +269,10 @@ function HalamanMasukDaftarCbtInner() {
         typeof err === "object" && err !== null && "code" in err
           ? String((err as { code?: unknown }).code || "")
           : "";
-      if (kode === "auth/popup-closed-by-user" || kode === "auth/cancelled-popup-request") {
-        // Pengguna menutup jendela pilih akun Google
-      } else {
+      if (
+        kode !== "auth/popup-closed-by-user" &&
+        kode !== "auth/cancelled-popup-request"
+      ) {
         setGalatMasuk(pesanErrorFirebaseCbt(err));
       }
     } finally {
@@ -303,552 +392,456 @@ function HalamanMasukDaftarCbtInner() {
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col lg:grid lg:grid-cols-12">
-      {/* ==============================================================
-          PANEL KIRI (KHUSUS LAPTOP lg+) — tinta gelap bergaris tipis
-      ============================================================== */}
-      <aside
-        className="hidden lg:flex lg:col-span-5 bg-[#15171C] text-[var(--paper)] flex-col justify-between p-10 xl:p-12"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(to bottom, transparent 0px, transparent 47px, rgba(255,255,255,0.05) 47px, rgba(255,255,255,0.05) 48px)",
-        }}
-      >
-        <div>
-          <Link href="/">
-            <WordmarkLjk sublabel="CBT" gelap />
+    <div className="min-h-[100dvh] flex flex-col bg-bg-soft text-ink">
+      <header className="pt-safe border-b border-line bg-bg">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <Link href="/" className="ui-focus rounded-lg">
+            <Brand sublabel="Ujian CBT" ukuran="sm" />
           </Link>
-        </div>
-
-        <div className="my-auto py-12">
-          <p className="font-ljk-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ljk-line)]">
-            PESERTA UMUM &amp; SISWA
-          </p>
-          <h1 className="mt-3 font-ljk-sans font-extrabold text-[42px] xl:text-[46px] leading-[1.03] tracking-[-0.035em] text-[var(--paper)]">
-            Tidak perlu akun sekolah.
-          </h1>
-          <p className="mt-4 text-[15px] leading-relaxed text-[#B8BCC6] max-w-[360px]">
-            Daftar cepat dengan email dan kode OTP. Setelah terdaftar, kamu bisa masuk memakai
-            kata sandi atau langsung dengan akun Google.
-          </p>
-
-          {infoCbt?.pengumuman && (
-            <div className="mt-8 border-t border-white/15 pt-4 max-w-[360px]">
-              <div className="font-ljk-mono text-[10px] uppercase tracking-[0.14em] text-[var(--ljk-line)]">
-                PENGUMUMAN PANITIA
-              </div>
-              <p className="mt-1.5 text-[13.5px] text-[#E5E7EB] leading-relaxed">
-                {infoCbt.pengumuman}
-              </p>
-            </div>
-          )}
-        </div>
-
-        <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[13.5px] font-medium text-[#B8BCC6] hover:text-white transition-colors"
+            className="ui-focus inline-flex items-center gap-1.5 text-[14px] font-medium text-text-2 hover:text-ink py-2 px-2.5 rounded-lg"
           >
-            Kembali ke beranda
-          </Link>
-        </div>
-      </aside>
-
-      {/* ==============================================================
-          HEADER HP & TABLET (< lg)
-      ============================================================== */}
-      <header className="lg:hidden pt-safe border-b border-[var(--rule)] bg-[var(--paper)]">
-        <div className="max-w-[520px] mx-auto px-4 h-14 flex items-center justify-between">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#15171C] py-2"
-          >
-            <span className="font-ljk-mono">←</span> Kembali
-          </Link>
-          <Link href="/">
-            <WordmarkLjk sublabel="" />
+            <ArrowLeft size={16} />
+            <span>Kembali ke beranda</span>
           </Link>
         </div>
       </header>
 
-      {/* ==============================================================
-          PANEL KANAN — FORM MASUK / DAFTAR
-      ============================================================== */}
-      <main className="flex-1 lg:col-span-7 flex items-center justify-center px-4 py-8 sm:px-8 lg:px-14 bg-[var(--paper)]">
-        <div className="w-full max-w-[420px]">
-          {/* Switcher Tab Ringkas */}
-          <div className="flex items-center gap-6 border-b border-[var(--rule)] mb-7">
-            <button
-              type="button"
-              onClick={() => {
-                setTab("masuk");
-                setGalatDaftar("");
-              }}
-              className={`pb-3 text-[14px] font-bold border-b-2 -mb-px transition-colors ${
-                tab === "masuk"
-                  ? "border-[#15171C] text-[#15171C]"
-                  : "border-transparent text-[var(--muted)] hover:text-[#15171C]"
-              }`}
-            >
-              Masuk
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTab("daftar");
-                setGalatMasuk("");
-              }}
-              className={`pb-3 text-[14px] font-bold border-b-2 -mb-px transition-colors ${
-                tab === "daftar"
-                  ? "border-[#15171C] text-[#15171C]"
-                  : "border-transparent text-[var(--muted)] hover:text-[#15171C]"
-              }`}
-            >
-              Daftar
-            </button>
-          </div>
-
-          {tab === "masuk" ? (
-            /* -------------------- FORM MASUK -------------------- */
-            <div>
-              <p className="font-ljk-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ljk-ink)]">
-                MASUK
-              </p>
-              <h2 className="mt-1.5 font-ljk-sans font-extrabold text-[28px] sm:text-[32px] leading-[1.08] tracking-[-0.03em] text-[#15171C]">
-                Selamat datang kembali.
-              </h2>
-
-              {galatMasuk && (
-                <div
-                  role="alert"
-                  className="mt-5 px-3.5 py-3 rounded-[8px] border border-[var(--ljk-danger)]/35 bg-[#FEF2F2] text-[var(--ljk-danger)] text-[13.5px] leading-snug space-y-2"
-                >
-                  <p>{galatMasuk}</p>
-                  {emailGoogleBelumDaftar && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEmailDaftar(emailGoogleBelumDaftar);
-                        setLangkahDaftar(1);
-                        setTab("daftar");
-                        setGalatMasuk("");
-                      }}
-                      className="inline-block font-semibold text-[#15171C] underline underline-offset-4 text-[13px]"
-                    >
-                      Daftar dengan {emailGoogleBelumDaftar} →
-                    </button>
-                  )}
-                </div>
-              )}
-
-              <form onSubmit={handleMasuk} className="mt-6 space-y-4">
-                <div>
-                  <label
-                    htmlFor="cbt-email-masuk"
-                    className="block text-[13px] font-semibold text-[#15171C] mb-1.5"
-                  >
-                    Email
-                  </label>
-                  <input
-                    id="cbt-email-masuk"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    value={emailMasuk}
-                    onChange={(e) => setEmailMasuk(e.target.value)}
-                    placeholder="email yang sudah didaftarkan"
-                    className="ljk-input"
-                  />
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label
-                      htmlFor="cbt-sandi-masuk"
-                      className="text-[13px] font-semibold text-[#15171C]"
-                    >
-                      Kata sandi
-                    </label>
-                    <Link
-                      href="/cbt/lupa-sandi"
-                      className="text-[12.5px] font-semibold text-[var(--link)] hover:underline underline-offset-4"
-                    >
-                      Lupa kata sandi?
-                    </Link>
-                  </div>
-                  <div className="relative">
-                    <input
-                      id="cbt-sandi-masuk"
-                      type={lihatSandiMasuk ? "text" : "password"}
-                      autoComplete="current-password"
-                      required
-                      value={sandiMasuk}
-                      onChange={(e) => setSandiMasuk(e.target.value)}
-                      placeholder="Masukkan kata sandi"
-                      className="ljk-input pr-11"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setLihatSandiMasuk((v) => !v)}
-                      aria-label={lihatSandiMasuk ? "Sembunyikan sandi" : "Lihat sandi"}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-[var(--muted)] hover:text-[#15171C]"
-                    >
-                      {lihatSandiMasuk ? <EyeOff size={18} /> : <Eye size={18} />}
-                    </button>
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={sedangMasuk || sedangGoogle}
-                  className="ljk-btn-primary w-full min-h-[48px] text-[15px] inline-flex items-center justify-center gap-2 mt-2"
-                >
-                  {sedangMasuk ? (
-                    <>
-                      <Loader2 size={17} className="animate-spin" />
-                      <span>Memeriksa...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Masuk</span>
-                      <span className="font-ljk-mono">→</span>
-                    </>
-                  )}
-                </button>
-              </form>
-
-              {/* Pembatas & Tombol Masuk dengan Google */}
-              <div className="my-5 flex items-center gap-3">
-                <span className="flex-1 h-px bg-[var(--rule)]" />
-                <span className="font-ljk-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--muted)]">
-                  ATAU
-                </span>
-                <span className="flex-1 h-px bg-[var(--rule)]" />
+      <main className="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
+        <div className="w-full max-w-[460px] space-y-4">
+          {infoCbt?.pengumuman && (
+            <div className="rounded-xl border border-line bg-mint-2 px-4 py-3 flex items-start gap-2.5 text-[14px] text-ink">
+              <Info size={18} className="text-brand shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-brand">Pengumuman panitia</p>
+                <p className="text-text-2 mt-0.5 leading-snug">
+                  {infoCbt.pengumuman}
+                </p>
               </div>
-
-              <button
-                type="button"
-                disabled={sedangGoogle || sedangMasuk}
-                onClick={() => void handleMasukGoogle()}
-                className="w-full min-h-[48px] px-4 rounded-[10px] border-[1.5px] border-[var(--field)] bg-[var(--sheet)] hover:border-[#15171C] text-[#15171C] font-semibold text-[14.5px] inline-flex items-center justify-center gap-2.5 transition-colors disabled:opacity-50"
-              >
-                {sedangGoogle ? (
-                  <>
-                    <Loader2 size={17} className="animate-spin" />
-                    <span>Menghubungkan ke Google...</span>
-                  </>
-                ) : (
-                  <>
-                    <IkonGoogle />
-                    <span>Masuk dengan Google</span>
-                  </>
-                )}
-              </button>
-              <p className="mt-2 text-center text-[12px] text-[var(--muted)]">
-                Khusus akun Google yang emailnya sudah didaftarkan di halaman Daftar.
-              </p>
             </div>
-          ) : (
-            /* -------------------- FORM DAFTAR 2 LANGKAH (DATA DIRI -> OTP) -------------------- */
-            <div>
-              <p className="font-ljk-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ljk-ink)]">
-                PESERTA BARU
-              </p>
-              <h2 className="mt-1.5 font-ljk-sans font-extrabold text-[28px] sm:text-[32px] leading-[1.08] tracking-[-0.03em] text-[#15171C]">
-                Buat akun CBT
-              </h2>
+          )}
 
-              {/* Stepper 2 langkah berupa bulatan */}
-              <div className="mt-5 flex items-center gap-2.5 text-[12.5px]">
-                <span className="inline-flex items-center gap-2 shrink-0">
-                  <span
-                    className={`w-6 h-6 rounded-full font-ljk-mono text-[11px] font-semibold inline-flex items-center justify-center ${
-                      langkahDaftar >= 1
-                        ? "bg-[var(--graphite)] text-[var(--paper)]"
-                        : "border border-[var(--ljk-line)] text-[var(--ljk-ink)]"
-                    }`}
-                  >
-                    1
-                  </span>
-                  <span className="font-semibold text-[#15171C]">Data akun</span>
-                </span>
-                <span className="flex-1 h-px bg-[var(--rule)]" />
-                <span className="inline-flex items-center gap-2 shrink-0">
-                  <span
-                    className={`w-6 h-6 rounded-full font-ljk-mono text-[11px] font-semibold inline-flex items-center justify-center ${
-                      langkahDaftar === 2
-                        ? "bg-[var(--graphite)] text-[var(--paper)]"
-                        : "border border-[var(--ljk-line)] text-[var(--ljk-ink)]"
-                    }`}
-                  >
-                    2
-                  </span>
-                  <span
-                    className={
-                      langkahDaftar === 2
-                        ? "font-semibold text-[#15171C]"
-                        : "text-[var(--muted)]"
-                    }
-                  >
-                    Kode OTP email
-                  </span>
-                </span>
-              </div>
+          <Card padding="lg" className="shadow-sm">
+            <div className="mb-6">
+              <Tabs
+                aktif={tab}
+                onChange={(v) => {
+                  setTab(v);
+                  setGalatMasuk("");
+                  setGalatDaftar("");
+                }}
+                items={[
+                  { id: "masuk", label: "Masuk" },
+                  { id: "daftar", label: "Daftar peserta" },
+                ]}
+              />
+            </div>
 
-              {galatDaftar && (
-                <div
-                  role="alert"
-                  className="mt-5 px-3.5 py-3 rounded-[8px] border border-[var(--ljk-danger)]/35 bg-[#FEF2F2] text-[var(--ljk-danger)] text-[13.5px] leading-snug space-y-2"
-                >
-                  <p>{galatDaftar}</p>
-                  {emailSudahPunyaAkun && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEmailMasuk(normalisasiEmail(emailDaftar));
-                        setTab("masuk");
-                        setGalatDaftar("");
-                      }}
-                      className="inline-block font-semibold text-[#15171C] underline underline-offset-4 text-[13px]"
-                    >
-                      Pindah ke halaman Masuk →
-                    </button>
-                  )}
-                </div>
-              )}
+            {tab === "masuk" ? (
+              <div>
+                <h1 className="text-[24px] sm:text-[26px] font-bold tracking-tight text-ink">
+                  Masuk ke ujian CBT
+                </h1>
+                <p className="mt-1 text-[15px] text-text-2">
+                  Gunakan email yang sudah kamu daftarkan atau akun Google.
+                </p>
 
-              {langkahDaftar === 1 ? (
-                <form onSubmit={handleSubmitLangkah1} className="mt-6 space-y-4">
-                  <div>
-                    <label
-                      htmlFor="cbt-nama-daftar"
-                      className="block text-[13px] font-semibold text-[#15171C] mb-1.5"
-                    >
-                      Nama lengkap
-                    </label>
-                    <input
-                      id="cbt-nama-daftar"
-                      type="text"
-                      required
-                      value={namaDaftar}
-                      onChange={(e) => setNamaDaftar(e.target.value)}
-                      placeholder="Nama lengkap peserta"
-                      className="ljk-input"
-                    />
+                {galatMasuk && (
+                  <div
+                    role="alert"
+                    className="mt-4 px-3.5 py-3 rounded-xl bg-danger-bg text-danger text-[14px] leading-snug space-y-2"
+                  >
+                    <p>{galatMasuk}</p>
+                    {emailGoogleBelumDaftar && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEmailDaftar(emailGoogleBelumDaftar);
+                          setLangkahDaftar(1);
+                          setTab("daftar");
+                          setGalatMasuk("");
+                        }}
+                        className="font-semibold text-ink underline underline-offset-4 text-[14px]"
+                      >
+                        Daftar dengan {emailGoogleBelumDaftar}
+                      </button>
+                    )}
                   </div>
+                )}
 
+                <form onSubmit={handleMasuk} className="mt-5 space-y-4">
                   <div>
-                    <label
-                      htmlFor="cbt-email-daftar"
-                      className="block text-[13px] font-semibold text-[#15171C] mb-1.5"
-                    >
-                      Email aktif
-                    </label>
-                    <input
-                      id="cbt-email-daftar"
+                    <Label htmlFor="cbt-email-masuk">Email</Label>
+                    <Input
+                      id="cbt-email-masuk"
                       type="email"
                       autoComplete="email"
                       required
-                      value={emailDaftar}
-                      onChange={(e) => setEmailDaftar(e.target.value)}
-                      placeholder="peserta@gmail.com"
-                      className="ljk-input"
+                      value={emailMasuk}
+                      onChange={(e) => setEmailMasuk(e.target.value)}
+                      placeholder="email yang sudah didaftarkan"
                     />
-                    <p className="mt-1 text-[12px] text-[var(--muted)]">
-                      Kode OTP 6 angka akan dikirim ke email ini. Bila pakai Gmail, nantinya kamu
-                      juga bisa langsung masuk lewat tombol Google.
-                    </p>
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="cbt-sandi-daftar"
-                      className="block text-[13px] font-semibold text-[#15171C] mb-1.5"
-                    >
-                      Kata sandi
-                    </label>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <Label htmlFor="cbt-sandi-masuk" className="mb-0">
+                        Kata sandi
+                      </Label>
+                      <Link
+                        href="/cbt/lupa-sandi"
+                        className="text-[14px] font-medium text-primary hover:underline underline-offset-4"
+                      >
+                        Lupa kata sandi?
+                      </Link>
+                    </div>
                     <div className="relative">
-                      <input
-                        id="cbt-sandi-daftar"
+                      <Input
+                        id="cbt-sandi-masuk"
+                        type={lihatSandiMasuk ? "text" : "password"}
+                        autoComplete="current-password"
+                        required
+                        value={sandiMasuk}
+                        onChange={(e) => setSandiMasuk(e.target.value)}
+                        placeholder="Masukkan kata sandi"
+                        className="pr-11"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setLihatSandiMasuk((v) => !v)}
+                        aria-label={
+                          lihatSandiMasuk ? "Sembunyikan sandi" : "Lihat sandi"
+                        }
+                        className="absolute right-1.5 top-1/2 [transform:translateY(-50%)] w-10 h-10 rounded-lg inline-flex items-center justify-center text-text-2 hover:text-ink"
+                      >
+                        {lihatSandiMasuk ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </button>
+                    </div>
+                  </div>
+
+                  <Button
+                    type="submit"
+                    fullWidth
+                    disabled={sedangMasuk || sedangGoogle}
+                  >
+                    {sedangMasuk ? (
+                      <>
+                        <Loader2 size={17} className="animate-spin" />
+                        <span>Memeriksa...</span>
+                      </>
+                    ) : (
+                      <span>Masuk</span>
+                    )}
+                  </Button>
+                </form>
+
+                <div className="my-5 flex items-center gap-3">
+                  <span className="flex-1 h-px bg-line" />
+                  <span className="text-[13px] text-text-2">atau</span>
+                  <span className="flex-1 h-px bg-line" />
+                </div>
+
+                <Button
+                  type="button"
+                  variant="secondary"
+                  fullWidth
+                  disabled={sedangGoogle || sedangMasuk}
+                  onClick={() => void handleMasukGoogle()}
+                >
+                  {sedangGoogle ? (
+                    <>
+                      <Loader2 size={17} className="animate-spin" />
+                      <span>Menghubungkan ke Google...</span>
+                    </>
+                  ) : (
+                    <>
+                      <IkonGoogle />
+                      <span>Masuk dengan Google</span>
+                    </>
+                  )}
+                </Button>
+                <p className="mt-2.5 text-center text-[13px] text-text-2">
+                  Khusus akun Google yang emailnya sudah didaftarkan di tab Daftar peserta.
+                </p>
+              </div>
+            ) : (
+              <div>
+                <h1 className="text-[24px] sm:text-[26px] font-bold tracking-tight text-ink">
+                  Buat akun peserta CBT
+                </h1>
+                <p className="mt-1 text-[15px] text-text-2">
+                  Tidak perlu akun sekolah. Daftar cepat dengan email dan kode OTP.
+                </p>
+
+                {/* Stepper 2 langkah */}
+                <div className="mt-5 flex items-center gap-2.5 text-[14px]">
+                  <span className="inline-flex items-center gap-2 shrink-0">
+                    <span className="w-6 h-6 rounded-full text-[13px] font-bold inline-flex items-center justify-center bg-primary text-white">
+                      1
+                    </span>
+                    <span className="font-semibold text-ink">Data akun</span>
+                  </span>
+                  <span className="flex-1 h-px bg-line" />
+                  <span className="inline-flex items-center gap-2 shrink-0">
+                    <span
+                      className={`w-6 h-6 rounded-full text-[13px] font-bold inline-flex items-center justify-center ${
+                        langkahDaftar === 2
+                          ? "bg-primary text-white"
+                          : "border border-line-strong text-text-2 bg-bg-soft"
+                      }`}
+                    >
+                      2
+                    </span>
+                    <span
+                      className={
+                        langkahDaftar === 2
+                          ? "font-semibold text-ink"
+                          : "text-text-2"
+                      }
+                    >
+                      Kode OTP email
+                    </span>
+                  </span>
+                </div>
+
+                {galatDaftar && (
+                  <div
+                    role="alert"
+                    className="mt-4 px-3.5 py-3 rounded-xl bg-danger-bg text-danger text-[14px] leading-snug space-y-2"
+                  >
+                    <p>{galatDaftar}</p>
+                    {emailSudahPunyaAkun && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEmailMasuk(normalisasiEmail(emailDaftar));
+                          setTab("masuk");
+                          setGalatDaftar("");
+                        }}
+                        className="font-semibold text-ink underline underline-offset-4 text-[14px]"
+                      >
+                        Pindah ke halaman Masuk
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                {langkahDaftar === 1 ? (
+                  <form onSubmit={handleSubmitLangkah1} className="mt-5 space-y-4">
+                    <div>
+                      <Label htmlFor="cbt-nama-daftar" wajib>
+                        Nama lengkap
+                      </Label>
+                      <Input
+                        id="cbt-nama-daftar"
+                        type="text"
+                        required
+                        value={namaDaftar}
+                        onChange={(e) => setNamaDaftar(e.target.value)}
+                        placeholder="Nama lengkap peserta"
+                      />
+                    </div>
+
+                    <div>
+                      <Label htmlFor="cbt-email-daftar" wajib>
+                        Email aktif
+                      </Label>
+                      <Input
+                        id="cbt-email-daftar"
+                        type="email"
+                        autoComplete="email"
+                        required
+                        value={emailDaftar}
+                        onChange={(e) => setEmailDaftar(e.target.value)}
+                        placeholder="peserta@gmail.com"
+                      />
+                      <p className="mt-1.5 text-[13px] text-text-2">
+                        Kode OTP 6 angka akan dikirim ke email ini.
+                      </p>
+                    </div>
+
+                    <div>
+                      <Label htmlFor="cbt-sandi-daftar" wajib>
+                        Kata sandi
+                      </Label>
+                      <div className="relative">
+                        <Input
+                          id="cbt-sandi-daftar"
+                          type={lihatSandiDaftar ? "text" : "password"}
+                          autoComplete="new-password"
+                          required
+                          minLength={12}
+                          value={sandiDaftar}
+                          onChange={(e) => setSandiDaftar(e.target.value)}
+                          placeholder="Minimal 12 karakter"
+                          className="pr-11"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setLihatSandiDaftar((v) => !v)}
+                          aria-label={
+                            lihatSandiDaftar ? "Sembunyikan sandi" : "Lihat sandi"
+                          }
+                          className="absolute right-1.5 top-1/2 [transform:translateY(-50%)] w-10 h-10 rounded-lg inline-flex items-center justify-center text-text-2 hover:text-ink"
+                        >
+                          {lihatSandiDaftar ? (
+                            <EyeOff size={18} />
+                          ) : (
+                            <Eye size={18} />
+                          )}
+                        </button>
+                      </div>
+                      <ul
+                        aria-label="Syarat kata sandi"
+                        className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1.5"
+                      >
+                        {syaratSandi.map((item) => (
+                          <li
+                            key={item.id}
+                            className={`flex items-center gap-1.5 text-[13px] ${
+                              item.terpenuhi
+                                ? "text-primary font-medium"
+                                : "text-text-2"
+                            }`}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`w-4 h-4 rounded-full inline-flex items-center justify-center border shrink-0 ${
+                                item.terpenuhi
+                                  ? "bg-primary border-primary text-white"
+                                  : "border-line-strong bg-bg"
+                              }`}
+                            >
+                              {item.terpenuhi && <Check size={10} strokeWidth={3} />}
+                            </span>
+                            <span>{item.label}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <Label htmlFor="cbt-ulang-sandi" wajib>
+                        Ulangi kata sandi
+                      </Label>
+                      <Input
+                        id="cbt-ulang-sandi"
                         type={lihatSandiDaftar ? "text" : "password"}
                         autoComplete="new-password"
                         required
                         minLength={12}
-                        value={sandiDaftar}
-                        onChange={(e) => setSandiDaftar(e.target.value)}
-                        placeholder="Minimal 12 karakter"
-                        className="ljk-input pr-11"
+                        value={ulangSandi}
+                        onChange={(e) => setUlangSandi(e.target.value)}
+                        placeholder="Ketik ulang kata sandi"
                       />
-                      <button
-                        type="button"
-                        onClick={() => setLihatSandiDaftar((v) => !v)}
-                        aria-label={lihatSandiDaftar ? "Sembunyikan sandi" : "Lihat sandi"}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-[var(--muted)] hover:text-[#15171C]"
-                      >
-                        {lihatSandiDaftar ? <EyeOff size={18} /> : <Eye size={18} />}
-                      </button>
                     </div>
-                    <ul
-                      aria-label="Syarat kata sandi"
-                      className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1.5"
-                    >
-                      {syaratSandi.map((item) => (
-                        <li
-                          key={item.id}
-                          className={`flex items-center gap-1.5 text-[12px] transition-colors ${
-                            item.terpenuhi
-                              ? "text-[var(--ok-fg)] font-semibold"
-                              : "text-[var(--muted)]"
-                          }`}
-                        >
-                          <span
-                            aria-hidden="true"
-                            className={`w-4 h-4 rounded-full inline-flex items-center justify-center border shrink-0 transition-colors ${
-                              item.terpenuhi
-                                ? "bg-[var(--ok-fg)] border-[var(--ok-fg)] text-white"
-                                : "border-[var(--field)] bg-transparent"
-                            }`}
-                          >
-                            {item.terpenuhi && <Check size={10} strokeWidth={3} />}
-                          </span>
-                          <span>{item.label}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
 
-                  <div>
-                    <label
-                      htmlFor="cbt-ulang-sandi"
-                      className="block text-[13px] font-semibold text-[#15171C] mb-1.5"
-                    >
-                      Ulangi kata sandi
-                    </label>
-                    <input
-                      id="cbt-ulang-sandi"
-                      type={lihatSandiDaftar ? "text" : "password"}
-                      autoComplete="new-password"
-                      required
-                      minLength={12}
-                      value={ulangSandi}
-                      onChange={(e) => setUlangSandi(e.target.value)}
-                      placeholder="Ketik ulang kata sandi"
-                      className="ljk-input"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={sedangKirimOtp}
-                    className="ljk-btn-primary w-full min-h-[48px] text-[15px] inline-flex items-center justify-center gap-2"
-                  >
-                    {sedangKirimOtp ? (
-                      <>
-                        <Loader2 size={17} className="animate-spin" />
-                        <span>Mengirim kode OTP...</span>
-                      </>
-                    ) : (
-                      <>
+                    <Button type="submit" fullWidth disabled={sedangKirimOtp}>
+                      {sedangKirimOtp ? (
+                        <>
+                          <Loader2 size={17} className="animate-spin" />
+                          <span>Mengirim kode OTP...</span>
+                        </>
+                      ) : (
                         <span>Kirim kode OTP</span>
-                        <span className="font-ljk-mono">→</span>
-                      </>
-                    )}
-                  </button>
-                </form>
-              ) : (
-                <form onSubmit={handleDaftarSelesai} className="mt-6 space-y-4">
-                  <div className="px-3.5 py-2.5 rounded-[8px] bg-[var(--ok-bg)] text-[var(--ok-fg)] text-[13px] leading-snug flex items-start gap-2">
-                    <Check size={16} strokeWidth={2.5} className="shrink-0 mt-0.5" />
-                    <span>
-                      {infoOtpTerkirim ||
-                        `Kode OTP 6 angka telah dikirim ke ${emailDaftar}. Periksa kotak masuk atau folder spam.`}
-                    </span>
-                  </div>
-
-                  <div className="p-3.5 rounded-[6px] bg-[var(--sheet)] border border-[var(--rule)] flex items-center justify-between gap-2 text-[13px]">
-                    <div className="min-w-0">
-                      <div className="font-semibold text-[#15171C] truncate">{namaDaftar}</div>
-                      <div className="font-ljk-mono text-[11.5px] text-[var(--muted)] truncate">
-                        {emailDaftar}
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setLangkahDaftar(1);
-                        setGalatDaftar("");
-                      }}
-                      className="text-[12.5px] font-semibold text-[var(--link)] hover:underline shrink-0"
-                    >
-                      Ubah data
-                    </button>
-                  </div>
-
-                  <div>
-                    <label className="block text-[13px] font-semibold text-[#15171C] mb-2">
-                      Kode OTP (6 angka)
-                    </label>
-                    <KotakOtp
-                      panjang={6}
-                      value={kodeOtp}
-                      onChange={setKodeOtp}
-                      disabled={sedangDaftar}
-                    />
-                    <p className="mt-2 text-[12px] text-[var(--muted)]">
-                      Kamu bisa menempel (paste) langsung 6 angka OTP di kotak pertama.
-                    </p>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={sedangDaftar || kodeOtp.length < 6}
-                    className="ljk-btn-primary w-full min-h-[48px] text-[15px] inline-flex items-center justify-center gap-2"
-                  >
-                    {sedangDaftar ? (
-                      <>
-                        <Loader2 size={17} className="animate-spin" />
-                        <span>Memverifikasi &amp; membuat akun...</span>
-                      </>
-                    ) : (
-                      <span>Verifikasi &amp; buat akun</span>
-                    )}
-                  </button>
-
-                  <div className="text-center text-[13px] text-[var(--muted)]">
-                    Belum menerima kode?{" "}
-                    {hitungMundurOtp > 0 ? (
-                      <span className="font-ljk-mono">
-                        Kirim ulang ({hitungMundurOtp} dtk)
+                      )}
+                    </Button>
+                  </form>
+                ) : (
+                  <form onSubmit={handleDaftarSelesai} className="mt-5 space-y-4">
+                    <div className="px-3.5 py-3 rounded-xl bg-mint text-brand text-[14px] leading-snug flex items-start gap-2">
+                      <Check size={17} strokeWidth={2.5} className="shrink-0 mt-0.5" />
+                      <span>
+                        {infoOtpTerkirim ||
+                          `Kode OTP 6 angka telah dikirim ke ${emailDaftar}. Periksa kotak masuk atau folder spam.`}
                       </span>
-                    ) : (
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-bg-soft border border-line flex items-center justify-between gap-2 text-[14px]">
+                      <div className="min-w-0">
+                        <div className="font-semibold text-ink truncate">
+                          {namaDaftar}
+                        </div>
+                        <div className="text-[13px] text-text-2 truncate">
+                          {emailDaftar}
+                        </div>
+                      </div>
                       <button
                         type="button"
-                        disabled={sedangKirimOtp}
-                        onClick={() => void kirimOtp()}
-                        className="font-semibold text-[var(--link)] hover:underline underline-offset-4"
+                        onClick={() => {
+                          setLangkahDaftar(1);
+                          setGalatDaftar("");
+                        }}
+                        className="text-[14px] font-semibold text-primary hover:underline shrink-0"
                       >
-                        Kirim ulang OTP
+                        Ubah data
                       </button>
-                    )}
-                  </div>
-                </form>
-              )}
+                    </div>
 
-              <p className="mt-6 text-center text-[13.5px] text-[var(--muted)]">
-                Sudah punya akun?{" "}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setTab("masuk");
-                    setGalatDaftar("");
-                  }}
-                  className="font-semibold text-[var(--link)] hover:underline underline-offset-4"
-                >
-                  Masuk
-                </button>
-              </p>
-            </div>
-          )}
+                    <div>
+                      <Label>Kode OTP (6 angka)</Label>
+                      <InputOtpEnamKotak
+                        value={kodeOtp}
+                        onChange={setKodeOtp}
+                        disabled={sedangDaftar}
+                      />
+                      <p className="mt-2 text-[13px] text-text-2">
+                        Kamu bisa menempel (paste) langsung 6 angka OTP di kotak pertama.
+                      </p>
+                    </div>
+
+                    <Button
+                      type="submit"
+                      fullWidth
+                      disabled={sedangDaftar || kodeOtp.length < 6}
+                    >
+                      {sedangDaftar ? (
+                        <>
+                          <Loader2 size={17} className="animate-spin" />
+                          <span>Memverifikasi...</span>
+                        </>
+                      ) : (
+                        <span>Verifikasi dan buat akun</span>
+                      )}
+                    </Button>
+
+                    <div className="text-center text-[14px] text-text-2">
+                      Belum menerima kode?{" "}
+                      {hitungMundurOtp > 0 ? (
+                        <span className="tabular-angka font-medium">
+                          Kirim ulang ({hitungMundurOtp} detik)
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={sedangKirimOtp}
+                          onClick={() => void kirimOtp()}
+                          className="font-semibold text-primary hover:underline underline-offset-4"
+                        >
+                          Kirim ulang OTP
+                        </button>
+                      )}
+                    </div>
+                  </form>
+                )}
+
+                <p className="mt-5 text-center text-[14px] text-text-2">
+                  Sudah punya akun?{" "}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTab("masuk");
+                      setGalatDaftar("");
+                    }}
+                    className="font-semibold text-primary hover:underline underline-offset-4"
+                  >
+                    Masuk
+                  </button>
+                </p>
+              </div>
+            )}
+          </Card>
         </div>
       </main>
     </div>
@@ -859,10 +852,8 @@ export default function HalamanMasukDaftarCbt() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-[100dvh] flex items-center justify-center bg-[var(--paper)]">
-          <div className="font-ljk-mono text-[12px] uppercase tracking-[0.14em] text-[var(--muted)]">
-            Memuat CBT...
-          </div>
+        <div className="min-h-[100dvh] flex items-center justify-center bg-bg-soft">
+          <Spinner label="Memuat portal CBT..." />
         </div>
       }
     >

@@ -42,7 +42,6 @@ import {
   type TipeSoalCbt,
   type UjianCbt,
 } from "@/lib/cbtTypes";
-import { BacaanBergaris, Bulatan } from "@/components/ljk";
 
 function normTipe(raw: string): TipeSoalCbt {
   const t = String(raw || "").trim().toLowerCase();
@@ -454,12 +453,12 @@ export default function SubBankSoalPreview({
   return (
     <div className="space-y-6">
       {/* Header & Pilih Paket Ujian */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[var(--rule)] pb-4">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[var(--ui-line)] pb-4">
         <div>
-          <p className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+          <p className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
             SUB 02 · BANK SOAL &amp; PREVIEW UJIAN
           </p>
-          <h2 className="font-ljk-sans font-extrabold text-[20px] text-[#15171C]">
+          <h2 className=" font-extrabold text-[20px] text-[#15171C]">
             Ambil dari bank soal umum &amp; pratinjau naskah
           </h2>
         </div>
@@ -467,13 +466,13 @@ export default function SubBankSoalPreview({
         {ujianKelas.length > 0 && (
           <div className="flex items-end gap-2.5 flex-wrap">
             <div className="w-full sm:w-[260px]">
-              <label className="block font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mb-1">
+              <label className="block tabular-angka text-[10px] uppercase tracking-[0.12em] text-[var(--text-2)] mb-1">
                 PAKET UJIAN DI KELAS INI
               </label>
               <select
                 value={ujianId}
                 onChange={(e) => setUjianId(e.target.value)}
-                className="ljk-input min-h-[42px]"
+                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px]"
               >
                 {ujianKelas.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -485,7 +484,7 @@ export default function SubBankSoalPreview({
             <button
               type="button"
               onClick={() => void bukaBankUmum()}
-              className="ljk-btn-primary px-4 min-h-[42px] text-[13px] inline-flex items-center gap-1.5"
+              className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13px] inline-flex items-center gap-1.5"
             >
               <Copy size={14} />
               <span>Ambil dari Bank Soal Umum</span>
@@ -496,7 +495,7 @@ export default function SubBankSoalPreview({
 
       {/* Jika kelas belum punya paket ujian */}
       {ujianKelas.length === 0 ? (
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-6 space-y-4">
+        <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-6 space-y-4">
           <p className="font-semibold text-[15px] text-[#15171C]">
             Kelas ini belum memiliki paket ujian CBT. Buat paket ujian pertama:
           </p>
@@ -506,13 +505,13 @@ export default function SubBankSoalPreview({
               value={judulBaru}
               onChange={(e) => setJudulBaru(e.target.value)}
               placeholder="Contoh: Tes Potensi Akademik — Gelombang 1"
-              className="ljk-input flex-1"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none flex-1"
             />
             <button
               type="button"
               disabled={sedangBuatUjian || !judulBaru.trim()}
               onClick={() => void buatUjianCepat()}
-              className="ljk-btn-primary px-5 min-h-[46px] text-[14px] inline-flex items-center justify-center gap-1.5 shrink-0"
+              className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[46px] text-[14px] inline-flex items-center justify-center gap-1.5 shrink-0"
             >
               <Plus size={15} />
               <span>Buat paket ujian</span>
@@ -523,14 +522,14 @@ export default function SubBankSoalPreview({
         <>
           {/* Toolbar Mode Preview / Editor + Upload Excel / Cetak */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center border border-[var(--rule)] rounded-[8px] bg-[var(--sheet)] p-0.5 text-[13px]">
+            <div className="inline-flex items-center border border-[var(--ui-line)] rounded-[8px] bg-[var(--ui-bg)] p-0.5 text-[13px]">
               <button
                 type="button"
                 onClick={() => setMode("preview")}
                 className={`px-3.5 py-1.5 rounded-[6px] font-semibold inline-flex items-center gap-1.5 ${
                   mode === "preview"
-                    ? "bg-[#15171C] text-[var(--paper)]"
-                    : "text-[var(--muted)] hover:text-[#15171C]"
+                    ? "bg-[#15171C] text-[var(--bg-soft)]"
+                    : "text-[var(--text-2)] hover:text-[#15171C]"
                 }`}
               >
                 <Eye size={14} />
@@ -541,8 +540,8 @@ export default function SubBankSoalPreview({
                 onClick={() => setMode("editor")}
                 className={`px-3.5 py-1.5 rounded-[6px] font-semibold inline-flex items-center gap-1.5 ${
                   mode === "editor"
-                    ? "bg-[#15171C] text-[var(--paper)]"
-                    : "text-[var(--muted)] hover:text-[#15171C]"
+                    ? "bg-[#15171C] text-[var(--bg-soft)]"
+                    : "text-[var(--text-2)] hover:text-[#15171C]"
                 }`}
               >
                 <PenLine size={14} />
@@ -554,12 +553,12 @@ export default function SubBankSoalPreview({
               <button
                 type="button"
                 onClick={unduhTemplateExcel}
-                className="ljk-btn-secondary px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5"
+                className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5"
               >
                 <Download size={13} />
                 <span>Template Excel</span>
               </button>
-              <label className="ljk-btn-secondary px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5 cursor-pointer">
+              <label className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5 cursor-pointer">
                 <FileUp size={13} />
                 <span>Unggah Excel</span>
                 <input
@@ -574,7 +573,7 @@ export default function SubBankSoalPreview({
                   <button
                     type="button"
                     onClick={cetakNaskah}
-                    className="ljk-btn-secondary px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5"
+                    className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5"
                   >
                     <Printer size={13} />
                     <span>Cetak Soal</span>
@@ -582,7 +581,7 @@ export default function SubBankSoalPreview({
                   <button
                     type="button"
                     onClick={cetakLjk}
-                    className="ljk-btn-secondary px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5"
+                    className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5"
                   >
                     <Printer size={13} />
                     <span>Cetak LJK</span>
@@ -591,7 +590,7 @@ export default function SubBankSoalPreview({
                     type="button"
                     disabled={menyimpan}
                     onClick={() => void hapusSemuaSoal()}
-                    className="px-3 min-h-[38px] rounded-[6px] border border-[var(--ljk-danger)]/40 bg-[#FEF2F2] text-[var(--ljk-danger)] hover:bg-[#FEE2E2] text-[12px] font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50"
+                    className="px-3 min-h-[38px] rounded-[6px] border border-[var(--ui-danger)]/40 bg-[#FEF2F2] text-[var(--ui-danger)] hover:bg-[#FEE2E2] text-[12px] font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50"
                   >
                     <Trash2 size={13} />
                     <span>Hapus Semua</span>
@@ -602,27 +601,27 @@ export default function SubBankSoalPreview({
           </div>
 
           {pesan && (
-            <div className="px-4 py-2.5 rounded-[6px] bg-[var(--ok-bg)] text-[var(--ok-fg)] text-[13px]">
+            <div className="px-4 py-2.5 rounded-[6px] bg-[var(--mint)] text-[var(--ui-brand)] text-[13px]">
               {pesan}
             </div>
           )}
 
           {memuat ? (
-            <div className="h-44 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)] animate-pulse" />
+            <div className="h-44 rounded-[6px] border border-[var(--ui-line)] bg-[var(--ui-bg)] animate-pulse" />
           ) : mode === "preview" ? (
             /* ============================================================
                PRATINJAU NASKAH SOAL (MIRIP DASHBOARD GURU/ASESMEN)
             ============================================================ */
-            <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 sm:p-7 space-y-6">
+            <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-5 sm:p-7 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-[2px] border-[#15171C] pb-4">
                 <div>
-                  <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+                  <div className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
                     PRATINJAU NASKAH CBT · {kelas.nama} ({kelas.kode})
                   </div>
-                  <h3 className="mt-1 font-ljk-sans font-extrabold text-[22px] text-[#15171C]">
+                  <h3 className="mt-1  font-extrabold text-[22px] text-[#15171C]">
                     {ujianAktif?.judul}
                   </h3>
-                  <p className="text-[13px] text-[var(--muted)] mt-0.5">
+                  <p className="text-[13px] text-[var(--text-2)] mt-0.5">
                     {soalList.length} butir soal · Alokasi{" "}
                     {ujianAktif?.pengaturan?.waktuMenit || 60} menit
                   </p>
@@ -639,12 +638,12 @@ export default function SubBankSoalPreview({
               </div>
 
               {kelompokPreview.length === 0 ? (
-                <div className="py-10 text-center text-[14px] text-[var(--muted)] space-y-3">
+                <div className="py-10 text-center text-[14px] text-[var(--text-2)] space-y-3">
                   <p>Belum ada butir soal pada paket ujian ini.</p>
                   <button
                     type="button"
                     onClick={() => void bukaBankUmum()}
-                    className="ljk-btn-primary px-5 min-h-[42px] text-[13.5px] inline-flex items-center gap-2"
+                    className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[42px] text-[13.5px] inline-flex items-center gap-2"
                   >
                     <Copy size={14} />
                     <span>Ambil dari Bank Soal Umum</span>
@@ -654,12 +653,12 @@ export default function SubBankSoalPreview({
                 <div className="space-y-8">
                   {kelompokPreview.map((kel) => (
                     <div key={kel.tipe} className="space-y-4">
-                      <div className="border-b border-[var(--rule)] pb-2">
-                        <div className="font-ljk-mono text-[12px] font-semibold uppercase tracking-[0.12em] text-[#15171C]">
+                      <div className="border-b border-[var(--ui-line)] pb-2">
+                        <div className="tabular-angka text-[12px] font-semibold uppercase tracking-[0.12em] text-[#15171C]">
                           {kel.romawi}. {kel.label.toUpperCase()} (Nomor {kel.nomorAwal}–
                           {kel.nomorAwal + kel.soal.length - 1} · Total bobot {kel.totalBobot})
                         </div>
-                        <p className="text-[12.5px] italic text-[var(--muted)] mt-0.5">
+                        <p className="text-[12.5px] italic text-[var(--text-2)] mt-0.5">
                           {kel.petunjuk}
                         </p>
                       </div>
@@ -670,16 +669,21 @@ export default function SubBankSoalPreview({
                           return (
                             <div
                               key={s.id}
-                              className="p-4 rounded-[6px] border border-[var(--rule)] bg-[var(--paper)]/30 space-y-3"
+                              className="p-4 rounded-[6px] border border-[var(--ui-line)] bg-[var(--bg-soft)]/30 space-y-3"
                             >
                               {s.wacana && (
-                                <BacaanBergaris
-                                  label={`BACAAN · SOAL ${nomor}`}
-                                  html={soalKeHtml(s.wacana)}
-                                />
+                                <div className="rounded-xl border border-line bg-bg p-3.5 space-y-1.5">
+                                  <div className="text-[13px] font-bold text-brand">
+                                    Bacaan untuk soal {nomor}
+                                  </div>
+                                  <div
+                                    className="text-[14px] text-ink leading-relaxed [&_svg]:max-w-full"
+                                    dangerouslySetInnerHTML={{ __html: soalKeHtml(s.wacana) }}
+                                  />
+                                </div>
                               )}
                               <div className="flex items-start gap-2.5 text-[15px] text-[#15171C]">
-                                <span className="font-ljk-mono font-semibold text-[var(--ljk-ink)] shrink-0">
+                                <span className="tabular-angka font-semibold text-[var(--ui-brand)] shrink-0">
                                   {nomor}.
                                 </span>
                                 <div
@@ -697,11 +701,19 @@ export default function SubBankSoalPreview({
                                         key={op.id}
                                         className={`flex items-center gap-2.5 px-3 py-2 rounded-[6px] border text-[14px] ${
                                           benar
-                                            ? "border-[var(--ok-fg)] bg-[var(--ok-bg)]/50 font-semibold"
-                                            : "border-[var(--rule)] bg-[var(--sheet)]"
+                                            ? "border-[var(--ui-brand)] bg-[var(--mint)]/50 font-semibold"
+                                            : "border-[var(--ui-line)] bg-[var(--ui-bg)]"
                                         }`}
                                       >
-                                        <Bulatan huruf={op.id} terisi={benar} ukuran="sm" />
+                                        <span
+                                          className={`w-7 h-7 rounded-full inline-flex items-center justify-center text-[13px] font-bold shrink-0 ${
+                                            benar
+                                              ? "bg-primary text-white"
+                                              : "border border-line-strong bg-bg-soft text-ink"
+                                          }`}
+                                        >
+                                          {op.id}
+                                        </span>
                                         <span
                                           dangerouslySetInnerHTML={{ __html: soalKeHtml(op.teks) }}
                                         />
@@ -716,10 +728,10 @@ export default function SubBankSoalPreview({
                                   {s.pasangan.map((p, pi) => (
                                     <div
                                       key={pi}
-                                      className="px-3 py-2 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)] flex items-center justify-between gap-2"
+                                      className="px-3 py-2 rounded-[6px] border border-[var(--ui-line)] bg-[var(--ui-bg)] flex items-center justify-between gap-2"
                                     >
                                       <span>{p.kiri}</span>
-                                      <span className="font-ljk-mono text-[var(--ljk-ink)]">→</span>
+                                      <span className="tabular-angka text-[var(--ui-brand)]">→</span>
                                       <span className="font-semibold">{p.kanan}</span>
                                     </div>
                                   ))}
@@ -727,7 +739,7 @@ export default function SubBankSoalPreview({
                               )}
 
                               {tampilKunciPreview && s.tipe !== "PG" && s.tipe !== "Jodohkan" && (
-                                <div className="pl-6 text-[13px] font-ljk-mono text-[var(--ok-fg)]">
+                                <div className="pl-6 text-[13px] tabular-angka text-[var(--ui-brand)]">
                                   KUNCI: {s.kunci || "(Dinilai manual admin)"}
                                 </div>
                               )}
@@ -756,7 +768,7 @@ export default function SubBankSoalPreview({
                       onClick={() =>
                         setSoalList((prev) => [...prev, buatSoalKosong(t, prev.length + 1)])
                       }
-                      className="px-3 py-1.5 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)] hover:border-[#15171C] text-[12.5px] font-semibold"
+                      className="px-3 py-1.5 rounded-[6px] border border-[var(--ui-line)] bg-[var(--ui-bg)] hover:border-[#15171C] text-[12.5px] font-semibold"
                     >
                       + {t}
                     </button>
@@ -767,7 +779,7 @@ export default function SubBankSoalPreview({
                   type="button"
                   disabled={menyimpan}
                   onClick={() => void simpanSemuaSoal(soalList)}
-                  className="ljk-btn-primary px-5 min-h-[40px] text-[13px]"
+                  className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[40px] text-[13px]"
                 >
                   {menyimpan ? "Menyimpan..." : `Simpan semua soal (${soalList.length})`}
                 </button>
@@ -776,10 +788,10 @@ export default function SubBankSoalPreview({
               {soalList.map((s, idx) => (
                 <div
                   key={s.id}
-                  className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-4 space-y-3"
+                  className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-4 space-y-3"
                 >
-                  <div className="flex items-center justify-between border-b border-[var(--rule)] pb-2">
-                    <span className="font-ljk-mono text-[13px] font-semibold text-[var(--ljk-ink)]">
+                  <div className="flex items-center justify-between border-b border-[var(--ui-line)] pb-2">
+                    <span className="tabular-angka text-[13px] font-semibold text-[var(--ui-brand)]">
                       #{idx + 1} · {s.tipe.toUpperCase()}
                     </span>
                     <div className="flex items-center gap-1.5">
@@ -787,7 +799,7 @@ export default function SubBankSoalPreview({
                         type="button"
                         onClick={() => geser(idx, -1)}
                         disabled={idx === 0}
-                        className="p-1.5 rounded-[6px] border border-[var(--rule)] disabled:opacity-35"
+                        className="p-1.5 rounded-[6px] border border-[var(--ui-line)] disabled:opacity-35"
                       >
                         <ArrowUp size={13} />
                       </button>
@@ -795,7 +807,7 @@ export default function SubBankSoalPreview({
                         type="button"
                         onClick={() => geser(idx, 1)}
                         disabled={idx === soalList.length - 1}
-                        className="p-1.5 rounded-[6px] border border-[var(--rule)] disabled:opacity-35"
+                        className="p-1.5 rounded-[6px] border border-[var(--ui-line)] disabled:opacity-35"
                       >
                         <ArrowDown size={13} />
                       </button>
@@ -804,7 +816,7 @@ export default function SubBankSoalPreview({
                         onClick={() =>
                           setSoalList((prev) => prev.filter((_, i) => i !== idx))
                         }
-                        className="p-1.5 rounded-[6px] border border-[var(--rule)] text-[var(--ljk-danger)]"
+                        className="p-1.5 rounded-[6px] border border-[var(--ui-line)] text-[var(--ui-danger)]"
                       >
                         <Trash2 size={13} />
                       </button>
@@ -822,7 +834,7 @@ export default function SubBankSoalPreview({
                       )
                     }
                     placeholder="Tulis pertanyaan soal..."
-                    className="ljk-input py-2 min-h-[64px] text-[14px]"
+                    className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2 min-h-[64px] text-[14px]"
                   />
 
                   {s.tipe === "PG" && (
@@ -836,10 +848,10 @@ export default function SubBankSoalPreview({
                                 prev.map((x, i) => (i === idx ? { ...x, kunci: op.id } : x))
                               )
                             }
-                            className={`w-8 h-8 rounded-full font-ljk-mono text-[11px] font-semibold border-[1.5px] shrink-0 ${
+                            className={`w-8 h-8 rounded-full tabular-angka text-[11px] font-semibold border-[1.5px] shrink-0 ${
                               s.kunci === op.id
-                                ? "bg-[var(--graphite)] border-[var(--graphite)] text-white"
-                                : "border-[var(--ljk-line)] text-[var(--ljk-ink)]"
+                                ? "bg-[var(--ui-ink)] border-[var(--ui-ink)] text-white"
+                                : "border-[var(--line-strong)] text-[var(--ui-brand)]"
                             }`}
                           >
                             {op.id}
@@ -862,7 +874,7 @@ export default function SubBankSoalPreview({
                               )
                             }
                             placeholder={`Opsi ${op.id}`}
-                            className="ljk-input min-h-[38px] text-[13.5px]"
+                            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[38px] text-[13.5px]"
                           />
                         </div>
                       ))}
@@ -883,7 +895,7 @@ export default function SubBankSoalPreview({
                           ? "Benar atau Salah"
                           : "Kunci jawaban (kosongkan untuk koreksi manual)"
                       }
-                      className="ljk-input min-h-[38px] text-[13px]"
+                      className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[38px] text-[13px]"
                     />
                   )}
                 </div>
@@ -901,11 +913,11 @@ export default function SubBankSoalPreview({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[580px] max-h-[82dvh] bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] flex flex-col overflow-hidden"
+            className="w-full max-w-[580px] max-h-[82dvh] bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] flex flex-col overflow-hidden"
           >
-            <div className="px-5 py-3.5 border-b border-[var(--rule)] flex items-center justify-between">
+            <div className="px-5 py-3.5 border-b border-[var(--ui-line)] flex items-center justify-between">
               <div>
-                <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+                <div className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
                   BANK SOAL UMUM PORTAL
                 </div>
                 <h3 className="font-bold text-[16px] text-[#15171C]">
@@ -916,9 +928,9 @@ export default function SubBankSoalPreview({
                 <X size={18} />
               </button>
             </div>
-            <div className="p-4 overflow-y-auto divide-y divide-[var(--rule)]">
+            <div className="p-4 overflow-y-auto divide-y divide-[var(--ui-line)]">
               {daftarBankUmum.length === 0 ? (
-                <p className="py-6 text-center text-[13.5px] text-[var(--muted)]">
+                <p className="py-6 text-center text-[13.5px] text-[var(--text-2)]">
                   Belum ada soal di koleksi bank_soal.
                 </p>
               ) : (
@@ -929,7 +941,7 @@ export default function SubBankSoalPreview({
                   >
                     <div className="min-w-0">
                       <div className="font-semibold text-[#15171C] truncate">{b.judul}</div>
-                      <div className="font-ljk-mono text-[11px] text-[var(--muted)]">
+                      <div className="tabular-angka text-[11px] text-[var(--text-2)]">
                         {b.mapel} · {b.jumlah} butir soal
                       </div>
                     </div>
@@ -938,7 +950,7 @@ export default function SubBankSoalPreview({
                         type="button"
                         disabled={b.jumlah === 0 || menyimpan}
                         onClick={() => void ambilDariBankUmum(b.soal, "ganti")}
-                        className="ljk-btn-primary px-3.5 min-h-[36px] text-[12px]"
+                        className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[36px] text-[12px]"
                         title="Mengganti seluruh soal yang ada pada paket ujian ini"
                       >
                         {soalList.length > 0 ? "Ganti soal" : "Gunakan paket"}
@@ -948,7 +960,7 @@ export default function SubBankSoalPreview({
                           type="button"
                           disabled={b.jumlah === 0 || menyimpan}
                           onClick={() => void ambilDariBankUmum(b.soal, "tambah")}
-                          className="ljk-btn-secondary px-3 min-h-[36px] text-[12px]"
+                          className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[36px] text-[12px]"
                           title="Menambahkan soal dari paket ini ke akhir daftar soal yang sudah ada"
                         >
                           + Tambah

@@ -6,6 +6,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useCbtAuth } from "@/lib/useCbtAuth";
 import CbtGuard from "@/components/cbt/CbtGuard";
 import LayarUjian, { type DataSesiUjian } from "@/components/cbt/LayarUjian";
+import { Brand, Button, Card, Spinner } from "@/components/ui";
 
 function HalamanUjianInner() {
   const params = useParams();
@@ -58,48 +59,35 @@ function HalamanUjianInner() {
 
   if (memuat) {
     return (
-      <div className="min-h-[100dvh] flex items-center justify-center bg-[var(--paper)] px-6">
-        <div className="w-full max-w-sm border border-[var(--rule)] bg-[var(--sheet)] rounded-[6px] p-6">
-          <div className="font-ljk-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
-            MENYIAPKAN LEMBAR SOAL
-          </div>
-          <div className="mt-3 h-4 w-48 bg-[var(--rule)]/70 rounded-[4px] animate-pulse" />
-          <div className="mt-2 h-3 w-64 bg-[var(--rule)]/50 rounded-[4px] animate-pulse" />
-        </div>
+      <div className="min-h-[100dvh] flex items-center justify-center bg-bg-soft px-4">
+        <Card padding="lg" className="w-full max-w-[380px] flex flex-col items-center gap-4 text-center">
+          <Brand ukuran="sm" sublabel="CBT" />
+          <Spinner label="Menyiapkan lembar soal..." />
+        </Card>
       </div>
     );
   }
 
   if (galat || !dataSesi || !user) {
     return (
-      <div className="min-h-[100dvh] flex items-center justify-center bg-[var(--paper)] px-4">
-        <div className="w-full max-w-[440px] bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-6 sm:p-7">
-          <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
-            AKSES UJIAN
-          </div>
-          <h1 className="mt-1.5 font-ljk-sans font-extrabold text-[22px] text-[#15171C]">
-            Ujian tidak dapat dibuka
-          </h1>
-          <p className="mt-2 text-[14px] text-[var(--muted)] leading-relaxed">
+      <div className="min-h-[100dvh] flex items-center justify-center bg-bg-soft px-4">
+        <Card padding="lg" className="w-full max-w-[460px] space-y-4">
+          <Brand ukuran="sm" sublabel="CBT" />
+          <h1 className="text-[22px] font-extrabold text-ink">Ujian tidak dapat dibuka</h1>
+          <p className="text-[16px] text-text-2 leading-relaxed">
             {galat || "Sesi ujian tidak tersedia."}
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             {jawabanIdSelesai && (
-              <Link
-                href={`/cbt/hasil/${jawabanIdSelesai}`}
-                className="ljk-btn-primary px-5 min-h-[44px] inline-flex items-center text-[14px]"
-              >
-                Lihat hasil ujian
-              </Link>
+              <Button asChild variant="primary">
+                <Link href={`/cbt/hasil/${jawabanIdSelesai}`}>Lihat hasil ujian</Link>
+              </Button>
             )}
-            <Link
-              href="/cbt/beranda"
-              className="ljk-btn-secondary px-5 min-h-[44px] inline-flex items-center text-[14px]"
-            >
-              ← Kembali ke beranda CBT
-            </Link>
+            <Button asChild variant="secondary">
+              <Link href="/cbt/beranda">Kembali ke beranda CBT</Link>
+            </Button>
           </div>
-        </div>
+        </Card>
       </div>
     );
   }

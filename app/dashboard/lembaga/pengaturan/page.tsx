@@ -87,69 +87,69 @@ export default function PengaturanLembaga() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-4xl mx-auto space-y-5 md:space-y-6 pb-4">
       
-      <div className="pb-4 md:pb-5 border-b border-slate-200">
-        <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900`}>Pengaturan Profil</h1>
-        <p className="text-slate-500 text-xs sm:text-sm mt-1.5">
+      <div className="pb-4 md:pb-5 border-b border-line">
+        <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink`}>Pengaturan Profil</h1>
+        <p className="text-text-2 text-xs sm:text-sm mt-1.5">
           Kelola informasi identitas lembaga dan narahubung yang bertanggung jawab.
         </p>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div className="p-4 sm:p-6 border-b border-slate-100 bg-slate-50 flex items-center gap-3">
+      <div className="bg-white rounded-2xl shadow-sm border border-line overflow-hidden">
+        <div className="p-4 sm:p-6 border-b border-line bg-bg-soft flex items-center gap-3">
           <Building className="text-purple-600 shrink-0" size={20} />
-          <h2 className={`text-base sm:text-lg font-bold text-slate-800`}>Identitas Lembaga</h2>
+          <h2 className={`text-base sm:text-lg font-bold text-ink`}>Identitas Lembaga</h2>
         </div>
         
         <form onSubmit={handleSave} className="p-4 sm:p-6 md:p-8 space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Nama Lembaga / Sekolah</label>
+              <label className="text-xs font-bold text-text-2 uppercase tracking-wider">Nama Lembaga / Sekolah</label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><Building size={16} className="text-slate-400" /></div>
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><Building size={16} className="text-text-2" /></div>
                 <input 
                   type="text" name="namaLembaga" value={formData.namaLembaga} onChange={handleChange} required
-                  className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all"
+                  className="w-full pl-10 pr-4 py-2.5 bg-white border border-line-strong rounded-xl text-sm focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">NPSN (Nomor Pokok Sekolah Nasional)</label>
+              <label className="text-xs font-bold text-text-2 uppercase tracking-wider">NPSN (Nomor Pokok Sekolah Nasional)</label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><Hash size={16} className="text-slate-400" /></div>
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><Hash size={16} className="text-text-2" /></div>
                 <input 
                   type="text" name="npsn" value={formData.npsn} onChange={handleChange} required
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:border-purple-500 outline-none transition-all font-mono text-slate-700"
+                  className="w-full pl-10 pr-4 py-2.5 bg-bg-soft border border-line-strong rounded-xl text-sm focus:border-purple-500 outline-none transition-all font-mono text-ink"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Nama Penanggung Jawab</label>
+              <label className="text-xs font-bold text-text-2 uppercase tracking-wider">Nama Penanggung Jawab</label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><User size={16} className="text-slate-400" /></div>
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><User size={16} className="text-text-2" /></div>
                 <input 
                   type="text" name="nama" value={formData.nama} onChange={handleChange} required
-                  className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all"
+                  className="w-full pl-10 pr-4 py-2.5 bg-white border border-line-strong rounded-xl text-sm focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Email Terdaftar (Read-Only)</label>
+              <label className="text-xs font-bold text-text-2 uppercase tracking-wider">Email Terdaftar (Read-Only)</label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><Mail size={16} className="text-slate-400" /></div>
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><Mail size={16} className="text-text-2" /></div>
                 <input 
                   type="email" name="email" value={formData.email} disabled
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-sm text-slate-500 cursor-not-allowed"
+                  className="w-full pl-10 pr-4 py-2.5 bg-bg-soft border border-line rounded-xl text-sm text-text-2 cursor-not-allowed"
                 />
               </div>
             </div>
 
           </div>
 
-          <div className="pt-6 mt-6 border-t border-slate-100 flex justify-end">
+          <div className="pt-6 mt-6 border-t border-line flex justify-end">
             <button 
               type="submit" 
               disabled={isSaving}

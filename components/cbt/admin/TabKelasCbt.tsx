@@ -123,19 +123,19 @@ export default function TabKelasCbt({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--rule)] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--ui-line)] pb-4">
         <div>
-          <p className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+          <p className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
             KELAS CBT
           </p>
-          <h2 className="font-ljk-sans font-extrabold text-[22px] text-[#15171C]">
+          <h2 className=" font-extrabold text-[22px] text-[#15171C]">
             Kelola kelas &amp; kode bergabung
           </h2>
         </div>
         <button
           type="button"
           onClick={bukaBuatBaru}
-          className="ljk-btn-primary px-4 min-h-[42px] text-[13.5px] inline-flex items-center justify-center gap-2 shrink-0"
+          className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px] inline-flex items-center justify-center gap-2 shrink-0"
         >
           <Plus size={16} />
           <span>Buat kelas CBT</span>
@@ -146,16 +146,16 @@ export default function TabKelasCbt({
       {formBuka && (
         <form
           onSubmit={simpanKelas}
-          className="bg-[var(--sheet)] border-[1.5px] border-[#15171C] rounded-[6px] p-5 space-y-4"
+          className="bg-[var(--ui-bg)] border-[1.5px] border-[#15171C] rounded-[6px] p-5 space-y-4"
         >
           <div className="flex items-center justify-between">
-            <span className="font-ljk-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+            <span className="tabular-angka text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
               {editId ? "UBAH KELAS CBT" : "KELAS CBT BARU"}
             </span>
             <button
               type="button"
               onClick={() => setFormBuka(false)}
-              className="p-1 text-[var(--muted)] hover:text-[#15171C]"
+              className="p-1 text-[var(--text-2)] hover:text-[#15171C]"
               aria-label="Tutup form"
             >
               <X size={18} />
@@ -173,7 +173,7 @@ export default function TabKelasCbt({
                 value={nama}
                 onChange={(e) => setNama(e.target.value)}
                 placeholder="Contoh: Tes Potensi Akademik — Gelombang 1"
-                className="ljk-input"
+                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
               />
             </div>
 
@@ -187,12 +187,12 @@ export default function TabKelasCbt({
                     type="text"
                     readOnly
                     value={kode}
-                    className="ljk-input font-ljk-mono font-semibold tracking-[0.2em] uppercase"
+                    className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka font-semibold tracking-[0.2em] uppercase"
                   />
                   <button
                     type="button"
                     onClick={() => setKode(buatKodeKelas(6))}
-                    className="ljk-btn-secondary px-3 min-h-[46px] inline-flex items-center gap-1.5 text-[13px] shrink-0"
+                    className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[46px] inline-flex items-center gap-1.5 text-[13px] shrink-0"
                     title="Buat kode acak baru"
                   >
                     <RefreshCw size={15} />
@@ -212,7 +212,7 @@ export default function TabKelasCbt({
               value={deskripsi}
               onChange={(e) => setDeskripsi(e.target.value)}
               placeholder="Keterangan jadwal atau sasaran peserta"
-              className="ljk-input"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
             />
           </div>
 
@@ -233,14 +233,14 @@ export default function TabKelasCbt({
             <button
               type="button"
               onClick={() => setFormBuka(false)}
-              className="ljk-btn-secondary px-4 min-h-[42px] text-[13.5px]"
+              className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px]"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={menyimpan}
-              className="ljk-btn-primary px-5 min-h-[42px] text-[13.5px]"
+              className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[42px] text-[13.5px]"
             >
               {menyimpan ? "Menyimpan..." : editId ? "Simpan perubahan" : "Simpan kelas"}
             </button>
@@ -250,7 +250,7 @@ export default function TabKelasCbt({
 
       {/* Daftar Kelas */}
       {kelasList.length === 0 ? (
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-8 text-center text-[14px] text-[var(--muted)]">
+        <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-8 text-center text-[14px] text-[var(--text-2)]">
           Belum ada kelas CBT. Klik <strong>Buat kelas CBT</strong> untuk memulai.
         </div>
       ) : (
@@ -260,34 +260,34 @@ export default function TabKelasCbt({
             return (
               <div
                 key={k.id}
-                className={`bg-[var(--sheet)] border rounded-[6px] p-5 flex flex-col justify-between gap-4 ${
-                  aktif ? "border-[var(--rule)]" : "border-dashed border-[var(--field)] opacity-75"
+                className={`bg-[var(--ui-bg)] border rounded-[6px] p-5 flex flex-col justify-between gap-4 ${
+                  aktif ? "border-[var(--ui-line)]" : "border-dashed border-[var(--line-strong)] opacity-75"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-ljk-mono text-[13px] font-semibold tracking-[0.16em] text-[var(--ljk-ink)] bg-[var(--paper)] px-2.5 py-1 rounded-[4px] border border-[var(--rule)]">
+                    <span className="tabular-angka text-[13px] font-semibold tracking-[0.16em] text-[var(--ui-brand)] bg-[var(--bg-soft)] px-2.5 py-1 rounded-[4px] border border-[var(--ui-line)]">
                       {k.kode}
                     </span>
-                    <span className="font-ljk-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
+                    <span className="tabular-angka text-[10px] uppercase tracking-[0.14em] text-[var(--text-2)]">
                       {aktif ? "AKTIF" : "DIARSIPKAN"}
                       {k.whitelistTerikat ? " · WHITELIST TERIKAT" : ""}
                     </span>
                   </div>
 
-                  <h3 className="mt-3 font-ljk-sans font-bold text-[17px] text-[#15171C]">
+                  <h3 className="mt-3  font-bold text-[17px] text-[#15171C]">
                     {k.nama}
                   </h3>
                   {k.deskripsi && (
-                    <p className="mt-1 text-[13px] text-[var(--muted)]">{k.deskripsi}</p>
+                    <p className="mt-1 text-[13px] text-[var(--text-2)]">{k.deskripsi}</p>
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-[var(--rule)] flex flex-wrap items-center justify-between gap-2">
+                <div className="pt-3 border-t border-[var(--ui-line)] flex flex-wrap items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => setPesertaModalKelas(k)}
-                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#15171C] hover:text-[var(--link)]"
+                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#15171C] hover:text-[var(--primary)]"
                   >
                     <Users size={15} />
                     <span>{k.peserta?.length ?? k.jumlahPeserta ?? 0} peserta</span>
@@ -297,7 +297,7 @@ export default function TabKelasCbt({
                     <button
                       type="button"
                       onClick={() => void salin(k.kode, k.id)}
-                      className="px-2.5 py-1.5 rounded-[6px] border border-[var(--rule)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
+                      className="px-2.5 py-1.5 rounded-[6px] border border-[var(--ui-line)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
                     >
                       {salinKode === k.id ? <Check size={13} /> : <Copy size={13} />}
                       <span>{salinKode === k.id ? "Tersalin" : "Salin kode"}</span>
@@ -305,7 +305,7 @@ export default function TabKelasCbt({
                     <button
                       type="button"
                       onClick={() => setQrKelas(k)}
-                      className="px-2.5 py-1.5 rounded-[6px] border border-[var(--rule)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
+                      className="px-2.5 py-1.5 rounded-[6px] border border-[var(--ui-line)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
                     >
                       <QrCode size={13} />
                       <span>QR</span>
@@ -313,14 +313,14 @@ export default function TabKelasCbt({
                     <button
                       type="button"
                       onClick={() => bukaEdit(k)}
-                      className="px-2.5 py-1.5 rounded-[6px] border border-[var(--rule)] hover:border-[#15171C] text-[12px] font-semibold"
+                      className="px-2.5 py-1.5 rounded-[6px] border border-[var(--ui-line)] hover:border-[#15171C] text-[12px] font-semibold"
                     >
                       Edit
                     </button>
                     <button
                       type="button"
                       onClick={() => void toggleArsip(k)}
-                      className="px-2.5 py-1.5 rounded-[6px] border border-[var(--rule)] hover:border-[#15171C] text-[12px] text-[var(--muted)] hover:text-[#15171C]"
+                      className="px-2.5 py-1.5 rounded-[6px] border border-[var(--ui-line)] hover:border-[#15171C] text-[12px] text-[var(--text-2)] hover:text-[#15171C]"
                     >
                       {aktif ? "Arsipkan" : "Aktifkan"}
                     </button>
@@ -340,13 +340,13 @@ export default function TabKelasCbt({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[360px] bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-6 text-center"
+            className="w-full max-w-[360px] bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-6 text-center"
           >
-            <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+            <div className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
               QR GABUNG KELAS CBT
             </div>
             <h3 className="mt-1 font-bold text-[17px] text-[#15171C]">{qrKelas.nama}</h3>
-            <div className="mt-4 inline-block p-3 bg-white border border-[var(--rule)] rounded-[6px]">
+            <div className="mt-4 inline-block p-3 bg-white border border-[var(--ui-line)] rounded-[6px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(
@@ -357,16 +357,16 @@ export default function TabKelasCbt({
                 height={200}
               />
             </div>
-            <div className="mt-3 font-ljk-mono text-[24px] font-semibold tracking-[0.22em] text-[#15171C]">
+            <div className="mt-3 tabular-angka text-[24px] font-semibold tracking-[0.22em] text-[#15171C]">
               {qrKelas.kode}
             </div>
-            <p className="mt-1 text-[12.5px] text-[var(--muted)]">
+            <p className="mt-1 text-[12.5px] text-[var(--text-2)]">
               Pindai QR atau ketik kode di halaman CBT peserta.
             </p>
             <button
               type="button"
               onClick={() => setQrKelas(null)}
-              className="mt-5 ljk-btn-primary w-full min-h-[42px] text-[14px]"
+              className="mt-5 inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 w-full min-h-[42px] text-[14px]"
             >
               Tutup
             </button>
@@ -382,11 +382,11 @@ export default function TabKelasCbt({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[540px] max-h-[80dvh] bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] flex flex-col overflow-hidden"
+            className="w-full max-w-[540px] max-h-[80dvh] bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] flex flex-col overflow-hidden"
           >
-            <div className="px-5 py-3.5 border-b border-[var(--rule)] flex items-center justify-between">
+            <div className="px-5 py-3.5 border-b border-[var(--ui-line)] flex items-center justify-between">
               <div>
-                <div className="font-ljk-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+                <div className="tabular-angka text-[10.5px] uppercase tracking-[0.14em] text-[var(--ui-brand)]">
                   PESERTA KELAS · {pesertaModalKelas.kode}
                 </div>
                 <h3 className="font-bold text-[16px] text-[#15171C]">
@@ -396,14 +396,14 @@ export default function TabKelasCbt({
               <button
                 type="button"
                 onClick={() => setPesertaModalKelas(null)}
-                className="p-1.5 text-[var(--muted)] hover:text-[#15171C]"
+                className="p-1.5 text-[var(--text-2)] hover:text-[#15171C]"
               >
                 <X size={18} />
               </button>
             </div>
-            <div className="p-4 overflow-y-auto divide-y divide-[var(--rule)]">
+            <div className="p-4 overflow-y-auto divide-y divide-[var(--ui-line)]">
               {(pesertaModalKelas.peserta || []).length === 0 ? (
-                <p className="py-6 text-center text-[13.5px] text-[var(--muted)]">
+                <p className="py-6 text-center text-[13.5px] text-[var(--text-2)]">
                   Belum ada peserta yang bergabung ke kelas ini.
                 </p>
               ) : (
@@ -418,7 +418,7 @@ export default function TabKelasCbt({
                         <div className="font-semibold text-[#15171C] truncate">
                           {p?.nama || uid}
                         </div>
-                        <div className="font-ljk-mono text-[11.5px] text-[var(--muted)] truncate">
+                        <div className="tabular-angka text-[11.5px] text-[var(--text-2)] truncate">
                           {p?.email || "—"}
                         </div>
                       </div>
@@ -426,7 +426,7 @@ export default function TabKelasCbt({
                         type="button"
                         disabled={sedangKeluarkan === uid}
                         onClick={() => void keluarkanPeserta(pesertaModalKelas.id, uid)}
-                        className="px-2.5 py-1 rounded-[6px] border border-[var(--ljk-danger)]/40 text-[var(--ljk-danger)] text-[12px] font-semibold hover:bg-[#FEF2F2] inline-flex items-center gap-1 shrink-0"
+                        className="px-2.5 py-1 rounded-[6px] border border-[var(--ui-danger)]/40 text-[var(--ui-danger)] text-[12px] font-semibold hover:bg-[#FEF2F2] inline-flex items-center gap-1 shrink-0"
                       >
                         <Trash2 size={13} />
                         <span>Keluarkan</span>

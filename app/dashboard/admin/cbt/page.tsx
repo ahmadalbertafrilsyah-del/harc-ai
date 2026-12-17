@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import Link from "next/link";
 import {
   addDoc,
   collection,
@@ -15,7 +14,6 @@ import {
   ArrowLeft,
   Check,
   Copy,
-  ExternalLink,
   KeyRound,
   Plus,
   QrCode,
@@ -258,7 +256,7 @@ export default function AdminCbtPage() {
   if (!authSiap) {
     return (
       <div className="max-w-[1160px] mx-auto w-full py-6">
-        <div className="font-ljk-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted)]">
+        <div className="tabular-angka text-[11px] uppercase tracking-[0.14em] text-[var(--text-2)]">
           MEMUAT PUSAT ADMIN CBT...
         </div>
       </div>
@@ -274,13 +272,13 @@ export default function AdminCbtPage() {
         <>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-[2px] border-[#15171C] pb-5">
             <div>
-              <p className="font-ljk-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+              <p className="tabular-angka text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
                 ADMIN CBT
               </p>
-              <h1 className="mt-1 font-ljk-sans font-extrabold text-[26px] sm:text-[30px] leading-tight tracking-[-0.03em] text-[#15171C]">
+              <h1 className="mt-1  font-extrabold text-[26px] sm:text-[30px] leading-tight tracking-[-0.03em] text-[#15171C]">
                 Kelas &amp; Ujian CBT
               </h1>
-              <p className="mt-1 text-[13.5px] text-[var(--muted)]">
+              <p className="mt-1 text-[13.5px] text-[var(--text-2)]">
                 Buat kelas untuk mendapatkan kode unik 6 karakter, lalu buka kelas untuk mengelola
                 Database Peserta (NISN), Bank Soal, Nilai, dan Pengaturan Ujian.
               </p>
@@ -292,7 +290,7 @@ export default function AdminCbtPage() {
                   setKodeKelas(buatKodeKelas(6));
                   setFormBuatBuka(true);
                 }}
-                className="ljk-btn-primary px-4 min-h-[42px] text-[13.5px] inline-flex items-center gap-1.5"
+                className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px] inline-flex items-center gap-1.5"
               >
                 <Plus size={16} />
                 <span>Buat Kelas CBT</span>
@@ -303,10 +301,10 @@ export default function AdminCbtPage() {
           {formBuatBuka && (
             <form
               onSubmit={buatKelasBaru}
-              className="bg-[var(--sheet)] border-[1.5px] border-[#15171C] rounded-[6px] p-5 space-y-4"
+              className="bg-[var(--ui-bg)] border-[1.5px] border-[#15171C] rounded-[6px] p-5 space-y-4"
             >
               <div className="flex items-center justify-between">
-                <span className="font-ljk-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+                <span className="tabular-angka text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
                   BUAT KELAS CBT BARU
                 </span>
                 <button type="button" onClick={() => setFormBuatBuka(false)}>
@@ -324,7 +322,7 @@ export default function AdminCbtPage() {
                     value={namaKelas}
                     onChange={(e) => setNamaKelas(e.target.value)}
                     placeholder="Contoh: Ujian Seleksi Gelombang 1"
-                    className="ljk-input"
+                    className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
                   />
                 </div>
                 <div>
@@ -336,12 +334,12 @@ export default function AdminCbtPage() {
                       type="text"
                       readOnly
                       value={kodeKelas}
-                      className="ljk-input font-ljk-mono font-semibold tracking-[0.2em]"
+                      className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka font-semibold tracking-[0.2em]"
                     />
                     <button
                       type="button"
                       onClick={() => setKodeKelas(buatKodeKelas(6))}
-                      className="ljk-btn-secondary px-3 min-h-[46px] inline-flex items-center gap-1.5 text-[13px] shrink-0"
+                      className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[46px] inline-flex items-center gap-1.5 text-[13px] shrink-0"
                     >
                       <RefreshCw size={14} />
                       <span>Acak</span>
@@ -358,21 +356,21 @@ export default function AdminCbtPage() {
                   value={deskripsiKelas}
                   onChange={(e) => setDeskripsiKelas(e.target.value)}
                   placeholder="Keterangan singkat kelas CBT"
-                  className="ljk-input"
+                  className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
                 />
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setFormBuatBuka(false)}
-                  className="ljk-btn-secondary px-4 min-h-[42px] text-[13.5px]"
+                  className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px]"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={menyimpanKelas}
-                  className="ljk-btn-primary px-5 min-h-[42px] text-[13.5px]"
+                  className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[42px] text-[13.5px]"
                 >
                   {menyimpanKelas ? "Membuat..." : "Buat kelas & buka"}
                 </button>
@@ -382,9 +380,9 @@ export default function AdminCbtPage() {
 
           {/* Grid Kartu Kelas CBT */}
           {kelasList.length === 0 ? (
-            <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-10 text-center space-y-2">
+            <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-10 text-center space-y-2">
               <p className="font-bold text-[16px] text-[#15171C]">Belum ada kelas CBT</p>
-              <p className="text-[13.5px] text-[var(--muted)]">
+              <p className="text-[13.5px] text-[var(--text-2)]">
                 Klik <strong>Buat Kelas CBT</strong> di atas untuk membuat kelas dan kode
                 bergabung pertama.
               </p>
@@ -397,28 +395,28 @@ export default function AdminCbtPage() {
                 return (
                   <div
                     key={k.id}
-                    className={`bg-[var(--sheet)] border rounded-[6px] p-5 flex flex-col justify-between gap-4 ${
+                    className={`bg-[var(--ui-bg)] border rounded-[6px] p-5 flex flex-col justify-between gap-4 ${
                       aktif
-                        ? "border-[var(--rule)]"
-                        : "border-dashed border-[var(--field)] opacity-75"
+                        ? "border-[var(--ui-line)]"
+                        : "border-dashed border-[var(--line-strong)] opacity-75"
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-ljk-mono text-[14px] font-semibold tracking-[0.18em] text-[var(--ljk-ink)] bg-[var(--paper)] px-2.5 py-1 rounded-[4px] border border-[var(--rule)]">
+                        <span className="tabular-angka text-[14px] font-semibold tracking-[0.18em] text-[var(--ui-brand)] bg-[var(--bg-soft)] px-2.5 py-1 rounded-[4px] border border-[var(--ui-line)]">
                           {k.kode}
                         </span>
-                        <span className="font-ljk-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
+                        <span className="tabular-angka text-[10px] uppercase tracking-[0.14em] text-[var(--text-2)]">
                           {aktif ? "AKTIF" : "DIARSIPKAN"}
                         </span>
                       </div>
-                      <h2 className="mt-3 font-ljk-sans font-bold text-[18px] text-[#15171C]">
+                      <h2 className="mt-3  font-bold text-[18px] text-[#15171C]">
                         {k.nama}
                       </h2>
                       {k.deskripsi && (
-                        <p className="mt-1 text-[13px] text-[var(--muted)]">{k.deskripsi}</p>
+                        <p className="mt-1 text-[13px] text-[var(--text-2)]">{k.deskripsi}</p>
                       )}
-                      <div className="mt-3 flex items-center gap-4 text-[12.5px] text-[var(--muted)]">
+                      <div className="mt-3 flex items-center gap-4 text-[12.5px] text-[var(--text-2)]">
                         <span className="inline-flex items-center gap-1">
                           <Users size={14} /> {k.peserta?.length ?? k.jumlahPeserta ?? 0} bergabung
                         </span>
@@ -426,12 +424,12 @@ export default function AdminCbtPage() {
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-[var(--rule)] flex items-center justify-between gap-2 flex-wrap">
+                    <div className="pt-3 border-t border-[var(--ui-line)] flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => void salin(k.kode, k.id)}
-                          className="px-2.5 py-1.5 rounded-[6px] border border-[var(--rule)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
+                          className="px-2.5 py-1.5 rounded-[6px] border border-[var(--ui-line)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
                         >
                           {salinKode === k.id ? <Check size={13} /> : <Copy size={13} />}
                           <span>{salinKode === k.id ? "Tersalin" : "Salin kode"}</span>
@@ -439,7 +437,7 @@ export default function AdminCbtPage() {
                         <button
                           type="button"
                           onClick={() => setQrKelas(k)}
-                          className="px-2.5 py-1.5 rounded-[6px] border border-[var(--rule)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
+                          className="px-2.5 py-1.5 rounded-[6px] border border-[var(--ui-line)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
                         >
                           <QrCode size={13} />
                           <span>QR</span>
@@ -447,7 +445,7 @@ export default function AdminCbtPage() {
                         <button
                           type="button"
                           onClick={() => void toggleArsip(k)}
-                          className="px-2.5 py-1.5 rounded-[6px] border border-[var(--rule)] text-[12px] text-[var(--muted)]"
+                          className="px-2.5 py-1.5 rounded-[6px] border border-[var(--ui-line)] text-[12px] text-[var(--text-2)]"
                         >
                           {aktif ? "Arsip" : "Aktifkan"}
                         </button>
@@ -459,7 +457,7 @@ export default function AdminCbtPage() {
                           setKelasTerpilihId(k.id);
                           setSubHalaman("database");
                         }}
-                        className="ljk-btn-primary px-4 min-h-[38px] text-[13px]"
+                        className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[38px] text-[13px]"
                       >
                         Kelola Kelas
                       </button>
@@ -476,10 +474,10 @@ export default function AdminCbtPage() {
           <section className="pt-4 border-t-[2px] border-[#15171C] space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
-                <p className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+                <p className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
                   AKUN PESERTA CBT TERDAFTAR ({pesertaList.length})
                 </p>
-                <h2 className="font-ljk-sans font-extrabold text-[20px] text-[#15171C]">
+                <h2 className=" font-extrabold text-[20px] text-[#15171C]">
                   Data akun yang sudah dibuat &amp; kelas yang diikuti
                 </h2>
               </div>
@@ -488,20 +486,20 @@ export default function AdminCbtPage() {
                 <div className="relative sm:w-[240px]">
                   <Search
                     size={15}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)]"
+                    className="absolute left-3.5 top-1/2 [transform:translateY(-50%)] text-[var(--text-2)]"
                   />
                   <input
                     type="text"
                     value={cariAkun}
                     onChange={(e) => setCariAkun(e.target.value)}
                     placeholder="Cari nama, NISN, email..."
-                    className="ljk-input pl-10 min-h-[42px]"
+                    className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none pl-10 min-h-[42px]"
                   />
                 </div>
                 <select
                   value={filterKelasAkun}
                   onChange={(e) => setFilterKelasAkun(e.target.value)}
-                  className="ljk-input min-h-[42px] sm:w-[210px]"
+                  className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px] sm:w-[210px]"
                 >
                   <option value="semua">Semua kelas</option>
                   <option value="belum">Belum gabung kelas</option>
@@ -515,12 +513,12 @@ export default function AdminCbtPage() {
             </div>
 
             {tautanReset && (
-              <div className="bg-[var(--sheet)] border-[1.5px] border-[#15171C] rounded-[6px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="bg-[var(--ui-bg)] border-[1.5px] border-[#15171C] rounded-[6px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="font-ljk-mono text-[10px] uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+                  <div className="tabular-angka text-[10px] uppercase tracking-[0.14em] text-[var(--ui-brand)]">
                     TAUTAN RESET KATA SANDI · {tautanReset.email}
                   </div>
-                  <p className="mt-1 font-ljk-mono text-[12px] text-[var(--muted)] truncate">
+                  <p className="mt-1 tabular-angka text-[12px] text-[var(--text-2)] truncate">
                     {tautanReset.link}
                   </p>
                 </div>
@@ -530,7 +528,7 @@ export default function AdminCbtPage() {
                     await navigator.clipboard.writeText(tautanReset.link);
                     setSalinReset(true);
                   }}
-                  className="ljk-btn-primary px-4 min-h-[38px] text-[12.5px] inline-flex items-center gap-1.5 shrink-0"
+                  className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[38px] text-[12.5px] inline-flex items-center gap-1.5 shrink-0"
                 >
                   {salinReset ? <Check size={14} /> : <Copy size={14} />}
                   <span>{salinReset ? "Tersalin" : "Salin tautan"}</span>
@@ -538,10 +536,10 @@ export default function AdminCbtPage() {
               </div>
             )}
 
-            <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] overflow-x-auto">
+            <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] overflow-x-auto">
               <table className="w-full text-left border-collapse text-[13.5px]">
                 <thead>
-                  <tr className="border-b border-[var(--rule)] bg-[var(--paper)]/55 font-ljk-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                  <tr className="border-b border-[var(--ui-line)] bg-[var(--bg-soft)]/55 tabular-angka text-[10.5px] uppercase tracking-[0.12em] text-[var(--text-2)]">
                     <th className="py-3 px-4 w-12">No.</th>
                     <th className="py-3 px-3">Peserta</th>
                     <th className="py-3 px-3">NISN &amp; Asal Lembaga</th>
@@ -550,17 +548,17 @@ export default function AdminCbtPage() {
                     <th className="py-3 px-4 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--rule)]">
+                <tbody className="divide-y divide-[var(--ui-line)]">
                   {akunTersaring.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-8 text-center text-[var(--muted)]">
+                      <td colSpan={6} className="py-8 text-center text-[var(--text-2)]">
                         Belum ada akun peserta CBT yang cocok dengan filter.
                       </td>
                     </tr>
                   ) : (
                     akunTersaring.map((p, idx) => (
-                      <tr key={p.uid} className="hover:bg-[var(--paper)]/35">
-                        <td className="py-3 px-4 font-ljk-mono text-[12px] text-[var(--muted)]">
+                      <tr key={p.uid} className="hover:bg-[var(--bg-soft)]/35">
+                        <td className="py-3 px-4 tabular-angka text-[12px] text-[var(--text-2)]">
                           {idx + 1}
                         </td>
                         <td className="py-3 px-3">
@@ -570,32 +568,32 @@ export default function AdminCbtPage() {
                               <img
                                 src={p.fotoUrl}
                                 alt={p.nama}
-                                className="w-8 h-8 rounded-full object-cover border border-[var(--rule)] shrink-0"
+                                className="w-8 h-8 rounded-full object-cover border border-[var(--ui-line)] shrink-0"
                               />
                             ) : (
-                              <span className="w-8 h-8 rounded-full bg-[#15171C] text-[var(--paper)] font-ljk-mono text-[10.5px] font-semibold inline-flex items-center justify-center shrink-0">
+                              <span className="w-8 h-8 rounded-full bg-[#15171C] text-[var(--bg-soft)] tabular-angka text-[10.5px] font-semibold inline-flex items-center justify-center shrink-0">
                                 {(p.nama || "P").slice(0, 2).toUpperCase()}
                               </span>
                             )}
                             <div className="min-w-0">
                               <div className="font-semibold text-[#15171C] truncate">{p.nama}</div>
-                              <div className="font-ljk-mono text-[11px] text-[var(--muted)] truncate">
+                              <div className="tabular-angka text-[11px] text-[var(--text-2)] truncate">
                                 {p.email}
                               </div>
                             </div>
                           </div>
                         </td>
                         <td className="py-3 px-3">
-                          <div className="font-ljk-mono text-[12.5px] text-[#15171C]">
+                          <div className="tabular-angka text-[12.5px] text-[#15171C]">
                             {p.nisn || "—"}
                           </div>
-                          <div className="text-[12px] text-[var(--muted)] truncate max-w-[200px]">
+                          <div className="text-[12px] text-[var(--text-2)] truncate max-w-[200px]">
                             {p.asalLembaga || "Belum diisi"}
                           </div>
                         </td>
                         <td className="py-3 px-3">
                           {p.kelasDiikutiIds.length === 0 ? (
-                            <span className="text-[12px] text-[var(--muted)]">
+                            <span className="text-[12px] text-[var(--text-2)]">
                               Belum gabung kelas
                             </span>
                           ) : (
@@ -610,9 +608,9 @@ export default function AdminCbtPage() {
                                       setKelasTerpilihId(kid);
                                       setSubHalaman("database");
                                     }}
-                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] border border-[var(--rule)] bg-[var(--paper)] hover:border-[#15171C] text-[11.5px] text-[#15171C]"
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] border border-[var(--ui-line)] bg-[var(--bg-soft)] hover:border-[#15171C] text-[11.5px] text-[#15171C]"
                                   >
-                                    <span className="font-ljk-mono font-semibold text-[var(--ljk-ink)]">
+                                    <span className="tabular-angka font-semibold text-[var(--ui-brand)]">
                                       {k?.kode || kid.slice(0, 6)}
                                     </span>
                                     <span className="truncate max-w-[140px]">
@@ -626,10 +624,10 @@ export default function AdminCbtPage() {
                         </td>
                         <td className="py-3 px-3">
                           <span
-                            className={`font-ljk-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-[4px] border ${
+                            className={`tabular-angka text-[10px] font-semibold uppercase px-2 py-0.5 rounded-[4px] border ${
                               p.aktif === false
-                                ? "border-[var(--ljk-danger)]/50 text-[var(--ljk-danger)]"
-                                : "border-[var(--link)] text-[var(--link)] bg-[var(--ok-bg)]/45"
+                                ? "border-[var(--ui-danger)]/50 text-[var(--ui-danger)]"
+                                : "border-[var(--primary)] text-[var(--primary)] bg-[var(--mint)]/45"
                             }`}
                           >
                             {p.aktif === false ? "NONAKTIF" : "AKTIF"}
@@ -641,7 +639,7 @@ export default function AdminCbtPage() {
                               type="button"
                               disabled={prosesAksiAkun === `reset_${p.email}`}
                               onClick={() => void mintaResetSandi(p.email)}
-                              className="px-2.5 py-1 rounded-[6px] border border-[var(--rule)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
+                              className="px-2.5 py-1 rounded-[6px] border border-[var(--ui-line)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
                             >
                               <KeyRound size={12} />
                               <span>Reset</span>
@@ -652,7 +650,7 @@ export default function AdminCbtPage() {
                               onClick={() =>
                                 void toggleAktifPeserta(p.uid, p.aktif === false)
                               }
-                              className="px-2.5 py-1 rounded-[6px] border border-[var(--rule)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
+                              className="px-2.5 py-1 rounded-[6px] border border-[var(--ui-line)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
                             >
                               {p.aktif === false ? (
                                 <>
@@ -686,16 +684,16 @@ export default function AdminCbtPage() {
               <button
                 type="button"
                 onClick={() => setKelasTerpilihId(null)}
-                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--link)] hover:underline"
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--primary)] hover:underline"
               >
                 <ArrowLeft size={14} />
                 <span>Semua Kelas CBT</span>
               </button>
               <div className="mt-1.5 flex items-center gap-3 flex-wrap">
-                <h1 className="font-ljk-sans font-extrabold text-[24px] sm:text-[28px] text-[#15171C]">
+                <h1 className=" font-extrabold text-[24px] sm:text-[28px] text-[#15171C]">
                   {kelasAktif.nama}
                 </h1>
-                <span className="font-ljk-mono text-[13px] font-semibold tracking-[0.18em] text-[var(--ljk-ink)] bg-[var(--sheet)] px-2.5 py-1 rounded-[4px] border border-[var(--rule)]">
+                <span className="tabular-angka text-[13px] font-semibold tracking-[0.18em] text-[var(--ui-brand)] bg-[var(--ui-bg)] px-2.5 py-1 rounded-[4px] border border-[var(--ui-line)]">
                   {kelasAktif.kode}
                 </span>
               </div>
@@ -705,7 +703,7 @@ export default function AdminCbtPage() {
               <button
                 type="button"
                 onClick={() => void salin(kelasAktif.kode, kelasAktif.id)}
-                className="ljk-btn-secondary px-3.5 min-h-[40px] text-[13px] inline-flex items-center gap-1.5"
+                className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[13px] inline-flex items-center gap-1.5"
               >
                 {salinKode === kelasAktif.id ? <Check size={14} /> : <Copy size={14} />}
                 <span>{salinKode === kelasAktif.id ? "Kode tersalin" : "Salin kode"}</span>
@@ -713,7 +711,7 @@ export default function AdminCbtPage() {
               <button
                 type="button"
                 onClick={() => setQrKelas(kelasAktif)}
-                className="ljk-btn-secondary px-3.5 min-h-[40px] text-[13px] inline-flex items-center gap-1.5"
+                className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[13px] inline-flex items-center gap-1.5"
               >
                 <QrCode size={14} />
                 <span>QR</span>
@@ -738,13 +736,13 @@ export default function AdminCbtPage() {
                   onClick={() => setSubHalaman(s.id)}
                   className={`text-left px-4 py-3 rounded-[6px] border transition-colors ${
                     aktif
-                      ? "bg-[#15171C] border-[#15171C] text-[var(--paper)]"
-                      : "bg-[var(--sheet)] border-[var(--rule)] text-[#15171C] hover:border-[#15171C]"
+                      ? "bg-[#15171C] border-[#15171C] text-[var(--bg-soft)]"
+                      : "bg-[var(--ui-bg)] border-[var(--ui-line)] text-[#15171C] hover:border-[#15171C]"
                   }`}
                 >
                   <div
-                    className={`font-ljk-mono text-[10px] uppercase tracking-[0.14em] ${
-                      aktif ? "text-[var(--ljk-line)]" : "text-[var(--ljk-ink)]"
+                    className={`tabular-angka text-[10px] uppercase tracking-[0.14em] ${
+                      aktif ? "text-[var(--line-strong)]" : "text-[var(--ui-brand)]"
                     }`}
                   >
                     SUB {s.nomor}
@@ -778,13 +776,13 @@ export default function AdminCbtPage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[360px] bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-6 text-center"
+            className="w-full max-w-[360px] bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-6 text-center"
           >
-            <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+            <div className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
               QR GABUNG KELAS CBT
             </div>
             <h3 className="mt-1 font-bold text-[17px] text-[#15171C]">{qrKelas.nama}</h3>
-            <div className="mt-4 inline-block p-3 bg-white border border-[var(--rule)] rounded-[6px]">
+            <div className="mt-4 inline-block p-3 bg-white border border-[var(--ui-line)] rounded-[6px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(
@@ -795,13 +793,13 @@ export default function AdminCbtPage() {
                 height={200}
               />
             </div>
-            <div className="mt-3 font-ljk-mono text-[24px] font-semibold tracking-[0.22em] text-[#15171C]">
+            <div className="mt-3 tabular-angka text-[24px] font-semibold tracking-[0.22em] text-[#15171C]">
               {qrKelas.kode}
             </div>
             <button
               type="button"
               onClick={() => setQrKelas(null)}
-              className="mt-5 ljk-btn-primary w-full min-h-[42px] text-[14px]"
+              className="mt-5 inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 w-full min-h-[42px] text-[14px]"
             >
               Tutup
             </button>

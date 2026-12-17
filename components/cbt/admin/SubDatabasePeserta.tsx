@@ -223,12 +223,12 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--rule)] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--ui-line)] pb-4">
         <div>
-          <p className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+          <p className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
             SUB 01 · DATABASE PESERTA KELAS
           </p>
-          <h2 className="font-ljk-sans font-extrabold text-[20px] text-[#15171C]">
+          <h2 className=" font-extrabold text-[20px] text-[#15171C]">
             Daftar NISN yang diizinkan bergabung
           </h2>
         </div>
@@ -237,12 +237,12 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
           <button
             type="button"
             onClick={unduhTemplate}
-            className="ljk-btn-secondary px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5"
+            className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5"
           >
             <Download size={14} />
             <span>Template Excel</span>
           </button>
-          <label className="ljk-btn-primary px-4 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5 cursor-pointer">
+          <label className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5 cursor-pointer">
             <FileSpreadsheet size={14} />
             <span>Import Excel</span>
             <input
@@ -256,29 +256,29 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
       </div>
 
       {laporan && (
-        <div className="px-4 py-2.5 rounded-[6px] bg-[var(--ok-bg)] text-[var(--ok-fg)] text-[13px]">
+        <div className="px-4 py-2.5 rounded-[6px] bg-[var(--mint)] text-[var(--ui-brand)] text-[13px]">
           {laporan}
         </div>
       )}
 
       {galat && (
-        <div className="px-4 py-2.5 rounded-[6px] border border-[var(--ljk-danger)]/35 bg-[#FEF2F2] text-[var(--ljk-danger)] text-[13px]">
+        <div className="px-4 py-2.5 rounded-[6px] border border-[var(--ui-danger)]/35 bg-[#FEF2F2] text-[var(--ui-danger)] text-[13px]">
           {galat}
         </div>
       )}
 
       {/* Pratinjau Import Excel */}
       {pratinjau.length > 0 && (
-        <div className="bg-[var(--sheet)] border-[1.5px] border-[#15171C] rounded-[6px] p-4 space-y-3">
+        <div className="bg-[var(--ui-bg)] border-[1.5px] border-[#15171C] rounded-[6px] p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="font-ljk-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+            <span className="tabular-angka text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
               PRATINJAU IMPORT EXCEL ({pratinjau.filter((p) => p.valid).length} VALID /{" "}
               {pratinjau.length} BARIS)
             </span>
           </div>
-          <div className="max-h-[220px] overflow-y-auto border border-[var(--rule)] rounded-[6px]">
+          <div className="max-h-[220px] overflow-y-auto border border-[var(--ui-line)] rounded-[6px]">
             <table className="w-full text-left text-[12.5px]">
-              <thead className="bg-[var(--paper)] border-b border-[var(--rule)] font-ljk-mono text-[10px] uppercase">
+              <thead className="bg-[var(--bg-soft)] border-b border-[var(--ui-line)] tabular-angka text-[10px] uppercase">
                 <tr>
                   <th className="py-2 px-3">No</th>
                   <th className="py-2 px-3">Nama Lengkap</th>
@@ -287,20 +287,20 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
                   <th className="py-2 px-3">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--rule)]">
+              <tbody className="divide-y divide-[var(--ui-line)]">
                 {pratinjau.slice(0, 60).map((p) => (
                   <tr key={p.no}>
-                    <td className="py-1.5 px-3 font-ljk-mono">{p.no}</td>
+                    <td className="py-1.5 px-3 tabular-angka">{p.no}</td>
                     <td className="py-1.5 px-3">{p.nama || "—"}</td>
-                    <td className="py-1.5 px-3 font-ljk-mono">{p.nisn || "—"}</td>
-                    <td className="py-1.5 px-3 font-ljk-mono text-[var(--muted)]">
+                    <td className="py-1.5 px-3 tabular-angka">{p.nisn || "—"}</td>
+                    <td className="py-1.5 px-3 tabular-angka text-[var(--text-2)]">
                       {p.email || "—"}
                     </td>
-                    <td className="py-1.5 px-3 font-ljk-mono text-[10.5px]">
+                    <td className="py-1.5 px-3 tabular-angka text-[10.5px]">
                       {p.valid ? (
-                        <span className="text-[var(--ok-fg)]">SIAP IMPOR</span>
+                        <span className="text-[var(--ui-brand)]">SIAP IMPOR</span>
                       ) : (
-                        <span className="text-[var(--ljk-danger)]">{p.catatan}</span>
+                        <span className="text-[var(--ui-danger)]">{p.catatan}</span>
                       )}
                     </td>
                   </tr>
@@ -312,7 +312,7 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
             <button
               type="button"
               onClick={() => setPratinjau([])}
-              className="ljk-btn-secondary px-4 min-h-[38px] text-[13px]"
+              className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[38px] text-[13px]"
             >
               Batal
             </button>
@@ -320,7 +320,7 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
               type="button"
               disabled={sedangImpor || pratinjau.filter((p) => p.valid).length === 0}
               onClick={() => void simpanImpor()}
-              className="ljk-btn-primary px-5 min-h-[38px] text-[13px]"
+              className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[38px] text-[13px]"
             >
               {sedangImpor ? "Menyimpan..." : "Simpan ke database kelas"}
             </button>
@@ -331,7 +331,7 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
       {/* Tambah Manual 1 Baris */}
       <form
         onSubmit={tambahSatu}
-        className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end"
+        className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end"
       >
         <div className="sm:col-span-4">
           <label className="block text-[12px] font-semibold text-[#15171C] mb-1">
@@ -343,7 +343,7 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
             value={nama}
             onChange={(e) => setNama(e.target.value)}
             placeholder="Nama peserta"
-            className="ljk-input min-h-[42px]"
+            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px]"
           />
         </div>
         <div className="sm:col-span-3">
@@ -357,7 +357,7 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
             value={nisn}
             onChange={(e) => setNisn(e.target.value.replace(/\D/g, "").slice(0, 20))}
             placeholder="0091234567"
-            className="ljk-input min-h-[42px] font-ljk-mono"
+            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px] tabular-angka"
           />
         </div>
         <div className="sm:col-span-3">
@@ -369,14 +369,14 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="peserta@gmail.com"
-            className="ljk-input min-h-[42px]"
+            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px]"
           />
         </div>
         <div className="sm:col-span-2">
           <button
             type="submit"
             disabled={menyimpan}
-            className="ljk-btn-primary w-full min-h-[42px] text-[13px] inline-flex items-center justify-center gap-1"
+            className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 w-full min-h-[42px] text-[13px] inline-flex items-center justify-center gap-1"
           >
             <Plus size={14} />
             <span>Tambah</span>
@@ -389,21 +389,21 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
         <div className="relative max-w-[360px]">
           <Search
             size={15}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)]"
+            className="absolute left-3.5 top-1/2 [transform:translateY(-50%)] text-[var(--text-2)]"
           />
           <input
             type="text"
             value={cari}
             onChange={(e) => setCari(e.target.value)}
             placeholder="Cari Nama, NISN, atau Email..."
-            className="ljk-input pl-10 min-h-[42px]"
+            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none pl-10 min-h-[42px]"
           />
         </div>
 
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] overflow-x-auto">
+        <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] overflow-x-auto">
           <table className="w-full text-left border-collapse text-[13.5px]">
             <thead>
-              <tr className="border-b border-[var(--rule)] bg-[var(--paper)]/55 font-ljk-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--muted)]">
+              <tr className="border-b border-[var(--ui-line)] bg-[var(--bg-soft)]/55 tabular-angka text-[10.5px] uppercase tracking-[0.12em] text-[var(--text-2)]">
                 <th className="py-3 px-4 w-14">No.</th>
                 <th className="py-3 px-3">Nama Lengkap</th>
                 <th className="py-3 px-3">NISN</th>
@@ -412,33 +412,33 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
                 <th className="py-3 px-4 text-right">Hapus</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--rule)]">
+            <tbody className="divide-y divide-[var(--ui-line)]">
               {daftarTersaring.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-[var(--muted)]">
+                  <td colSpan={6} className="py-8 text-center text-[var(--text-2)]">
                     Belum ada data peserta di kelas ini. Tambahkan manual atau klik{" "}
                     <strong>Import Excel</strong>.
                   </td>
                 </tr>
               ) : (
                 daftarTersaring.map((item, idx) => (
-                  <tr key={item.id} className="hover:bg-[var(--paper)]/35">
-                    <td className="py-3 px-4 font-ljk-mono text-[12px] text-[var(--muted)]">
+                  <tr key={item.id} className="hover:bg-[var(--bg-soft)]/35">
+                    <td className="py-3 px-4 tabular-angka text-[12px] text-[var(--text-2)]">
                       {idx + 1}
                     </td>
                     <td className="py-3 px-3 font-semibold text-[#15171C]">{item.nama}</td>
-                    <td className="py-3 px-3 font-ljk-mono text-[13px] text-[#15171C]">
+                    <td className="py-3 px-3 tabular-angka text-[13px] text-[#15171C]">
                       {item.nisn}
                     </td>
-                    <td className="py-3 px-3 font-ljk-mono text-[12px] text-[var(--muted)]">
+                    <td className="py-3 px-3 tabular-angka text-[12px] text-[var(--text-2)]">
                       {item.email || "—"}
                     </td>
                     <td className="py-3 px-3">
                       <span
-                        className={`font-ljk-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-[4px] border ${
+                        className={`tabular-angka text-[10px] font-semibold uppercase px-2 py-0.5 rounded-[4px] border ${
                           item.sudahGabung
-                            ? "border-[var(--link)] text-[var(--link)] bg-[var(--ok-bg)]/45"
-                            : "border-[var(--field)] text-[var(--muted)]"
+                            ? "border-[var(--primary)] text-[var(--primary)] bg-[var(--mint)]/45"
+                            : "border-[var(--line-strong)] text-[var(--text-2)]"
                         }`}
                       >
                         {item.sudahGabung ? "SUDAH GABUNG" : "TERDAFTAR"}
@@ -449,7 +449,7 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
                         type="button"
                         onClick={() => void hapusBaris(item.id)}
                         aria-label={`Hapus ${item.nama}`}
-                        className="p-1.5 rounded-[6px] border border-[var(--rule)] text-[var(--ljk-danger)] hover:bg-[#FEF2F2]"
+                        className="p-1.5 rounded-[6px] border border-[var(--ui-line)] text-[var(--ui-danger)] hover:bg-[#FEF2F2]"
                       >
                         <Trash2 size={14} />
                       </button>

@@ -271,7 +271,7 @@ export default function AdminTokenPage() {
     const s = status || "menunggu_verifikasi";
     if (s === "disetujui")
       return (
-        <span className="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full text-xs font-bold">
+        <span className="inline-flex items-center gap-1 text-brand bg-mint border border-primary/30 px-2.5 py-1 rounded-full text-xs font-bold">
           <CheckCircle2 size={13} /> Disetujui
         </span>
       );
@@ -289,23 +289,23 @@ export default function AdminTokenPage() {
   };
 
   const inputCls =
-    "w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300";
+    "w-full border border-line-strong rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300";
 
   return (
     <div className="w-full max-w-6xl mx-auto space-y-5 pb-4">
       <div>
-        <h1 className="text-xl md:text-2xl font-bold text-slate-800 flex items-center gap-2">
+        <h1 className="text-xl md:text-2xl font-bold text-ink flex items-center gap-2">
           <Coins className="text-amber-500 shrink-0" /> Komersialisasi Token
         </h1>
-        <p className="text-sm text-slate-500 mt-0.5">Kelola pesanan pembelian token dan konfigurasi pembayaran.</p>
+        <p className="text-sm text-text-2 mt-0.5">Kelola pesanan pembelian token dan konfigurasi pembayaran.</p>
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-2 bg-white border border-slate-200 rounded-xl p-1 w-full sm:w-fit">
+      <div className="flex gap-2 bg-white border border-line rounded-xl p-1 w-full sm:w-fit">
         <button
           onClick={() => setTab("pesanan")}
           className={`flex-1 sm:flex-none justify-center flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
-            tab === "pesanan" ? "bg-indigo-600 text-white" : "text-slate-600 hover:bg-slate-100"
+            tab === "pesanan" ? "bg-indigo-600 text-white" : "text-text-2 hover:bg-bg-soft"
           }`}
         >
           <ReceiptText size={16} /> Pesanan
@@ -318,7 +318,7 @@ export default function AdminTokenPage() {
         <button
           onClick={() => setTab("konfigurasi")}
           className={`flex-1 sm:flex-none justify-center flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
-            tab === "konfigurasi" ? "bg-indigo-600 text-white" : "text-slate-600 hover:bg-slate-100"
+            tab === "konfigurasi" ? "bg-indigo-600 text-white" : "text-text-2 hover:bg-bg-soft"
           }`}
         >
           <Settings2 size={16} /> Konfigurasi
@@ -329,7 +329,7 @@ export default function AdminTokenPage() {
         <div
           className={`rounded-xl px-4 py-3 text-sm font-medium border ${
             pesan.tipe === "ok"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+              ? "bg-mint border-primary/30 text-brand"
               : "bg-rose-50 border-rose-200 text-rose-700"
           }`}
         >
@@ -354,8 +354,8 @@ export default function AdminTokenPage() {
                 onClick={() => setFilter(val)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                   filter === val
-                    ? "bg-slate-800 text-white border-slate-800"
-                    : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                    ? "bg-ink text-white border-ink"
+                    : "bg-white text-text-2 border-line hover:bg-bg-soft"
                 }`}
               >
                 {label}
@@ -364,18 +364,18 @@ export default function AdminTokenPage() {
           </div>
 
           {pesananTampil.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-400">
+            <div className="rounded-2xl border border-dashed border-line-strong bg-white p-10 text-center text-text-2">
               Tidak ada pesanan pada kategori ini.
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {pesananTampil.map((p) => (
-                <div key={p.id} className="bg-white border border-slate-200 rounded-2xl p-4">
+                <div key={p.id} className="bg-white border border-line rounded-2xl p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="font-bold text-slate-800 truncate">{p.nama || "Tanpa nama"}</p>
-                      <p className="text-xs text-slate-500 truncate">{p.email}</p>
-                      <span className="inline-block mt-1 text-[10px] font-bold uppercase bg-slate-100 text-slate-600 px-2 py-0.5 rounded">
+                      <p className="font-bold text-ink truncate">{p.nama || "Tanpa nama"}</p>
+                      <p className="text-xs text-text-2 truncate">{p.email}</p>
+                      <span className="inline-block mt-1 text-[10px] font-bold uppercase bg-bg-soft text-text-2 px-2 py-0.5 rounded">
                         {p.role}
                       </span>
                     </div>
@@ -383,19 +383,19 @@ export default function AdminTokenPage() {
                   </div>
 
                   <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
-                    <div className="bg-slate-50 rounded-lg p-2">
-                      <p className="text-[11px] text-slate-400">Jumlah Token</p>
-                      <p className="font-bold text-slate-700 flex items-center gap-1">
+                    <div className="bg-bg-soft rounded-lg p-2">
+                      <p className="text-[11px] text-text-2">Jumlah Token</p>
+                      <p className="font-bold text-ink flex items-center gap-1">
                         <Coins size={13} className="text-amber-500" />
                         {(p.jumlahToken || 0).toLocaleString("id-ID")}
                       </p>
                     </div>
-                    <div className="bg-slate-50 rounded-lg p-2">
-                      <p className="text-[11px] text-slate-400">Nominal</p>
-                      <p className="font-bold text-slate-700">{formatRupiah(p.nominal || 0)}</p>
+                    <div className="bg-bg-soft rounded-lg p-2">
+                      <p className="text-[11px] text-text-2">Nominal</p>
+                      <p className="font-bold text-ink">{formatRupiah(p.nominal || 0)}</p>
                     </div>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-1.5">Paket: {p.paketNama || "-"}</p>
+                  <p className="text-[11px] text-text-2 mt-1.5">Paket: {p.paketNama || "-"}</p>
 
                   {p.buktiUrl && (
                     <a
@@ -413,7 +413,7 @@ export default function AdminTokenPage() {
                       <button
                         onClick={() => handleAcc(p)}
                         disabled={memproses === p.id}
-                        className="flex-1 flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white text-sm font-bold py-2 rounded-lg transition-colors"
+                        className="flex-1 flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-hover disabled:bg-line text-white text-sm font-bold py-2 rounded-lg transition-colors"
                       >
                         {memproses === p.id ? (
                           <Loader2 size={15} className="animate-spin" />
@@ -443,36 +443,36 @@ export default function AdminTokenPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div className="lg:col-span-2 space-y-4">
             {/* Status layanan */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-5 flex items-center justify-between">
+            <div className="bg-white border border-line rounded-2xl p-5 flex items-center justify-between">
               <div>
-                <p className="font-bold text-slate-800 flex items-center gap-2">
-                  <Power size={16} className={konfig.aktif ? "text-emerald-500" : "text-slate-400"} />
+                <p className="font-bold text-ink flex items-center gap-2">
+                  <Power size={16} className={konfig.aktif ? "text-primary" : "text-text-2"} />
                   Layanan Pembelian Token
                 </p>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-text-2 mt-0.5">
                   {konfig.aktif ? "Aktif — guru & siswa dapat membeli token." : "Nonaktif."}
                 </p>
               </div>
               <button
                 onClick={() => setKonfig((k) => ({ ...k, aktif: !k.aktif }))}
                 className={`relative w-14 h-7 rounded-full transition-colors ${
-                  konfig.aktif ? "bg-emerald-500" : "bg-slate-300"
+                  konfig.aktif ? "bg-primary" : "bg-line"
                 }`}
                 aria-label="Aktifkan layanan token"
               >
                 <span
                   className={`absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full shadow transition-transform ${
-                    konfig.aktif ? "translate-x-7" : ""
+                    konfig.aktif ? "[transform:translateX(1.75rem)]" : ""
                   }`}
                 />
               </button>
             </div>
 
             {/* QRIS & harga */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
-              <h3 className="font-bold text-slate-800">Pembayaran & Harga</h3>
+            <div className="bg-white border border-line rounded-2xl p-5 space-y-4">
+              <h3 className="font-bold text-ink">Pembayaran & Harga</h3>
               <div>
-                <label className="text-sm font-semibold text-slate-700">Kode QRIS Statis (ID QRIS)</label>
+                <label className="text-sm font-semibold text-ink">Kode QRIS Statis (ID QRIS)</label>
                 <textarea
                   value={konfig.qrisStatis}
                   onChange={(e) => setKonfig((k) => ({ ...k, qrisStatis: e.target.value }))}
@@ -480,7 +480,7 @@ export default function AdminTokenPage() {
                   placeholder="Tempel seluruh teks QRIS statis, mis. 00020101021126..."
                   className={`${inputCls} font-mono text-xs mt-1`}
                 />
-                <p className="text-[11px] mt-1 text-slate-400">
+                <p className="text-[11px] mt-1 text-text-2">
                   Barcode akan otomatis menyesuaikan nominal tiap pesanan.{" "}
                   {konfig.qrisStatis
                     ? qrisValid(konfig.qrisStatis)
@@ -491,7 +491,7 @@ export default function AdminTokenPage() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-sm font-semibold text-slate-700">
+                  <label className="text-sm font-semibold text-ink">
                     Harga per 1.000 Token (Rp)
                   </label>
                   <input
@@ -505,7 +505,7 @@ export default function AdminTokenPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-semibold text-slate-700">Min. Pembelian (Rp)</label>
+                  <label className="text-sm font-semibold text-ink">Min. Pembelian (Rp)</label>
                   <input
                     type="number"
                     min={0}
@@ -517,7 +517,7 @@ export default function AdminTokenPage() {
                   />
                 </div>
               </div>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-text-2">
                 Harga per 1.000 token dipakai untuk pembelian <strong>custom</strong>: guru/siswa
                 mengisi jumlah token sendiri dan sistem mengalikannya otomatis. Isi &gt; 0 agar opsi
                 custom muncul.
@@ -525,9 +525,9 @@ export default function AdminTokenPage() {
             </div>
 
             {/* Paket */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-5">
+            <div className="bg-white border border-line rounded-2xl p-5">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="font-bold text-slate-800">Paket Token</h3>
+                <h3 className="font-bold text-ink">Paket Token</h3>
                 <button
                   onClick={tambahPaket}
                   className="flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 px-2.5 py-1.5 rounded-lg transition-colors"
@@ -536,13 +536,13 @@ export default function AdminTokenPage() {
                 </button>
               </div>
               {konfig.paket.length === 0 ? (
-                <p className="text-sm text-slate-400 text-center py-6">
+                <p className="text-sm text-text-2 text-center py-6">
                   Belum ada paket. Tambahkan minimal satu, atau andalkan harga/token.
                 </p>
               ) : (
                 <div className="space-y-3">
                   {/* Header kolom (desktop) */}
-                  <div className="hidden md:grid grid-cols-12 gap-2 text-[11px] font-semibold text-slate-400 px-1">
+                  <div className="hidden md:grid grid-cols-12 gap-2 text-[11px] font-semibold text-text-2 px-1">
                     <span className="col-span-4">Nama Paket</span>
                     <span className="col-span-3">Token</span>
                     <span className="col-span-2">Bonus</span>
@@ -550,52 +550,52 @@ export default function AdminTokenPage() {
                     <span className="col-span-1" />
                   </div>
                   {konfig.paket.map((p) => (
-                    <div key={p.id} className="grid grid-cols-12 gap-2 items-end md:items-center bg-slate-50/70 md:bg-transparent p-3 md:p-0 rounded-xl border md:border-0 border-slate-200">
+                    <div key={p.id} className="grid grid-cols-12 gap-2 items-end md:items-center bg-bg-soft md:bg-transparent p-3 md:p-0 rounded-xl border md:border-0 border-line">
                       <div className="col-span-12 md:col-span-4">
-                        <label className="block md:hidden text-[10px] font-bold text-slate-400 uppercase mb-1">Nama Paket</label>
+                        <label className="block md:hidden text-[10px] font-bold text-text-2 uppercase mb-1">Nama Paket</label>
                         <input
                           value={p.nama}
                           onChange={(e) => ubahPaket(p.id, "nama", e.target.value)}
                           placeholder="Nama"
-                          className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                          className="w-full bg-white border border-line-strong rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                         />
                       </div>
                       <div className="col-span-4 md:col-span-3">
-                        <label className="block md:hidden text-[10px] font-bold text-slate-400 uppercase mb-1">Token</label>
+                        <label className="block md:hidden text-[10px] font-bold text-text-2 uppercase mb-1">Token</label>
                         <input
                           type="number"
                           min={0}
                           value={p.jumlahToken || ""}
                           onChange={(e) => ubahPaket(p.id, "jumlahToken", e.target.value)}
                           placeholder="Token"
-                          className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                          className="w-full bg-white border border-line-strong rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                         />
                       </div>
                       <div className="col-span-3 md:col-span-2">
-                        <label className="block md:hidden text-[10px] font-bold text-slate-400 uppercase mb-1">Bonus</label>
+                        <label className="block md:hidden text-[10px] font-bold text-text-2 uppercase mb-1">Bonus</label>
                         <input
                           type="number"
                           min={0}
                           value={p.bonus || ""}
                           onChange={(e) => ubahPaket(p.id, "bonus", e.target.value)}
                           placeholder="Bonus"
-                          className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                          className="w-full bg-white border border-line-strong rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                         />
                       </div>
                       <div className="col-span-4 md:col-span-2">
-                        <label className="block md:hidden text-[10px] font-bold text-slate-400 uppercase mb-1">Harga</label>
+                        <label className="block md:hidden text-[10px] font-bold text-text-2 uppercase mb-1">Harga</label>
                         <input
                           type="number"
                           min={0}
                           value={p.harga || ""}
                           onChange={(e) => ubahPaket(p.id, "harga", e.target.value)}
                           placeholder="Harga"
-                          className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                          className="w-full bg-white border border-line-strong rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                         />
                       </div>
                       <button
                         onClick={() => hapusPaket(p.id)}
-                        className="col-span-1 flex justify-center items-center h-9 text-slate-400 hover:text-rose-600"
+                        className="col-span-1 flex justify-center items-center h-9 text-text-2 hover:text-rose-600"
                         aria-label="Hapus paket"
                       >
                         <Trash2 size={16} />
@@ -607,9 +607,9 @@ export default function AdminTokenPage() {
             </div>
 
             {/* Email tim */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-5">
-              <h3 className="font-bold text-slate-800">Email Tim Perantara</h3>
-              <p className="text-xs text-slate-500 mb-2">
+            <div className="bg-white border border-line rounded-2xl p-5">
+              <h3 className="font-bold text-ink">Email Tim Perantara</h3>
+              <p className="text-xs text-text-2 mb-2">
                 Tiap ada pesanan baru, notifikasi dikirim ke email ini dari email official sistem.
               </p>
               <input
@@ -624,7 +624,7 @@ export default function AdminTokenPage() {
             <button
               onClick={handleSimpan}
               disabled={menyimpan}
-              className="w-full md:w-auto flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white font-bold px-6 py-3 rounded-xl transition-colors"
+              className="w-full md:w-auto flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-line text-white font-bold px-6 py-3 rounded-xl transition-colors"
             >
               {menyimpan ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
               Simpan Konfigurasi
@@ -633,8 +633,8 @@ export default function AdminTokenPage() {
 
           {/* Preview QRIS */}
           <div className="lg:col-span-1">
-            <div className="bg-white border border-slate-200 rounded-2xl p-5 lg:sticky lg:top-4">
-              <h3 className="font-bold text-slate-800 flex items-center gap-2 mb-3">
+            <div className="bg-white border border-line rounded-2xl p-5 lg:sticky lg:top-4">
+              <h3 className="font-bold text-ink flex items-center gap-2 mb-3">
                 <QrCode size={16} /> Pratinjau QRIS
               </h3>
               {qrisPreview ? (
@@ -645,14 +645,14 @@ export default function AdminTokenPage() {
                     alt="Pratinjau QRIS"
                     width={220}
                     height={220}
-                    className="w-full max-w-[220px] aspect-square bg-white rounded-lg border border-slate-100"
+                    className="w-full max-w-[220px] aspect-square bg-white rounded-lg border border-line"
                   />
-                  <p className="text-[11px] text-slate-400 mt-2 text-center">
+                  <p className="text-[11px] text-text-2 mt-2 text-center">
                     Contoh untuk nominal {formatRupiah(10000)}. Nominal asli mengikuti pesanan.
                   </p>
                 </div>
               ) : (
-                <div className="text-center py-10 text-slate-400 text-sm">
+                <div className="text-center py-10 text-text-2 text-sm">
                   Isi kode QRIS statis yang valid untuk melihat pratinjau.
                 </div>
               )}

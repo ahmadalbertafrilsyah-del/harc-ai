@@ -3,15 +3,12 @@
 import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useCbtAuth } from "@/lib/useCbtAuth";
+import { Brand, Card, Spinner } from "@/components/ui";
 
 type Props = {
   children: ReactNode;
 };
 
-/**
- * Penjaga halaman peserta CBT (/cbt/beranda, /cbt/kelas/*, /cbt/ujian/*, /cbt/hasil/*).
- * Mengarahkan ke /cbt jika belum masuk atau akun bukan peserta CBT aktif.
- */
 export default function CbtGuard({ children }: Props) {
   const { loading, user, profil, keluar } = useCbtAuth();
   const router = useRouter();
@@ -31,14 +28,11 @@ export default function CbtGuard({ children }: Props) {
 
   if (loading || !user || !profil || profil.aktif === false) {
     return (
-      <div className="min-h-[100dvh] flex items-center justify-center bg-[var(--paper)] px-6">
-        <div className="w-full max-w-sm border border-[var(--rule)] bg-[var(--sheet)] rounded-[6px] p-6">
-          <div className="font-ljk-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ljk-ink)] mb-3">
-            HARC.AI · CBT
-          </div>
-          <div className="h-4 w-44 bg-[var(--rule)]/70 rounded-[4px] animate-pulse mb-2.5" />
-          <div className="h-3 w-64 bg-[var(--rule)]/50 rounded-[4px] animate-pulse" />
-        </div>
+      <div className="min-h-[100dvh] flex items-center justify-center bg-bg-soft px-4">
+        <Card padding="lg" className="w-full max-w-[380px] flex flex-col items-center gap-4 text-center">
+          <Brand ukuran="sm" sublabel="CBT" />
+          <Spinner label="Memeriksa sesi peserta..." />
+        </Card>
       </div>
     );
   }

@@ -3,10 +3,10 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { sendPasswordResetEmail } from "firebase/auth";
-import { Check, Loader2 } from "lucide-react";
+import { ArrowLeft, Check, Loader2 } from "lucide-react";
 import { authCbt } from "@/lib/firebaseCbt";
 import { normalisasiEmail, pesanErrorFirebaseCbt } from "@/lib/cbtTypes";
-import { WordmarkLjk } from "@/components/ljk";
+import { Brand, Button, Card, Input, Label } from "@/components/ui";
 
 export default function LupaSandiCbtPage() {
   const [email, setEmail] = useState("");
@@ -35,83 +35,70 @@ export default function LupaSandiCbtPage() {
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-[var(--paper)]">
-      <header className="pt-safe border-b border-[var(--rule)]">
-        <div className="max-w-[680px] mx-auto px-4 h-16 flex items-center justify-between">
+    <div className="min-h-[100dvh] flex flex-col bg-bg-soft text-ink">
+      <header className="pt-safe border-b border-line bg-bg">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <Link
             href="/cbt"
-            className="text-[14px] font-medium text-[#15171C] hover:text-[var(--ljk-ink)]"
+            className="ui-focus inline-flex items-center gap-1.5 text-[14px] font-medium text-text-2 hover:text-ink py-2 px-2 rounded-lg"
           >
-            <span className="font-ljk-mono">←</span> Kembali ke Masuk
+            <ArrowLeft size={16} />
+            <span>Kembali ke Masuk</span>
           </Link>
-          <WordmarkLjk sublabel="CBT" />
+          <Brand sublabel="Ujian CBT" ukuran="sm" />
         </div>
       </header>
 
       <main className="flex-1 flex items-center justify-center px-4 py-10">
-        <div className="w-full max-w-[420px] bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-6 sm:p-8">
-          <p className="font-ljk-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ljk-ink)]">
-            ATUR ULANG KATA SANDI
-          </p>
-          <h1 className="mt-1.5 font-ljk-sans font-extrabold text-[26px] leading-[1.1] tracking-[-0.03em] text-[#15171C]">
+        <Card padding="lg" className="w-full max-w-[440px] shadow-sm">
+          <h1 className="text-[24px] font-bold tracking-tight text-ink">
             Lupa kata sandi?
           </h1>
-          <p className="mt-2.5 text-[14px] text-[var(--muted)] leading-relaxed">
-            Ketik email akun CBT kamu. Tautan untuk membuat kata sandi baru akan dikirim ke kotak
-            masuk email tersebut.
+          <p className="mt-1.5 text-[15px] text-text-2 leading-relaxed">
+            Ketik email akun CBT kamu. Tautan untuk membuat kata sandi baru akan
+            dikirim ke kotak masuk email tersebut.
           </p>
 
           {terkirim ? (
             <div className="mt-6 space-y-5">
-              <div className="p-4 rounded-[8px] bg-[var(--ok-bg)] text-[var(--ok-fg)] text-[13.5px] leading-relaxed flex items-start gap-2.5">
+              <div className="p-4 rounded-xl bg-mint text-brand text-[14px] leading-relaxed flex items-start gap-2.5">
                 <Check size={18} strokeWidth={2.5} className="shrink-0 mt-0.5" />
                 <div>
                   Tautan atur ulang kata sandi sudah dikirim ke{" "}
-                  <strong className="font-ljk-mono">{normalisasiEmail(email)}</strong>. Periksa
-                  folder kotak masuk atau spam.
+                  <strong>{normalisasiEmail(email)}</strong>. Periksa folder
+                  kotak masuk atau spam.
                 </div>
               </div>
-              <Link
-                href="/cbt"
-                className="ljk-btn-primary w-full min-h-[46px] text-[14.5px] inline-flex items-center justify-center"
-              >
-                Kembali ke halaman Masuk
-              </Link>
+              <Button asChild fullWidth>
+                <Link href="/cbt">Kembali ke halaman Masuk</Link>
+              </Button>
             </div>
           ) : (
             <form onSubmit={handleKirim} className="mt-6 space-y-4">
               {galat && (
                 <div
                   role="alert"
-                  className="px-3.5 py-3 rounded-[8px] border border-[var(--ljk-danger)]/35 bg-[#FEF2F2] text-[var(--ljk-danger)] text-[13.5px]"
+                  className="px-3.5 py-3 rounded-xl bg-danger-bg text-danger text-[14px]"
                 >
                   {galat}
                 </div>
               )}
 
               <div>
-                <label
-                  htmlFor="reset-email"
-                  className="block text-[13px] font-semibold text-[#15171C] mb-1.5"
-                >
+                <Label htmlFor="reset-email" wajib>
                   Email akun CBT
-                </label>
-                <input
+                </Label>
+                <Input
                   id="reset-email"
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="peserta@gmail.com"
-                  className="ljk-input"
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={sedangKirim}
-                className="ljk-btn-primary w-full min-h-[46px] text-[14.5px] inline-flex items-center justify-center gap-2"
-              >
+              <Button type="submit" fullWidth disabled={sedangKirim}>
                 {sedangKirim ? (
                   <>
                     <Loader2 size={17} className="animate-spin" />
@@ -120,10 +107,10 @@ export default function LupaSandiCbtPage() {
                 ) : (
                   <span>Kirim tautan reset</span>
                 )}
-              </button>
+              </Button>
             </form>
           )}
-        </div>
+        </Card>
       </main>
     </div>
   );

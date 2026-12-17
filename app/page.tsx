@@ -1,29 +1,13 @@
-import BannerPasangPwa from "@/components/ljk/BannerPasangPwa";
+import BannerPasangPwa from "@/components/BannerPasangPwa";
 import HeaderBeranda from "@/components/beranda/HeaderBeranda";
-import Hero from "@/components/beranda/Hero";
-import PitaPrinsip from "@/components/beranda/PitaPrinsip";
-import ChipBabHP from "@/components/beranda/ChipBabHP";
-import DaftarBabBeranda from "@/components/beranda/DaftarBabBeranda";
-import SuratLembaga from "@/components/beranda/SuratLembaga";
-import FooterBeranda from "@/components/beranda/FooterBeranda";
-import NavBawahHP from "@/components/beranda/NavBawahHP";
+import BerandaUtama from "@/components/beranda/BerandaUtama";
 
 export default function BerandaHarca() {
   return (
-    <div className="ljk-surface min-h-[100dvh] flex flex-col">
+    <div className="min-h-[100dvh] flex flex-col bg-bg text-ink">
       <BannerPasangPwa />
       <HeaderBeranda />
-
-      <main className="flex-1">
-        <Hero />
-        <PitaPrinsip />
-        <ChipBabHP />
-        <DaftarBabBeranda />
-        <SuratLembaga />
-      </main>
-
-      <FooterBeranda />
-      <NavBawahHP />
+      <BerandaUtama />
     </div>
   );
 }

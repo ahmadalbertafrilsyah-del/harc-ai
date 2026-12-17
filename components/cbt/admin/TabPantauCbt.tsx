@@ -13,7 +13,7 @@ import {
   type SesiUjianCbt,
   type UjianCbt,
 } from "@/lib/cbtTypes";
-import { IndikatorPelanggaran } from "@/components/ljk";
+import { Badge } from "@/components/ui";
 
 export default function TabPantauCbt({
   ujianList,
@@ -147,24 +147,24 @@ export default function TabPantauCbt({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--rule)] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--ui-line)] pb-4">
         <div>
-          <p className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+          <p className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
             PEMANTAUAN LANGSUNG
           </p>
-          <h2 className="font-ljk-sans font-extrabold text-[22px] text-[#15171C]">
+          <h2 className=" font-extrabold text-[22px] text-[#15171C]">
             Pantau peserta real-time
           </h2>
         </div>
 
         <div className="w-full sm:w-[320px]">
-          <label className="block font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mb-1">
+          <label className="block tabular-angka text-[10px] uppercase tracking-[0.12em] text-[var(--text-2)] mb-1">
             PILIH UJIAN
           </label>
           <select
             value={ujianId}
             onChange={(e) => setUjianId(e.target.value)}
-            className="ljk-input"
+            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
           >
             {ujianList.length === 0 && <option value="">Belum ada ujian</option>}
             {ujianList.map((u) => (
@@ -177,44 +177,44 @@ export default function TabPantauCbt({
       </div>
 
       {pesan && (
-        <div className="px-4 py-2.5 rounded-[6px] bg-[var(--ok-bg)] text-[var(--ok-fg)] text-[13.5px]">
+        <div className="px-4 py-2.5 rounded-[6px] bg-[var(--mint)] text-[var(--ui-brand)] text-[13.5px]">
           {pesan}
         </div>
       )}
 
       {/* Ringkasan status cepat */}
       <div className="grid grid-cols-3 gap-3">
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-4">
-          <div className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+        <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-4">
+          <div className="tabular-angka text-[10px] uppercase tracking-[0.12em] text-[var(--text-2)]">
             SEDANG MENGERJAKAN
           </div>
-          <div className="mt-1 font-ljk-mono text-[26px] font-semibold text-[var(--link)]">
+          <div className="mt-1 tabular-angka text-[26px] font-semibold text-[var(--primary)]">
             {barisPeserta.filter((b) => b.status === "berjalan").length}
           </div>
         </div>
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-4">
-          <div className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+        <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-4">
+          <div className="tabular-angka text-[10px] uppercase tracking-[0.12em] text-[var(--text-2)]">
             SELESAI
           </div>
-          <div className="mt-1 font-ljk-mono text-[26px] font-semibold text-[#15171C]">
+          <div className="mt-1 tabular-angka text-[26px] font-semibold text-[#15171C]">
             {barisPeserta.filter((b) => b.status === "selesai").length}
           </div>
         </div>
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-4">
-          <div className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+        <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-4">
+          <div className="tabular-angka text-[10px] uppercase tracking-[0.12em] text-[var(--text-2)]">
             BELUM MULAI
           </div>
-          <div className="mt-1 font-ljk-mono text-[26px] font-semibold text-[var(--muted)]">
+          <div className="mt-1 tabular-angka text-[26px] font-semibold text-[var(--text-2)]">
             {barisPeserta.filter((b) => b.status === "belum").length}
           </div>
         </div>
       </div>
 
       {/* Tabel Peserta */}
-      <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] overflow-x-auto">
+      <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] overflow-x-auto">
         <table className="w-full text-left border-collapse text-[13.5px]">
           <thead>
-            <tr className="border-b border-[var(--rule)] bg-[var(--paper)]/55 font-ljk-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--muted)]">
+            <tr className="border-b border-[var(--ui-line)] bg-[var(--bg-soft)]/55 tabular-angka text-[10.5px] uppercase tracking-[0.12em] text-[var(--text-2)]">
               <th className="py-3 px-4">Peserta</th>
               <th className="py-3 px-3">Status</th>
               <th className="py-3 px-3">Sisa waktu / Nilai</th>
@@ -223,10 +223,10 @@ export default function TabPantauCbt({
               <th className="py-3 px-4 text-right">Aksi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--rule)]">
+          <tbody className="divide-y divide-[var(--ui-line)]">
             {barisPeserta.length === 0 ? (
               <tr>
-                <td colSpan={6} className="py-8 text-center text-[var(--muted)]">
+                <td colSpan={6} className="py-8 text-center text-[var(--text-2)]">
                   Belum ada peserta pada ujian ini.
                 </td>
               </tr>
@@ -239,21 +239,21 @@ export default function TabPantauCbt({
                 const batasPel = ujianAktif?.pengaturan?.batasPelanggaran || 3;
 
                 return (
-                  <tr key={b.uid} className="hover:bg-[var(--paper)]/35">
+                  <tr key={b.uid} className="hover:bg-[var(--bg-soft)]/35">
                     <td className="py-3 px-4">
                       <div className="font-semibold text-[#15171C]">{b.nama}</div>
-                      <div className="font-ljk-mono text-[11px] text-[var(--muted)]">
+                      <div className="tabular-angka text-[11px] text-[var(--text-2)]">
                         {b.email}
                       </div>
                     </td>
                     <td className="py-3 px-3">
                       <span
-                        className={`font-ljk-mono text-[10.5px] font-semibold uppercase px-2 py-0.5 rounded-[4px] border ${
+                        className={`tabular-angka text-[10.5px] font-semibold uppercase px-2 py-0.5 rounded-[4px] border ${
                           b.status === "berjalan"
-                            ? "border-[var(--link)] text-[var(--link)] bg-[var(--ok-bg)]/40"
+                            ? "border-[var(--primary)] text-[var(--primary)] bg-[var(--mint)]/40"
                             : b.status === "selesai"
-                              ? "border-[var(--ljk-line)] text-[var(--ljk-ink)]"
-                              : "border-[var(--field)] text-[var(--muted)]"
+                              ? "border-[var(--line-strong)] text-[var(--ui-brand)]"
+                              : "border-[var(--line-strong)] text-[var(--text-2)]"
                         }`}
                       >
                         {b.status === "berjalan"
@@ -263,14 +263,14 @@ export default function TabPantauCbt({
                             : "BELUM MULAI"}
                       </span>
                     </td>
-                    <td className="py-3 px-3 font-ljk-mono text-[13px] text-[#15171C]">
+                    <td className="py-3 px-3 tabular-angka text-[13px] text-[#15171C]">
                       {b.status === "berjalan"
                         ? formatTimer(sisaDetik)
                         : b.jwb
                           ? `Nilai ${b.jwb.nilaiAkhir ?? b.jwb.nilai}`
                           : "—"}
                     </td>
-                    <td className="py-3 px-3 font-ljk-mono text-[12.5px] text-[var(--muted)]">
+                    <td className="py-3 px-3 tabular-angka text-[12.5px] text-[var(--text-2)]">
                       {b.status === "berjalan"
                         ? `${b.terisi}/${ujianAktif?.jumlahSoal || 0}`
                         : b.status === "selesai"
@@ -278,11 +278,19 @@ export default function TabPantauCbt({
                           : "—"}
                     </td>
                     <td className="py-3 px-3">
-                      <IndikatorPelanggaran
-                        jumlah={b.pelanggaran}
-                        batas={batasPel}
-                        tampilAngka
-                      />
+                      <Badge
+                        variant={
+                          b.pelanggaran >= batasPel
+                            ? "bahaya"
+                            : b.pelanggaran > 0
+                              ? "ragu"
+                              : "netral"
+                        }
+                      >
+                        <span className="tabular-angka">
+                          {b.pelanggaran} / {batasPel}
+                        </span>
+                      </Badge>
                     </td>
                     <td className="py-3 px-4 text-right">
                       <div className="inline-flex items-center gap-1.5 flex-wrap justify-end">
@@ -298,7 +306,7 @@ export default function TabPantauCbt({
                                   `Waktu ${b.nama} ditambah 10 menit.`
                                 )
                               }
-                              className="px-2.5 py-1 rounded-[6px] border border-[var(--rule)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
+                              className="px-2.5 py-1 rounded-[6px] border border-[var(--ui-line)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
                             >
                               <Clock size={12} />
                               <span>+10 mnt</span>
@@ -313,7 +321,7 @@ export default function TabPantauCbt({
                                   `Jawaban ${b.nama} telah dikumpulkan paksa.`
                                 )
                               }
-                              className="px-2.5 py-1 rounded-[6px] border border-[var(--ljk-danger)]/45 text-[var(--ljk-danger)] hover:bg-[#FEF2F2] text-[12px] font-semibold inline-flex items-center gap-1"
+                              className="px-2.5 py-1 rounded-[6px] border border-[var(--ui-danger)]/45 text-[var(--ui-danger)] hover:bg-[#FEF2F2] text-[12px] font-semibold inline-flex items-center gap-1"
                             >
                               <Send size={12} />
                               <span>Paksa kumpul</span>
@@ -331,7 +339,7 @@ export default function TabPantauCbt({
                                 `Remidi / ulang ujian dibuka untuk ${b.nama}.`
                               )
                             }
-                            className="px-2.5 py-1 rounded-[6px] border border-[var(--rule)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1 disabled:opacity-50"
+                            className="px-2.5 py-1 rounded-[6px] border border-[var(--ui-line)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1 disabled:opacity-50"
                           >
                             <RotateCcw size={12} />
                             <span>{b.remidiAktif ? "Remidi aktif" : "Izinkan ulang"}</span>

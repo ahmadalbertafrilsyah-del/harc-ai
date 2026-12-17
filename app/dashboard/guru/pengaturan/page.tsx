@@ -75,8 +75,8 @@ export default function PengaturanSistem() {
   };
 
   const ToggleSwitch = ({ active, onToggle }: { active: boolean, onToggle: () => void }) => (
-    <button onClick={onToggle} className={`w-12 h-6 rounded-full transition-colors relative shadow-inner shrink-0 ${active ? 'bg-indigo-600' : 'bg-slate-300'}`}>
-      <div className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform shadow-sm ${active ? 'translate-x-7' : 'translate-x-1'}`}></div>
+    <button onClick={onToggle} className={`w-12 h-6 rounded-full transition-colors relative shadow-inner shrink-0 ${active ? 'bg-primary' : 'bg-line'}`}>
+      <div className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform shadow-sm ${active ? '[transform:translateX(1.75rem)]' : '[transform:translateX(0.25rem)]'}`}></div>
     </button>
   );
 
@@ -88,15 +88,15 @@ export default function PengaturanSistem() {
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="max-w-4xl mx-auto space-y-5 md:space-y-6 pb-4">
       
       {/* Header Halaman */}
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 border-b border-slate-200 pb-4 sm:pb-5">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 border-b border-line pb-4 sm:pb-5">
         <div>
-          <h1 className={`text-xl sm:text-2xl font-bold text-slate-900`}>Pengaturan Sistem</h1>
-          <p className="text-slate-500 text-xs sm:text-sm mt-1">Konfigurasi notifikasi, keamanan, dan sensitivitas AI.</p>
+          <h1 className={`text-xl sm:text-2xl font-bold text-ink`}>Pengaturan Sistem</h1>
+          <p className="text-text-2 text-xs sm:text-sm mt-1">Konfigurasi notifikasi, keamanan, dan sensitivitas AI.</p>
         </div>
         <button 
           onClick={handleSimpan}
           disabled={isSaving}
-          className="w-full sm:w-auto justify-center bg-blue-900 hover:bg-blue-800 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm flex items-center gap-2 transition-all active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed shrink-0"
+          className="w-full sm:w-auto justify-center bg-primary-hover hover:bg-primary-hover text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm flex items-center gap-2 transition-all active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed shrink-0"
         >
           {isSaving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
           {isSaving ? "Menyimpan..." : "Simpan"}
@@ -106,22 +106,22 @@ export default function PengaturanSistem() {
       <div className="space-y-5 md:space-y-6">
         
         {/* Panel Preferensi AI */}
-        <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-slate-200/80">
-          <h2 className={`text-base sm:text-lg font-bold text-slate-800 mb-5 flex items-center gap-2`}>
-            <BrainCircuit size={20} className="text-blue-600 shrink-0" /> Preferensi Kecerdasan Buatan (AI)
+        <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-line">
+          <h2 className={`text-base sm:text-lg font-bold text-ink mb-5 flex items-center gap-2`}>
+            <BrainCircuit size={20} className="text-role-blue-ink shrink-0" /> Preferensi Kecerdasan Buatan (AI)
           </h2>
           <div className="space-y-5">
-            <div className="flex items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+            <div className="flex items-start sm:items-center justify-between gap-4 pb-4 border-b border-line">
               <div className="min-w-0">
-                <p className="font-bold text-slate-700 text-sm sm:text-base">Ketelitian Evaluasi Akademik Tinggi</p>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">AI menandai ketidaksesuaian konsep, istilah, dan indikator soal secara lebih ketat.</p>
+                <p className="font-bold text-ink text-sm sm:text-base">Ketelitian Evaluasi Akademik Tinggi</p>
+                <p className="text-xs sm:text-sm text-text-2 mt-1">AI menandai ketidaksesuaian konsep, istilah, dan indikator soal secara lebih ketat.</p>
               </div>
               <ToggleSwitch active={pengaturan.aiStrictness} onToggle={() => handleToggle('aiStrictness')} />
             </div>
             <div className="flex items-start sm:items-center justify-between gap-4">
               <div className="min-w-0">
-                <p className="font-bold text-slate-700 text-sm sm:text-base">Otomatisasi Persetujuan Draft</p>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">Sistem menandai draf soal dan bahan ajar standar siap pakai tanpa tinjauan ulang manual.</p>
+                <p className="font-bold text-ink text-sm sm:text-base">Otomatisasi Persetujuan Draft</p>
+                <p className="text-xs sm:text-sm text-text-2 mt-1">Sistem menandai draf soal dan bahan ajar standar siap pakai tanpa tinjauan ulang manual.</p>
               </div>
               <ToggleSwitch active={pengaturan.autoApprove} onToggle={() => handleToggle('autoApprove')} />
             </div>
@@ -129,22 +129,22 @@ export default function PengaturanSistem() {
         </div>
 
         {/* Panel Notifikasi */}
-        <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-slate-200/80">
-          <h2 className={`text-base sm:text-lg font-bold text-slate-800 mb-5 flex items-center gap-2`}>
+        <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-line">
+          <h2 className={`text-base sm:text-lg font-bold text-ink mb-5 flex items-center gap-2`}>
             <BellRing size={20} className="text-amber-500 shrink-0" /> Notifikasi
           </h2>
           <div className="space-y-5">
-            <div className="flex items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+            <div className="flex items-start sm:items-center justify-between gap-4 pb-4 border-b border-line">
               <div className="min-w-0">
-                <p className="font-bold text-slate-700 text-sm sm:text-base">Notifikasi Email Mingguan</p>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">Terima laporan analitik kelas dan metrik perkembangan siswa.</p>
+                <p className="font-bold text-ink text-sm sm:text-base">Notifikasi Email Mingguan</p>
+                <p className="text-xs sm:text-sm text-text-2 mt-1">Terima laporan analitik kelas dan metrik perkembangan siswa.</p>
               </div>
               <ToggleSwitch active={pengaturan.notifEmail} onToggle={() => handleToggle('notifEmail')} />
             </div>
             <div className="flex items-start sm:items-center justify-between gap-4">
               <div className="min-w-0">
-                <p className="font-bold text-slate-700 text-sm sm:text-base">Push Notification Intervensi</p>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">Peringatan langsung saat siswa terlalu banyak menggunakan petunjuk AI.</p>
+                <p className="font-bold text-ink text-sm sm:text-base">Push Notification Intervensi</p>
+                <p className="text-xs sm:text-sm text-text-2 mt-1">Peringatan langsung saat siswa terlalu banyak menggunakan petunjuk AI.</p>
               </div>
               <ToggleSwitch active={pengaturan.notifPush} onToggle={() => handleToggle('notifPush')} />
             </div>

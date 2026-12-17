@@ -167,13 +167,13 @@ export default function SupervisiELearningLembaga() {
   return (
     <motion.main initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-6xl mx-auto w-full space-y-5 md:space-y-6 pb-4">
 
-      <header className="border-b border-slate-200 pb-4 md:pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <header className="border-b border-line pb-4 md:pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 flex items-center gap-2.5 leading-tight`}>
+          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink flex items-center gap-2.5 leading-tight`}>
             <span className="p-2 rounded-xl bg-purple-50 text-purple-600 ring-1 ring-purple-100 shrink-0"><ClipboardCheck size={22} aria-hidden="true" /></span>
             Supervisi Perangkat &amp; E-Learning
           </h1>
-          <p className="text-slate-500 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
+          <p className="text-text-2 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
             Pantau produktivitas pembuatan perangkat ajar (Modul Ajar, RPP, PROTA, PROMES) serta keaktifan evaluasi CBT guru secara real-time.
           </p>
         </div>
@@ -181,34 +181,34 @@ export default function SupervisiELearningLembaga() {
 
       {/* Ringkasan Institusi */}
       <section className="grid grid-cols-3 gap-2.5 sm:gap-4">
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-line shadow-sm">
+          <p className="text-[10px] font-bold text-text-2 uppercase tracking-wider flex items-center gap-1.5">
             <Users size={13} className="text-purple-500" /> Guru Aktif
           </p>
-          <p className={`text-xl sm:text-3xl font-black text-slate-800 mt-1.5 tabular-nums`}>{ringkasanGuru.length}</p>
+          <p className={`text-xl sm:text-3xl font-black text-ink mt-1.5 tabular-nums`}>{ringkasanGuru.length}</p>
         </div>
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-            <BookOpen size={13} className="text-blue-500" /> Perangkat Ajar
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-line shadow-sm">
+          <p className="text-[10px] font-bold text-text-2 uppercase tracking-wider flex items-center gap-1.5">
+            <BookOpen size={13} className="text-role-blue-ink" /> Perangkat Ajar
           </p>
-          <p className={`text-xl sm:text-3xl font-black text-blue-700 mt-1.5 tabular-nums`}>{totalPerangkat}</p>
+          <p className={`text-xl sm:text-3xl font-black text-role-blue-ink mt-1.5 tabular-nums`}>{totalPerangkat}</p>
         </div>
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-            <BrainCircuit size={13} className="text-emerald-500" /> Soal CBT Aktif
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-line shadow-sm">
+          <p className="text-[10px] font-bold text-text-2 uppercase tracking-wider flex items-center gap-1.5">
+            <BrainCircuit size={13} className="text-primary" /> Soal CBT Aktif
           </p>
-          <p className={`text-xl sm:text-3xl font-black text-emerald-700 mt-1.5 tabular-nums`}>{totalUjianAktif}</p>
+          <p className={`text-xl sm:text-3xl font-black text-brand mt-1.5 tabular-nums`}>{totalUjianAktif}</p>
         </div>
       </section>
 
       {/* Pencarian */}
-      <section aria-label="Kontrol Pencarian" className="flex flex-col sm:flex-row gap-3 bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm">
+      <section aria-label="Kontrol Pencarian" className="flex flex-col sm:flex-row gap-3 bg-white p-3 sm:p-4 rounded-2xl border border-line shadow-sm">
         <div className="relative flex-1">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} aria-hidden="true" />
+          <Search className="absolute left-3.5 top-1/2 [transform:translateY(-50%)] text-text-2" size={18} aria-hidden="true" />
           <input
             type="text" placeholder="Cari nama pendidik atau mata pelajaran…"
             value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-purple-100 focus:border-purple-400 transition-all"
+            className="w-full pl-10 pr-4 py-2.5 bg-bg-soft border border-line-strong rounded-xl text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-purple-100 focus:border-purple-400 transition-all"
             aria-label="Cari Pendidik"
           />
         </div>
@@ -218,49 +218,49 @@ export default function SupervisiELearningLembaga() {
       </section>
 
       {/* Daftar Supervisi */}
-      <section aria-label="Daftar Supervisi Pendidik" className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div className="px-4 sm:px-6 py-4 border-b border-slate-100 bg-slate-50/70">
-          <h2 className={`text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2`}>
+      <section aria-label="Daftar Supervisi Pendidik" className="bg-white rounded-2xl shadow-sm border border-line overflow-hidden">
+        <div className="px-4 sm:px-6 py-4 border-b border-line bg-bg-soft">
+          <h2 className={`text-sm sm:text-base font-bold text-ink flex items-center gap-2`}>
             <BookOpen size={18} className="text-purple-600" aria-hidden="true" /> Portofolio Perangkat &amp; Evaluasi Guru
           </h2>
         </div>
 
         {/* Mobile Card View */}
-        <div className="block md:hidden p-3 space-y-3 bg-slate-50/30">
+        <div className="block md:hidden p-3 space-y-3 bg-bg-soft">
           {filtered.length > 0 ? filtered.map((item) => (
-            <div key={item.id} className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+            <div key={item.id} className="bg-white p-3.5 rounded-xl border border-line shadow-sm space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-slate-800 truncate">{item.nama}</p>
-                  <p className="text-[11px] text-slate-500 mt-0.5 truncate">{item.spesialisasi}</p>
+                  <p className="text-sm font-bold text-ink truncate">{item.nama}</p>
+                  <p className="text-[11px] text-text-2 mt-0.5 truncate">{item.spesialisasi}</p>
                 </div>
                 <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded-md border shrink-0 ${
                   item.totalModul + item.totalUjian > 0
-                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                    : "bg-slate-50 text-slate-500 border-slate-200"
+                    ? "bg-mint text-brand border-primary/30"
+                    : "bg-bg-soft text-text-2 border-line"
                 }`}>
                   <CheckCircle2 size={11} /> {item.totalModul + item.totalUjian > 0 ? "Produktif" : "Belum Ada"}
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-2 text-center pt-2 border-t border-slate-100">
-                <div className="bg-slate-50 rounded-lg p-2">
-                  <p className="text-xs font-black text-slate-800 tabular-nums">{item.totalModul}</p>
-                  <p className="text-[9px] text-slate-500 font-bold uppercase">Perangkat</p>
+              <div className="grid grid-cols-3 gap-2 text-center pt-2 border-t border-line">
+                <div className="bg-bg-soft rounded-lg p-2">
+                  <p className="text-xs font-black text-ink tabular-nums">{item.totalModul}</p>
+                  <p className="text-[9px] text-text-2 font-bold uppercase">Perangkat</p>
                 </div>
                 <div className="bg-purple-50/60 rounded-lg p-2">
                   <p className="text-xs font-black text-purple-700 tabular-nums">{item.modulDisetujui}</p>
                   <p className="text-[9px] text-purple-600 font-bold uppercase">Tervalidasi</p>
                 </div>
-                <div className="bg-blue-50/60 rounded-lg p-2">
-                  <p className="text-xs font-black text-blue-700 tabular-nums">{item.totalUjian}</p>
-                  <p className="text-[9px] text-blue-600 font-bold uppercase">Ujian CBT</p>
+                <div className="bg-role-blue-bg rounded-lg p-2">
+                  <p className="text-xs font-black text-role-blue-ink tabular-nums">{item.totalUjian}</p>
+                  <p className="text-[9px] text-role-blue-ink font-bold uppercase">Ujian CBT</p>
                 </div>
               </div>
             </div>
           )) : (
-            <div className="py-12 px-4 text-center bg-white rounded-xl border border-slate-200">
-              <ClipboardCheck size={36} className="mx-auto text-slate-300 mb-2.5" aria-hidden="true" />
-              <p className="text-slate-600 font-bold text-sm">Belum ada data pendidik</p>
+            <div className="py-12 px-4 text-center bg-white rounded-xl border border-line">
+              <ClipboardCheck size={36} className="mx-auto text-text-2 mb-2.5" aria-hidden="true" />
+              <p className="text-text-2 font-bold text-sm">Belum ada data pendidik</p>
             </div>
           )}
         </div>
@@ -270,7 +270,7 @@ export default function SupervisiELearningLembaga() {
           <table className="w-full text-left border-collapse min-w-[640px]">
             <caption className="sr-only">Tabel Supervisi Perangkat Pembelajaran dan E-Learning Pendidik</caption>
             <thead>
-              <tr className="bg-white border-b border-slate-200 text-[10px] uppercase tracking-widest text-slate-500 font-bold">
+              <tr className="bg-white border-b border-line text-[10px] uppercase tracking-widest text-text-2 font-bold">
                 <th scope="col" className="px-6 py-4">Pendidik</th>
                 <th scope="col" className="px-6 py-4 text-center">Perangkat Ajar</th>
                 <th scope="col" className="px-6 py-4 text-center">Tervalidasi</th>
@@ -278,23 +278,23 @@ export default function SupervisiELearningLembaga() {
                 <th scope="col" className="px-6 py-4 text-center">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line">
               {filtered.length > 0 ? filtered.map((item) => (
-                <tr key={item.id} className="hover:bg-slate-50 transition-colors">
+                <tr key={item.id} className="hover:bg-bg-soft transition-colors">
                   <td className="px-6 py-4">
-                    <p className="text-sm font-bold text-slate-800">{item.nama}</p>
-                    <p className="text-xs text-slate-500 mt-0.5">{item.spesialisasi}</p>
+                    <p className="text-sm font-bold text-ink">{item.nama}</p>
+                    <p className="text-xs text-text-2 mt-0.5">{item.spesialisasi}</p>
                   </td>
-                  <td className="px-6 py-4 text-center text-sm font-bold text-slate-700 tabular-nums">{item.totalModul}</td>
+                  <td className="px-6 py-4 text-center text-sm font-bold text-ink tabular-nums">{item.totalModul}</td>
                   <td className="px-6 py-4 text-center text-sm font-bold text-purple-700 tabular-nums">{item.modulDisetujui}</td>
-                  <td className="px-6 py-4 text-center text-xs font-bold text-slate-600 tabular-nums">
-                    {item.totalKelas} Kelas • <span className="text-blue-700">{item.totalUjian} Ujian CBT</span>
+                  <td className="px-6 py-4 text-center text-xs font-bold text-text-2 tabular-nums">
+                    {item.totalKelas} Kelas • <span className="text-role-blue-ink">{item.totalUjian} Ujian CBT</span>
                   </td>
                   <td className="px-6 py-4 text-center">
                     <span className={`inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-lg border ${
                       item.totalModul + item.totalUjian > 0
-                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                        : "bg-slate-50 text-slate-500 border-slate-200"
+                        ? "bg-mint text-brand border-primary/30"
+                        : "bg-bg-soft text-text-2 border-line"
                     }`}>
                       <CheckCircle2 size={12} aria-hidden="true" /> {item.totalModul + item.totalUjian > 0 ? "Produktif" : "Belum Ada"}
                     </span>
@@ -303,8 +303,8 @@ export default function SupervisiELearningLembaga() {
               )) : (
                 <tr>
                   <td colSpan={5} className="px-6 py-16 text-center">
-                    <ClipboardCheck size={40} className="mx-auto text-slate-300 mb-3" aria-hidden="true" />
-                    <p className="text-slate-600 font-bold text-sm">Belum ada pendidik terdaftar di institusi ini</p>
+                    <ClipboardCheck size={40} className="mx-auto text-text-2 mb-3" aria-hidden="true" />
+                    <p className="text-text-2 font-bold text-sm">Belum ada pendidik terdaftar di institusi ini</p>
                   </td>
                 </tr>
               )}

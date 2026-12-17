@@ -1,21 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, IBM_Plex_Mono, Amiri } from "next/font/google";
-import Script from "next/script";
+import { Plus_Jakarta_Sans, Amiri } from "next/font/google";
 import "./globals.css";
 import PwaBootstrap from "@/components/PwaBootstrap";
 import NotifikasiToast from "@/components/NotifikasiToast";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-ljk-sans",
+  variable: "--font-sans-ui",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-ljk-mono",
-  subsets: ["latin"],
-  weight: ["500", "600"],
   display: "swap",
 });
 
@@ -46,29 +38,12 @@ export const metadata: Metadata = {
   },
 };
 
-/* Warna bilah status ponsel ikut tema, agar terasa seperti aplikasi. */
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#15171C" },
-    { media: "(prefers-color-scheme: dark)", color: "#15171C" },
-  ],
+  themeColor: "#275F3A",
 };
-
-/* Dijalankan sebelum halaman digambar, sehingga tema tersimpan langsung
-   terpasang dan tidak ada kedipan putih di mode gelap. */
-const BOOTSTRAP_TEMA = `
-(function(){try{
-  var k=localStorage.getItem('harc-theme');
-  var t=(k==='dark'||k==='light')?k:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-  document.documentElement.dataset.theme=t;
-  document.documentElement.style.colorScheme=t;
-}catch(e){
-  document.documentElement.dataset.theme='light';
-}})();
-`;
 
 export default function RootLayout({
   children,
@@ -79,12 +54,9 @@ export default function RootLayout({
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} ${amiriArab.variable} h-full antialiased scroll-smooth`}
+      className={`${plusJakartaSans.variable} ${amiriArab.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="flex min-h-full flex-col font-sans">
-        <Script id="harc-theme-bootstrap" strategy="beforeInteractive">
-          {BOOTSTRAP_TEMA}
-        </Script>
+      <body className="flex min-h-full flex-col font-sans bg-bg text-ink">
         <PwaBootstrap />
         <NotifikasiToast />
         {children}

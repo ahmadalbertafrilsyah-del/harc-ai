@@ -5,7 +5,6 @@ import { onAuthStateChanged } from "firebase/auth";
 import { doc, getDoc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
 import { Check, Loader2, Save } from "lucide-react";
 import { auth, db } from "@/lib/firebase";
-import { WordmarkLjk } from "@/components/ljk";
 
 export default function PengaturanGlobalAdmin() {
   const [isLoading, setIsLoading] = useState(true);
@@ -115,12 +114,12 @@ export default function PengaturanGlobalAdmin() {
       aria-pressed={active}
       aria-label="Toggle pengaturan"
       className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
-        active ? "bg-[#15171C]" : "bg-[var(--rule)]"
+        active ? "bg-[#15171C]" : "bg-[var(--ui-line)]"
       }`}
     >
       <span
-        className={`w-4 h-4 rounded-full bg-[var(--sheet)] absolute top-1 left-0 transition-transform ${
-          active ? "translate-x-6" : "translate-x-1"
+        className={`w-4 h-4 rounded-full bg-[var(--ui-bg)] absolute top-1 left-0 transition-transform ${
+          active ? "[transform:translateX(1.5rem)]" : "[transform:translateX(0.25rem)]"
         }`}
       />
     </button>
@@ -129,21 +128,20 @@ export default function PengaturanGlobalAdmin() {
   if (isLoading) {
     return (
       <div className="max-w-[1040px] mx-auto space-y-4">
-        <div className="h-20 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)] animate-pulse" />
-        <div className="h-64 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)] animate-pulse" />
+        <div className="h-20 rounded-[6px] border border-[var(--ui-line)] bg-[var(--ui-bg)] animate-pulse" />
+        <div className="h-64 rounded-[6px] border border-[var(--ui-line)] bg-[var(--ui-bg)] animate-pulse" />
       </div>
     );
   }
 
   return (
     <main className="max-w-[1040px] mx-auto space-y-6 pb-6">
-      <header className="border-b-[2px] border-[#15171C] pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <header className="border-b border-line pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <WordmarkLjk sublabel="PENGATURAN GLOBAL" />
-          <h1 className="mt-2 font-ljk-sans font-extrabold text-[26px] sm:text-[30px] leading-tight tracking-[-0.03em] text-[#15171C]">
+          <h1 className="font-extrabold text-[26px] sm:text-[30px] leading-tight tracking-[-0.025em] text-ink">
             Pengaturan Global &amp; Parameter Akademik
           </h1>
-          <p className="mt-1 text-[13.5px] text-[var(--muted)]">
+          <p className="mt-1 text-[15px] text-text-2">
             Atur tahun ajaran, kurikulum acuan, keamanan akses, dan kontak administrator pusat.
           </p>
         </div>
@@ -152,7 +150,7 @@ export default function PengaturanGlobalAdmin() {
           type="button"
           onClick={() => void handleSimpan()}
           disabled={isSaving}
-          className="ljk-btn-primary px-5 min-h-[44px] text-[13.5px] inline-flex items-center justify-center gap-2 shrink-0"
+          className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[44px] text-[13.5px] inline-flex items-center justify-center gap-2 shrink-0"
         >
           {isSaving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
           <span>{isSaving ? "Menyimpan..." : "Simpan Perubahan"}</span>
@@ -160,16 +158,16 @@ export default function PengaturanGlobalAdmin() {
       </header>
 
       {pesanSukses && (
-        <div className="px-4 py-3 rounded-[6px] bg-[var(--ok-bg)] text-[var(--ok-fg)] text-[13.5px] flex items-center gap-2">
+        <div className="px-4 py-3 rounded-[6px] bg-[var(--mint)] text-[var(--ui-brand)] text-[13.5px] flex items-center gap-2">
           <Check size={16} strokeWidth={2.5} />
           <span>{pesanSukses}</span>
         </div>
       )}
 
       {/* PARAMETER AKADEMIK (dipindahkan dari Master Data lama) */}
-      <section className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 sm:p-6 space-y-4">
-        <div className="border-b border-[var(--rule)] pb-3">
-          <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+      <section className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-5 sm:p-6 space-y-4">
+        <div className="border-b border-[var(--ui-line)] pb-3">
+          <div className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
             PARAMETER AKADEMIK AKTIF
           </div>
           <h2 className="mt-0.5 font-bold text-[17px] text-[#15171C]">
@@ -186,7 +184,7 @@ export default function PengaturanGlobalAdmin() {
               id="tahunAjaran"
               value={akademik.tahunAjaran}
               onChange={(e) => setAkademik({ ...akademik, tahunAjaran: e.target.value })}
-              className="ljk-input"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
             >
               <option value="2025/2026">2025/2026</option>
               <option value="2026/2027">2026/2027</option>
@@ -202,7 +200,7 @@ export default function PengaturanGlobalAdmin() {
               id="semester"
               value={akademik.semester}
               onChange={(e) => setAkademik({ ...akademik, semester: e.target.value })}
-              className="ljk-input"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
             >
               <option value="Ganjil">Semester Ganjil</option>
               <option value="Genap">Semester Genap</option>
@@ -217,7 +215,7 @@ export default function PengaturanGlobalAdmin() {
               id="kurikulum"
               value={akademik.kurikulum}
               onChange={(e) => setAkademik({ ...akademik, kurikulum: e.target.value })}
-              className="ljk-input"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
             >
               <option value="Kurikulum Merdeka">Kurikulum Merdeka (Kemendikdasmen/Kemenag)</option>
               <option value="Kurikulum 2013">Kurikulum 2013 Revisi</option>
@@ -227,9 +225,9 @@ export default function PengaturanGlobalAdmin() {
       </section>
 
       {/* KONTAK ADMIN */}
-      <section className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 sm:p-6 space-y-4">
-        <div className="border-b border-[var(--rule)] pb-3">
-          <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+      <section className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-5 sm:p-6 space-y-4">
+        <div className="border-b border-[var(--ui-line)] pb-3">
+          <div className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
             KONTAK PUSAT
           </div>
           <h2 className="mt-0.5 font-bold text-[17px] text-[#15171C]">
@@ -249,9 +247,9 @@ export default function PengaturanGlobalAdmin() {
                 setPengaturan({ ...pengaturan, adminWhatsApp: e.target.value })
               }
               placeholder="6281234567890"
-              className="ljk-input font-ljk-mono"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka"
             />
-            <p className="text-[12px] text-[var(--muted)] mt-1">
+            <p className="text-[12px] text-[var(--text-2)] mt-1">
               Gunakan format internasional (awalan 62).
             </p>
           </div>
@@ -263,9 +261,9 @@ export default function PengaturanGlobalAdmin() {
               type="email"
               value={pengaturan.adminEmail}
               onChange={(e) => setPengaturan({ ...pengaturan, adminEmail: e.target.value })}
-              className="ljk-input"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
             />
-            <p className="text-[12px] text-[var(--muted)] mt-1">
+            <p className="text-[12px] text-[var(--text-2)] mt-1">
               Untuk notifikasi server dan pemulihan sandi.
             </p>
           </div>
@@ -274,9 +272,9 @@ export default function PengaturanGlobalAdmin() {
 
       {/* AKSES & NOTIFIKASI */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <section className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 sm:p-6 space-y-4">
-          <div className="border-b border-[var(--rule)] pb-3">
-            <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+        <section className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-5 sm:p-6 space-y-4">
+          <div className="border-b border-[var(--ui-line)] pb-3">
+            <div className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
               AKSES &amp; PENDAFTARAN
             </div>
             <h2 className="mt-0.5 font-bold text-[16px] text-[#15171C]">
@@ -288,7 +286,7 @@ export default function PengaturanGlobalAdmin() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="font-semibold text-[#15171C] text-[14px]">Mode Pemeliharaan</p>
-                <p className="text-[12px] text-[var(--muted)] mt-0.5">
+                <p className="text-[12px] text-[var(--text-2)] mt-0.5">
                   Kunci sistem sementara bagi non-admin.
                 </p>
               </div>
@@ -303,7 +301,7 @@ export default function PengaturanGlobalAdmin() {
                 <p className="font-semibold text-[#15171C] text-[14px]">
                   Buka Pengajuan Akun Baru
                 </p>
-                <p className="text-[12px] text-[var(--muted)] mt-0.5">
+                <p className="text-[12px] text-[var(--text-2)] mt-0.5">
                   Tampilkan atau sembunyikan pendaftaran di halaman login.
                 </p>
               </div>
@@ -314,7 +312,7 @@ export default function PengaturanGlobalAdmin() {
             </div>
 
             {pengaturan.bukaPendaftaran && (
-              <div className="pt-3 border-t border-[var(--rule)]">
+              <div className="pt-3 border-t border-[var(--ui-line)]">
                 <label className="block text-[13px] font-semibold mb-1.5">
                   Metode Verifikasi Akun Baru
                 </label>
@@ -323,7 +321,7 @@ export default function PengaturanGlobalAdmin() {
                   onChange={(e) =>
                     setPengaturan({ ...pengaturan, metodeVerifikasi: e.target.value })
                   }
-                  className="ljk-input"
+                  className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
                 >
                   <option value="manual">Manual (ACC Admin via Dashboard)</option>
                   <option value="otp_email">Otomatis (Kode OTP 6 Angka via Email)</option>
@@ -333,9 +331,9 @@ export default function PengaturanGlobalAdmin() {
           </div>
         </section>
 
-        <section className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 sm:p-6 space-y-4">
-          <div className="border-b border-[var(--rule)] pb-3">
-            <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+        <section className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-5 sm:p-6 space-y-4">
+          <div className="border-b border-[var(--ui-line)] pb-3">
+            <div className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
               NOTIFIKASI
             </div>
             <h2 className="mt-0.5 font-bold text-[16px] text-[#15171C]">Notifikasi Sistem</h2>
@@ -347,7 +345,7 @@ export default function PengaturanGlobalAdmin() {
                 <p className="font-semibold text-[#15171C] text-[14px]">
                   Laporan Pengajuan Akun
                 </p>
-                <p className="text-[12px] text-[var(--muted)] mt-0.5">
+                <p className="text-[12px] text-[var(--text-2)] mt-0.5">
                   Kirim alert email saat ada pendaftar baru.
                 </p>
               </div>
@@ -362,7 +360,7 @@ export default function PengaturanGlobalAdmin() {
                 <p className="font-semibold text-[#15171C] text-[14px]">
                   Peringatan Kuota Token
                 </p>
-                <p className="text-[12px] text-[var(--muted)] mt-0.5">
+                <p className="text-[12px] text-[var(--text-2)] mt-0.5">
                   Alert mendesak jika token LLM melewati 85%.
                 </p>
               </div>

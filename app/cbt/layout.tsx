@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function CbtLayout({ children }: { children: React.ReactNode }) {
   return (
     <CbtAuthProvider>
-      <div className="ljk-surface min-h-[100dvh]">{children}</div>
+      <div className="min-h-[100dvh] bg-bg-soft text-ink">{children}</div>
     </CbtAuthProvider>
   );
 }

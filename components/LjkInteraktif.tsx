@@ -82,10 +82,10 @@ export default function LjkInteraktif({ soal, jawaban, onUbah, modeTinjau = fals
 
   if (soal.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 py-12 px-6 text-center">
-        <ListChecks size={30} className="mx-auto text-slate-300 mb-2" />
-        <p className="text-xs font-bold text-slate-600">Belum ada butir soal</p>
-        <p className="text-[11px] text-slate-400 mt-0.5">Tambahkan soal terlebih dahulu untuk melihat lembar jawaban.</p>
+      <div className="rounded-2xl border border-dashed border-line-strong bg-bg-soft py-12 px-6 text-center">
+        <ListChecks size={30} className="mx-auto text-text-2 mb-2" />
+        <p className="text-xs font-bold text-text-2">Belum ada butir soal</p>
+        <p className="text-[11px] text-text-2 mt-0.5">Tambahkan soal terlebih dahulu untuk melihat lembar jawaban.</p>
       </div>
     );
   }
@@ -93,14 +93,14 @@ export default function LjkInteraktif({ soal, jawaban, onUbah, modeTinjau = fals
   return (
     <div className="space-y-3">
       {/* Bilah kemajuan — menempel di atas agar terlihat saat menggulir di HP */}
-      <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border border-slate-200 rounded-xl p-3 shadow-sm">
+      <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border border-line rounded-xl p-3 shadow-sm">
         <div className="flex items-center justify-between gap-3 mb-2">
-          <p className="text-[11px] font-bold text-slate-600">
+          <p className="text-[11px] font-bold text-text-2">
             Terjawab {terjawab} / {terurut.length}
           </p>
           <div className="flex items-center gap-2">
             {penilaian && (
-              <span className="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-lg">
+              <span className="text-[11px] font-bold text-role-blue-ink bg-role-blue-bg border border-line-strong px-2 py-0.5 rounded-lg">
                 Objektif benar {penilaian.benar}/{penilaian.objektif} • Skor {penilaian.skor}/{penilaian.skorMaks}
               </span>
             )}
@@ -108,15 +108,15 @@ export default function LjkInteraktif({ soal, jawaban, onUbah, modeTinjau = fals
               <button
                 type="button"
                 onClick={() => { if (!terkendali) setInternal({}); onUbah?.({}); }}
-                className="text-[11px] font-bold text-slate-500 hover:text-rose-600 flex items-center gap-1"
+                className="text-[11px] font-bold text-text-2 hover:text-rose-600 flex items-center gap-1"
               >
                 <RotateCcw size={12} /> Reset
               </button>
             )}
           </div>
         </div>
-        <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
-          <div className="h-full bg-blue-600 transition-all duration-300" style={{ width: `${persen}%` }} />
+        <div className="h-1.5 rounded-full bg-bg-soft overflow-hidden">
+          <div className="h-full bg-primary transition-all duration-300" style={{ width: `${persen}%` }} />
         </div>
       </div>
 
@@ -144,18 +144,18 @@ function BagianLjk({
   terkunci: boolean;
 }) {
   return (
-    <section className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <div className="px-3.5 sm:px-4 py-2.5 bg-slate-50 border-b border-slate-100">
-        <h3 className="text-[12px] font-bold text-slate-800 uppercase tracking-wide">
+    <section className="bg-white rounded-2xl border border-line shadow-sm overflow-hidden">
+      <div className="px-3.5 sm:px-4 py-2.5 bg-bg-soft border-b border-line">
+        <h3 className="text-[12px] font-bold text-ink uppercase tracking-wide">
           {kelompok.romawi}. {kelompok.label}
-          <span className="ml-1.5 font-semibold text-slate-400 normal-case tracking-normal">
+          <span className="ml-1.5 font-semibold text-text-2 normal-case tracking-normal">
             (No. {kelompok.nomorAwal}–{kelompok.nomorAwal + kelompok.soal.length - 1})
           </span>
         </h3>
-        <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">{kelompok.petunjuk}</p>
+        <p className="text-[11px] text-text-2 mt-0.5 leading-relaxed">{kelompok.petunjuk}</p>
       </div>
 
-      <div className="divide-y divide-slate-100">
+      <div className="divide-y divide-line">
         {kelompok.soal.map((s, i) => (
           <ButirLjk
             key={s.id}
@@ -193,7 +193,7 @@ function ButirLjk({
       <div className="flex gap-2.5">
         <span
           className={`shrink-0 w-6 h-6 rounded-lg text-[11px] font-bold flex items-center justify-center ${
-            nilai ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-500"
+            nilai ? "bg-primary text-white" : "bg-bg-soft text-text-2"
           }`}
         >
           {nomor}
@@ -201,7 +201,7 @@ function ButirLjk({
         <div className="min-w-0 flex-1">
           {soal.pertanyaan && (
             <div
-              className="text-[13px] text-slate-800 leading-relaxed [&_svg]:max-w-full [&_svg]:h-auto [&_svg]:my-2"
+              className="text-[13px] text-ink leading-relaxed [&_svg]:max-w-full [&_svg]:h-auto [&_svg]:my-2"
               dangerouslySetInnerHTML={{ __html: soalKeHtml(soal.pertanyaan) }}
             />
           )}
@@ -220,21 +220,21 @@ function ButirLjk({
                     onClick={() => onJawab(terpilih ? "" : o.id)}
                     className={`min-h-[42px] flex items-center gap-2.5 px-3 rounded-xl border text-left transition-colors ${
                       kunciBenar
-                        ? "border-emerald-400 bg-emerald-50"
+                        ? "border-primary bg-mint"
                         : terpilih
-                        ? "border-blue-500 bg-blue-50"
-                        : "border-slate-200 bg-white hover:border-slate-300"
+                        ? "border-primary bg-role-blue-bg"
+                        : "border-line bg-white hover:border-line-strong"
                     } ${terkunci ? "cursor-default" : "active:scale-[0.99]"}`}
                   >
                     <span
                       className={`shrink-0 w-6 h-6 rounded-full border-2 text-[11px] font-bold flex items-center justify-center ${
-                        terpilih ? "border-blue-600 bg-blue-600 text-white" : "border-slate-300 text-slate-500"
+                        terpilih ? "border-primary bg-primary text-white" : "border-line-strong text-text-2"
                       }`}
                     >
                       {o.id.charAt(0)}
                     </span>
-                    <span className="text-[12.5px] text-slate-700 leading-snug">{o.teks || o.id}</span>
-                    {kunciBenar && <CheckCircle2 size={14} className="ml-auto text-emerald-600 shrink-0" />}
+                    <span className="text-[12.5px] text-ink leading-snug">{o.teks || o.id}</span>
+                    {kunciBenar && <CheckCircle2 size={14} className="ml-auto text-primary shrink-0" />}
                   </button>
                 );
               })}
@@ -255,15 +255,15 @@ function ButirLjk({
             return (
               <div className="mt-3 space-y-3">
                 {/* Lajur kanan — pilihan jawaban yang harus dipasangkan */}
-                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-3">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400 mb-2">Pilihan Jawaban (Lajur Kanan)</p>
+                <div className="rounded-xl border border-line bg-bg-soft p-2.5 sm:p-3">
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-text-2 mb-2">Pilihan Jawaban (Lajur Kanan)</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
                     {kananAcak.map((teks, i) => (
                       <div key={i} className="flex items-start gap-2">
-                        <span className="mt-0.5 shrink-0 w-5 h-5 rounded-md bg-white border border-slate-300 text-slate-600 font-bold text-[10px] flex items-center justify-center">
+                        <span className="mt-0.5 shrink-0 w-5 h-5 rounded-md bg-white border border-line-strong text-text-2 font-bold text-[10px] flex items-center justify-center">
                           {hurufOpsi[i]}
                         </span>
-                        <span className="text-[12px] text-slate-700 leading-snug">{teks || "—"}</span>
+                        <span className="text-[12px] text-ink leading-snug">{teks || "—"}</span>
                       </div>
                     ))}
                   </div>
@@ -281,22 +281,22 @@ function ButirLjk({
                         className={`flex items-center gap-2.5 rounded-xl border p-2 pr-2.5 transition-colors ${
                           modeTinjau && jawab
                             ? benarItem
-                              ? "border-emerald-300 bg-emerald-50/60"
+                              ? "border-primary/30 bg-mint"
                               : "border-rose-300 bg-rose-50/60"
-                            : "border-slate-200 bg-white"
+                            : "border-line bg-white"
                         }`}
                       >
-                        <span className="shrink-0 w-5 h-5 rounded-md bg-slate-100 text-slate-500 font-bold text-[10px] flex items-center justify-center">
+                        <span className="shrink-0 w-5 h-5 rounded-md bg-bg-soft text-text-2 font-bold text-[10px] flex items-center justify-center">
                           {idx + 1}
                         </span>
-                        <span className="flex-1 min-w-0 text-[12.5px] text-slate-700 leading-snug">{p.kiri || "—"}</span>
+                        <span className="flex-1 min-w-0 text-[12.5px] text-ink leading-snug">{p.kiri || "—"}</span>
                         <select
                           disabled={terkunci}
                           value={jawab}
                           onChange={(e) => setHuruf(idx, e.target.value)}
                           aria-label={`Pasangan untuk nomor ${idx + 1}`}
-                          className={`shrink-0 w-16 min-h-[38px] px-2 text-center bg-white border rounded-lg text-[12px] font-bold outline-none focus:border-blue-500 ${
-                            jawab ? "border-blue-400 text-slate-800" : "border-slate-300 text-slate-400"
+                          className={`shrink-0 w-16 min-h-[38px] px-2 text-center bg-white border rounded-lg text-[12px] font-bold outline-none focus:border-primary ${
+                            jawab ? "border-primary text-ink" : "border-line-strong text-text-2"
                           } ${terkunci ? "cursor-default appearance-none" : ""}`}
                         >
                           <option value="">—</option>
@@ -306,7 +306,7 @@ function ButirLjk({
                         </select>
                         {modeTinjau && jawab && (
                           benarItem
-                            ? <CheckCircle2 size={15} className="shrink-0 text-emerald-600" />
+                            ? <CheckCircle2 size={15} className="shrink-0 text-primary" />
                             : <CircleDashed size={15} className="shrink-0 text-rose-500" />
                         )}
                       </div>
@@ -315,7 +315,7 @@ function ButirLjk({
                 </div>
 
                 {modeTinjau && (
-                  <p className="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-2 leading-relaxed">
+                  <p className="text-[11px] text-brand bg-mint border border-primary/30 rounded-lg p-2 leading-relaxed">
                     <b>Kunci jawaban:</b> {hurufJawaban.map((h, i) => `${i + 1}→${h}`).join("  •  ")}
                   </p>
                 )}
@@ -333,7 +333,7 @@ function ButirLjk({
                   value={nilai}
                   onChange={(e) => onJawab(e.target.value)}
                   placeholder="Tulis jawaban singkat"
-                  className="w-full min-h-[44px] px-3 bg-white border border-slate-300 rounded-xl text-[13px] outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="w-full min-h-[44px] px-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
               ) : (
                 <textarea
@@ -342,11 +342,11 @@ function ButirLjk({
                   value={nilai}
                   onChange={(e) => onJawab(e.target.value)}
                   placeholder="Tulis uraian jawaban"
-                  className="w-full p-3 bg-white border border-slate-300 rounded-xl text-[13px] outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 resize-y"
+                  className="w-full p-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-y"
                 />
               )}
               {modeTinjau && (soal.panduanAI || soal.kunci) && (
-                <p className="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-2 mt-2 leading-relaxed">
+                <p className="text-[11px] text-brand bg-mint border border-primary/30 rounded-lg p-2 mt-2 leading-relaxed">
                   <b>Pedoman:</b> {soal.panduanAI || soal.kunci}
                 </p>
               )}
@@ -354,7 +354,7 @@ function ButirLjk({
           )}
 
           {modeTinjau && objektif && nilai !== "" && (
-            <p className={`text-[11px] font-bold mt-2 flex items-center gap-1 ${benar ? "text-emerald-600" : "text-rose-600"}`}>
+            <p className={`text-[11px] font-bold mt-2 flex items-center gap-1 ${benar ? "text-primary" : "text-rose-600"}`}>
               {benar ? <CheckCircle2 size={12} /> : <CircleDashed size={12} />}
               {benar ? "Jawaban benar" : `Jawaban salah — kunci: ${soal.kunci}`}
             </p>

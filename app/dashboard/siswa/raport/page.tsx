@@ -162,14 +162,14 @@ export default function RaportSiswa() {
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`max-w-7xl mx-auto pb-4`}>
       
       {/* Header & Aksi */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 border-b border-slate-200 pb-4 md:pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 border-b border-line pb-4 md:pb-6">
         <div className="min-w-0">
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-800 flex items-center gap-2.5 sm:gap-3">
-            <Award className="text-emerald-500 shrink-0" size={28} /> Raport & Hasil Belajar
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-ink flex items-center gap-2.5 sm:gap-3">
+            <Award className="text-primary shrink-0" size={28} /> Raport & Hasil Belajar
           </h1>
-          <p className="text-slate-500 mt-1.5 text-xs sm:text-sm">Rekapitulasi nilai evaluasi, umpan balik, dan rekam kemandirian belajarmu.</p>
+          <p className="text-text-2 mt-1.5 text-xs sm:text-sm">Rekapitulasi nilai evaluasi, umpan balik, dan rekam kemandirian belajarmu.</p>
         </div>
-        <button onClick={handleDownloadExcel} className="w-full md:w-auto flex items-center justify-center gap-2 bg-white border border-slate-300 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-all active:scale-95 shrink-0">
+        <button onClick={handleDownloadExcel} className="w-full md:w-auto flex items-center justify-center gap-2 bg-white border border-line-strong text-ink hover:bg-mint hover:text-brand hover:border-primary/30 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-all active:scale-95 shrink-0">
           <Download size={16} /> Unduh Raport (CSV)
         </button>
       </div>
@@ -177,9 +177,9 @@ export default function RaportSiswa() {
       {/* Buku Nilai Akademik (rekap_nilai dari guru) */}
       {bukuNilai.length > 0 && (
         <div className="mb-8">
-          <h2 className="text-sm font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 mb-4">
-            <BookOpenCheck size={16} className="text-emerald-600" /> Buku Nilai Akademik
-            <span className="ml-1 text-[10px] bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full normal-case tracking-normal">
+          <h2 className="text-sm font-bold text-text-2 uppercase tracking-wider flex items-center gap-2 mb-4">
+            <BookOpenCheck size={16} className="text-primary" /> Buku Nilai Akademik
+            <span className="ml-1 text-[10px] bg-bg-soft text-text-2 px-2 py-0.5 rounded-full normal-case tracking-normal">
               {bukuNilai.length} mata pelajaran
             </span>
           </h2>
@@ -188,34 +188,34 @@ export default function RaportSiswa() {
             {bukuNilai.map((bn) => {
               const tuntas = bn.nilaiAkhir >= bn.kkm;
               return (
-                <div key={bn.kelasId} className="relative overflow-hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-                  <div className={`pointer-events-none absolute inset-x-0 top-0 h-1 ${tuntas ? "bg-emerald-500/70" : "bg-rose-500/60"}`} aria-hidden="true" />
+                <div key={bn.kelasId} className="relative overflow-hidden bg-white rounded-2xl border border-line shadow-sm p-5">
+                  <div className={`pointer-events-none absolute inset-x-0 top-0 h-1 ${tuntas ? "bg-primary" : "bg-rose-500/60"}`} aria-hidden="true" />
 
                   <div className="flex items-start justify-between gap-3 mb-4">
                     <div className="min-w-0">
-                      <p className="font-bold text-slate-800 text-[15px] truncate">{bn.mapel}</p>
-                      <p className="text-[11px] text-slate-400 truncate">{bn.nama} · KKM {bn.kkm}</p>
+                      <p className="font-bold text-ink text-[15px] truncate">{bn.mapel}</p>
+                      <p className="text-[11px] text-text-2 truncate">{bn.nama} · KKM {bn.kkm}</p>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className={`text-3xl font-black leading-none tabular-nums ${tuntas ? "text-emerald-600" : "text-rose-600"}`}>
+                      <p className={`text-3xl font-black leading-none tabular-nums ${tuntas ? "text-primary" : "text-rose-600"}`}>
                         {bn.nilaiAkhir}
                       </p>
                       <span className={`inline-block mt-1 text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md border ${
-                        tuntas ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-rose-50 text-rose-700 border-rose-200"
+                        tuntas ? "bg-mint text-brand border-primary/30" : "bg-rose-50 text-rose-700 border-rose-200"
                       }`}>
                         {tuntas ? "Tuntas" : "Belum Tuntas"}
                       </span>
                     </div>
                   </div>
 
-                  <div className="space-y-1.5 pt-3 border-t border-slate-100">
+                  <div className="space-y-1.5 pt-3 border-t border-line">
                     {bn.indikator.map((ind: any) => (
                       <div key={ind.id} className="flex items-center justify-between gap-2 text-[12px]">
-                        <span className="text-slate-500 truncate flex items-center gap-1.5">
-                          <Target size={11} className="text-slate-300 shrink-0" />
-                          {ind.nama} <span className="text-slate-300">({ind.bobot}%)</span>
+                        <span className="text-text-2 truncate flex items-center gap-1.5">
+                          <Target size={11} className="text-text-2 shrink-0" />
+                          {ind.nama} <span className="text-text-2">({ind.bobot}%)</span>
                         </span>
-                        <span className="font-bold text-slate-700 tabular-nums shrink-0">{Number(bn.dataN[ind.id]) || 0}</span>
+                        <span className="font-bold text-ink tabular-nums shrink-0">{Number(bn.dataN[ind.id]) || 0}</span>
                       </div>
                     ))}
                   </div>
@@ -227,19 +227,19 @@ export default function RaportSiswa() {
       )}
 
       {/* Riwayat Asesmen */}
-      <h2 className="text-sm font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 mb-4">
-        <BarChart3 size={16} className="text-blue-600" /> Riwayat Asesmen &amp; Ujian
+      <h2 className="text-sm font-bold text-text-2 uppercase tracking-wider flex items-center gap-2 mb-4">
+        <BarChart3 size={16} className="text-role-blue-ink" /> Riwayat Asesmen &amp; Ujian
       </h2>
 
       {/* Filter Bar */}
       <div className="flex flex-col sm:flex-row gap-4 mb-6">
         <div className="relative flex-1">
-          <Search className="absolute left-3.5 top-3 text-slate-400" size={18} />
-          <input type="text" placeholder="Cari nama ujian..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm" />
+          <Search className="absolute left-3.5 top-3 text-text-2" size={18} />
+          <input type="text" placeholder="Cari nama ujian..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full pl-10 pr-4 py-2.5 bg-white border border-line-strong rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 shadow-sm" />
         </div>
         <div className="relative w-full sm:w-64">
-          <Filter className="absolute left-3.5 top-3 text-slate-400" size={18} />
-          <select value={filterKelas} onChange={(e) => setFilterKelas(e.target.value)} className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold text-slate-700 outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm appearance-none cursor-pointer">
+          <Filter className="absolute left-3.5 top-3 text-text-2" size={18} />
+          <select value={filterKelas} onChange={(e) => setFilterKelas(e.target.value)} className="w-full pl-10 pr-4 py-2.5 bg-white border border-line-strong rounded-xl text-sm font-bold text-ink outline-none focus:ring-2 focus:ring-primary/20 shadow-sm appearance-none cursor-pointer">
             <option value="Semua">Semua Kelas</option>
             {daftarKelas.map(k => <option key={k} value={k}>{k}</option>)}
           </select>
@@ -247,40 +247,40 @@ export default function RaportSiswa() {
       </div>
 
       {/* Tabel Data Raport */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-sm border border-line overflow-hidden">
         {/* Mobile Card View */}
-        <div className="block md:hidden p-3 space-y-3 bg-slate-50/30">
+        <div className="block md:hidden p-3 space-y-3 bg-bg-soft">
           {filteredRiwayat.length > 0 ? filteredRiwayat.map((raport) => {
             const nilaiAngka = raport.nilai ? Math.round(raport.nilai) : 0;
             const statusMandiri = raport.metadataAnalitik?.statusKemandirian || "Selesai";
             return (
-              <div key={raport.idDoc} className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+              <div key={raport.idDoc} className="bg-white p-3.5 rounded-xl border border-line shadow-sm space-y-2.5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-bold text-slate-800 text-sm leading-snug">{raport.judulUjian}</p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">Kelas: {raport.kelas} • {raport.timestamp ? new Date(dapatkanWaktuAman(raport)).toLocaleDateString('id-ID') : '-'}</p>
+                    <p className="font-bold text-ink text-sm leading-snug">{raport.judulUjian}</p>
+                    <p className="text-[11px] text-text-2 mt-0.5">Kelas: {raport.kelas} • {raport.timestamp ? new Date(dapatkanWaktuAman(raport)).toLocaleDateString('id-ID') : '-'}</p>
                   </div>
-                  <span className={`text-2xl font-black tabular-nums shrink-0 ${nilaiAngka >= 75 ? 'text-emerald-600' : nilaiAngka >= 60 ? 'text-amber-500' : 'text-rose-600'}`}>
+                  <span className={`text-2xl font-black tabular-nums shrink-0 ${nilaiAngka >= 75 ? 'text-primary' : nilaiAngka >= 60 ? 'text-amber-500' : 'text-rose-600'}`}>
                     {nilaiAngka}
                   </span>
                 </div>
-                <p className="text-xs text-slate-600 line-clamp-2 italic bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                <p className="text-xs text-text-2 line-clamp-2 italic bg-bg-soft p-2.5 rounded-lg border border-line">
                   &ldquo;{raport.feedbackGuru || "Belum ada umpan balik."}&rdquo;
                 </p>
                 <div className="flex items-center justify-between gap-2 pt-1">
-                  <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md border bg-slate-100 text-slate-600 border-slate-200">
+                  <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md border bg-bg-soft text-text-2 border-line">
                     {statusMandiri}
                   </span>
-                  <button onClick={() => setSelectedRaport(raport)} className="px-3.5 py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg text-xs font-bold transition-colors">
+                  <button onClick={() => setSelectedRaport(raport)} className="px-3.5 py-2 bg-role-blue-bg text-role-blue-ink hover:bg-role-blue-bg rounded-lg text-xs font-bold transition-colors">
                     Lihat Detail
                   </button>
                 </div>
               </div>
             );
           }) : (
-            <div className="py-12 px-4 text-center text-slate-400 bg-white rounded-xl border border-slate-200">
-              <BarChart3 size={36} className="mx-auto text-slate-300 mb-2.5" />
-              <p className="font-bold text-sm text-slate-600">Tidak ada data raport ditemukan</p>
+            <div className="py-12 px-4 text-center text-text-2 bg-white rounded-xl border border-line">
+              <BarChart3 size={36} className="mx-auto text-text-2 mb-2.5" />
+              <p className="font-bold text-sm text-text-2">Tidak ada data raport ditemukan</p>
             </div>
           )}
         </div>
@@ -288,7 +288,7 @@ export default function RaportSiswa() {
         <div className="hidden md:block overflow-x-auto custom-scrollbar">
           <table className="w-full text-left border-collapse min-w-[800px]">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-[10px] uppercase tracking-widest text-slate-500 font-bold">
+              <tr className="bg-bg-soft border-b border-line text-[10px] uppercase tracking-widest text-text-2 font-bold">
                 <th className="px-6 py-4">Mata Pelajaran / Evaluasi</th>
                 <th className="px-6 py-4 text-center">Nilai Akhir</th>
                 <th className="px-6 py-4 text-center">Status Kemandirian</th>
@@ -296,7 +296,7 @@ export default function RaportSiswa() {
                 <th className="px-6 py-4 text-center">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line">
               <AnimatePresence>
                 {filteredRiwayat.length > 0 ? (
                   filteredRiwayat.map((raport) => {
@@ -304,26 +304,26 @@ export default function RaportSiswa() {
                     const statusMandiri = raport.metadataAnalitik?.statusKemandirian || "Selesai";
                     
                     return (
-                      <motion.tr key={raport.idDoc} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="hover:bg-slate-50 transition-colors">
+                      <motion.tr key={raport.idDoc} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="hover:bg-bg-soft transition-colors">
                         <td className="px-6 py-4">
-                          <p className="font-bold text-slate-800 text-sm">{raport.judulUjian}</p>
-                          <p className="text-[11px] text-slate-500 mt-1">Kelas: {raport.kelas} • {raport.timestamp ? new Date(dapatkanWaktuAman(raport)).toLocaleDateString('id-ID') : '-'}</p>
+                          <p className="font-bold text-ink text-sm">{raport.judulUjian}</p>
+                          <p className="text-[11px] text-text-2 mt-1">Kelas: {raport.kelas} • {raport.timestamp ? new Date(dapatkanWaktuAman(raport)).toLocaleDateString('id-ID') : '-'}</p>
                         </td>
                         <td className="px-6 py-4 text-center">
-                          <span className={`text-xl font-black ${nilaiAngka >= 75 ? 'text-emerald-600' : nilaiAngka >= 60 ? 'text-amber-500' : 'text-rose-600'}`}>
+                          <span className={`text-xl font-black ${nilaiAngka >= 75 ? 'text-primary' : nilaiAngka >= 60 ? 'text-amber-500' : 'text-rose-600'}`}>
                             {nilaiAngka}
                           </span>
                         </td>
                         <td className="px-6 py-4 text-center">
-                          <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md border bg-slate-100 text-slate-600 border-slate-200 inline-block w-max">
+                          <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md border bg-bg-soft text-text-2 border-line inline-block w-max">
                             {statusMandiri}
                           </span>
                         </td>
                         <td className="px-6 py-4">
-                          <p className="text-xs text-slate-600 line-clamp-2 italic w-48 lg:w-64">&ldquo;{raport.feedbackGuru || "Belum ada umpan balik."}&rdquo;</p>
+                          <p className="text-xs text-text-2 line-clamp-2 italic w-48 lg:w-64">&ldquo;{raport.feedbackGuru || "Belum ada umpan balik."}&rdquo;</p>
                         </td>
                         <td className="px-6 py-4 text-center">
-                          <button onClick={() => setSelectedRaport(raport)} className="px-4 py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg text-xs font-bold transition-colors w-max">
+                          <button onClick={() => setSelectedRaport(raport)} className="px-4 py-2 bg-role-blue-bg text-role-blue-ink hover:bg-role-blue-bg rounded-lg text-xs font-bold transition-colors w-max">
                             Lihat Detail
                           </button>
                         </td>
@@ -332,9 +332,9 @@ export default function RaportSiswa() {
                   })
                 ) : (
                   <tr>
-                    <td colSpan={5} className="px-6 py-16 text-center text-slate-400">
-                      <BarChart3 size={40} className="mx-auto text-slate-300 mb-3" />
-                      <p className="font-bold text-sm text-slate-600">Tidak ada data raport ditemukan</p>
+                    <td colSpan={5} className="px-6 py-16 text-center text-text-2">
+                      <BarChart3 size={40} className="mx-auto text-text-2 mb-3" />
+                      <p className="font-bold text-sm text-text-2">Tidak ada data raport ditemukan</p>
                     </td>
                   </tr>
                 )}
@@ -347,27 +347,27 @@ export default function RaportSiswa() {
       {/* MODAL DETAIL SANGGAHAN */}
       <AnimatePresence>
         {selectedRaport && (
-          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-900/50 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-ink/50 backdrop-blur-sm">
             <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90dvh]">
               
-              <div className="p-4 sm:p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50 shrink-0 gap-2">
+              <div className="p-4 sm:p-5 border-b border-line flex justify-between items-center bg-bg-soft shrink-0 gap-2">
                 <div className="min-w-0">
-                  <h2 className="text-base sm:text-lg font-bold text-slate-800">Detail & Evaluasi</h2>
-                  <p className="text-xs text-slate-500 font-medium truncate">{selectedRaport.judulUjian}</p>
+                  <h2 className="text-base sm:text-lg font-bold text-ink">Detail & Evaluasi</h2>
+                  <p className="text-xs text-text-2 font-medium truncate">{selectedRaport.judulUjian}</p>
                 </div>
-                <button onClick={() => setSelectedRaport(null)} className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-200 rounded-lg shrink-0" aria-label="Tutup detail"><X size={20}/></button>
+                <button onClick={() => setSelectedRaport(null)} className="p-2 text-text-2 hover:text-text-2 hover:bg-line rounded-lg shrink-0" aria-label="Tutup detail"><X size={20}/></button>
               </div>
 
               <div className="p-4 sm:p-6 overflow-y-auto space-y-5 sm:space-y-6 custom-scrollbar">
                 
-                <div className="flex justify-between items-center bg-emerald-50 border border-emerald-100 p-4 rounded-xl">
-                  <span className="text-sm font-bold text-emerald-800 uppercase">Nilai Akhir:</span>
-                  <span className="text-3xl font-black text-emerald-600">{Math.round(selectedRaport.nilai || 0)}</span>
+                <div className="flex justify-between items-center bg-mint border border-primary/30 p-4 rounded-xl">
+                  <span className="text-sm font-bold text-brand uppercase">Nilai Akhir:</span>
+                  <span className="text-3xl font-black text-primary">{Math.round(selectedRaport.nilai || 0)}</span>
                 </div>
 
                 <div>
-                  <h3 className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Umpan Balik Guru / AI</h3>
-                  <div className="p-4 bg-blue-50 border border-blue-100 rounded-xl text-slate-700 text-sm leading-relaxed italic">
+                  <h3 className="text-[11px] font-bold text-text-2 uppercase tracking-wider mb-2">Umpan Balik Guru / AI</h3>
+                  <div className="p-4 bg-role-blue-bg border border-line-strong rounded-xl text-ink text-sm leading-relaxed italic">
                     &ldquo;{selectedRaport?.feedbackGuru || "Sistem dan Guru belum memberikan umpan balik naratif untuk evaluasi ini."}&rdquo;
                   </div>
                 </div>
@@ -375,17 +375,17 @@ export default function RaportSiswa() {
                 {selectedRaport?.sanggahan ? (
                   <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl">
                     <div className="flex items-center gap-2 text-amber-700 font-bold mb-2 text-sm"><AlertCircle size={16}/> Menunggu Validasi Manual</div>
-                    <p className="text-xs text-slate-600 mb-3">Kamu telah mengajukan sanggahan. Guru sedang meninjaunya berdasarkan korpus budaya daerahmu.</p>
-                    <div className="p-3 bg-white border border-amber-100 rounded-lg text-sm text-slate-700 italic">&ldquo;{selectedRaport.sanggahan.teks}&rdquo;</div>
+                    <p className="text-xs text-text-2 mb-3">Kamu telah mengajukan sanggahan. Guru sedang meninjaunya berdasarkan korpus budaya daerahmu.</p>
+                    <div className="p-3 bg-white border border-amber-100 rounded-lg text-sm text-ink italic">&ldquo;{selectedRaport.sanggahan.teks}&rdquo;</div>
                   </div>
                 ) : (
-                  <div className="border-t border-slate-100 pt-5">
-                    <h3 className="font-bold text-slate-800 text-sm mb-1 flex items-center gap-2"><MessageSquare size={16} className="text-purple-600"/> Merasa penilaian kurang tepat?</h3>
-                    <p className="text-xs text-slate-500 mb-3 leading-relaxed">Berikan argumenmu (misal terkait dialek lokal) agar dinilai ulang oleh Guru (Agency Siswa).</p>
+                  <div className="border-t border-line pt-5">
+                    <h3 className="font-bold text-ink text-sm mb-1 flex items-center gap-2"><MessageSquare size={16} className="text-purple-600"/> Merasa penilaian kurang tepat?</h3>
+                    <p className="text-xs text-text-2 mb-3 leading-relaxed">Berikan argumenmu (misal terkait dialek lokal) agar dinilai ulang oleh Guru (Agency Siswa).</p>
                     <textarea 
                       value={sanggahanText} onChange={(e) => setSanggahanText(e.target.value)}
                       placeholder="Contoh: Jawaban saya di nomor 3 menggunakan tingkatan bahasa Krama Inggil..."
-                      className="w-full p-3 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 outline-none resize-none h-24 mb-3 shadow-sm"
+                      className="w-full p-3 bg-white border border-line-strong rounded-xl text-sm focus:ring-2 focus:ring-purple-500 outline-none resize-none h-24 mb-3 shadow-sm"
                     />
                     <div className="flex justify-end">
                       <button onClick={handleAjukanSanggahan} disabled={!sanggahanText.trim() || isSubmitting} className="w-full md:w-auto px-6 py-2.5 bg-purple-600 text-white rounded-xl text-xs font-bold hover:bg-purple-700 disabled:opacity-50 transition-all flex items-center justify-center gap-2">

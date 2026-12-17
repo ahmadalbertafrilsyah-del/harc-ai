@@ -317,28 +317,28 @@ export default function TabPesertaCbt({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[var(--rule)] pb-4">
-        <p className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+      <div className="border-b border-[var(--ui-line)] pb-4">
+        <p className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
           PESERTA &amp; GOOGLE FORMULIR
         </p>
-        <h2 className="font-ljk-sans font-extrabold text-[22px] text-[#15171C]">
+        <h2 className=" font-extrabold text-[22px] text-[#15171C]">
           Impor whitelist &amp; kelola akun peserta
         </h2>
       </div>
 
       {/* Panel Impor CSV/XLSX & Google Sheets */}
-      <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 space-y-5">
+      <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-5 space-y-5">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Unggah file CSV/XLSX */}
           <div className="space-y-2">
-            <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+            <div className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
               IMPOR DARI FILE EXCEL / CSV
             </div>
-            <p className="text-[13px] text-[var(--muted)]">
+            <p className="text-[13px] text-[var(--text-2)]">
               Unduh respons Google Formulir sebagai .xlsx atau .csv, lalu unggah di sini untuk
               memetakan kolom email dan nama.
             </p>
-            <label className="ljk-btn-secondary px-4 min-h-[42px] text-[13.5px] inline-flex items-center gap-2 cursor-pointer">
+            <label className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px] inline-flex items-center gap-2 cursor-pointer">
               <FileSpreadsheet size={16} />
               <span>Pilih file CSV / XLSX</span>
               <input
@@ -352,31 +352,31 @@ export default function TabPesertaCbt({
 
           {/* Sinkronisasi Tautan CSV Google Sheets */}
           <div className="space-y-2">
-            <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+            <div className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
               SINKRONKAN TAUTAN CSV GOOGLE SHEETS
             </div>
-            <p className="text-[13px] text-[var(--muted)]">
+            <p className="text-[13px] text-[var(--text-2)]">
               Di Google Sheets: File → Bagikan → Publikasikan ke web → format CSV.
             </p>
             <div className="flex items-center gap-2">
               <div className="relative flex-1">
                 <Link2
                   size={15}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]"
+                  className="absolute left-3 top-1/2 [transform:translateY(-50%)] text-[var(--text-2)]"
                 />
                 <input
                   type="url"
                   value={tautanCsv}
                   onChange={(e) => setTautanCsv(e.target.value)}
                   placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv"
-                  className="ljk-input pl-9"
+                  className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none pl-9"
                 />
               </div>
               <button
                 type="button"
                 disabled={sedangSync || !tautanCsv.trim()}
                 onClick={() => void handleSyncSheets()}
-                className="ljk-btn-primary px-4 min-h-[46px] text-[13px] inline-flex items-center gap-1.5 shrink-0"
+                className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[46px] text-[13px] inline-flex items-center gap-1.5 shrink-0"
               >
                 {sedangSync ? (
                   <Loader2 size={15} className="animate-spin" />
@@ -391,8 +391,8 @@ export default function TabPesertaCbt({
 
         {/* Pemetaan Kolom & Pratinjau Impor */}
         {barisImpor.length > 0 && (
-          <div className="pt-4 border-t border-[var(--rule)] space-y-4">
-            <div className="font-ljk-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#15171C]">
+          <div className="pt-4 border-t border-[var(--ui-line)] space-y-4">
+            <div className="tabular-angka text-[11px] font-semibold uppercase tracking-[0.14em] text-[#15171C]">
               PEMETAAN KOLOM ({barisImpor.length} BARIS DITEMUKAN)
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -403,7 +403,7 @@ export default function TabPesertaCbt({
                 <select
                   value={kolomEmail}
                   onChange={(e) => setKolomEmail(e.target.value)}
-                  className="ljk-input"
+                  className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
                 >
                   {kolomHeader.map((h) => (
                     <option key={h} value={h}>
@@ -419,7 +419,7 @@ export default function TabPesertaCbt({
                 <select
                   value={kolomNama}
                   onChange={(e) => setKolomNama(e.target.value)}
-                  className="ljk-input"
+                  className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
                 >
                   <option value="">(Tidak ada)</option>
                   {kolomHeader.map((h) => (
@@ -436,7 +436,7 @@ export default function TabPesertaCbt({
                 <select
                   value={kelasTargetImpor}
                   onChange={(e) => setKelasTargetImpor(e.target.value)}
-                  className="ljk-input"
+                  className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
                 >
                   <option value="">Umum (semua kelas terbuka)</option>
                   {kelasList.map((k) => (
@@ -448,9 +448,9 @@ export default function TabPesertaCbt({
               </div>
             </div>
 
-            <div className="max-h-[220px] overflow-y-auto border border-[var(--rule)] rounded-[6px]">
+            <div className="max-h-[220px] overflow-y-auto border border-[var(--ui-line)] rounded-[6px]">
               <table className="w-full text-left text-[12.5px]">
-                <thead className="bg-[var(--paper)] border-b border-[var(--rule)] font-ljk-mono text-[10px] uppercase">
+                <thead className="bg-[var(--bg-soft)] border-b border-[var(--ui-line)] tabular-angka text-[10px] uppercase">
                   <tr>
                     <th className="py-2 px-3">#</th>
                     <th className="py-2 px-3">Email (dinormalisasi)</th>
@@ -458,19 +458,19 @@ export default function TabPesertaCbt({
                     <th className="py-2 px-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--rule)]">
+                <tbody className="divide-y divide-[var(--ui-line)]">
                   {pratinjauImpor.slice(0, 50).map((p) => (
                     <tr key={p.idx}>
-                      <td className="py-1.5 px-3 font-ljk-mono text-[var(--muted)]">{p.idx}</td>
-                      <td className="py-1.5 px-3 font-ljk-mono">{p.email || "—"}</td>
+                      <td className="py-1.5 px-3 tabular-angka text-[var(--text-2)]">{p.idx}</td>
+                      <td className="py-1.5 px-3 tabular-angka">{p.email || "—"}</td>
                       <td className="py-1.5 px-3">{p.nama || "—"}</td>
-                      <td className="py-1.5 px-3 font-ljk-mono text-[11px]">
+                      <td className="py-1.5 px-3 tabular-angka text-[11px]">
                         {!p.valid ? (
-                          <span className="text-[var(--ljk-danger)]">TIDAK VALID</span>
+                          <span className="text-[var(--ui-danger)]">TIDAK VALID</span>
                         ) : p.duplikat ? (
-                          <span className="text-[var(--muted)]">DUPLIKAT</span>
+                          <span className="text-[var(--text-2)]">DUPLIKAT</span>
                         ) : (
-                          <span className="text-[var(--ok-fg)]">SIAP IMPOR</span>
+                          <span className="text-[var(--ui-brand)]">SIAP IMPOR</span>
                         )}
                       </td>
                     </tr>
@@ -480,7 +480,7 @@ export default function TabPesertaCbt({
             </div>
 
             <div className="flex items-center justify-between gap-3 flex-wrap">
-              <span className="text-[13px] text-[var(--muted)]">
+              <span className="text-[13px] text-[var(--text-2)]">
                 Siap impor:{" "}
                 <strong className="text-[#15171C]">
                   {pratinjauImpor.filter((p) => p.valid && !p.duplikat).length}
@@ -495,7 +495,7 @@ export default function TabPesertaCbt({
                     setBarisImpor([]);
                     setKolomHeader([]);
                   }}
-                  className="ljk-btn-secondary px-4 min-h-[40px] text-[13px]"
+                  className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[40px] text-[13px]"
                 >
                   Batal
                 </button>
@@ -503,7 +503,7 @@ export default function TabPesertaCbt({
                   type="button"
                   disabled={sedangSimpanImpor}
                   onClick={() => void simpanImpor()}
-                  className="ljk-btn-primary px-5 min-h-[40px] text-[13px]"
+                  className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[40px] text-[13px]"
                 >
                   {sedangSimpanImpor ? "Menyimpan..." : "Simpan ke whitelist"}
                 </button>
@@ -513,14 +513,14 @@ export default function TabPesertaCbt({
         )}
 
         {laporanImpor && (
-          <div className="px-3.5 py-2.5 rounded-[6px] bg-[var(--ok-bg)] text-[var(--ok-fg)] text-[13px]">
+          <div className="px-3.5 py-2.5 rounded-[6px] bg-[var(--mint)] text-[var(--ui-brand)] text-[13px]">
             {laporanImpor}
           </div>
         )}
 
         {/* Tambah 1 email manual */}
-        <div className="pt-4 border-t border-[var(--rule)]">
-          <div className="font-ljk-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)] mb-2">
+        <div className="pt-4 border-t border-[var(--ui-line)]">
+          <div className="tabular-angka text-[10px] uppercase tracking-[0.14em] text-[var(--text-2)] mb-2">
             TAMBAH SATU EMAIL MANUAL
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
@@ -529,19 +529,19 @@ export default function TabPesertaCbt({
               value={emailManual}
               onChange={(e) => setEmailManual(e.target.value)}
               placeholder="email@peserta.com"
-              className="ljk-input sm:col-span-4"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none sm:col-span-4"
             />
             <input
               type="text"
               value={namaManual}
               onChange={(e) => setNamaManual(e.target.value)}
               placeholder="Nama peserta"
-              className="ljk-input sm:col-span-3"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none sm:col-span-3"
             />
             <select
               value={kelasManual}
               onChange={(e) => setKelasManual(e.target.value)}
-              className="ljk-input sm:col-span-3"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none sm:col-span-3"
             >
               <option value="">Kelas (opsional)</option>
               {kelasList.map((k) => (
@@ -553,7 +553,7 @@ export default function TabPesertaCbt({
             <button
               type="button"
               onClick={() => void tambahManual()}
-              className="ljk-btn-primary sm:col-span-2 min-h-[46px] text-[13px] inline-flex items-center justify-center gap-1"
+              className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 sm:col-span-2 min-h-[46px] text-[13px] inline-flex items-center justify-center gap-1"
             >
               <Plus size={15} />
               <span>Tambah</span>
@@ -564,12 +564,12 @@ export default function TabPesertaCbt({
 
       {/* Kotak Tautan Reset Sandi */}
       {tautanReset && (
-        <div className="bg-[var(--sheet)] border-[1.5px] border-[#15171C] rounded-[6px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-[var(--ui-bg)] border-[1.5px] border-[#15171C] rounded-[6px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="min-w-0">
-            <div className="font-ljk-mono text-[10px] uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+            <div className="tabular-angka text-[10px] uppercase tracking-[0.14em] text-[var(--ui-brand)]">
               TAUTAN RESET KATA SANDI · {tautanReset.email}
             </div>
-            <p className="mt-1 font-ljk-mono text-[12px] text-[var(--muted)] truncate">
+            <p className="mt-1 tabular-angka text-[12px] text-[var(--text-2)] truncate">
               {tautanReset.link}
             </p>
           </div>
@@ -579,7 +579,7 @@ export default function TabPesertaCbt({
               await navigator.clipboard.writeText(tautanReset.link);
               setSalinReset(true);
             }}
-            className="ljk-btn-primary px-4 min-h-[38px] text-[12.5px] inline-flex items-center gap-1.5 shrink-0"
+            className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[38px] text-[12.5px] inline-flex items-center gap-1.5 shrink-0"
           >
             {salinReset ? <Check size={14} /> : <Copy size={14} />}
             <span>{salinReset ? "Tautan tersalin" : "Salin tautan"}</span>
@@ -593,14 +593,14 @@ export default function TabPesertaCbt({
           <div className="relative sm:col-span-6">
             <Search
               size={15}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)]"
+              className="absolute left-3.5 top-1/2 [transform:translateY(-50%)] text-[var(--text-2)]"
             />
             <input
               type="text"
               value={cari}
               onChange={(e) => setCari(e.target.value)}
               placeholder="Cari nama atau email peserta..."
-              className="ljk-input pl-10"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none pl-10"
             />
           </div>
           <select
@@ -608,7 +608,7 @@ export default function TabPesertaCbt({
             onChange={(e) =>
               setFilterStatus(e.target.value as "semua" | "belum" | "sudah" | "nonaktif")
             }
-            className="ljk-input sm:col-span-3"
+            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none sm:col-span-3"
           >
             <option value="semua">Semua status</option>
             <option value="sudah">Sudah daftar</option>
@@ -618,7 +618,7 @@ export default function TabPesertaCbt({
           <select
             value={filterKelas}
             onChange={(e) => setFilterKelas(e.target.value)}
-            className="ljk-input sm:col-span-3"
+            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none sm:col-span-3"
           >
             <option value="semua">Semua kelas</option>
             {kelasList.map((k) => (
@@ -629,38 +629,38 @@ export default function TabPesertaCbt({
           </select>
         </div>
 
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] overflow-x-auto">
+        <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] overflow-x-auto">
           <table className="w-full text-left border-collapse text-[13.5px]">
             <thead>
-              <tr className="border-b border-[var(--rule)] bg-[var(--paper)]/55 font-ljk-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--muted)]">
+              <tr className="border-b border-[var(--ui-line)] bg-[var(--bg-soft)]/55 tabular-angka text-[10.5px] uppercase tracking-[0.12em] text-[var(--text-2)]">
                 <th className="py-3 px-4">Nama</th>
                 <th className="py-3 px-3">Email</th>
                 <th className="py-3 px-3">Status</th>
                 <th className="py-3 px-4 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--rule)]">
+            <tbody className="divide-y divide-[var(--ui-line)]">
               {daftarGabungan.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="py-8 text-center text-[var(--muted)]">
+                  <td colSpan={4} className="py-8 text-center text-[var(--text-2)]">
                     Tidak ada peserta yang cocok dengan filter.
                   </td>
                 </tr>
               ) : (
                 daftarGabungan.map((r) => (
-                  <tr key={r.email} className="hover:bg-[var(--paper)]/35">
+                  <tr key={r.email} className="hover:bg-[var(--bg-soft)]/35">
                     <td className="py-3 px-4 font-semibold text-[#15171C]">{r.nama}</td>
-                    <td className="py-3 px-3 font-ljk-mono text-[12px] text-[var(--muted)]">
+                    <td className="py-3 px-3 tabular-angka text-[12px] text-[var(--text-2)]">
                       {r.email}
                     </td>
                     <td className="py-3 px-3">
                       <span
-                        className={`font-ljk-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-[4px] border ${
+                        className={`tabular-angka text-[10px] font-semibold uppercase px-2 py-0.5 rounded-[4px] border ${
                           r.status === "sudah"
-                            ? "border-[var(--link)] text-[var(--link)] bg-[var(--ok-bg)]/40"
+                            ? "border-[var(--primary)] text-[var(--primary)] bg-[var(--mint)]/40"
                             : r.status === "nonaktif"
-                              ? "border-[var(--ljk-danger)]/50 text-[var(--ljk-danger)]"
-                              : "border-[var(--field)] text-[var(--muted)]"
+                              ? "border-[var(--ui-danger)]/50 text-[var(--ui-danger)]"
+                              : "border-[var(--line-strong)] text-[var(--text-2)]"
                         }`}
                       >
                         {r.status === "sudah"
@@ -679,7 +679,7 @@ export default function TabPesertaCbt({
                               disabled={prosesAksi === `reset_${r.email}`}
                               onClick={() => void mintaResetSandi(r.email)}
                               title="Buat tautan reset kata sandi"
-                              className="px-2.5 py-1 rounded-[6px] border border-[var(--rule)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
+                              className="px-2.5 py-1 rounded-[6px] border border-[var(--ui-line)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
                             >
                               <KeyRound size={12} />
                               <span>Reset sandi</span>
@@ -690,7 +690,7 @@ export default function TabPesertaCbt({
                               onClick={() =>
                                 void toggleAktifPeserta(r.uid!, r.status === "nonaktif")
                               }
-                              className="px-2.5 py-1 rounded-[6px] border border-[var(--rule)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
+                              className="px-2.5 py-1 rounded-[6px] border border-[var(--ui-line)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
                             >
                               {r.status === "nonaktif" ? (
                                 <>
@@ -710,7 +710,7 @@ export default function TabPesertaCbt({
                           <button
                             type="button"
                             onClick={() => void hapusWhitelist(r.email)}
-                            className="p-1.5 rounded-[6px] border border-[var(--rule)] text-[var(--ljk-danger)] hover:bg-[#FEF2F2]"
+                            className="p-1.5 rounded-[6px] border border-[var(--ui-line)] text-[var(--ui-danger)] hover:bg-[#FEF2F2]"
                             aria-label={`Hapus ${r.email}`}
                           >
                             <Trash2 size={13} />

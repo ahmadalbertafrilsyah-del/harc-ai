@@ -127,13 +127,13 @@ export default function PengaturanKopLembaga() {
       animate={{ opacity: 1, y: 0 }}
       className="max-w-5xl mx-auto w-full space-y-4 md:space-y-5 pb-4"
     >
-      <header className="pb-4 border-b border-slate-200">
-        <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900`}>
+      <header className="pb-4 border-b border-line">
+        <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink`}>
           Kop Surat Lembaga
         </h1>
-        <p className="text-slate-500 text-[12px] sm:text-sm mt-1.5 leading-relaxed">
+        <p className="text-text-2 text-[12px] sm:text-sm mt-1.5 leading-relaxed">
           Kop ini otomatis dipakai pada seluruh perangkat ajar, LKPD, lembar soal, dan LJK yang dibuat
-          guru dengan NPSN <span className="font-bold text-slate-700">{kop.npsn || "(belum diisi)"}</span>.
+          guru dengan NPSN <span className="font-bold text-ink">{kop.npsn || "(belum diisi)"}</span>.
         </p>
       </header>
 
@@ -142,7 +142,7 @@ export default function PengaturanKopLembaga() {
           role="status"
           className={`flex items-start gap-2 p-3 rounded-xl text-xs font-semibold border ${
             pesan.tipe === "sukses"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+              ? "bg-mint border-primary/30 text-brand"
               : "bg-rose-50 border-rose-200 text-rose-800"
           }`}
         >
@@ -152,13 +152,13 @@ export default function PengaturanKopLembaga() {
       )}
 
       {/* PRATINJAU */}
-      <section className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="px-4 sm:px-5 py-3 border-b border-slate-100 bg-slate-50/80 flex items-center gap-2">
-          <Eye size={16} className="text-slate-500" />
-          <h2 className={`text-sm font-bold text-slate-800`}>Pratinjau Kop</h2>
+      <section className="bg-white rounded-2xl border border-line shadow-sm overflow-hidden">
+        <div className="px-4 sm:px-5 py-3 border-b border-line bg-bg-soft flex items-center gap-2">
+          <Eye size={16} className="text-text-2" />
+          <h2 className={`text-sm font-bold text-ink`}>Pratinjau Kop</h2>
         </div>
-        <div className="p-3 sm:p-5 bg-slate-100">
-          <div className="bg-white mx-auto p-4 sm:p-8 shadow-sm border border-slate-300 overflow-x-auto">
+        <div className="p-3 sm:p-5 bg-bg-soft">
+          <div className="bg-white mx-auto p-4 sm:p-8 shadow-sm border border-line-strong overflow-x-auto">
             <div style={{ fontFamily: "'Times New Roman', Times, serif", color: "#000", minWidth: "520px" }}>
               <KopSurat kop={kop} judulDokumen="MODUL AJAR" subJudul="Contoh penempatan kop pada dokumen" />
             </div>
@@ -187,7 +187,7 @@ export default function PengaturanKopLembaga() {
           </div>
           <input ref={inputKiri} type="file" accept="image/*" className="hidden" onChange={(e) => unggahLogo("logoKiri", e.target.files?.[0])} />
           <input ref={inputKanan} type="file" accept="image/*" className="hidden" onChange={(e) => unggahLogo("logoKanan", e.target.files?.[0])} />
-          <p className="text-[11px] text-slate-400 mt-3 leading-relaxed">
+          <p className="text-[11px] text-text-2 mt-3 leading-relaxed">
             Gunakan PNG berlatar transparan, maksimal 1 MB. Logo tampil berukuran 70×70 pt pada dokumen cetak.
           </p>
         </Kartu>
@@ -243,24 +243,24 @@ export default function PengaturanKopLembaga() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             <Medan label="Tahun Pelajaran" nilai={kop.tahunPelajaran} onChange={(v) => ubah("tahunPelajaran", v)} placeholder="Cth: 2026/2027" />
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Semester</label>
+              <label className="text-[11px] font-bold text-text-2 uppercase tracking-wider">Semester</label>
               <select
                 value={kop.semester}
                 onChange={(e) => ubah("semester", e.target.value)}
-                className="w-full min-h-[44px] px-3 bg-white border border-slate-300 rounded-xl text-sm outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 transition-all"
+                className="w-full min-h-[44px] px-3 bg-white border border-line-strong rounded-xl text-sm outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 transition-all"
               >
                 <option>Ganjil</option>
                 <option>Genap</option>
               </select>
             </div>
           </div>
-          <p className="text-[11px] text-slate-400 mt-3 leading-relaxed">
+          <p className="text-[11px] text-text-2 mt-3 leading-relaxed">
             Nilai ini menjadi isian awal pada Generator Perangkat Ajar milik guru, dan masih dapat diubah per dokumen.
           </p>
         </Kartu>
 
         {/* AKSI — menempel di bawah pada layar HP agar selalu terjangkau */}
-        <div className="sticky bottom-0 -mx-4 px-4 py-3 bg-gradient-to-t from-[#f8fafc] via-[#f8fafc] to-transparent md:static md:mx-0 md:px-0 md:bg-none">
+        <div className="sticky bottom-0 -mx-4 px-4 py-3 bg-primary from-[#f8fafc] via-[#f8fafc] to-transparent md:static md:mx-0 md:px-0 md:bg-none">
           <button
             type="submit"
             disabled={isSaving}
@@ -279,10 +279,10 @@ export default function PengaturanKopLembaga() {
 
 function Kartu({ judul, ikon: Ikon, children }: { judul: string; ikon: any; children: React.ReactNode }) {
   return (
-    <section className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <div className="px-4 sm:px-5 py-3 border-b border-slate-100 bg-slate-50/80 flex items-center gap-2">
+    <section className="bg-white rounded-2xl border border-line shadow-sm overflow-hidden">
+      <div className="px-4 sm:px-5 py-3 border-b border-line bg-bg-soft flex items-center gap-2">
         <Ikon size={16} className="text-purple-600" />
-        <h2 className={`text-sm font-bold text-slate-800`}>{judul}</h2>
+        <h2 className={`text-sm font-bold text-ink`}>{judul}</h2>
       </div>
       <div className="p-4 sm:p-5">{children}</div>
     </section>
@@ -297,7 +297,7 @@ function Medan({
 }) {
   return (
     <div className="space-y-1.5">
-      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+      <label className="text-[11px] font-bold text-text-2 uppercase tracking-wider">
         {label} {wajib && <span className="text-rose-500">*</span>}
       </label>
       <input
@@ -306,7 +306,7 @@ function Medan({
         required={wajib}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full min-h-[44px] px-3 bg-white border border-slate-300 rounded-xl text-sm outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 transition-all ${
+        className={`w-full min-h-[44px] px-3 bg-white border border-line-strong rounded-xl text-sm outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 transition-all ${
           mono ? "font-mono" : ""
         }`}
       />
@@ -321,17 +321,17 @@ function KotakLogo({
   onPilih: () => void; onHapus: () => void;
 }) {
   return (
-    <div className="border border-slate-200 rounded-xl p-3 bg-slate-50/60">
-      <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2.5">{label}</p>
+    <div className="border border-line rounded-xl p-3 bg-bg-soft">
+      <p className="text-[11px] font-bold text-text-2 uppercase tracking-wider mb-2.5">{label}</p>
       <div className="flex items-center gap-3">
-        <div className="w-16 h-16 shrink-0 rounded-lg border border-slate-200 bg-white flex items-center justify-center overflow-hidden">
+        <div className="w-16 h-16 shrink-0 rounded-lg border border-line bg-white flex items-center justify-center overflow-hidden">
           {sedangUnggah ? (
             <Loader2 size={18} className="animate-spin text-purple-600" />
           ) : url ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src={url} alt="" className="w-full h-full object-contain" />
           ) : (
-            <ImageUp size={18} className="text-slate-300" />
+            <ImageUp size={18} className="text-text-2" />
           )}
         </div>
         <div className="flex flex-col gap-2 flex-1 min-w-0">
@@ -339,7 +339,7 @@ function KotakLogo({
             type="button"
             onClick={onPilih}
             disabled={sedangUnggah}
-            className="min-h-[38px] px-3 bg-white border border-slate-300 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-slate-50 transition-colors disabled:opacity-60"
+            className="min-h-[38px] px-3 bg-white border border-line-strong rounded-lg text-[11px] font-bold text-ink hover:bg-bg-soft transition-colors disabled:opacity-60"
           >
             {url ? "Ganti Logo" : "Pilih Logo"}
           </button>

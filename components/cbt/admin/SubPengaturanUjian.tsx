@@ -121,12 +121,12 @@ export default function SubPengaturanUjian({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--rule)] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--ui-line)] pb-4">
         <div>
-          <p className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+          <p className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
             SUB 04 · PENGATURAN UJIAN CBT
           </p>
-          <h2 className="font-ljk-sans font-extrabold text-[20px] text-[#15171C]">
+          <h2 className=" font-extrabold text-[20px] text-[#15171C]">
             Atur jadwal, durasi, keamanan &amp; pemantauan sesi
           </h2>
         </div>
@@ -136,7 +136,7 @@ export default function SubPengaturanUjian({
             <select
               value={ujianId}
               onChange={(e) => setUjianId(e.target.value)}
-              className="ljk-input min-h-[42px] w-auto min-w-[200px]"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px] w-auto min-w-[200px]"
             >
               {ujianKelas.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -148,7 +148,7 @@ export default function SubPengaturanUjian({
           <button
             type="button"
             onClick={() => void tambahUjianBaru()}
-            className="ljk-btn-secondary px-3.5 min-h-[42px] text-[13px] inline-flex items-center gap-1.5"
+            className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[42px] text-[13px] inline-flex items-center gap-1.5"
           >
             <Plus size={14} />
             <span>Tambah ujian</span>
@@ -159,7 +159,7 @@ export default function SubPengaturanUjian({
       {/* Form Pengaturan Paket Ujian */}
       <form
         onSubmit={simpanUjian}
-        className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 sm:p-6 space-y-4"
+        className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-5 sm:p-6 space-y-4"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
@@ -170,7 +170,7 @@ export default function SubPengaturanUjian({
               value={judul}
               onChange={(e) => setJudul(e.target.value)}
               placeholder="Contoh: Tes Potensi Akademik — Gelombang 1"
-              className="ljk-input"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
             />
           </div>
           <div>
@@ -180,7 +180,7 @@ export default function SubPengaturanUjian({
               value={jenis}
               onChange={(e) => setJenis(e.target.value)}
               placeholder="Ujian CBT / Seleksi / Tryout"
-              className="ljk-input"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
             />
           </div>
         </div>
@@ -192,7 +192,7 @@ export default function SubPengaturanUjian({
             value={petunjuk}
             onChange={(e) => setPetunjuk(e.target.value)}
             placeholder="Petunjuk sebelum peserta memulai ujian"
-            className="ljk-input py-2 min-h-[72px]"
+            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2 min-h-[72px]"
           />
         </div>
 
@@ -206,7 +206,7 @@ export default function SubPengaturanUjian({
               onChange={(e) =>
                 setPengaturan({ ...pengaturan, waktuMenit: Number(e.target.value) || 60 })
               }
-              className="ljk-input font-ljk-mono"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka"
             />
           </div>
           <div>
@@ -219,7 +219,7 @@ export default function SubPengaturanUjian({
               onChange={(e) =>
                 setPengaturan({ ...pengaturan, batasPelanggaran: Number(e.target.value) || 3 })
               }
-              className="ljk-input font-ljk-mono"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka"
             />
           </div>
           <div>
@@ -230,7 +230,7 @@ export default function SubPengaturanUjian({
               onChange={(e) =>
                 setPengaturan({ ...pengaturan, waktuMulai: e.target.value || null })
               }
-              className="ljk-input text-[13px]"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none text-[13px]"
             />
           </div>
           <div>
@@ -241,7 +241,7 @@ export default function SubPengaturanUjian({
               onChange={(e) =>
                 setPengaturan({ ...pengaturan, waktuSelesai: e.target.value || null })
               }
-              className="ljk-input text-[13px]"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none text-[13px]"
             />
           </div>
         </div>
@@ -276,14 +276,14 @@ export default function SubPengaturanUjian({
               <button
                 type="button"
                 onClick={() => void hapusUjianAktif()}
-                className="px-3 py-2 rounded-[6px] border border-[var(--ljk-danger)]/40 text-[var(--ljk-danger)] text-[12.5px] font-semibold inline-flex items-center gap-1 hover:bg-[#FEF2F2]"
+                className="px-3 py-2 rounded-[6px] border border-[var(--ui-danger)]/40 text-[var(--ui-danger)] text-[12.5px] font-semibold inline-flex items-center gap-1 hover:bg-[#FEF2F2]"
               >
                 <Trash2 size={13} />
                 <span>Hapus ujian</span>
               </button>
             )}
             {tersimpan && (
-              <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--ok-fg)]">
+              <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--ui-brand)]">
                 <Check size={15} /> Tersimpan.
               </span>
             )}
@@ -292,7 +292,7 @@ export default function SubPengaturanUjian({
           <button
             type="submit"
             disabled={menyimpan}
-            className="ljk-btn-primary px-6 min-h-[44px] text-[14px]"
+            className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-6 min-h-[44px] text-[14px]"
           >
             {menyimpan ? "Menyimpan..." : "Simpan pengaturan ujian"}
           </button>
@@ -301,7 +301,7 @@ export default function SubPengaturanUjian({
 
       {/* Pemantauan Sesi Langsung untuk kelas ini */}
       {ujianKelas.length > 0 && (
-        <div className="pt-4 border-t border-[var(--rule)]">
+        <div className="pt-4 border-t border-[var(--ui-line)]">
           <TabPantauCbt
             ujianList={ujianKelas}
             kelasList={[kelas]}
@@ -311,7 +311,7 @@ export default function SubPengaturanUjian({
       )}
 
       {/* Pengumuman & Kontak Panitia Global */}
-      <div className="pt-4 border-t border-[var(--rule)]">
+      <div className="pt-4 border-t border-[var(--ui-line)]">
         <TabPengaturanCbt />
       </div>
     </div>

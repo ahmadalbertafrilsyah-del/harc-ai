@@ -488,12 +488,12 @@ export default function TabUjianCbt({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--rule)] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--ui-line)] pb-4">
         <div>
-          <p className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+          <p className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
             BANK SOAL &amp; UJIAN
           </p>
-          <h2 className="font-ljk-sans font-extrabold text-[22px] text-[#15171C]">
+          <h2 className=" font-extrabold text-[22px] text-[#15171C]">
             Atur jadwal ujian &amp; butir soal
           </h2>
         </div>
@@ -501,7 +501,7 @@ export default function TabUjianCbt({
           type="button"
           onClick={bukaBuatUjian}
           disabled={kelasList.length === 0}
-          className="ljk-btn-primary px-4 min-h-[42px] text-[13.5px] inline-flex items-center justify-center gap-2 shrink-0"
+          className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px] inline-flex items-center justify-center gap-2 shrink-0"
         >
           <Plus size={16} />
           <span>Buat ujian CBT</span>
@@ -512,16 +512,16 @@ export default function TabUjianCbt({
       {formUjianBuka && (
         <form
           onSubmit={simpanUjian}
-          className="bg-[var(--sheet)] border-[1.5px] border-[#15171C] rounded-[6px] p-5 space-y-4"
+          className="bg-[var(--ui-bg)] border-[1.5px] border-[#15171C] rounded-[6px] p-5 space-y-4"
         >
           <div className="flex items-center justify-between">
-            <span className="font-ljk-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+            <span className="tabular-angka text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
               {editUjianId ? "UBAH PENGATURAN UJIAN" : "UJIAN CBT BARU"}
             </span>
             <button
               type="button"
               onClick={() => setFormUjianBuka(false)}
-              className="p-1 text-[var(--muted)] hover:text-[#15171C]"
+              className="p-1 text-[var(--text-2)] hover:text-[#15171C]"
             >
               <X size={18} />
             </button>
@@ -534,7 +534,7 @@ export default function TabUjianCbt({
                 required
                 value={kelasId}
                 onChange={(e) => setKelasId(e.target.value)}
-                className="ljk-input"
+                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
               >
                 {kelasList.map((k) => (
                   <option key={k.id} value={k.id}>
@@ -551,7 +551,7 @@ export default function TabUjianCbt({
                 value={judul}
                 onChange={(e) => setJudul(e.target.value)}
                 placeholder="Contoh: Tes Potensi Akademik — Gelombang 1"
-                className="ljk-input"
+                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
               />
             </div>
             <div>
@@ -561,7 +561,7 @@ export default function TabUjianCbt({
                 value={jenis}
                 onChange={(e) => setJenis(e.target.value)}
                 placeholder="Seleksi / Tryout / Ujian Akhir"
-                className="ljk-input"
+                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
               />
             </div>
           </div>
@@ -573,7 +573,7 @@ export default function TabUjianCbt({
               value={petunjuk}
               onChange={(e) => setPetunjuk(e.target.value)}
               placeholder="Petunjuk khusus untuk peserta sebelum memulai ujian"
-              className="ljk-input py-2 min-h-[70px]"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2 min-h-[70px]"
             />
           </div>
 
@@ -587,7 +587,7 @@ export default function TabUjianCbt({
                 onChange={(e) =>
                   setPengaturan({ ...pengaturan, waktuMenit: Number(e.target.value) || 60 })
                 }
-                className="ljk-input font-ljk-mono"
+                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka"
               />
             </div>
             <div>
@@ -603,7 +603,7 @@ export default function TabUjianCbt({
                     batasPelanggaran: Number(e.target.value) || 3,
                   })
                 }
-                className="ljk-input font-ljk-mono"
+                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka"
               />
             </div>
             <div>
@@ -614,7 +614,7 @@ export default function TabUjianCbt({
                 onChange={(e) =>
                   setPengaturan({ ...pengaturan, waktuMulai: e.target.value || null })
                 }
-                className="ljk-input text-[13px]"
+                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none text-[13px]"
               />
             </div>
             <div>
@@ -625,7 +625,7 @@ export default function TabUjianCbt({
                 onChange={(e) =>
                   setPengaturan({ ...pengaturan, waktuSelesai: e.target.value || null })
                 }
-                className="ljk-input text-[13px]"
+                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none text-[13px]"
               />
             </div>
           </div>
@@ -660,14 +660,14 @@ export default function TabUjianCbt({
             <button
               type="button"
               onClick={() => setFormUjianBuka(false)}
-              className="ljk-btn-secondary px-4 min-h-[42px] text-[13.5px]"
+              className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px]"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={menyimpanUjian}
-              className="ljk-btn-primary px-5 min-h-[42px] text-[13.5px]"
+              className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[42px] text-[13.5px]"
             >
               {menyimpanUjian ? "Menyimpan..." : "Simpan ujian"}
             </button>
@@ -678,7 +678,7 @@ export default function TabUjianCbt({
       {/* Daftar Ujian */}
       {!ujianTerpilih ? (
         ujianList.length === 0 ? (
-          <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-8 text-center text-[14px] text-[var(--muted)]">
+          <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-8 text-center text-[14px] text-[var(--text-2)]">
             {kelasList.length === 0
               ? "Buat kelas CBT terlebih dahulu sebelum membuat ujian."
               : "Belum ada ujian CBT. Klik Buat ujian CBT untuk memulai."}
@@ -690,15 +690,15 @@ export default function TabUjianCbt({
               return (
                 <div
                   key={u.id}
-                  className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="min-w-0">
-                    <div className="font-ljk-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+                    <div className="tabular-angka text-[10.5px] uppercase tracking-[0.14em] text-[var(--ui-brand)]">
                       {k ? `${k.nama} (${k.kode})` : "KELAS"} ·{" "}
                       {u.pengaturan?.dibuka !== false ? "DIBUKA" : "DITUTUP"}
                     </div>
                     <h3 className="mt-1 font-bold text-[17px] text-[#15171C]">{u.judul}</h3>
-                    <p className="mt-0.5 text-[13px] text-[var(--muted)]">
+                    <p className="mt-0.5 text-[13px] text-[var(--text-2)]">
                       {u.jumlahSoal || 0} soal · {u.pengaturan?.waktuMenit || 60} menit · batas{" "}
                       {u.pengaturan?.batasPelanggaran || 3} pelanggaran
                     </p>
@@ -707,21 +707,21 @@ export default function TabUjianCbt({
                     <button
                       type="button"
                       onClick={() => void bukaKelolaSoal(u)}
-                      className="ljk-btn-primary px-4 min-h-[38px] text-[13px]"
+                      className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[38px] text-[13px]"
                     >
                       Kelola soal ({u.jumlahSoal || 0})
                     </button>
                     <button
                       type="button"
                       onClick={() => bukaEditUjian(u)}
-                      className="ljk-btn-secondary px-3.5 min-h-[38px] text-[13px]"
+                      className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[38px] text-[13px]"
                     >
                       Pengaturan
                     </button>
                     <button
                       type="button"
                       onClick={() => void hapusUjian(u)}
-                      className="p-2 rounded-[8px] border border-[var(--rule)] text-[var(--ljk-danger)] hover:bg-[#FEF2F2]"
+                      className="p-2 rounded-[8px] border border-[var(--ui-line)] text-[var(--ui-danger)] hover:bg-[#FEF2F2]"
                       aria-label={`Hapus ${u.judul}`}
                     >
                       <Trash2 size={15} />
@@ -737,21 +737,21 @@ export default function TabUjianCbt({
            EDITOR SOAL & UNGGAH TEMPLATE UNTUK UJIAN TERPILIH
         ============================================================== */
         <div className="space-y-5">
-          <div className="bg-[var(--sheet)] border-[1.5px] border-[#15171C] rounded-[6px] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="bg-[var(--ui-bg)] border-[1.5px] border-[#15171C] rounded-[6px] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
               <button
                 type="button"
                 onClick={() => setUjianTerpilih(null)}
-                className="text-[13px] font-semibold text-[var(--link)] hover:underline"
+                className="text-[13px] font-semibold text-[var(--primary)] hover:underline"
               >
                 ← Kembali ke daftar ujian
               </button>
               <h3 className="mt-1 font-extrabold text-[20px] text-[#15171C]">
                 {ujianTerpilih.judul}
               </h3>
-              <p className="text-[12.5px] text-[var(--muted)]">
-                Soal disimpan ke <code className="font-ljk-mono">/soal</code> dan kunci ke{" "}
-                <code className="font-ljk-mono">/kunci</code> (hanya admin).
+              <p className="text-[12.5px] text-[var(--text-2)]">
+                Soal disimpan ke <code className="tabular-angka">/soal</code> dan kunci ke{" "}
+                <code className="tabular-angka">/kunci</code> (hanya admin).
               </p>
             </div>
 
@@ -759,12 +759,12 @@ export default function TabUjianCbt({
               <button
                 type="button"
                 onClick={unduhTemplateSoal}
-                className="ljk-btn-secondary px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5"
+                className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5"
               >
                 <Download size={14} />
                 <span>Unduh template</span>
               </button>
-              <label className="ljk-btn-secondary px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5 cursor-pointer">
+              <label className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5 cursor-pointer">
                 <FileUp size={14} />
                 <span>Unggah Excel/CSV</span>
                 <input
@@ -777,7 +777,7 @@ export default function TabUjianCbt({
               <button
                 type="button"
                 onClick={() => void bukaSalinBankSoal()}
-                className="ljk-btn-secondary px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5"
+                className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5"
               >
                 <Copy size={14} />
                 <span>Salin bank_soal</span>
@@ -786,7 +786,7 @@ export default function TabUjianCbt({
                 type="button"
                 disabled={menyimpanSoal}
                 onClick={() => void simpanSemuaSoal(soalList)}
-                className="ljk-btn-primary px-5 min-h-[40px] text-[13px]"
+                className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[40px] text-[13px]"
               >
                 {menyimpanSoal ? "Menyimpan..." : `Simpan semua soal (${soalList.length})`}
               </button>
@@ -794,40 +794,40 @@ export default function TabUjianCbt({
           </div>
 
           {pesanSoal && (
-            <div className="px-4 py-2.5 rounded-[6px] bg-[var(--ok-bg)] text-[var(--ok-fg)] text-[13.5px]">
+            <div className="px-4 py-2.5 rounded-[6px] bg-[var(--mint)] text-[var(--ui-brand)] text-[13.5px]">
               {pesanSoal}
             </div>
           )}
 
           {/* Pratinjau Hasil Unggah Excel/CSV */}
           {pratinjauUpload && (
-            <div className="bg-[var(--sheet)] border-[1.5px] border-[#15171C] rounded-[6px] p-5 space-y-4">
+            <div className="bg-[var(--ui-bg)] border-[1.5px] border-[#15171C] rounded-[6px] p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <span className="font-ljk-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+                <span className="tabular-angka text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
                   PRATINJAU UNGGAH SOAL ({pratinjauUpload.soal.length} VALID,{" "}
                   {pratinjauUpload.galat.length} GALAT)
                 </span>
                 <button
                   type="button"
                   onClick={() => setPratinjauUpload(null)}
-                  className="p-1 text-[var(--muted)]"
+                  className="p-1 text-[var(--text-2)]"
                 >
                   <X size={16} />
                 </button>
               </div>
 
               {pratinjauUpload.galat.length > 0 && (
-                <ul className="p-3 rounded-[6px] bg-[#FEF2F2] border border-[var(--ljk-danger)]/30 text-[12.5px] text-[var(--ljk-danger)] space-y-1 list-disc pl-5">
+                <ul className="p-3 rounded-[6px] bg-[#FEF2F2] border border-[var(--ui-danger)]/30 text-[12.5px] text-[var(--ui-danger)] space-y-1 list-disc pl-5">
                   {pratinjauUpload.galat.map((g, idx) => (
                     <li key={idx}>{g}</li>
                   ))}
                 </ul>
               )}
 
-              <div className="max-h-[260px] overflow-y-auto divide-y divide-[var(--rule)] border border-[var(--rule)] rounded-[6px] p-3">
+              <div className="max-h-[260px] overflow-y-auto divide-y divide-[var(--ui-line)] border border-[var(--ui-line)] rounded-[6px] p-3">
                 {pratinjauUpload.soal.map((s, idx) => (
                   <div key={s.id} className="py-2.5 text-[13px] space-y-1">
-                    <div className="font-ljk-mono text-[10.5px] text-[var(--ljk-ink)]">
+                    <div className="tabular-angka text-[10.5px] text-[var(--ui-brand)]">
                       #{idx + 1} · {s.tipe.toUpperCase()} · KUNCI: {s.kunci || "(manual/pasangan)"} ·
                       BOBOT {s.bobot}
                     </div>
@@ -843,7 +843,7 @@ export default function TabUjianCbt({
                 <button
                   type="button"
                   onClick={() => setPratinjauUpload(null)}
-                  className="ljk-btn-secondary px-4 min-h-[40px] text-[13px]"
+                  className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[40px] text-[13px]"
                 >
                   Batal
                 </button>
@@ -855,7 +855,7 @@ export default function TabUjianCbt({
                     setPratinjauUpload(null);
                     void simpanSemuaSoal(gabungan);
                   }}
-                  className="ljk-btn-primary px-5 min-h-[40px] text-[13px]"
+                  className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[40px] text-[13px]"
                 >
                   Tambahkan &amp; simpan {pratinjauUpload.soal.length} soal
                 </button>
@@ -865,7 +865,7 @@ export default function TabUjianCbt({
 
           {/* Tombol Tambah Soal Manual */}
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-ljk-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--muted)] mr-1">
+            <span className="tabular-angka text-[10.5px] uppercase tracking-[0.12em] text-[var(--text-2)] mr-1">
               TAMBAH MANUAL:
             </span>
             {(
@@ -877,7 +877,7 @@ export default function TabUjianCbt({
                 onClick={() =>
                   setSoalList((prev) => [...prev, buatSoalKosong(t, prev.length + 1)])
                 }
-                className="px-3 py-1.5 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)] hover:border-[#15171C] text-[12.5px] font-semibold"
+                className="px-3 py-1.5 rounded-[6px] border border-[var(--ui-line)] bg-[var(--ui-bg)] hover:border-[#15171C] text-[12.5px] font-semibold"
               >
                 + {t}
               </button>
@@ -886,9 +886,9 @@ export default function TabUjianCbt({
 
           {/* Daftar Editor Butir Soal */}
           {memuatSoal ? (
-            <div className="h-40 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)] animate-pulse" />
+            <div className="h-40 rounded-[6px] border border-[var(--ui-line)] bg-[var(--ui-bg)] animate-pulse" />
           ) : soalList.length === 0 ? (
-            <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-8 text-center text-[14px] text-[var(--muted)]">
+            <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-8 text-center text-[14px] text-[var(--text-2)]">
               Belum ada butir soal. Unggah dari template Excel/CSV, salin dari bank_soal, atau
               tambah manual di atas.
             </div>
@@ -897,19 +897,19 @@ export default function TabUjianCbt({
               {soalList.map((s, idx) => (
                 <div
                   key={s.id}
-                  className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-4 sm:p-5 space-y-3"
+                  className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-4 sm:p-5 space-y-3"
                 >
-                  <div className="flex items-center justify-between gap-2 border-b border-[var(--rule)] pb-2.5">
+                  <div className="flex items-center justify-between gap-2 border-b border-[var(--ui-line)] pb-2.5">
                     <div className="flex items-center gap-2.5">
-                      <span className="font-ljk-mono font-semibold text-[16px] text-[var(--ljk-ink)]">
+                      <span className="tabular-angka font-semibold text-[16px] text-[var(--ui-brand)]">
                         #{idx + 1}
                       </span>
-                      <span className="font-ljk-mono text-[10.5px] uppercase tracking-[0.12em] px-2 py-0.5 rounded-[4px] border border-[var(--rule)]">
+                      <span className="tabular-angka text-[10.5px] uppercase tracking-[0.12em] px-2 py-0.5 rounded-[4px] border border-[var(--ui-line)]">
                         {s.tipe}
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <label className="text-[12px] text-[var(--muted)] inline-flex items-center gap-1 mr-2">
+                      <label className="text-[12px] text-[var(--text-2)] inline-flex items-center gap-1 mr-2">
                         Bobot
                         <input
                           type="number"
@@ -922,14 +922,14 @@ export default function TabUjianCbt({
                               prev.map((x, i) => (i === idx ? { ...x, bobot: val } : x))
                             );
                           }}
-                          className="w-16 px-2 py-1 border border-[var(--field)] rounded-[6px] font-ljk-mono text-[12px] text-center"
+                          className="w-16 px-2 py-1 border border-[var(--line-strong)] rounded-[6px] tabular-angka text-[12px] text-center"
                         />
                       </label>
                       <button
                         type="button"
                         onClick={() => geserSoal(idx, -1)}
                         disabled={idx === 0}
-                        className="p-1.5 rounded-[6px] border border-[var(--rule)] disabled:opacity-35"
+                        className="p-1.5 rounded-[6px] border border-[var(--ui-line)] disabled:opacity-35"
                         aria-label="Geser naik"
                       >
                         <ArrowUp size={14} />
@@ -938,7 +938,7 @@ export default function TabUjianCbt({
                         type="button"
                         onClick={() => geserSoal(idx, 1)}
                         disabled={idx === soalList.length - 1}
-                        className="p-1.5 rounded-[6px] border border-[var(--rule)] disabled:opacity-35"
+                        className="p-1.5 rounded-[6px] border border-[var(--ui-line)] disabled:opacity-35"
                         aria-label="Geser turun"
                       >
                         <ArrowDown size={14} />
@@ -948,7 +948,7 @@ export default function TabUjianCbt({
                         onClick={() =>
                           setSoalList((prev) => prev.filter((_, i) => i !== idx))
                         }
-                        className="p-1.5 rounded-[6px] border border-[var(--rule)] text-[var(--ljk-danger)] hover:bg-[#FEF2F2]"
+                        className="p-1.5 rounded-[6px] border border-[var(--ui-line)] text-[var(--ui-danger)] hover:bg-[#FEF2F2]"
                         aria-label="Hapus soal"
                       >
                         <Trash2 size={14} />
@@ -957,7 +957,7 @@ export default function TabUjianCbt({
                   </div>
 
                   <div>
-                    <label className="block text-[12px] font-semibold text-[var(--muted)] mb-1">
+                    <label className="block text-[12px] font-semibold text-[var(--text-2)] mb-1">
                       Wacana / bacaan (opsional)
                     </label>
                     <textarea
@@ -971,7 +971,7 @@ export default function TabUjianCbt({
                         )
                       }
                       placeholder="Kosongkan jika soal tidak memiliki bacaan"
-                      className="ljk-input py-2 min-h-[60px] text-[13.5px]"
+                      className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2 min-h-[60px] text-[13.5px]"
                     />
                   </div>
 
@@ -989,7 +989,7 @@ export default function TabUjianCbt({
                           )
                         )
                       }
-                      className="ljk-input py-2 min-h-[66px] text-[14px]"
+                      className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2 min-h-[66px] text-[14px]"
                     />
                   </div>
 
@@ -1007,10 +1007,10 @@ export default function TabUjianCbt({
                               )
                             }
                             title="Jadikan kunci jawaban"
-                            className={`w-9 h-9 rounded-full font-ljk-mono text-[12px] font-semibold border-[1.5px] shrink-0 ${
+                            className={`w-9 h-9 rounded-full tabular-angka text-[12px] font-semibold border-[1.5px] shrink-0 ${
                               s.kunci === op.id
-                                ? "bg-[var(--graphite)] border-[var(--graphite)] text-white"
-                                : "border-[var(--ljk-line)] text-[var(--ljk-ink)]"
+                                ? "bg-[var(--ui-ink)] border-[var(--ui-ink)] text-white"
+                                : "border-[var(--line-strong)] text-[var(--ui-brand)]"
                             }`}
                           >
                             {op.id}
@@ -1033,7 +1033,7 @@ export default function TabUjianCbt({
                               )
                             }
                             placeholder={`Teks opsi ${op.id}`}
-                            className="ljk-input min-h-[40px] text-[13.5px]"
+                            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[40px] text-[13.5px]"
                           />
                         </div>
                       ))}
@@ -1051,7 +1051,7 @@ export default function TabUjianCbt({
                               )
                             );
                           }}
-                          className="text-[12px] font-semibold text-[var(--link)] hover:underline"
+                          className="text-[12px] font-semibold text-[var(--primary)] hover:underline"
                         >
                           + Tambah opsi E
                         </button>
@@ -1074,7 +1074,7 @@ export default function TabUjianCbt({
                           className={`px-3.5 py-1.5 rounded-[6px] border font-semibold ${
                             s.kunci === k
                               ? "bg-[#15171C] text-white border-[#15171C]"
-                              : "border-[var(--rule)]"
+                              : "border-[var(--ui-line)]"
                           }`}
                         >
                           {k}
@@ -1105,7 +1105,7 @@ export default function TabUjianCbt({
                               )
                             }
                             placeholder={`Lajur kiri #${pIdx + 1}`}
-                            className="ljk-input min-h-[40px] text-[13.5px]"
+                            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[40px] text-[13.5px]"
                           />
                           <input
                             type="text"
@@ -1125,7 +1125,7 @@ export default function TabUjianCbt({
                               )
                             }
                             placeholder={`Pasangan kanan #${pIdx + 1}`}
-                            className="ljk-input min-h-[40px] text-[13.5px]"
+                            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[40px] text-[13.5px]"
                           />
                         </div>
                       ))}
@@ -1140,7 +1140,7 @@ export default function TabUjianCbt({
                             )
                           )
                         }
-                        className="text-[12px] font-semibold text-[var(--link)] hover:underline"
+                        className="text-[12px] font-semibold text-[var(--primary)] hover:underline"
                       >
                         + Tambah pasangan
                       </button>
@@ -1163,13 +1163,13 @@ export default function TabUjianCbt({
                             )
                           )
                         }
-                        className="ljk-input min-h-[40px] text-[13.5px]"
+                        className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[40px] text-[13.5px]"
                       />
                     </div>
                   )}
 
                   <div>
-                    <label className="block text-[12px] font-semibold text-[var(--muted)] mb-1">
+                    <label className="block text-[12px] font-semibold text-[var(--text-2)] mb-1">
                       Pembahasan (opsional, tampil jika diizinkan admin)
                     </label>
                     <input
@@ -1182,7 +1182,7 @@ export default function TabUjianCbt({
                           )
                         )
                       }
-                      className="ljk-input min-h-[40px] text-[13px]"
+                      className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[40px] text-[13px]"
                     />
                   </div>
                 </div>
@@ -1200,19 +1200,19 @@ export default function TabUjianCbt({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[540px] max-h-[80dvh] bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] flex flex-col overflow-hidden"
+            className="w-full max-w-[540px] max-h-[80dvh] bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] flex flex-col overflow-hidden"
           >
-            <div className="px-5 py-3.5 border-b border-[var(--rule)] flex items-center justify-between">
-              <span className="font-ljk-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+            <div className="px-5 py-3.5 border-b border-[var(--ui-line)] flex items-center justify-between">
+              <span className="tabular-angka text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
                 SALIN DARI BANK_SOAL PORTAL
               </span>
               <button type="button" onClick={() => setModalBankLama(false)}>
                 <X size={18} />
               </button>
             </div>
-            <div className="p-4 overflow-y-auto divide-y divide-[var(--rule)]">
+            <div className="p-4 overflow-y-auto divide-y divide-[var(--ui-line)]">
               {daftarBankLama.length === 0 ? (
-                <p className="py-6 text-center text-[13.5px] text-[var(--muted)]">
+                <p className="py-6 text-center text-[13.5px] text-[var(--text-2)]">
                   Tidak ada dokumen pada koleksi bank_soal.
                 </p>
               ) : (
@@ -1223,7 +1223,7 @@ export default function TabUjianCbt({
                   >
                     <div className="min-w-0">
                       <div className="font-semibold text-[#15171C] truncate">{b.judul}</div>
-                      <div className="font-ljk-mono text-[11px] text-[var(--muted)]">
+                      <div className="tabular-angka text-[11px] text-[var(--text-2)]">
                         {b.jumlah} butir soal
                       </div>
                     </div>
@@ -1231,7 +1231,7 @@ export default function TabUjianCbt({
                       type="button"
                       disabled={b.jumlah === 0}
                       onClick={() => salinDariBank(b.soal)}
-                      className="ljk-btn-primary px-3.5 min-h-[36px] text-[12.5px] shrink-0"
+                      className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[36px] text-[12.5px] shrink-0"
                     >
                       Salin soal
                     </button>

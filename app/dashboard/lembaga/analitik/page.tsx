@@ -148,16 +148,16 @@ export default function AnalitikLembaga() {
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="max-w-6xl mx-auto w-full space-y-5 md:space-y-6 pb-4">
 
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 md:pb-5 border-b border-slate-200">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 md:pb-5 border-b border-line">
         <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 leading-tight`}>Laporan Analitik Instansi</h1>
-          <p className="text-slate-500 text-xs sm:text-[13px] md:text-sm mt-1.5 max-w-2xl leading-relaxed">
+          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink leading-tight`}>Laporan Analitik Instansi</h1>
+          <p className="text-text-2 text-xs sm:text-[13px] md:text-sm mt-1.5 max-w-2xl leading-relaxed">
             Performa akademik dan tingkat kemandirian belajar siswa di <strong className="text-purple-700">{namaInstansi}</strong>, dirangkum dari hasil asesmen daring.
           </p>
         </div>
         <button
           onClick={handleEksporLaporan}
-          className="w-full md:w-auto justify-center shrink-0 bg-white border border-slate-300 text-slate-700 hover:bg-purple-50 hover:text-purple-700 hover:border-purple-300 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm flex items-center gap-2 transition-all active:scale-95 whitespace-nowrap"
+          className="w-full md:w-auto justify-center shrink-0 bg-white border border-line-strong text-ink hover:bg-purple-50 hover:text-purple-700 hover:border-purple-300 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm flex items-center gap-2 transition-all active:scale-95 whitespace-nowrap"
         >
           <Download size={16} /> Unduh Rekap CSV
         </button>
@@ -176,13 +176,13 @@ export default function AnalitikLembaga() {
       </div>
 
       {/* Distribusi kemandirian */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-6">
-        <h3 className={`text-base font-bold text-slate-800 flex items-center gap-2 mb-5`}>
+      <div className="bg-white rounded-2xl shadow-sm border border-line p-5 md:p-6">
+        <h3 className={`text-base font-bold text-ink flex items-center gap-2 mb-5`}>
           <BarChart3 size={18} className="text-purple-600" /> Distribusi Kemandirian Peserta Didik
         </h3>
         <div className="space-y-4">
-          <BarDistribusi label="Mandiri (tanpa/sedikit bantuan AI)" persen={kpi.mandiri} warna="bg-emerald-500" teks="text-emerald-700" />
-          <BarDistribusi label="Berkembang (bantuan AI moderat)" persen={kpi.berkembang} warna="bg-blue-500" teks="text-blue-700" />
+          <BarDistribusi label="Mandiri (tanpa/sedikit bantuan AI)" persen={kpi.mandiri} warna="bg-primary" teks="text-brand" />
+          <BarDistribusi label="Berkembang (bantuan AI moderat)" persen={kpi.berkembang} warna="bg-primary" teks="text-role-blue-ink" />
           <BarDistribusi label="Perlu Pendampingan (sangat bergantung AI)" persen={kpi.pendampingan} warna="bg-amber-500" teks="text-amber-700" />
         </div>
         <div className="mt-5 flex items-start gap-2.5 p-3 rounded-xl bg-purple-50 border border-purple-100">
@@ -195,56 +195,56 @@ export default function AnalitikLembaga() {
       </div>
 
       {/* Tabel detail */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
-        <div className="px-5 md:px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70">
-          <h3 className={`text-base font-bold text-slate-800 flex items-center gap-2`}>
+      <div className="bg-white rounded-2xl shadow-sm border border-line overflow-hidden flex flex-col">
+        <div className="px-5 md:px-6 py-4 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-bg-soft">
+          <h3 className={`text-base font-bold text-ink flex items-center gap-2`}>
             <Activity size={18} className="text-purple-600" /> Detail Evaluasi Siswa
           </h3>
-          <div className="flex items-center gap-2 bg-white border border-slate-300 px-3 py-2 rounded-xl w-full sm:w-72 shadow-sm focus-within:border-purple-400 focus-within:ring-2 focus-within:ring-purple-100 transition-all">
-            <Search size={16} className="text-slate-400" />
+          <div className="flex items-center gap-2 bg-white border border-line-strong px-3 py-2 rounded-xl w-full sm:w-72 shadow-sm focus-within:border-purple-400 focus-within:ring-2 focus-within:ring-purple-100 transition-all">
+            <Search size={16} className="text-text-2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari siswa atau kelas…"
-              className="bg-transparent border-none outline-none text-xs w-full text-slate-700 font-medium"
+              className="bg-transparent border-none outline-none text-xs w-full text-ink font-medium"
             />
           </div>
         </div>
 
         {/* Mobile Card View */}
-        <div className="block md:hidden p-3 space-y-3 bg-slate-50/30">
+        <div className="block md:hidden p-3 space-y-3 bg-bg-soft">
           {filteredData.length > 0 ? filteredData.map((item) => (
-            <div key={item.id} className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+            <div key={item.id} className="bg-white p-3.5 rounded-xl border border-line shadow-sm space-y-2.5">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="font-bold text-slate-800 text-sm truncate">{item.nama}</p>
-                  <p className="text-[11px] text-slate-500 truncate">{item.kelas} · {item.jumlahUjian} asesmen</p>
+                  <p className="font-bold text-ink text-sm truncate">{item.nama}</p>
+                  <p className="text-[11px] text-text-2 truncate">{item.kelas} · {item.jumlahUjian} asesmen</p>
                 </div>
-                <span className={`text-xl font-black tabular-nums shrink-0 ${item.nilaiAkhir >= 80 ? "text-emerald-600" : item.nilaiAkhir >= 70 ? "text-blue-600" : "text-amber-600"}`}>
+                <span className={`text-xl font-black tabular-nums shrink-0 ${item.nilaiAkhir >= 80 ? "text-primary" : item.nilaiAkhir >= 70 ? "text-role-blue-ink" : "text-amber-600"}`}>
                   {item.nilaiAkhir}
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-line">
                 <div className="flex items-center gap-2">
-                  <div className="w-20 h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div className="w-20 h-2 bg-bg-soft rounded-full overflow-hidden">
                     <div className={`h-full ${item.petunjuk > 5 ? "bg-amber-400" : "bg-purple-500"}`} style={{ width: `${Math.min((item.petunjuk / 10) * 100, 100)}%` }} />
                   </div>
-                  <span className="text-[11px] font-bold text-slate-600 tabular-nums">{item.petunjuk}x AI</span>
+                  <span className="text-[11px] font-bold text-text-2 tabular-nums">{item.petunjuk}x AI</span>
                 </div>
                 <span className={`px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded-md border ${
-                  item.status === "Mandiri" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
-                  item.status === "Berkembang" ? "bg-blue-50 text-blue-700 border-blue-200" : "bg-amber-50 text-amber-700 border-amber-200"
+                  item.status === "Mandiri" ? "bg-mint text-brand border-primary/30" :
+                  item.status === "Berkembang" ? "bg-role-blue-bg text-role-blue-ink border-line-strong" : "bg-amber-50 text-amber-700 border-amber-200"
                 }`}>
                   {item.status}
                 </span>
               </div>
             </div>
           )) : (
-            <div className="py-12 px-4 text-center bg-white rounded-xl border border-slate-200">
-              <FileText size={36} className="mx-auto text-slate-300 mb-2.5" />
-              <p className="text-slate-600 font-bold text-sm">Belum ada data asesmen</p>
-              <p className="text-slate-400 text-xs mt-1">Data muncul setelah siswa menyelesaikan asesmen daring.</p>
+            <div className="py-12 px-4 text-center bg-white rounded-xl border border-line">
+              <FileText size={36} className="mx-auto text-text-2 mb-2.5" />
+              <p className="text-text-2 font-bold text-sm">Belum ada data asesmen</p>
+              <p className="text-text-2 text-xs mt-1">Data muncul setelah siswa menyelesaikan asesmen daring.</p>
             </div>
           )}
         </div>
@@ -252,39 +252,39 @@ export default function AnalitikLembaga() {
         <div className="hidden md:block flex-1 overflow-x-auto custom-scrollbar">
           <table className="w-full text-left border-collapse min-w-[640px]">
             <thead>
-              <tr className="bg-white border-b border-slate-200 text-[10px] uppercase tracking-widest text-slate-500 font-bold">
+              <tr className="bg-white border-b border-line text-[10px] uppercase tracking-widest text-text-2 font-bold">
                 <th className="px-6 py-4 whitespace-nowrap">Nama Siswa</th>
                 <th className="px-6 py-4 text-center whitespace-nowrap">Rata-rata Nilai</th>
                 <th className="px-6 py-4 whitespace-nowrap">Bantuan AI (Scaffolding)</th>
                 <th className="px-6 py-4 text-center whitespace-nowrap">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 bg-white">
+            <tbody className="divide-y divide-line bg-white">
               <AnimatePresence>
                 {filteredData.length > 0 ? (
                   filteredData.map((item) => (
-                    <motion.tr key={item.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="hover:bg-slate-50">
+                    <motion.tr key={item.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="hover:bg-bg-soft">
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <p className="font-bold text-slate-800 text-sm">{item.nama}</p>
-                        <p className="text-[11px] text-slate-500">{item.kelas} · {item.jumlahUjian} asesmen</p>
+                        <p className="font-bold text-ink text-sm">{item.nama}</p>
+                        <p className="text-[11px] text-text-2">{item.kelas} · {item.jumlahUjian} asesmen</p>
                       </td>
                       <td className="px-6 py-4 text-center whitespace-nowrap">
-                        <span className={`text-base font-black tabular-nums ${item.nilaiAkhir >= 80 ? "text-emerald-600" : item.nilaiAkhir >= 70 ? "text-blue-600" : "text-amber-600"}`}>
+                        <span className={`text-base font-black tabular-nums ${item.nilaiAkhir >= 80 ? "text-primary" : item.nilaiAkhir >= 70 ? "text-role-blue-ink" : "text-amber-600"}`}>
                           {item.nilaiAkhir}
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center gap-3">
-                          <div className="w-24 h-2 bg-slate-100 rounded-full overflow-hidden">
+                          <div className="w-24 h-2 bg-bg-soft rounded-full overflow-hidden">
                             <div className={`h-full ${item.petunjuk > 5 ? "bg-amber-400" : "bg-purple-500"}`} style={{ width: `${Math.min((item.petunjuk / 10) * 100, 100)}%` }} />
                           </div>
-                          <span className="text-[11px] font-bold text-slate-600 tabular-nums">{item.petunjuk}x</span>
+                          <span className="text-[11px] font-bold text-text-2 tabular-nums">{item.petunjuk}x</span>
                         </div>
                       </td>
                       <td className="px-6 py-4 text-center whitespace-nowrap">
                         <span className={`px-3 py-1 text-[10px] font-bold uppercase tracking-wider rounded-lg border ${
-                          item.status === "Mandiri" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
-                          item.status === "Berkembang" ? "bg-blue-50 text-blue-700 border-blue-200" : "bg-amber-50 text-amber-700 border-amber-200"
+                          item.status === "Mandiri" ? "bg-mint text-brand border-primary/30" :
+                          item.status === "Berkembang" ? "bg-role-blue-bg text-role-blue-ink border-line-strong" : "bg-amber-50 text-amber-700 border-amber-200"
                         }`}>
                           {item.status}
                         </span>
@@ -294,9 +294,9 @@ export default function AnalitikLembaga() {
                 ) : (
                   <tr>
                     <td colSpan={4} className="px-6 py-16 text-center">
-                      <FileText size={40} className="mx-auto text-slate-300 mb-3" />
-                      <p className="text-slate-600 font-bold text-sm">Belum ada data asesmen</p>
-                      <p className="text-slate-400 text-xs mt-1">Data muncul setelah siswa menyelesaikan asesmen daring.</p>
+                      <FileText size={40} className="mx-auto text-text-2 mb-3" />
+                      <p className="text-text-2 font-bold text-sm">Belum ada data asesmen</p>
+                      <p className="text-text-2 text-xs mt-1">Data muncul setelah siswa menyelesaikan asesmen daring.</p>
                     </td>
                   </tr>
                 )}
@@ -312,9 +312,9 @@ export default function AnalitikLembaga() {
 /* ---------------------------------- UI ---------------------------------- */
 
 const aksenKpi: Record<string, { bg: string; ic: string; blob: string }> = {
-  emerald: { bg: "bg-emerald-50 border-emerald-100", ic: "text-emerald-600", blob: "bg-emerald-500/10" },
+  emerald: { bg: "bg-mint border-primary/30", ic: "text-primary", blob: "bg-primary" },
   purple: { bg: "bg-purple-50 border-purple-100", ic: "text-purple-600", blob: "bg-purple-500/10" },
-  blue: { bg: "bg-blue-50 border-blue-100", ic: "text-blue-600", blob: "bg-blue-500/10" },
+  blue: { bg: "bg-role-blue-bg border-line-strong", ic: "text-role-blue-ink", blob: "bg-primary" },
 };
 
 function KpiCard({ title, value, suffix, icon: Icon, note, accent }: {
@@ -322,18 +322,18 @@ function KpiCard({ title, value, suffix, icon: Icon, note, accent }: {
 }) {
   const a = aksenKpi[accent] ?? aksenKpi.purple;
   return (
-    <div className="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-slate-200 relative overflow-hidden">
+    <div className="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-line relative overflow-hidden">
       <div className={`absolute top-0 right-0 w-24 h-24 rounded-bl-full ${a.blob}`} aria-hidden="true" />
       <div className="relative z-10">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">{title}</h3>
+          <h3 className="text-[11px] font-bold text-text-2 uppercase tracking-widest">{title}</h3>
           <div className={`p-2 rounded-lg shadow-sm border ${a.bg} ${a.ic}`}><Icon size={18} /></div>
         </div>
         <div className="flex items-end gap-2">
-          <span className={`text-4xl font-black text-slate-800 tabular-nums`}>{value}</span>
-          {suffix && <span className="text-sm font-bold text-slate-400 mb-1">{suffix}</span>}
+          <span className={`text-4xl font-black text-ink tabular-nums`}>{value}</span>
+          {suffix && <span className="text-sm font-bold text-text-2 mb-1">{suffix}</span>}
         </div>
-        <p className="text-[11px] text-slate-500 mt-3 font-medium flex items-center gap-1"><CheckCircle size={12} className={a.ic} /> {note}</p>
+        <p className="text-[11px] text-text-2 mt-3 font-medium flex items-center gap-1"><CheckCircle size={12} className={a.ic} /> {note}</p>
       </div>
     </div>
   );
@@ -344,9 +344,9 @@ function BarDistribusi({ label, persen, warna, teks }: { label: string; persen: 
     <div>
       <div className="flex justify-between text-[13px] font-bold mb-1.5">
         <span className={teks}>{label}</span>
-        <span className="tabular-nums text-slate-700">{persen}%</span>
+        <span className="tabular-nums text-ink">{persen}%</span>
       </div>
-      <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+      <div className="w-full bg-bg-soft rounded-full h-3 overflow-hidden">
         <div className={`h-full rounded-full transition-all duration-500 ${warna}`} style={{ width: `${persen}%` }} />
       </div>
     </div>

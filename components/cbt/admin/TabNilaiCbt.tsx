@@ -665,25 +665,25 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--rule)] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--ui-line)] pb-4">
         <div>
-          <p className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+          <p className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
             NILAI &amp; KOREKSI
           </p>
-          <h2 className="font-ljk-sans font-extrabold text-[22px] text-[#15171C]">
+          <h2 className=" font-extrabold text-[22px] text-[#15171C]">
             Rekap nilai, koreksi uraian &amp; ekspor Excel
           </h2>
         </div>
 
         <div className="flex items-end gap-2.5 flex-wrap">
           <div className="w-full sm:w-[280px]">
-            <label className="block font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] mb-1">
+            <label className="block tabular-angka text-[10px] uppercase tracking-[0.12em] text-[var(--text-2)] mb-1">
               PILIH UJIAN
             </label>
             <select
               value={ujianId}
               onChange={(e) => setUjianId(e.target.value)}
-              className="ljk-input"
+              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
             >
               {ujianList.length === 0 && <option value="">Belum ada ujian</option>}
               {ujianList.map((u) => (
@@ -697,7 +697,7 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
             type="button"
             disabled={jawabanList.length === 0}
             onClick={eksporExcel}
-            className="ljk-btn-primary px-4 min-h-[46px] text-[13px] inline-flex items-center gap-1.5 shrink-0"
+            className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[46px] text-[13px] inline-flex items-center gap-1.5 shrink-0"
           >
             <Download size={15} />
             <span>Ekspor Excel</span>
@@ -707,37 +707,37 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
 
       {/* Ringkasan Statistik Ujian */}
       <div className="grid grid-cols-3 gap-3">
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-4">
-          <div className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+        <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-4">
+          <div className="tabular-angka text-[10px] uppercase tracking-[0.12em] text-[var(--text-2)]">
             PENGUMPULAN
           </div>
-          <div className="mt-1 font-ljk-mono text-[26px] font-semibold text-[#15171C]">
+          <div className="mt-1 tabular-angka text-[26px] font-semibold text-[#15171C]">
             {jawabanList.length}
           </div>
         </div>
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-4">
-          <div className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+        <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-4">
+          <div className="tabular-angka text-[10px] uppercase tracking-[0.12em] text-[var(--text-2)]">
             RATA-RATA NILAI
           </div>
-          <div className="mt-1 font-ljk-mono text-[26px] font-semibold text-[var(--link)]">
+          <div className="mt-1 tabular-angka text-[26px] font-semibold text-[var(--primary)]">
             {rataRata}
           </div>
         </div>
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-4">
-          <div className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+        <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-4">
+          <div className="tabular-angka text-[10px] uppercase tracking-[0.12em] text-[var(--text-2)]">
             PERLU KOREKSI
           </div>
-          <div className="mt-1 font-ljk-mono text-[26px] font-semibold text-[var(--ljk-ink)]">
+          <div className="mt-1 tabular-angka text-[26px] font-semibold text-[var(--ui-brand)]">
             {jawabanList.filter((j) => j.status === "menunggu_koreksi").length}
           </div>
         </div>
       </div>
 
       {/* Tabel Rekap Nilai */}
-      <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] overflow-x-auto">
+      <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] overflow-x-auto">
         <table className="w-full text-left border-collapse text-[13.5px]">
           <thead>
-            <tr className="border-b border-[var(--rule)] bg-[var(--paper)]/55 font-ljk-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--muted)]">
+            <tr className="border-b border-[var(--ui-line)] bg-[var(--bg-soft)]/55 tabular-angka text-[10.5px] uppercase tracking-[0.12em] text-[var(--text-2)]">
               <th className="py-3 px-4">Peserta</th>
               <th className="py-3 px-3">Benar / Salah</th>
               <th className="py-3 px-3">Nilai Akhir</th>
@@ -746,10 +746,10 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
               <th className="py-3 px-4 text-right">Aksi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--rule)]">
+          <tbody className="divide-y divide-[var(--ui-line)]">
             {jawabanList.length === 0 ? (
               <tr>
-                <td colSpan={6} className="py-8 text-center text-[var(--muted)]">
+                <td colSpan={6} className="py-8 text-center text-[var(--text-2)]">
                   Belum ada peserta yang mengumpulkan jawaban pada ujian ini.
                 </td>
               </tr>
@@ -757,34 +757,34 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
               jawabanList.map((j) => {
                 const bs = hitungBenarSalah(j);
                 return (
-                <tr key={j.id} className="hover:bg-[var(--paper)]/35">
+                <tr key={j.id} className="hover:bg-[var(--bg-soft)]/35">
                   <td className="py-3 px-4">
                     <div className="font-semibold text-[#15171C]">{j.nama}</div>
-                    <div className="font-ljk-mono text-[11px] text-[var(--muted)]">
+                    <div className="tabular-angka text-[11px] text-[var(--text-2)]">
                       {j.email} · {j.metadata?.waktuSelesaiMnt || 1} mnt
                     </div>
                   </td>
-                  <td className="py-3 px-3 font-ljk-mono text-[13px]">
-                    <span className="text-[var(--ok-fg)]">{bs.benar}</span> /{" "}
-                    <span className="text-[var(--ljk-danger)]">{bs.salah}</span>
+                  <td className="py-3 px-3 tabular-angka text-[13px]">
+                    <span className="text-[var(--ui-brand)]">{bs.benar}</span> /{" "}
+                    <span className="text-[var(--ui-danger)]">{bs.salah}</span>
                     {soalManualList.length > 0 && (
-                      <span className="text-[10.5px] text-[var(--muted)] ml-1.5">
+                      <span className="text-[10.5px] text-[var(--text-2)] ml-1.5">
                         (+{soalManualList.length} uraian)
                       </span>
                     )}
                   </td>
-                  <td className="py-3 px-3 font-ljk-mono text-[18px] font-semibold text-[#15171C]">
+                  <td className="py-3 px-3 tabular-angka text-[18px] font-semibold text-[#15171C]">
                     {j.nilaiAkhir ?? j.nilai}
                   </td>
-                  <td className="py-3 px-3 font-ljk-mono text-[13px] text-[var(--muted)]">
+                  <td className="py-3 px-3 tabular-angka text-[13px] text-[var(--text-2)]">
                     {j.metadata?.jumlahPelanggaran || 0}×
                   </td>
                   <td className="py-3 px-3">
                     <span
-                      className={`font-ljk-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-[4px] border ${
+                      className={`tabular-angka text-[10px] font-semibold uppercase px-2 py-0.5 rounded-[4px] border ${
                         j.status === "menunggu_koreksi"
-                          ? "border-[var(--ragu-line)] bg-[var(--ragu)]/60 text-[#7A4700]"
-                          : "border-[var(--link)] text-[var(--link)]"
+                          ? "border-[var(--ragu-line)] bg-[var(--ragu-bg)]/60 text-[#7A4700]"
+                          : "border-[var(--primary)] text-[var(--primary)]"
                       }`}
                     >
                       {j.status === "menunggu_koreksi" ? "PERLU KOREKSI" : "SELESAI"}
@@ -796,7 +796,7 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
                         <button
                           type="button"
                           onClick={() => bukaKoreksi(j)}
-                          className="px-2.5 py-1.5 rounded-[6px] border border-[var(--rule)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
+                          className="px-2.5 py-1.5 rounded-[6px] border border-[var(--ui-line)] hover:border-[#15171C] text-[12px] font-semibold inline-flex items-center gap-1"
                         >
                           <PenLine size={12} />
                           <span>Koreksi</span>
@@ -807,7 +807,7 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
                         disabled={soalList.length === 0}
                         onClick={() => unduhLaporanPdf(j)}
                         title="Unduh / cetak laporan PDF berisi soal, jawaban peserta, kunci jawaban, dan pembahasan per butir"
-                        className="px-2.5 py-1.5 rounded-[6px] border border-[#15171C] bg-[#15171C] text-[var(--paper)] hover:bg-[#2A2D34] text-[12px] font-semibold inline-flex items-center gap-1 disabled:opacity-40"
+                        className="px-2.5 py-1.5 rounded-[6px] border border-[#15171C] bg-[#15171C] text-[var(--bg-soft)] hover:bg-[#2A2D34] text-[12px] font-semibold inline-flex items-center gap-1 disabled:opacity-40"
                       >
                         <Printer size={12} />
                         <span>PDF</span>
@@ -824,29 +824,29 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
 
       {/* Analisis Butir Sederhana */}
       {analisisButir.length > 0 && (
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 space-y-3">
-          <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+        <div className="bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] p-5 space-y-3">
+          <div className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
             ANALISIS BUTIR OBJEKTIF (% BENAR PER SOAL)
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2.5">
             {analisisButir.map((a) => (
               <div
                 key={a.id}
-                className="p-3 rounded-[6px] border border-[var(--rule)] bg-[var(--paper)]/40"
+                className="p-3 rounded-[6px] border border-[var(--ui-line)] bg-[var(--bg-soft)]/40"
               >
-                <div className="flex items-center justify-between gap-1 font-ljk-mono text-[10.5px]">
-                  <span className="text-[var(--ljk-ink)] font-semibold shrink-0">No. {a.urutan}</span>
-                  <span className="text-[var(--muted)] truncate" title={`${a.tipe} · ${a.labelKunci}`}>
+                <div className="flex items-center justify-between gap-1 tabular-angka text-[10.5px]">
+                  <span className="text-[var(--ui-brand)] font-semibold shrink-0">No. {a.urutan}</span>
+                  <span className="text-[var(--text-2)] truncate" title={`${a.tipe} · ${a.labelKunci}`}>
                     {a.tipe === "PG" || a.tipe === "Benar/Salah" ? `Kunci ${a.labelKunci}` : a.labelKunci}
                   </span>
                 </div>
-                <div className="font-ljk-mono text-[9.5px] uppercase tracking-[0.08em] text-[var(--muted)] mt-0.5 truncate">
+                <div className="tabular-angka text-[9.5px] uppercase tracking-[0.08em] text-[var(--text-2)] mt-0.5 truncate">
                   {a.tipe}
                 </div>
-                <div className="mt-1 font-ljk-mono text-[20px] font-semibold text-[#15171C]">
+                <div className="mt-1 tabular-angka text-[20px] font-semibold text-[#15171C]">
                   {a.persen}%
                 </div>
-                <div className="mt-1 h-1.5 w-full bg-[var(--rule)] rounded-full overflow-hidden">
+                <div className="mt-1 h-1.5 w-full bg-[var(--ui-line)] rounded-full overflow-hidden">
                   <div
                     className="h-full bg-[#15171C]"
                     style={{ width: `${a.persen}%` }}
@@ -866,11 +866,11 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[640px] max-h-[85dvh] bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] flex flex-col overflow-hidden"
+            className="w-full max-w-[640px] max-h-[85dvh] bg-[var(--ui-bg)] border border-[var(--ui-line)] rounded-[6px] flex flex-col overflow-hidden"
           >
-            <div className="px-5 py-3.5 border-b border-[var(--rule)] flex items-center justify-between">
+            <div className="px-5 py-3.5 border-b border-[var(--ui-line)] flex items-center justify-between">
               <div>
-                <div className="font-ljk-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
+                <div className="tabular-angka text-[10.5px] uppercase tracking-[0.14em] text-[var(--ui-brand)]">
                   KOREKSI URAIAN
                 </div>
                 <h3 className="font-bold text-[16px] text-[#15171C]">
@@ -886,16 +886,16 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
               {soalManualList.map((s) => (
                 <div
                   key={s.id}
-                  className="p-4 rounded-[6px] border border-[var(--rule)] bg-[var(--paper)]/40 space-y-2.5"
+                  className="p-4 rounded-[6px] border border-[var(--ui-line)] bg-[var(--bg-soft)]/40 space-y-2.5"
                 >
-                  <div className="font-ljk-mono text-[11px] font-semibold text-[var(--ljk-ink)]">
+                  <div className="tabular-angka text-[11px] font-semibold text-[var(--ui-brand)]">
                     SOAL {s.urutan} · {s.tipe.toUpperCase()} · BOBOT MAKS {s.bobot}
                   </div>
                   <div
                     className="text-[14px] text-[#15171C]"
                     dangerouslySetInnerHTML={{ __html: soalKeHtml(s.pertanyaan) }}
                   />
-                  <div className="p-3 rounded-[6px] bg-[var(--sheet)] border border-[var(--rule)] text-[13.5px] whitespace-pre-line">
+                  <div className="p-3 rounded-[6px] bg-[var(--ui-bg)] border border-[var(--ui-line)] text-[13.5px] whitespace-pre-line">
                     {String(koreksiTarget.jawaban?.[s.id] || "(Tidak dijawab)")}
                   </div>
                   <div className="flex items-center gap-2.5">
@@ -914,18 +914,18 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
                           [s.id]: Number(e.target.value) || 0,
                         }))
                       }
-                      className="w-24 ljk-input min-h-[38px] font-ljk-mono text-center"
+                      className="w-24 w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[38px] tabular-angka text-center"
                     />
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="px-5 py-3.5 border-t border-[var(--rule)] flex justify-end gap-2">
+            <div className="px-5 py-3.5 border-t border-[var(--ui-line)] flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setKoreksiTarget(null)}
-                className="ljk-btn-secondary px-4 min-h-[40px] text-[13.5px]"
+                className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[40px] text-[13.5px]"
               >
                 Batal
               </button>
@@ -933,7 +933,7 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
                 type="button"
                 disabled={menyimpanKoreksi}
                 onClick={() => void simpanKoreksi()}
-                className="ljk-btn-primary px-5 min-h-[40px] text-[13.5px]"
+                className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[40px] text-[13.5px]"
               >
                 {menyimpanKoreksi ? "Menyimpan..." : "Simpan nilai akhir"}
               </button>

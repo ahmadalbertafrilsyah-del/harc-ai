@@ -165,25 +165,25 @@ export default function EditorDokumen({
   };
 
   return (
-    <div className="fixed inset-0 z-[80] bg-slate-900/50 backdrop-blur-sm flex flex-col">
+    <div className="fixed inset-0 z-[80] bg-ink/50 backdrop-blur-sm flex flex-col">
       {/* Bilah judul */}
-      <div className="shrink-0 bg-white border-b border-slate-200 px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+      <div className="shrink-0 bg-white border-b border-line px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <Type size={16} className="text-blue-600 shrink-0" />
-          <h3 className="text-sm font-bold text-slate-800 truncate">{judul}</h3>
+          <Type size={16} className="text-role-blue-ink shrink-0" />
+          <h3 className="text-sm font-bold text-ink truncate">{judul}</h3>
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={simpan}
             disabled={menyimpan}
-            className="min-h-[38px] px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-60"
+            className="min-h-[38px] px-4 bg-primary hover:bg-primary-hover text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-60"
           >
             {menyimpan ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />} Simpan
           </button>
           <button
             onClick={onTutup}
             aria-label="Tutup editor"
-            className="min-h-[38px] w-10 flex items-center justify-center text-slate-500 hover:text-rose-600 bg-white border border-slate-200 rounded-lg"
+            className="min-h-[38px] w-10 flex items-center justify-center text-text-2 hover:text-rose-600 bg-white border border-line rounded-lg"
           >
             <X size={16} />
           </button>
@@ -191,11 +191,11 @@ export default function EditorDokumen({
       </div>
 
       {/* Toolbar */}
-      <div className="shrink-0 bg-white border-b border-slate-200 px-2 sm:px-3 py-1.5 flex items-center gap-0.5 overflow-x-auto no-scrollbar">
+      <div className="shrink-0 bg-white border-b border-line px-2 sm:px-3 py-1.5 flex items-center gap-0.5 overflow-x-auto no-scrollbar">
         <select
           onMouseDown={(e) => e.preventDefault()}
           onChange={(e) => { perintah("formatBlock", e.target.value); e.target.selectedIndex = 0; }}
-          className="min-h-[34px] px-2 mr-1 bg-white border border-slate-200 rounded-lg text-[11px] font-bold text-slate-600 outline-none cursor-pointer shrink-0"
+          className="min-h-[34px] px-2 mr-1 bg-white border border-line rounded-lg text-[11px] font-bold text-text-2 outline-none cursor-pointer shrink-0"
           aria-label="Gaya paragraf"
         >
           <option value="">Gaya</option>
@@ -226,7 +226,7 @@ export default function EditorDokumen({
         <button
           onMouseDown={(e) => { e.preventDefault(); simpanSeleksi(); }}
           onClick={() => { setPesanAI(null); setMenuAI((v) => !v); }}
-          className="min-h-[34px] px-3 shrink-0 bg-blue-50 text-blue-700 border border-blue-200 rounded-lg text-[11px] font-bold flex items-center gap-1.5 hover:bg-blue-100 transition-colors"
+          className="min-h-[34px] px-3 shrink-0 bg-role-blue-bg text-role-blue-ink border border-line-strong rounded-lg text-[11px] font-bold flex items-center gap-1.5 hover:bg-role-blue-bg transition-colors"
         >
           <Sparkles size={14} /> Perbaiki AI
         </button>
@@ -234,9 +234,9 @@ export default function EditorDokumen({
 
       {/* Menu AI */}
       {menuAI && (
-        <div className="shrink-0 bg-blue-50/60 border-b border-blue-100 px-3 py-2.5">
+        <div className="shrink-0 bg-role-blue-bg border-b border-line-strong px-3 py-2.5">
           <div className="max-w-3xl mx-auto">
-            <p className="text-[11px] font-bold text-blue-800 mb-2 flex items-center gap-1.5">
+            <p className="text-[11px] font-bold text-role-blue-ink mb-2 flex items-center gap-1.5">
               <Wand2 size={13} /> Perbaiki teks terpilih dengan AI
             </p>
             <div className="flex flex-wrap gap-1.5 mb-2">
@@ -246,7 +246,7 @@ export default function EditorDokumen({
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => jalankanAI(a.id)}
                   disabled={sedangAI}
-                  className="min-h-[34px] px-3 bg-white border border-blue-200 rounded-lg text-[11px] font-bold text-blue-700 hover:bg-blue-100 transition-colors disabled:opacity-50"
+                  className="min-h-[34px] px-3 bg-white border border-line-strong rounded-lg text-[11px] font-bold text-role-blue-ink hover:bg-role-blue-bg transition-colors disabled:opacity-50"
                 >
                   {a.label}
                 </button>
@@ -258,32 +258,32 @@ export default function EditorDokumen({
                 onChange={(e) => setPromptKustom(e.target.value)}
                 onMouseDown={(e) => e.stopPropagation()}
                 placeholder="Atau tulis instruksi sendiri, mis. 'ubah ke bentuk soal cerita'"
-                className="flex-1 min-h-[38px] px-3 bg-white border border-slate-300 rounded-lg text-[12px] outline-none focus:border-blue-500"
+                className="flex-1 min-h-[38px] px-3 bg-white border border-line-strong rounded-lg text-[12px] outline-none focus:border-primary"
               />
               <button
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => jalankanAI("kustom")}
                 disabled={sedangAI || !promptKustom.trim()}
-                className="min-h-[38px] px-4 bg-blue-600 text-white rounded-lg text-[12px] font-bold disabled:opacity-50 flex items-center gap-1.5"
+                className="min-h-[38px] px-4 bg-primary text-white rounded-lg text-[12px] font-bold disabled:opacity-50 flex items-center gap-1.5"
               >
                 {sedangAI ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />} Jalankan
               </button>
             </div>
             {pesanAI && <p className="text-[11px] text-rose-600 font-semibold mt-2">{pesanAI}</p>}
-            {sedangAI && <p className="text-[11px] text-blue-700 font-semibold mt-2">AI sedang memperbaiki bagian terpilih…</p>}
+            {sedangAI && <p className="text-[11px] text-role-blue-ink font-semibold mt-2">AI sedang memperbaiki bagian terpilih…</p>}
           </div>
         </div>
       )}
 
       {/* Halaman dokumen */}
-      <div className="flex-1 overflow-y-auto bg-slate-100 p-3 sm:p-6 custom-scrollbar">
+      <div className="flex-1 overflow-y-auto bg-bg-soft p-3 sm:p-6 custom-scrollbar">
         <div className="max-w-4xl mx-auto">
           <div
             ref={areaRef}
             contentEditable
             suppressContentEditableWarning
             spellCheck={false}
-            className="editor-dokumen bg-white shadow-lg border border-slate-300 rounded p-5 sm:p-10 md:p-14 min-h-[60vh] outline-none focus:ring-2 focus:ring-blue-200"
+            className="editor-dokumen bg-white shadow-lg border border-line-strong rounded p-5 sm:p-10 md:p-14 min-h-[60vh] outline-none focus:ring-2 focus:ring-primary/20"
           />
         </div>
       </div>
@@ -331,7 +331,7 @@ function TombolAlat({ ikon: Ikon, label, onClick }: { ikon: any; label: string; 
       aria-label={label}
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
-      className="min-h-[34px] w-9 shrink-0 flex items-center justify-center text-slate-600 hover:bg-slate-100 hover:text-slate-900 rounded-lg transition-colors"
+      className="min-h-[34px] w-9 shrink-0 flex items-center justify-center text-text-2 hover:bg-bg-soft hover:text-ink rounded-lg transition-colors"
     >
       <Ikon size={16} />
     </button>
@@ -339,7 +339,7 @@ function TombolAlat({ ikon: Ikon, label, onClick }: { ikon: any; label: string; 
 }
 
 function Pemisah() {
-  return <span className="w-px h-5 bg-slate-200 mx-1 shrink-0" />;
+  return <span className="w-px h-5 bg-line mx-1 shrink-0" />;
 }
 
 /** Dialog kecil untuk menyisipkan gambar: buat via AI atau tempel URL. */
@@ -377,18 +377,18 @@ function DialogGambar({
   };
 
   return (
-    <div className="fixed inset-0 z-[90] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" onClick={onTutup}>
+    <div className="fixed inset-0 z-[90] bg-ink/50 backdrop-blur-sm flex items-center justify-center p-4" onClick={onTutup}>
       <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-slate-50">
-          <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2"><ImagePlus size={16} className="text-blue-600" /> Sisipkan Gambar</h4>
-          <button onClick={onTutup} aria-label="Tutup" className="text-slate-400 hover:text-rose-600"><X size={16} /></button>
+        <div className="flex items-center justify-between px-4 py-3 border-b border-line bg-bg-soft">
+          <h4 className="text-sm font-bold text-ink flex items-center gap-2"><ImagePlus size={16} className="text-role-blue-ink" /> Sisipkan Gambar</h4>
+          <button onClick={onTutup} aria-label="Tutup" className="text-text-2 hover:text-rose-600"><X size={16} /></button>
         </div>
 
-        <div className="flex gap-1 p-2 border-b border-slate-100">
-          <button onClick={() => setTab("ai")} className={`flex-1 min-h-[36px] rounded-lg text-[12px] font-bold flex items-center justify-center gap-1.5 ${tab === "ai" ? "bg-blue-600 text-white" : "bg-slate-50 text-slate-600"}`}>
+        <div className="flex gap-1 p-2 border-b border-line">
+          <button onClick={() => setTab("ai")} className={`flex-1 min-h-[36px] rounded-lg text-[12px] font-bold flex items-center justify-center gap-1.5 ${tab === "ai" ? "bg-primary text-white" : "bg-bg-soft text-text-2"}`}>
             <Sparkles size={13} /> Buat dengan AI
           </button>
-          <button onClick={() => setTab("url")} className={`flex-1 min-h-[36px] rounded-lg text-[12px] font-bold flex items-center justify-center gap-1.5 ${tab === "url" ? "bg-blue-600 text-white" : "bg-slate-50 text-slate-600"}`}>
+          <button onClick={() => setTab("url")} className={`flex-1 min-h-[36px] rounded-lg text-[12px] font-bold flex items-center justify-center gap-1.5 ${tab === "url" ? "bg-primary text-white" : "bg-bg-soft text-text-2"}`}>
             <Link2 size={13} /> Dari URL
           </button>
         </div>
@@ -401,17 +401,17 @@ function DialogGambar({
                 value={deskripsi}
                 onChange={(e) => setDeskripsi(e.target.value)}
                 placeholder="Deskripsikan gambar, mis. 'ilustrasi siklus air di alam'"
-                className="w-full p-3 bg-white border border-slate-300 rounded-xl text-[13px] outline-none focus:border-blue-500 resize-y"
+                className="w-full p-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary resize-y"
               />
               {error && <p className="text-[11px] text-rose-600 font-semibold">{error}</p>}
               <button
                 onClick={buatGambar}
                 disabled={membuat || !deskripsi.trim()}
-                className="w-full min-h-[44px] bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-[13px] font-bold flex items-center justify-center gap-2 disabled:opacity-60"
+                className="w-full min-h-[44px] bg-primary hover:bg-primary-hover text-white rounded-xl text-[13px] font-bold flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 {membuat ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />} Buat & Sisipkan
               </button>
-              <p className="text-[11px] text-slate-400 leading-relaxed">Untuk diagram presisi (bangun/grafik), lebih baik pakai mode diagram SVG pada generator.</p>
+              <p className="text-[11px] text-text-2 leading-relaxed">Untuk diagram presisi (bangun/grafik), lebih baik pakai mode diagram SVG pada generator.</p>
             </>
           ) : (
             <>
@@ -419,12 +419,12 @@ function DialogGambar({
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://... alamat gambar"
-                className="w-full min-h-[44px] px-3 bg-white border border-slate-300 rounded-xl text-[13px] outline-none focus:border-blue-500"
+                className="w-full min-h-[44px] px-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary"
               />
               <button
                 onClick={() => url.trim() && onSisip(url.trim(), "")}
                 disabled={!url.trim()}
-                className="w-full min-h-[44px] bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-[13px] font-bold disabled:opacity-60"
+                className="w-full min-h-[44px] bg-primary hover:bg-primary-hover text-white rounded-xl text-[13px] font-bold disabled:opacity-60"
               >
                 Sisipkan
               </button>

@@ -260,25 +260,25 @@ export default function ChatbotGuruGeminiStyle() {
     <div className="absolute top-16 left-0 right-0 bottom-[calc(68px+env(safe-area-inset-bottom))] md:bottom-0 flex overflow-hidden bg-white md:bg-[#f8fafc] z-20">
       
       {/* SIDEBAR RIWAYAT CHAT */}
-      <div className={`absolute md:relative z-40 bg-white/95 backdrop-blur-md md:bg-white border-r border-slate-200 h-full flex flex-col w-64 shrink-0 transition-transform duration-300 shadow-xl md:shadow-none ${isSidebarOpen ? 'translate-x-0 md:ml-0' : '-translate-x-full md:translate-x-0 md:-ml-64'}`}>
-        <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-white shrink-0">
-          <button onClick={handleNewChat} className="flex-1 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-sm py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 transition-colors">
+      <div className={`absolute md:relative z-40 bg-white/95 backdrop-blur-md md:bg-white border-r border-line h-full flex flex-col w-64 shrink-0 transition-transform duration-300 shadow-xl md:shadow-none ${isSidebarOpen ? '[transform:translateX(0)] md:ml-0' : '-[transform:translateX(100%)] md:[transform:translateX(0)] md:-ml-64'}`}>
+        <div className="p-4 border-b border-line flex justify-between items-center bg-white shrink-0">
+          <button onClick={handleNewChat} className="flex-1 bg-role-blue-bg hover:bg-role-blue-bg text-role-blue-ink font-bold text-sm py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 transition-colors">
             <Plus size={16} /> Chat Baru
           </button>
-          <button onClick={() => setIsSidebarOpen(false)} className="md:hidden ml-2 p-2.5 text-slate-400 hover:bg-slate-100 rounded-xl"><X size={20}/></button>
+          <button onClick={() => setIsSidebarOpen(false)} className="md:hidden ml-2 p-2.5 text-text-2 hover:bg-bg-soft rounded-xl"><X size={20}/></button>
         </div>
         <div className="flex-1 overflow-y-auto p-3 space-y-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-          <p className="text-[10px] font-bold text-slate-400 uppercase px-2 mb-2 mt-1">Riwayat (7 Hari Terakhir)</p>
+          <p className="text-[10px] font-bold text-text-2 uppercase px-2 mb-2 mt-1">Riwayat (7 Hari Terakhir)</p>
           {sessions.length === 0 ? (
-            <p className="text-xs text-slate-400 text-center mt-5">Belum ada riwayat</p>
+            <p className="text-xs text-text-2 text-center mt-5">Belum ada riwayat</p>
           ) : (
             sessions.map(session => (
               <button 
                 key={session.id} 
                 onClick={() => handleSelectSession(session)}
-                className={`w-full text-left p-3 rounded-xl text-sm flex items-center gap-3 transition-all truncate ${currentSessionId === session.id ? 'bg-blue-600 text-white shadow-md font-medium' : 'text-slate-600 hover:bg-slate-100 font-medium'}`}
+                className={`w-full text-left p-3 rounded-xl text-sm flex items-center gap-3 transition-all truncate ${currentSessionId === session.id ? 'bg-primary text-white shadow-md font-medium' : 'text-text-2 hover:bg-bg-soft font-medium'}`}
               >
-                <MessageSquare size={16} className={`shrink-0 ${currentSessionId === session.id ? 'text-blue-200' : 'text-slate-400'}`} />
+                <MessageSquare size={16} className={`shrink-0 ${currentSessionId === session.id ? 'text-white' : 'text-text-2'}`} />
                 <span className="truncate flex-1">{session.title}</span>
               </button>
             ))
@@ -292,7 +292,7 @@ export default function ChatbotGuruGeminiStyle() {
           <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={() => setIsSidebarOpen(false)}
-            className="md:hidden absolute inset-0 bg-slate-900/40 z-30 backdrop-blur-sm"
+            className="md:hidden absolute inset-0 bg-ink z-30 backdrop-blur-sm"
           />
         )}
       </AnimatePresence>
@@ -303,7 +303,7 @@ export default function ChatbotGuruGeminiStyle() {
         {/* TOMBOL TOGGLE SIDEBAR MELAYANG */}
         <button 
           onClick={() => setIsSidebarOpen(!isSidebarOpen)} 
-          className="absolute top-4 left-4 z-30 p-2 bg-white/80 backdrop-blur-md border border-slate-200/60 shadow-sm rounded-lg text-slate-500 hover:text-slate-700 hover:bg-slate-50 transition-all focus:outline-none active:scale-95"
+          className="absolute top-4 left-4 z-30 p-2 bg-white/80 backdrop-blur-md border border-line shadow-sm rounded-lg text-text-2 hover:text-ink hover:bg-bg-soft transition-all focus:outline-none active:scale-95"
           aria-label="Buka Menu Chat"
         >
           <Menu size={18} />
@@ -315,8 +315,8 @@ export default function ChatbotGuruGeminiStyle() {
             {messages.length === 0 ? (
               <div className="flex flex-col items-center justify-center text-center mt-8 md:mt-16 animate-in fade-in duration-700 px-4">
                 <LogoBrand size={48} className="mb-4 shadow-md" />
-                <h2 className={`text-xl md:text-3xl font-bold text-slate-800 mb-2`}>Halo, {userName}</h2>
-                <p className="text-slate-500 max-w-md mx-auto leading-relaxed text-sm">
+                <h2 className={`text-xl md:text-3xl font-bold text-ink mb-2`}>Halo, {userName}</h2>
+                <p className="text-text-2 max-w-md mx-auto leading-relaxed text-sm">
                   Mari merancang perangkat ajar. Saya telah disinkronkan dengan Korpus Kebudayaan sekolah Anda.
                 </p>
               </div>
@@ -326,16 +326,16 @@ export default function ChatbotGuruGeminiStyle() {
                   {messages.map((msg, index) => (
                     <motion.div key={index} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`flex gap-2.5 md:gap-4 ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
                       {msg.role === 'assistant' ? (
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shrink-0 shadow-sm mt-1">
+                        <div className="w-8 h-8 rounded-full bg-primary   flex items-center justify-center shrink-0 shadow-sm mt-1">
                           <Sparkles size={14} className="text-white" />
                         </div>
                       ) : (
-                        <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 shadow-sm mt-1">
+                        <div className="w-8 h-8 rounded-full bg-line text-text-2 flex items-center justify-center shrink-0 shadow-sm mt-1">
                           <User size={16} />
                         </div>
                       )}
 
-                      <div className={`max-w-[92%] md:max-w-[85%] text-[14px] md:text-[15px] leading-relaxed overflow-hidden ${msg.role === 'user' ? 'bg-slate-100 md:bg-slate-200/70 px-4 md:px-5 py-2.5 md:py-3 rounded-2xl md:rounded-3xl rounded-tr-sm md:rounded-tr-sm text-slate-800' : 'text-slate-800 pt-1.5'}`}>
+                      <div className={`max-w-[92%] md:max-w-[85%] text-[14px] md:text-[15px] leading-relaxed overflow-hidden ${msg.role === 'user' ? 'bg-bg-soft md:bg-line px-4 md:px-5 py-2.5 md:py-3 rounded-2xl md:rounded-2xl rounded-tr-sm md:rounded-tr-sm text-ink' : 'text-ink pt-1.5'}`}>
                         {msg.role === 'user' ? (
                           msg.content.split('\n').map((line, i) => <span key={i}>{line}<br/></span>)
                         ) : (
@@ -343,23 +343,23 @@ export default function ChatbotGuruGeminiStyle() {
                             remarkPlugins={[remarkGfm]}
                             components={{
                               p: ({...props}) => <p className="mb-3 last:mb-0" {...props} />,
-                              strong: ({...props}) => <strong className="font-bold text-blue-900" {...props} />,
+                              strong: ({...props}) => <strong className="font-bold text-role-blue-ink" {...props} />,
                               h1: ({...props}) => <h1 className="text-xl md:text-2xl font-bold mt-5 mb-3" {...props} />,
                               h2: ({...props}) => <h2 className="text-lg md:text-xl font-bold mt-4 mb-2" {...props} />,
-                              h3: ({...props}) => <h3 className="text-base md:text-lg font-bold mt-4 mb-2 text-slate-800" {...props} />,
+                              h3: ({...props}) => <h3 className="text-base md:text-lg font-bold mt-4 mb-2 text-ink" {...props} />,
                               ul: ({...props}) => <ul className="list-disc pl-5 mb-4 space-y-1" {...props} />,
                               ol: ({...props}) => <ol className="list-decimal pl-5 mb-4 space-y-1" {...props} />,
                               li: ({...props}) => <li className="pl-1" {...props} />,
-                              blockquote: ({...props}) => <blockquote className="border-l-4 border-blue-500 pl-4 py-1 my-3 bg-blue-50/50 italic text-slate-700" {...props} />,
+                              blockquote: ({...props}) => <blockquote className="border-l-4 border-primary pl-4 py-1 my-3 bg-role-blue-bg italic text-ink" {...props} />,
                               table: ({...props}) => (
-                                <div className="overflow-x-auto my-5 rounded-lg border border-slate-200 shadow-sm [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                                <div className="overflow-x-auto my-5 rounded-lg border border-line shadow-sm [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                                   <table className="w-full text-left text-sm min-w-[500px]" {...props} />
                                 </div>
                               ),
-                              thead: ({...props}) => <thead className="bg-slate-50 border-b border-slate-200" {...props} />,
-                              th: ({...props}) => <th className="px-4 py-3 font-bold text-slate-700 whitespace-nowrap" {...props} />,
-                              td: ({...props}) => <td className="px-4 py-3 border-b border-slate-100/80 text-slate-600 align-top" {...props} />,
-                              code: ({children, ...props}) => <code className="bg-slate-100 text-pink-600 px-1.5 py-0.5 rounded text-[13px] font-mono break-words" {...props}>{children}</code>
+                              thead: ({...props}) => <thead className="bg-bg-soft border-b border-line" {...props} />,
+                              th: ({...props}) => <th className="px-4 py-3 font-bold text-ink whitespace-nowrap" {...props} />,
+                              td: ({...props}) => <td className="px-4 py-3 border-b border-line text-text-2 align-top" {...props} />,
+                              code: ({children, ...props}) => <code className="bg-bg-soft text-pink-600 px-1.5 py-0.5 rounded text-[13px] font-mono break-words" {...props}>{children}</code>
                             }}
                           >
                             {msg.content}
@@ -372,11 +372,11 @@ export default function ChatbotGuruGeminiStyle() {
 
                 {isTyping && (
                   <div className="flex gap-2.5 md:gap-4">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shrink-0 shadow-sm mt-1 animate-pulse"><Sparkles size={14} className="text-white" /></div>
-                    <div className="pt-2.5 text-slate-400 font-medium text-sm flex gap-1.5">
-                      <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce"></span>
-                      <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></span>
-                      <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></span>
+                    <div className="w-8 h-8 rounded-full bg-primary   flex items-center justify-center shrink-0 shadow-sm mt-1 animate-pulse"><Sparkles size={14} className="text-white" /></div>
+                    <div className="pt-2.5 text-text-2 font-medium text-sm flex gap-1.5">
+                      <span className="w-1.5 h-1.5 bg-text-2 rounded-full animate-bounce"></span>
+                      <span className="w-1.5 h-1.5 bg-text-2 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></span>
+                      <span className="w-1.5 h-1.5 bg-text-2 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></span>
                     </div>
                   </div>
                 )}
@@ -387,30 +387,30 @@ export default function ChatbotGuruGeminiStyle() {
         </div>
 
         {/* AREA INPUT CHAT */}
-        <div className="shrink-0 bg-white md:bg-gradient-to-t md:from-[#f8fafc] md:via-[#f8fafc] md:to-transparent border-t md:border-t-0 border-slate-100 pt-2 md:pt-6 pb-2 md:pb-6 px-2 md:px-8 z-10">
+        <div className="shrink-0 bg-white md:bg-primary md:from-[#f8fafc] md:via-[#f8fafc] md:to-transparent border-t md:border-t-0 border-line pt-2 md:pt-6 pb-2 md:pb-6 px-2 md:px-8 z-10">
           <div className="max-w-4xl mx-auto relative">
-            <form className="bg-slate-50 md:bg-white border border-slate-200/80 shadow-sm md:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] rounded-3xl flex flex-col p-1.5 md:p-2 transition-all focus-within:ring-2 focus-within:ring-blue-100 focus-within:border-blue-300 focus-within:bg-white">
+            <form className="bg-bg-soft md:bg-white border border-line shadow-sm md:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] rounded-2xl flex flex-col p-1.5 md:p-2 transition-all focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-line-strong focus-within:bg-white">
               <textarea 
                 value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={handleKeyDown} disabled={isTyping}
                 placeholder="Tanyakan sesuatu..." 
-                className="w-full bg-transparent max-h-32 px-3 md:px-4 py-2.5 md:py-3 text-[14px] md:text-[15px] text-slate-800 placeholder:text-slate-400 focus:outline-none resize-none disabled:opacity-50 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                className="w-full bg-transparent max-h-32 px-3 md:px-4 py-2.5 md:py-3 text-[14px] md:text-[15px] text-ink placeholder:text-text-2 focus:outline-none resize-none disabled:opacity-50 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
                 rows={1} style={{ minHeight: '50px' }}
               />
-              <div className="flex items-center justify-between px-1 md:px-2 pb-1 pt-1 md:pt-2 border-t border-slate-100/50 mt-1">
+              <div className="flex items-center justify-between px-1 md:px-2 pb-1 pt-1 md:pt-2 border-t border-line mt-1">
                 <input type="file" ref={fileInputRef} onChange={handleFileUpload} className="hidden" accept=".txt,.csv,.md,.json" />
-                <button type="button" onClick={() => fileInputRef.current?.click()} className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-full transition-colors flex items-center justify-center">
+                <button type="button" onClick={() => fileInputRef.current?.click()} className="p-2 text-text-2 hover:text-role-blue-ink hover:bg-role-blue-bg rounded-full transition-colors flex items-center justify-center">
                   <Paperclip size={18} />
                 </button>
                 <div className="flex items-center gap-1.5 md:gap-2 relative" ref={dropdownRef}>
-                  <button type="button" onClick={() => setShowModelDropdown(!showModelDropdown)} disabled={availableModels.length === 0 || isTyping} className="flex items-center gap-1.5 text-slate-500 hover:text-slate-700 hover:bg-slate-100 px-2 md:px-3 py-1.5 rounded-full transition-colors text-[10px] md:text-[11px] font-bold uppercase tracking-wider">
+                  <button type="button" onClick={() => setShowModelDropdown(!showModelDropdown)} disabled={availableModels.length === 0 || isTyping} className="flex items-center gap-1.5 text-text-2 hover:text-ink hover:bg-bg-soft px-2 md:px-3 py-1.5 rounded-full transition-colors text-[10px] md:text-[11px] font-bold uppercase tracking-wider">
                     <span className="truncate max-w-[90px] md:max-w-xs normal-case">{selectedModel ? labelModel(selectedModel) : 'Model'}</span> <ChevronUp size={14} className={`transition-transform ${showModelDropdown ? 'rotate-180' : ''}`} />
                   </button>
                   <AnimatePresence>
                     {showModelDropdown && (
-                      <motion.div initial={{ opacity: 0, y: 10, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.95 }} transition={{ duration: 0.15 }} className="absolute bottom-full right-12 mb-2 w-48 md:w-56 bg-white border border-slate-200 rounded-2xl shadow-xl py-2 z-50 overflow-hidden origin-bottom-right">
-                        <div className="px-4 pb-2 mb-2 border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Engine AI Terdaftar</div>
+                      <motion.div initial={{ opacity: 0, y: 10, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.95 }} transition={{ duration: 0.15 }} className="absolute bottom-full right-12 mb-2 w-48 md:w-56 bg-white border border-line rounded-2xl shadow-xl py-2 z-50 overflow-hidden origin-bottom-right">
+                        <div className="px-4 pb-2 mb-2 border-b border-line text-[10px] font-bold text-text-2 uppercase tracking-wider">Engine AI Terdaftar</div>
                         {availableModels.map(model => (
-                          <button key={model} type="button" onClick={() => { setSelectedModel(model); setShowModelDropdown(false); }} className={`w-full text-left px-4 py-2.5 text-[13px] md:text-sm hover:bg-slate-50 transition-colors flex items-center justify-between ${selectedModel === model ? 'text-blue-600 font-bold bg-blue-50/50' : 'text-slate-700'}`}>
+                          <button key={model} type="button" onClick={() => { setSelectedModel(model); setShowModelDropdown(false); }} className={`w-full text-left px-4 py-2.5 text-[13px] md:text-sm hover:bg-bg-soft transition-colors flex items-center justify-between ${selectedModel === model ? 'text-role-blue-ink font-bold bg-role-blue-bg' : 'text-ink'}`}>
                             <span className="truncate">{labelModel(model)}</span>
                             {selectedModel === model && <CheckCircle2 size={14} className="shrink-0" />}
                           </button>
@@ -418,13 +418,13 @@ export default function ChatbotGuruGeminiStyle() {
                       </motion.div>
                     )}
                   </AnimatePresence>
-                  <button type="button" onClick={() => handleSendMessage()} disabled={isTyping || !input.trim() || aiTokens <= 0} className={`p-2 rounded-full transition-colors flex items-center justify-center ${input.trim() && !isTyping ? 'bg-blue-600 text-white shadow-md' : 'bg-slate-200 text-white'}`}>
-                    {isTyping ? <Loader2 size={16} className="animate-spin text-blue-200" /> : <Send size={16} className="ml-0.5" />}
+                  <button type="button" onClick={() => handleSendMessage()} disabled={isTyping || !input.trim() || aiTokens <= 0} className={`p-2 rounded-full transition-colors flex items-center justify-center ${input.trim() && !isTyping ? 'bg-primary text-white shadow-md' : 'bg-line text-white'}`}>
+                    {isTyping ? <Loader2 size={16} className="animate-spin text-white" /> : <Send size={16} className="ml-0.5" />}
                   </button>
                 </div>
               </div>
             </form>
-            <p className="hidden md:block text-[10px] text-slate-400 mt-2 text-center w-full">
+            <p className="hidden md:block text-[10px] text-text-2 mt-2 text-center w-full">
               HARC-AI mematuhi Korpus Kebudayaan. Jawaban AI mungkin tidak selalu akurat.
             </p>
           </div>

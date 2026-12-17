@@ -170,12 +170,12 @@ export default function ProfilGuru() {
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="max-w-5xl mx-auto space-y-5 md:space-y-6 pb-4">
       
       {/* HEADER HALAMAN */}
-      <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 border-b border-line pb-5">
         <div>
-          <h1 className={`text-2xl md:text-3xl font-bold text-slate-900`}>Profil Pendidik</h1>
-          <p className="text-slate-500 text-sm mt-1">Informasi personal dan rekam jejak mengajar.</p>
+          <h1 className={`text-2xl md:text-3xl font-bold text-ink`}>Profil Pendidik</h1>
+          <p className="text-text-2 text-sm mt-1">Informasi personal dan rekam jejak mengajar.</p>
         </div>
-        <button onClick={bukaModalEdit} className="bg-white border border-slate-200 text-slate-700 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition-all active:scale-95 w-full md:w-auto">
+        <button onClick={bukaModalEdit} className="bg-white border border-line text-ink hover:bg-role-blue-bg hover:text-role-blue-ink hover:border-line-strong px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition-all active:scale-95 w-full md:w-auto">
           <Edit size={16} /> Lengkapi Profil
         </button>
       </div>
@@ -184,13 +184,13 @@ export default function ProfilGuru() {
         
         {/* KOLOM KIRI: Identitas Utama */}
         <div className="lg:w-1/3 space-y-6">
-          <div className="bg-white p-6 md:p-8 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-slate-200/80 text-center flex flex-col items-center relative overflow-hidden">
+          <div className="bg-white p-6 md:p-8 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-line text-center flex flex-col items-center relative overflow-hidden">
             
             <div
               className="relative mb-5 group cursor-pointer"
               onClick={() => !isUploadingFoto && inputFoto.current?.click()}
             >
-              <div className="w-28 h-28 md:w-32 md:h-32 rounded-full border-4 border-white shadow-lg overflow-hidden bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center text-4xl font-bold">
+              <div className="w-28 h-28 md:w-32 md:h-32 rounded-full border-4 border-white shadow-lg overflow-hidden bg-primary   text-white flex items-center justify-center text-4xl font-bold">
                 {profilData?.fotoUrl ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img src={profilData.fotoUrl} alt={profilData?.nama} className="w-full h-full object-cover" />
@@ -198,7 +198,7 @@ export default function ProfilGuru() {
                   profilData?.nama ? profilData.nama.charAt(0).toUpperCase() : "U"
                 )}
               </div>
-              <div className={`absolute inset-0 bg-slate-900/40 rounded-full transition-opacity flex items-center justify-center ${isUploadingFoto ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}>
+              <div className={`absolute inset-0 bg-ink rounded-full transition-opacity flex items-center justify-center ${isUploadingFoto ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}>
                 {isUploadingFoto ? <Loader2 size={24} className="text-white animate-spin" /> : <Camera size={24} className="text-white" />}
               </div>
               <input
@@ -210,12 +210,12 @@ export default function ProfilGuru() {
               />
             </div>
 
-            <h2 className={`text-xl md:text-2xl font-bold text-slate-800 leading-tight`}>{profilData?.nama || "Pendidik Baru"}</h2>
-            <p className="text-sm text-blue-600 font-medium mt-1">{profilData?.email}</p>
+            <h2 className={`text-xl md:text-2xl font-bold text-ink leading-tight`}>{profilData?.nama || "Pendidik Baru"}</h2>
+            <p className="text-sm text-role-blue-ink font-medium mt-1">{profilData?.email}</p>
             
             <div className="flex flex-wrap justify-center gap-2 mt-4">
-              <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-lg border border-blue-100">{profilData?.role === 'guru' ? 'Pendidik' : profilData?.role}</span>
-              <span className={`text-xs font-bold px-3 py-1 rounded-lg border ${profilData?.status === 'Dibekukan' ? 'bg-rose-50 text-rose-700 border-rose-100' : 'bg-emerald-50 text-emerald-700 border-emerald-100'}`}>
+              <span className="text-xs font-bold text-role-blue-ink bg-role-blue-bg px-3 py-1 rounded-lg border border-line-strong">{profilData?.role === 'guru' ? 'Pendidik' : profilData?.role}</span>
+              <span className={`text-xs font-bold px-3 py-1 rounded-lg border ${profilData?.status === 'Dibekukan' ? 'bg-rose-50 text-rose-700 border-rose-100' : 'bg-mint text-brand border-primary/30'}`}>
                 {profilData?.status || "Aktif"}
               </span>
             </div>
@@ -235,88 +235,88 @@ export default function ProfilGuru() {
 
         {/* KOLOM KANAN: Detail Database & Aktivitas */}
         <div className="lg:w-2/3 space-y-6">
-          <div className="bg-white p-6 md:p-8 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-slate-200/80">
-            <h3 className={`text-lg font-bold text-slate-800 mb-5 flex items-center gap-2 border-b border-slate-100 pb-4`}>
-              <ShieldCheck size={20} className="text-blue-500" /> Detail Database Pendidik
+          <div className="bg-white p-6 md:p-8 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-line">
+            <h3 className={`text-lg font-bold text-ink mb-5 flex items-center gap-2 border-b border-line pb-4`}>
+              <ShieldCheck size={20} className="text-role-blue-ink" /> Detail Database Pendidik
             </h3>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-3 sm:col-span-2">
-                <Building size={18} className="text-slate-400 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-bg-soft border border-line flex items-start gap-3 sm:col-span-2">
+                <Building size={18} className="text-text-2 shrink-0 mt-0.5" />
                 <div className="overflow-hidden">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Instansi / Lembaga</p>
-                  <p className="text-sm font-bold text-slate-700 mt-1 truncate">{namaSekolah}</p>
+                  <p className="text-[10px] font-bold text-text-2 uppercase tracking-wider">Instansi / Lembaga</p>
+                  <p className="text-sm font-bold text-ink mt-1 truncate">{namaSekolah}</p>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-3">
-                <Fingerprint size={18} className="text-slate-400 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-bg-soft border border-line flex items-start gap-3">
+                <Fingerprint size={18} className="text-text-2 shrink-0 mt-0.5" />
                 <div className="overflow-hidden">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">ID Data Akun</p>
-                  <p className="text-xs font-mono text-slate-700 mt-1 truncate" title={userUid || ""}>{userUid || "Memuat..."}</p>
+                  <p className="text-[10px] font-bold text-text-2 uppercase tracking-wider">ID Data Akun</p>
+                  <p className="text-xs font-mono text-ink mt-1 truncate" title={userUid || ""}>{userUid || "Memuat..."}</p>
                 </div>
               </div>
               
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-3">
-                <Building size={18} className="text-slate-400 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-bg-soft border border-line flex items-start gap-3">
+                <Building size={18} className="text-text-2 shrink-0 mt-0.5" />
                 <div className="overflow-hidden">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">NPSN</p>
-                  <p className="text-sm font-bold text-slate-700 mt-1 truncate">{profilData?.npsn || profilData?.instansi || "Belum diatur"}</p>
+                  <p className="text-[10px] font-bold text-text-2 uppercase tracking-wider">NPSN</p>
+                  <p className="text-sm font-bold text-ink mt-1 truncate">{profilData?.npsn || profilData?.instansi || "Belum diatur"}</p>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-3">
-                <Award size={18} className="text-slate-400 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-bg-soft border border-line flex items-start gap-3">
+                <Award size={18} className="text-text-2 shrink-0 mt-0.5" />
                 <div className="overflow-hidden">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nomor Induk (NIP/NUPTK)</p>
-                  <p className="text-sm font-bold text-slate-700 mt-1">{profilData?.nip || "Belum diatur"}</p>
+                  <p className="text-[10px] font-bold text-text-2 uppercase tracking-wider">Nomor Induk (NIP/NUPTK)</p>
+                  <p className="text-sm font-bold text-ink mt-1">{profilData?.nip || "Belum diatur"}</p>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-3">
-                <BookOpen size={18} className="text-slate-400 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-bg-soft border border-line flex items-start gap-3">
+                <BookOpen size={18} className="text-text-2 shrink-0 mt-0.5" />
                 <div className="overflow-hidden">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Spesialisasi Mapel</p>
-                  <p className="text-sm font-bold text-slate-700 mt-1">{profilData?.spesialisasi || "Belum diatur"}</p>
+                  <p className="text-[10px] font-bold text-text-2 uppercase tracking-wider">Spesialisasi Mapel</p>
+                  <p className="text-sm font-bold text-ink mt-1">{profilData?.spesialisasi || "Belum diatur"}</p>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-3">
-                <Phone size={18} className="text-slate-400 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-bg-soft border border-line flex items-start gap-3">
+                <Phone size={18} className="text-text-2 shrink-0 mt-0.5" />
                 <div className="overflow-hidden">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Telepon / WhatsApp</p>
-                  <p className="text-sm font-bold text-slate-700 mt-1">{profilData?.telepon || "Belum diatur"}</p>
+                  <p className="text-[10px] font-bold text-text-2 uppercase tracking-wider">Telepon / WhatsApp</p>
+                  <p className="text-sm font-bold text-ink mt-1">{profilData?.telepon || "Belum diatur"}</p>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-3 sm:col-span-2">
-                <MapPin size={18} className="text-slate-400 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-bg-soft border border-line flex items-start gap-3 sm:col-span-2">
+                <MapPin size={18} className="text-text-2 shrink-0 mt-0.5" />
                 <div className="overflow-hidden w-full">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Lokasi / Alamat Domisili</p>
-                  <p className="text-sm font-medium text-slate-700 mt-1 leading-relaxed">{profilData?.lokasi || "Belum diatur"}</p>
+                  <p className="text-[10px] font-bold text-text-2 uppercase tracking-wider">Lokasi / Alamat Domisili</p>
+                  <p className="text-sm font-medium text-ink mt-1 leading-relaxed">{profilData?.lokasi || "Belum diatur"}</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="bg-white p-6 md:p-8 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-slate-200/80">
-            <h3 className={`text-lg font-bold text-slate-800 mb-5 flex items-center gap-2 border-b border-slate-100 pb-4`}>
-              <Activity size={20} className="text-emerald-500" /> Log Aktivitas Sistem
+          <div className="bg-white p-6 md:p-8 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-line">
+            <h3 className={`text-lg font-bold text-ink mb-5 flex items-center gap-2 border-b border-line pb-4`}>
+              <Activity size={20} className="text-primary" /> Log Aktivitas Sistem
             </h3>
             <div className="space-y-4">
               {aktivitas.length > 0 ? (
                 aktivitas.map((akt) => (
-                  <div key={akt.id} className="flex gap-4 items-start pb-4 border-b border-slate-100 last:border-0 last:pb-0">
-                    <div className="w-2 h-2 bg-emerald-500 rounded-full mt-1.5 shrink-0"></div>
+                  <div key={akt.id} className="flex gap-4 items-start pb-4 border-b border-line last:border-0 last:pb-0">
+                    <div className="w-2 h-2 bg-primary rounded-full mt-1.5 shrink-0"></div>
                     <div>
-                      <p className="text-sm font-bold text-slate-700">{akt.deskripsi}</p>
-                      <p className="text-xs text-slate-500 mt-1">{akt.timestamp ? new Date(akt.timestamp.toDate()).toLocaleString('id-ID') : "Baru saja"}</p>
+                      <p className="text-sm font-bold text-ink">{akt.deskripsi}</p>
+                      <p className="text-xs text-text-2 mt-1">{akt.timestamp ? new Date(akt.timestamp.toDate()).toLocaleString('id-ID') : "Baru saja"}</p>
                     </div>
                   </div>
                 ))
               ) : (
-                <div className="text-center py-6 bg-slate-50 rounded-xl border border-slate-100">
-                  <p className="text-sm text-slate-500 font-medium">Belum ada log aktivitas yang tercatat untuk akun ini.</p>
+                <div className="text-center py-6 bg-bg-soft rounded-xl border border-line">
+                  <p className="text-sm text-text-2 font-medium">Belum ada log aktivitas yang tercatat untuk akun ini.</p>
                 </div>
               )}
             </div>
@@ -327,64 +327,64 @@ export default function ProfilGuru() {
       {/* MODAL EDIT PROFIL */}
       <AnimatePresence>
         {isEditing && (
-          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-900/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-ink/50 backdrop-blur-sm">
             <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90dvh]">
               
-              <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50 shrink-0">
-                <h3 className={`text-lg font-bold text-slate-800 flex items-center gap-2`}><Edit size={18} className="text-blue-600" /> Perbarui Data Diri</h3>
-                <button onClick={() => setIsEditing(false)} className="text-slate-400 hover:text-slate-700 hover:bg-slate-200 p-1.5 rounded-md transition-colors"><X size={20} /></button>
+              <div className="px-5 sm:px-6 py-4 border-b border-line flex justify-between items-center bg-bg-soft shrink-0">
+                <h3 className={`text-lg font-bold text-ink flex items-center gap-2`}><Edit size={18} className="text-role-blue-ink" /> Perbarui Data Diri</h3>
+                <button onClick={() => setIsEditing(false)} className="text-text-2 hover:text-ink hover:bg-line p-1.5 rounded-md transition-colors"><X size={20} /></button>
               </div>
               
               <form onSubmit={simpanProfil} className="p-5 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto">
                 
                 {/* Info Read-Only */}
-                <div className="bg-blue-50/50 p-3 rounded-xl border border-blue-100/50 space-y-2">
-                  <p className="text-xs text-slate-600 flex justify-between gap-2"><span className="shrink-0">Email:</span> <span className="font-bold truncate">{profilData?.email}</span></p>
-                  <p className="text-xs text-slate-600 flex justify-between gap-2"><span className="shrink-0">NPSN:</span> <span className="font-bold truncate max-w-[200px]">{profilData?.npsn || profilData?.instansi}</span></p>
-                  <p className="text-[10px] text-blue-500 mt-1 italic">*Hubungi Admin jika ingin mengubah Email atau NPSN.</p>
+                <div className="bg-role-blue-bg p-3 rounded-xl border border-line-strong space-y-2">
+                  <p className="text-xs text-text-2 flex justify-between gap-2"><span className="shrink-0">Email:</span> <span className="font-bold truncate">{profilData?.email}</span></p>
+                  <p className="text-xs text-text-2 flex justify-between gap-2"><span className="shrink-0">NPSN:</span> <span className="font-bold truncate max-w-[200px]">{profilData?.npsn || profilData?.instansi}</span></p>
+                  <p className="text-[10px] text-role-blue-ink mt-1 italic">*Hubungi Admin jika ingin mengubah Email atau NPSN.</p>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Nama Lengkap beserta Gelar</label>
+                  <label className="block text-[11px] font-bold text-text-2 uppercase tracking-wider mb-1.5">Nama Lengkap beserta Gelar</label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><User size={16} className="text-slate-400" /></div>
-                    <input type="text" required value={formData.nama} onChange={(e) => setFormData({...formData, nama: e.target.value})} className="w-full pl-10 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 shadow-sm transition-all" />
+                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><User size={16} className="text-text-2" /></div>
+                    <input type="text" required value={formData.nama} onChange={(e) => setFormData({...formData, nama: e.target.value})} className="w-full pl-10 pr-3 py-2.5 bg-white border border-line-strong rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary shadow-sm transition-all" />
                   </div>
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">NIP / NUPTK</label>
+                    <label className="block text-[11px] font-bold text-text-2 uppercase tracking-wider mb-1.5">NIP / NUPTK</label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><Award size={16} className="text-slate-400" /></div>
-                      <input type="text" value={formData.nip} onChange={(e) => setFormData({...formData, nip: e.target.value})} className="w-full pl-10 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 shadow-sm transition-all" />
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><Award size={16} className="text-text-2" /></div>
+                      <input type="text" value={formData.nip} onChange={(e) => setFormData({...formData, nip: e.target.value})} className="w-full pl-10 pr-3 py-2.5 bg-white border border-line-strong rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary shadow-sm transition-all" />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Telepon / WA</label>
+                    <label className="block text-[11px] font-bold text-text-2 uppercase tracking-wider mb-1.5">Telepon / WA</label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><Phone size={16} className="text-slate-400" /></div>
-                      <input type="text" value={formData.telepon} onChange={(e) => setFormData({...formData, telepon: e.target.value})} className="w-full pl-10 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 shadow-sm transition-all" />
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><Phone size={16} className="text-text-2" /></div>
+                      <input type="text" value={formData.telepon} onChange={(e) => setFormData({...formData, telepon: e.target.value})} className="w-full pl-10 pr-3 py-2.5 bg-white border border-line-strong rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary shadow-sm transition-all" />
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Spesialisasi Mata Pelajaran</label>
+                  <label className="block text-[11px] font-bold text-text-2 uppercase tracking-wider mb-1.5">Spesialisasi Mata Pelajaran</label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><BookOpen size={16} className="text-slate-400" /></div>
-                    <input type="text" value={formData.spesialisasi} onChange={(e) => setFormData({...formData, spesialisasi: e.target.value})} className="w-full pl-10 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 shadow-sm transition-all" placeholder="Contoh: Guru Bahasa Daerah" />
+                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><BookOpen size={16} className="text-text-2" /></div>
+                    <input type="text" value={formData.spesialisasi} onChange={(e) => setFormData({...formData, spesialisasi: e.target.value})} className="w-full pl-10 pr-3 py-2.5 bg-white border border-line-strong rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary shadow-sm transition-all" placeholder="Contoh: Guru Bahasa Daerah" />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Alamat Domisili</label>
-                  <textarea value={formData.lokasi} onChange={(e) => setFormData({...formData, lokasi: e.target.value})} className="w-full p-3 bg-white border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 shadow-sm transition-all resize-none" rows={3}></textarea>
+                  <label className="block text-[11px] font-bold text-text-2 uppercase tracking-wider mb-1.5">Alamat Domisili</label>
+                  <textarea value={formData.lokasi} onChange={(e) => setFormData({...formData, lokasi: e.target.value})} className="w-full p-3 bg-white border border-line-strong rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary shadow-sm transition-all resize-none" rows={3}></textarea>
                 </div>
 
-                <div className="pt-5 border-t border-slate-100 flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:gap-3 shrink-0">
-                  <button type="button" onClick={() => setIsEditing(false)} className="w-full sm:w-auto px-5 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors">Batal</button>
-                  <button type="submit" disabled={isSaving} className="w-full sm:w-auto justify-center px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl shadow-md flex items-center gap-2 transition-all active:scale-95 disabled:opacity-70">
+                <div className="pt-5 border-t border-line flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:gap-3 shrink-0">
+                  <button type="button" onClick={() => setIsEditing(false)} className="w-full sm:w-auto px-5 py-2.5 text-sm font-bold text-text-2 hover:bg-bg-soft rounded-xl transition-colors">Batal</button>
+                  <button type="submit" disabled={isSaving} className="w-full sm:w-auto justify-center px-6 py-2.5 bg-primary hover:bg-primary-hover text-white text-sm font-bold rounded-xl shadow-md flex items-center gap-2 transition-all active:scale-95 disabled:opacity-70">
                     {isSaving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} Simpan Perubahan
                   </button>
                 </div>

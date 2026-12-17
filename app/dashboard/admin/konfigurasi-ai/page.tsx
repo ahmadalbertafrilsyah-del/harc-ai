@@ -63,15 +63,15 @@ export default function KonfigurasiAI() {
     <motion.main initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="max-w-5xl mx-auto space-y-5 pb-4">
       
       {/* HEADER DESKTOP */}
-      <header className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+      <header className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5">
         <div>
-          <h1 className={`text-2xl md:text-3xl font-bold text-slate-900`}>Konfigurasi Prompt AI</h1>
-          <p className="text-slate-500 text-sm mt-1">Kendalikan parameter dan instruksi dasar Large Language Model (LLM).</p>
+          <h1 className={`text-2xl md:text-3xl font-bold text-ink`}>Konfigurasi Prompt AI</h1>
+          <p className="text-text-2 text-sm mt-1">Kendalikan parameter dan instruksi dasar Large Language Model (LLM).</p>
         </div>
       </header>
 
       {/* HEADER MOBILE (App-Like Card) */}
-      <div className="md:hidden bg-gradient-to-br from-indigo-900 to-indigo-700 rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
+      <div className="md:hidden bg-primary   rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
         <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
         <span className="text-xs font-medium text-indigo-200 uppercase tracking-wider">Engine Controller</span>
         <h2 className={`text-xl font-bold mt-1`}>Pengaturan Sistem AI</h2>
@@ -81,7 +81,7 @@ export default function KonfigurasiAI() {
       {/* NOTIFIKASI */}
       <AnimatePresence>
         {statusPesan && (
-          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className={`p-4 rounded-2xl flex items-center gap-3 border shadow-sm ${statusPesan.tipe === 'sukses' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'}`} role="alert">
+          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className={`p-4 rounded-2xl flex items-center gap-3 border shadow-sm ${statusPesan.tipe === 'sukses' ? 'bg-mint border-primary/30 text-brand' : 'bg-rose-50 border-rose-200 text-rose-800'}`} role="alert">
             {statusPesan.tipe === 'sukses' ? <CheckCircle2 size={18} className="shrink-0"/> : <AlertCircle size={18} className="shrink-0"/>}
             <p className="text-xs font-bold">{statusPesan.teks}</p>
           </motion.div>
@@ -93,15 +93,15 @@ export default function KonfigurasiAI() {
         {/* NAVIGASI KATEGORI (Mobile Swipeable Cards) */}
         <aside className="lg:col-span-1 flex flex-col gap-4">
           <div>
-            <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-1">Pilih Kategori</h3>
+            <h3 className="text-[10px] font-bold text-text-2 uppercase tracking-widest mb-2 px-1">Pilih Kategori</h3>
             <div className="flex lg:flex-col overflow-x-auto gap-2 pb-1 lg:pb-0 scrollbar-none" style={{ scrollbarWidth: 'none' }}>
               {(['modul', 'asesmen', 'feedback'] as const).map((tab) => (
                 <button
                   key={tab} 
                   onClick={() => setActiveTab(tab)}
-                  className={`shrink-0 lg:w-full text-left px-4 py-3 rounded-2xl text-xs font-bold flex items-center gap-2.5 transition-all ${activeTab === tab ? 'bg-indigo-600 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'}`}
+                  className={`shrink-0 lg:w-full text-left px-4 py-3 rounded-2xl text-xs font-bold flex items-center gap-2.5 transition-all ${activeTab === tab ? 'bg-indigo-600 text-white shadow-md' : 'bg-white text-text-2 hover:bg-bg-soft border border-line'}`}
                 >
-                  <Code2 size={16} className={activeTab === tab ? 'text-indigo-200' : 'text-slate-400'}/> 
+                  <Code2 size={16} className={activeTab === tab ? 'text-indigo-200' : 'text-text-2'}/> 
                   <span>{tab === 'modul' ? 'Modul Ajar' : tab === 'asesmen' ? 'Asesmen & Kisi' : 'Feedback Naratif'}</span>
                 </button>
               ))}
@@ -109,9 +109,9 @@ export default function KonfigurasiAI() {
           </div>
           
           {/* SLIDER KREATIVITAS */}
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div className="bg-white p-4 rounded-2xl border border-line shadow-sm">
             <div className="flex justify-between items-center mb-3">
-              <label htmlFor="temp-slider" className="text-xs font-bold text-slate-800 flex items-center gap-2">
+              <label htmlFor="temp-slider" className="text-xs font-bold text-ink flex items-center gap-2">
                 <Sliders size={14} className="text-indigo-600"/> Kreativitas AI
               </label>
               <span className="bg-indigo-50 text-indigo-700 text-xs font-mono font-bold px-2 py-0.5 rounded-lg border border-indigo-100">{prompts.temperature}</span>
@@ -123,7 +123,7 @@ export default function KonfigurasiAI() {
               onChange={(e) => setPrompts({...prompts, temperature: parseFloat(e.target.value)})}
               className="w-full accent-indigo-600 cursor-pointer"
             />
-            <div className="flex justify-between items-center text-[10px] font-bold text-slate-400 mt-2">
+            <div className="flex justify-between items-center text-[10px] font-bold text-text-2 mt-2">
               <span>0.0 (Kaku)</span>
               <span>1.0 (Kreatif)</span>
             </div>
@@ -131,25 +131,25 @@ export default function KonfigurasiAI() {
         </aside>
 
         {/* EDITOR PROMPT */}
-        <section className="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+        <section className="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-line overflow-hidden flex flex-col">
           <form onSubmit={handleSimpan} className="flex flex-col h-[55vh] lg:h-[500px]">
-            <div className="bg-slate-900 text-slate-300 px-4 py-3.5 flex justify-between items-center border-b border-slate-800">
+            <div className="bg-ink text-text-2 px-4 py-3.5 flex justify-between items-center border-b border-ink">
               <div className="flex items-center gap-2 min-w-0">
                 <Code2 size={16} className="text-indigo-400 shrink-0" />
                 <span className="text-xs font-mono font-bold text-indigo-300 truncate">system_instructions_{activeTab}.txt</span>
               </div>
-              <span className="text-[10px] font-bold uppercase tracking-wider bg-slate-800 text-slate-400 px-2.5 py-1 rounded-lg">Active Editor</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider bg-ink text-text-2 px-2.5 py-1 rounded-lg">Active Editor</span>
             </div>
             
             <textarea
               required
               value={activeTab === 'modul' ? prompts.modulAjar : activeTab === 'asesmen' ? prompts.asesmen : prompts.feedback}
               onChange={(e) => setPrompts({...prompts, [activeTab === 'modul' ? 'modulAjar' : activeTab === 'asesmen' ? 'asesmen' : 'feedback']: e.target.value})}
-              className="flex-1 w-full bg-[#0d1117] text-slate-200 p-4 md:p-5 font-mono text-xs md:text-sm focus:outline-none resize-none leading-relaxed custom-scrollbar"
+              className="flex-1 w-full bg-[#0d1117] text-white p-4 md:p-5 font-mono text-xs md:text-sm focus:outline-none resize-none leading-relaxed custom-scrollbar"
               placeholder="Masukkan instruksi sistem..."
             ></textarea>
 
-            <div className="p-4 border-t border-slate-100 bg-slate-50 flex justify-end">
+            <div className="p-4 border-t border-line bg-bg-soft flex justify-end">
               <button 
                 type="submit" 
                 disabled={isSaving}

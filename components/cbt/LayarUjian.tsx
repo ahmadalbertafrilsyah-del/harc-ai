@@ -1,9 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { doc, serverTimestamp, updateDoc } from "firebase/firestore";
-import { BookOpen, Loader2, ShieldAlert, X } from "lucide-react";
+import {
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  Flag,
+  Grid2x2,
+  Loader2,
+  ShieldAlert,
+} from "lucide-react";
 import { dbCbt } from "@/lib/firebaseCbt";
 import { soalKeHtml } from "@/lib/soal";
 import {
@@ -17,16 +24,7 @@ import {
   type PengaturanUjianCbt,
   type SoalPesertaCbt,
 } from "@/lib/cbtTypes";
-import {
-  BacaanBergaris,
-  BilahCentang,
-  Bulatan,
-  IndikatorPelanggaran,
-  PanelLJK,
-  WordmarkLjk,
-  type ItemPanelLjk,
-  type StatusButir,
-} from "@/components/ljk";
+import { Badge, Brand, Button, Card, Input, Select, Sheet, Textarea } from "@/components/ui";
 import ModalWacana, { type ItemWacana } from "@/components/cbt/ModalWacana";
 import ModalKonfirmasi from "@/components/cbt/ModalKonfirmasi";
 
@@ -54,14 +52,6 @@ export type DataSesiUjian = {
   serverNowMs: number;
 };
 
-const LABEL_TIPE_MONO: Record<SoalPesertaCbt["tipe"], string> = {
-  PG: "PILIHAN GANDA",
-  "Benar/Salah": "BENAR / SALAH",
-  Jodohkan: "MENJODOHKAN",
-  "Isian Singkat": "ISIAN SINGKAT",
-  Uraian: "URAIAN",
-};
-
 function cekSoalTerisi(soal: SoalPesertaCbt, nilai: unknown): boolean {
   if (soal.tipe === "Jodohkan") {
     const n = soal.pasanganKiri?.length || 0;
@@ -83,7 +73,7 @@ export default function LayarUjian({
   getIdToken: () => Promise<string | null>;
   onSelesai: (jawabanId: string) => void;
 }) {
-  const { ujian, kelasKode, soal, sesi, serverNowMs } = data;
+  const { ujian, kelasNama, kelasKode, soal, sesi, serverNowMs } = data;
   const draftKey = `cbt_draft_${ujian.id}_${uid}`;
 
   // Hitung offset jam klien terhadap waktu server agar timer tetap akurat
@@ -127,9 +117,8 @@ export default function LayarUjian({
   });
 
   const [sudahSetujuAturan, setSudahSetujuAturan] = useState(false);
-  const [modeTampilan, setModeTampilan] = useState<"satu" | "semua">("satu");
   const [indeksAktif, setIndeksAktif] = useState(0);
-  const [lembarLjkHpBuka, setLembarLjkHpBuka] = useState(false);
+  const [sheetNomorBuka, setSheetNomorBuka] = useState(false);
   const [wacanaModalBuka, setWacanaModalBuka] = useState(false);
   const [konfirmasiBuka, setKonfirmasiBuka] = useState(false);
 
@@ -139,9 +128,6 @@ export default function LayarUjian({
   const [statusSimpan, setStatusSimpan] = useState<
     "tersimpan" | "menyimpan" | "offline"
   >("tersimpan");
-  const [jamSimpanTerakhir, setJamSimpanTerakhir] = useState<string>(() =>
-    new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }).replace(":", ".")
-  );
   const [sedangKumpul, setSedangKumpul] = useState(false);
   const [galatKumpul, setGalatKumpul] = useState("");
 
@@ -168,13 +154,11 @@ export default function LayarUjian({
     },
   });
 
-  // Gabungkan pelanggaran sebelumnya (dari refresh) + sesi tab saat ini
   const totalPelanggaranList = useMemo(
     () => [...(sesi.pelanggaran || []), ...kunci.pelanggaran],
     [sesi.pelanggaran, kunci.pelanggaran]
   );
 
-  // Kumpul otomatis jika total pelanggaran (termasuk sebelum refresh) >= batas
   useEffect(() => {
     if (
       sudahSetujuAturan &&
@@ -185,7 +169,6 @@ export default function LayarUjian({
     }
   }, [sudahSetujuAturan, totalPelanggaranList.length, batasPelanggaran]);
 
-  // Fungsi pengumpulan jawaban ke server (/api/cbt/kumpulkan)
   const kumpulkanJawaban = useCallback(
     async (alasan: "manual" | "waktu_habis" | "pelanggaran") => {
       if (sudahKumpulRef.current) return;
@@ -217,7 +200,7 @@ export default function LayarUjian({
         if (!res.ok) {
           sudahKumpulRef.current = false;
           setSedangKumpul(false);
-          setGalatKumpul(hasil?.error || "Gagal mengumpulkan jawaban. Coba klik Kumpulkan lagi.");
+          setGalatKumpul(hasil?.error || "Gagal mengumpulkan jawaban. Coba klik Selesai lagi.");
           return;
         }
 
@@ -243,7 +226,6 @@ export default function LayarUjian({
     submitRef.current = kumpulkanJawaban;
   }, [kumpulkanJawaban]);
 
-  // Timer berbasis server (batasWaktuMs) — tahan refresh & tidak drift
   useEffect(() => {
     if (!sudahSetujuAturan || sedangKumpul) return;
 
@@ -261,7 +243,6 @@ export default function LayarUjian({
     return () => window.clearInterval(interval);
   }, [sudahSetujuAturan, sedangKumpul, sesi.batasWaktuMs]);
 
-  // Deteksi status online/offline
   useEffect(() => {
     const onOffline = () => setStatusSimpan("offline");
     const onOnline = () => setStatusSimpan("menyimpan");
@@ -273,7 +254,6 @@ export default function LayarUjian({
     };
   }, []);
 
-  // Autosave ke localStorage langsung + debounce 3 detik ke Firestore cbt_sesi
   useEffect(() => {
     if (!sudahSetujuAturan || sudahKumpulRef.current) return;
 
@@ -306,20 +286,23 @@ export default function LayarUjian({
           terakhirDisimpan: serverTimestamp(),
         });
         setStatusSimpan("tersimpan");
-        setJamSimpanTerakhir(
-          new Date()
-            .toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
-            .replace(":", ".")
-        );
       } catch {
         setStatusSimpan("offline");
       }
     }, 3000);
 
     return () => window.clearTimeout(timer);
-  }, [jawaban, raguMap, totalPelanggaranList.length, sudahSetujuAturan, draftKey, sesi.id, sesi.pelanggaran, kunci.pelanggaranRef]);
+  }, [
+    jawaban,
+    raguMap,
+    totalPelanggaranList.length,
+    sudahSetujuAturan,
+    draftKey,
+    sesi.id,
+    sesi.pelanggaran,
+    kunci.pelanggaranRef,
+  ]);
 
-  // Daftar wacana unik untuk modal jendela baca
   const daftarWacana = useMemo<ItemWacana[]>(() => {
     const peta = new Map<string, ItemWacana>();
     soal.forEach((s, idx) => {
@@ -332,43 +315,18 @@ export default function LayarUjian({
     return Array.from(peta.values());
   }, [soal]);
 
-  // Data untuk PanelLJK & BilahCentang
-  const { itemsPanel, statusCentang, jumlahTerisi, jumlahRagu } = useMemo(() => {
+  const { statusSoalList, jumlahTerisi, jumlahRagu } = useMemo(() => {
     let terisi = 0;
     let ragu = 0;
-    const panel: ItemPanelLjk[] = [];
-    const centang: StatusButir[] = [];
-
-    soal.forEach((s, idx) => {
-      const val = jawaban[s.id];
-      const isTerisi = cekSoalTerisi(s, val);
+    const list = soal.map((s, idx) => {
+      const isTerisi = cekSoalTerisi(s, jawaban[s.id]);
       const isRagu = Boolean(raguMap[s.id]);
       if (isTerisi) terisi++;
       if (isRagu) ragu++;
-
-      panel.push({
-        id: s.id,
-        nomor: idx + 1,
-        tipe: s.tipe,
-        opsiHuruf: s.opsi?.map((o) => o.id),
-        jawabanHuruf: typeof val === "string" ? val : null,
-        terisi: isTerisi,
-        ragu: isRagu,
-      });
-
-      if (idx === indeksAktif) centang.push("aktif");
-      else if (isRagu) centang.push("ragu");
-      else if (isTerisi) centang.push("terisi");
-      else centang.push("kosong");
+      return { id: s.id, nomor: idx + 1, terisi: isTerisi, ragu: isRagu };
     });
-
-    return {
-      itemsPanel: panel,
-      statusCentang: centang,
-      jumlahTerisi: terisi,
-      jumlahRagu: ragu,
-    };
-  }, [soal, jawaban, raguMap, indeksAktif]);
+    return { statusSoalList: list, jumlahTerisi: terisi, jumlahRagu: ragu };
+  }, [soal, jawaban, raguMap]);
 
   const setJawab = (soalId: string, val: unknown) => {
     setJawaban((prev) => ({ ...prev, [soalId]: val }));
@@ -395,663 +353,580 @@ export default function LayarUjian({
     setSudahSetujuAturan(true);
   };
 
-  const waktuKritis = sisaDetik > 0 && sisaDetik < 300;
   const soalAktif = soal[indeksAktif];
+  const persenProgres =
+    soal.length > 0 ? Math.min(100, Math.round((jumlahTerisi / soal.length) * 100)) : 0;
+
+  const teksSimpan =
+    statusSimpan === "offline"
+      ? "Koneksi terputus — jawaban disimpan di perangkat"
+      : statusSimpan === "menyimpan"
+        ? "Menyimpan jawaban..."
+        : "Jawaban tersimpan otomatis";
 
   // =========================================================================
-  // MODAL PERSETUJUAN ATURAN MODE UJIAN (SEBELUM MULAI / SAAT REFRESH)
+  // LAYAR PERSETUJUAN ATURAN SEBELUM MULAI
   // =========================================================================
   if (!sudahSetujuAturan) {
     return (
-      <div className="min-h-[100dvh] flex items-center justify-center bg-[var(--paper)] px-4 py-8">
-        <div className="w-full max-w-[500px] bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-6 sm:p-8">
-          <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--rule)]">
-            <span className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
-              ATURAN MODE UJIAN
-            </span>
-            <span className="font-ljk-mono text-[11px] text-[var(--muted)]">
-              {kelasKode} · {soal.length} SOAL
-            </span>
+      <div className="min-h-[100dvh] flex items-center justify-center bg-bg-soft px-4 py-8">
+        <Card padding="lg" className="w-full max-w-[540px] space-y-5">
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <Brand ukuran="sm" sublabel="CBT" />
+            <Badge variant="netral">
+              {kelasNama || kelasKode} · {soal.length} soal
+            </Badge>
           </div>
 
-          <h1 className="mt-4 font-ljk-sans font-extrabold text-[24px] sm:text-[26px] leading-tight tracking-[-0.025em] text-[#15171C]">
-            {ujian.judul}
-          </h1>
+          <div>
+            <h1 className="text-[26px] sm:text-[30px] font-extrabold text-ink leading-tight tracking-[-0.025em]">
+              {ujian.judul}
+            </h1>
+            {ujian.petunjuk && (
+              <p className="mt-2 text-[16px] text-text-2 leading-relaxed whitespace-pre-line">
+                {ujian.petunjuk}
+              </p>
+            )}
+          </div>
 
           {sesi.lanjutan && (
-            <div className="mt-3 px-3.5 py-2.5 rounded-[8px] bg-[var(--ok-bg)] text-[var(--ok-fg)] text-[13px]">
+            <div className="rounded-[14px] bg-mint border border-primary/30 px-4 py-3 text-[15px] font-semibold text-brand">
               Sesi ujianmu sedang berjalan. Jawaban sebelumnya sudah dipulihkan dan sisa waktu{" "}
-              <strong className="font-ljk-mono">{formatTimer(sisaDetik)}</strong> tetap berlanjut.
+              <span className="tabular-angka font-extrabold">{formatTimer(sisaDetik)}</span> tetap
+              berlanjut.
             </div>
           )}
 
-          {ujian.petunjuk && (
-            <p className="mt-3 text-[14px] text-[var(--muted)] leading-relaxed whitespace-pre-line">
-              {ujian.petunjuk}
-            </p>
-          )}
-
-          <ol className="mt-5 border-t border-b border-[var(--rule)] divide-y divide-[var(--rule)] text-[13.5px] text-[#15171C]">
-            <li className="py-3 flex items-baseline gap-3">
-              <span className="font-ljk-mono text-[11px] font-semibold text-[var(--ljk-ink)]">
-                01
+          <ol className="space-y-3 border-y border-line py-4 text-[16px] text-ink">
+            <li className="flex items-start gap-3">
+              <span className="w-7 h-7 rounded-full bg-mint text-brand font-extrabold text-[14px] inline-flex items-center justify-center shrink-0 mt-0.5">
+                1
               </span>
               <span>
-                Waktu pengerjaan{" "}
-                <strong className="font-ljk-mono">{ujian.pengaturan.waktuMenit} menit</strong>{" "}
-                berjalan otomatis dari server. Ketika waktu habis, jawaban dikumpulkan otomatis.
+                Waktu pengerjaan <strong>{ujian.pengaturan.waktuMenit} menit</strong> berjalan dari
+                server. Saat waktu habis, jawaban dikumpulkan otomatis.
               </span>
             </li>
-            <li className="py-3 flex items-baseline gap-3">
-              <span className="font-ljk-mono text-[11px] font-semibold text-[var(--ljk-ink)]">
-                02
+            <li className="flex items-start gap-3">
+              <span className="w-7 h-7 rounded-full bg-mint text-brand font-extrabold text-[14px] inline-flex items-center justify-center shrink-0 mt-0.5">
+                2
               </span>
               <span>
-                Dilarang berpindah tab, membuka aplikasi lain, atau keluar dari layar penuh. Batas
-                pelanggaran:{" "}
-                <strong className="font-ljk-mono">{batasPelanggaran} kali</strong> (melebihi batas
-                akan mengumpulkan ujian otomatis).
+                Tetap di halaman ujian. Batas peringatan:{" "}
+                <strong>{batasPelanggaran} kali</strong> (melebihi batas akan mengumpulkan jawaban
+                otomatis).
               </span>
             </li>
-            <li className="py-3 flex items-baseline gap-3">
-              <span className="font-ljk-mono text-[11px] font-semibold text-[var(--ljk-ink)]">
-                03
+            <li className="flex items-start gap-3">
+              <span className="w-7 h-7 rounded-full bg-mint text-brand font-extrabold text-[14px] inline-flex items-center justify-center shrink-0 mt-0.5">
+                3
               </span>
               <span>
-                Setiap jawaban tersimpan otomatis ke server dan perangkat. Jangan menutup browser
-                sebelum menekan tombol Kumpulkan.
+                Jawaban tersimpan otomatis. Jangan menutup browser sebelum menekan tombol{" "}
+                <strong>Selesai</strong>.
               </span>
             </li>
           </ol>
 
-          <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
-            <button
-              type="button"
-              onClick={mulaiDenganAturan}
-              className="ljk-btn-primary px-6 min-h-[48px] text-[15px]"
-            >
-              {sesi.lanjutan ? "Lanjutkan ujian sekarang →" : "Saya paham, mulai ujian →"}
-            </button>
-          </div>
-        </div>
+          <Button variant="primary" size="lg" fullWidth onClick={mulaiDenganAturan}>
+            {sesi.lanjutan ? "Lanjutkan ujian sekarang" : "Saya paham, mulai ujian"}
+          </Button>
+        </Card>
       </div>
     );
   }
 
-  // Render satu butir soal (dipakai di mode 1 soal maupun semua soal)
-  const renderButirSoal = (s: SoalPesertaCbt, nomorUrut: number) => {
-    const val = jawaban[s.id];
-    const isRagu = Boolean(raguMap[s.id]);
-    const rentangWacana = s.wacana
-      ? daftarWacana.find((w) => w.teks === String(s.wacana || "").trim())
-      : null;
-    const labelWacana = rentangWacana
-      ? rentangWacana.nomor.length > 1
-        ? `BACAAN · SOAL ${rentangWacana.nomor[0]}–${rentangWacana.nomor[rentangWacana.nomor.length - 1]}`
-        : `BACAAN · SOAL ${nomorUrut}`
-      : `BACAAN · SOAL ${nomorUrut}`;
+  const renderTombolNomor = (kolomClass: string, tutupSheet = false) => (
+    <div className={`grid ${kolomClass} gap-2`}>
+      {statusSoalList.map((item, idx) => {
+        const aktif = idx === indeksAktif;
+        let warnaClass = "bg-bg text-ink border-line-strong hover:border-ink";
+        if (item.ragu) {
+          warnaClass = "bg-ragu-bg text-ragu-ink border-ragu-line";
+        } else if (item.terisi) {
+          warnaClass = "bg-primary text-white border-primary";
+        }
 
-    return (
-      <div key={s.id} className="space-y-5">
-        {s.wacana && (
-          <div className="space-y-2">
-            <BacaanBergaris label={labelWacana} html={soalKeHtml(s.wacana)} />
-            {daftarWacana.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setWacanaModalBuka(true)}
-                className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--link)] hover:underline"
-              >
-                <BookOpen size={14} />
-                <span>Buka jendela baca</span>
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* Baris Nomor & Tandai Ragu */}
-        <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-baseline gap-2">
-            <span className="font-ljk-mono font-semibold text-[32px] sm:text-[36px] leading-none text-[var(--ljk-ink)]">
-              {nomorUrut}
-            </span>
-            <span className="font-ljk-mono text-[11.5px] uppercase tracking-[0.12em] text-[var(--muted)]">
-              / {soal.length} · {LABEL_TIPE_MONO[s.tipe]}
-            </span>
-          </div>
-
+        return (
           <button
+            key={item.id}
             type="button"
-            onClick={() => toggleRagu(s.id)}
-            className={`px-3 py-1.5 rounded-[8px] border border-dashed text-[12.5px] font-semibold transition-colors min-h-[36px] ${
-              isRagu
-                ? "bg-[var(--ragu)] border-[var(--ragu-line)] text-[#7A4700]"
-                : "bg-transparent border-[var(--ragu-line)] text-[#8A5200] hover:bg-[var(--ragu)]/40"
+            onClick={() => {
+              setIndeksAktif(idx);
+              if (tutupSheet) setSheetNomorBuka(false);
+            }}
+            aria-label={`Soal nomor ${item.nomor}`}
+            aria-current={aktif ? "step" : undefined}
+            className={`tabular-angka min-h-[44px] rounded-[10px] border-2 text-[15px] font-extrabold transition-colors ui-focus cursor-pointer flex items-center justify-center ${warnaClass} ${
+              aktif ? "!border-ink ring-2 ring-ink/25" : ""
             }`}
           >
-            {isRagu ? "Ditandai ragu" : "Tandai ragu"}
+            {item.nomor}
           </button>
-        </div>
+        );
+      })}
+    </div>
+  );
 
-        {/* Teks Pertanyaan */}
-        <div
-          className="text-[16px] sm:text-[17px] leading-[1.6] text-[#15171C] [&_svg]:max-w-full [&_svg]:my-3"
-          dangerouslySetInnerHTML={{ __html: soalKeHtml(s.pertanyaan) }}
-        />
+  const renderLegendaNomor = () => (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-semibold text-text-2">
+      <span className="inline-flex items-center gap-1.5">
+        <span className="w-3.5 h-3.5 rounded-[4px] bg-primary inline-block" />
+        Terjawab
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <span className="w-3.5 h-3.5 rounded-[4px] bg-ragu-bg border border-ragu-line inline-block" />
+        Ragu-ragu
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <span className="w-3.5 h-3.5 rounded-[4px] bg-bg border-2 border-line-strong inline-block" />
+        Belum
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <span className="w-3.5 h-3.5 rounded-[4px] bg-bg border-2 border-ink inline-block" />
+        Aktif
+      </span>
+    </div>
+  );
 
-        {/* Area Jawaban sesuai Tipe Soal */}
-        {s.tipe === "PG" && s.opsi && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-            {s.opsi.map((op) => {
-              const terpilih = val === op.id;
-              return (
-                <button
-                  key={op.id}
-                  type="button"
-                  onClick={() => setJawab(s.id, op.id)}
-                  aria-pressed={terpilih}
-                  className={`w-full text-left flex items-center gap-3.5 px-4 py-3.5 rounded-[8px] border-[1.5px] min-h-[56px] transition-colors ${
-                    terpilih
-                      ? "bg-[var(--sheet)] border-[#15171C]"
-                      : "bg-[var(--sheet)]/60 border-[var(--rule)] hover:border-[#15171C]/50"
-                  }`}
-                >
-                  <Bulatan huruf={op.id} terisi={terpilih} ukuran="lg" />
-                  <span
-                    className="text-[15px] text-[#15171C] leading-snug flex-1 [&_svg]:max-w-full"
-                    dangerouslySetInnerHTML={{ __html: soalKeHtml(op.teks) }}
-                  />
-                </button>
-              );
-            })}
-          </div>
-        )}
+  const rentangWacanaAktif = soalAktif?.wacana
+    ? daftarWacana.find((w) => w.teks === String(soalAktif.wacana || "").trim())
+    : null;
+  const judulBacaanAktif = rentangWacanaAktif
+    ? rentangWacanaAktif.nomor.length > 1
+      ? `Bacaan untuk soal ${rentangWacanaAktif.nomor[0]}–${
+          rentangWacanaAktif.nomor[rentangWacanaAktif.nomor.length - 1]
+        }`
+      : `Bacaan untuk soal ${indeksAktif + 1}`
+    : `Bacaan untuk soal ${indeksAktif + 1}`;
 
-        {s.tipe === "Benar/Salah" && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 max-w-[460px]">
-            {[
-              { id: "Benar", huruf: "B", label: "Benar" },
-              { id: "Salah", huruf: "S", label: "Salah" },
-            ].map((op) => {
-              const terpilih = val === op.id;
-              return (
-                <button
-                  key={op.id}
-                  type="button"
-                  onClick={() => setJawab(s.id, op.id)}
-                  aria-pressed={terpilih}
-                  className={`w-full text-left flex items-center gap-3.5 px-4 py-3.5 rounded-[8px] border-[1.5px] min-h-[56px] transition-colors ${
-                    terpilih
-                      ? "bg-[var(--sheet)] border-[#15171C]"
-                      : "bg-[var(--sheet)]/60 border-[var(--rule)] hover:border-[#15171C]/50"
-                  }`}
-                >
-                  <Bulatan huruf={op.huruf} terisi={terpilih} ukuran="lg" />
-                  <span className="text-[15.5px] font-semibold text-[#15171C]">
-                    {op.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {s.tipe === "Jodohkan" && s.pasanganKiri && (
-          <div className="space-y-3 pt-1">
-            {s.pasanganKiri.map((kiri, i) => {
-              const jMap =
-                val && typeof val === "object" ? (val as Record<string, string>) : {};
-              const nilaiTerpilih = jMap[kiri] || "";
-              return (
-                <div
-                  key={i}
-                  className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-3.5 flex flex-col sm:flex-row sm:items-center gap-3"
-                >
-                  <div className="flex-1 flex items-baseline gap-2.5 text-[14.5px] text-[#15171C]">
-                    <span className="font-ljk-mono text-[12px] font-semibold text-[var(--ljk-ink)]">
-                      {i + 1}.
-                    </span>
-                    <span
-                      dangerouslySetInnerHTML={{ __html: soalKeHtml(kiri) }}
-                    />
-                  </div>
-                  <select
-                    value={nilaiTerpilih}
-                    onChange={(e) => setJawabJodohkan(s.id, kiri, e.target.value)}
-                    aria-label={`Pasangan untuk pernyataan ${i + 1}`}
-                    className="ljk-input sm:w-[240px] shrink-0 select-text"
-                  >
-                    <option value="">— Pilih pasangan —</option>
-                    {(s.pasanganKanan || []).map((kanan, idxK) => (
-                      <option key={idxK} value={kanan}>
-                        {String.fromCharCode(65 + idxK)}. {kanan}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {s.tipe === "Isian Singkat" && (
-          <div className="pt-1 max-w-[520px] select-text">
-            <label className="block font-ljk-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--muted)] mb-1.5">
-              JAWABAN SINGKAT
-            </label>
-            <input
-              type="text"
-              value={typeof val === "string" ? val : ""}
-              onChange={(e) => setJawab(s.id, e.target.value)}
-              placeholder="Ketik jawaban singkatmu di sini..."
-              className="ljk-input select-text"
-            />
-          </div>
-        )}
-
-        {s.tipe === "Uraian" && (
-          <div className="pt-1 select-text">
-            <label className="block font-ljk-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--muted)] mb-1.5">
-              JAWABAN URAIAN
-            </label>
-            <textarea
-              rows={5}
-              value={typeof val === "string" ? val : ""}
-              onChange={(e) => setJawab(s.id, e.target.value)}
-              placeholder="Tulis jawaban uraian secara jelas dan sistematis..."
-              className="ljk-input py-3 min-h-[140px] leading-relaxed select-text"
-            />
-          </div>
-        )}
-      </div>
-    );
-  };
+  const valAktif = soalAktif ? jawaban[soalAktif.id] : undefined;
+  const isRaguAktif = soalAktif ? Boolean(raguMap[soalAktif.id]) : false;
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-[var(--paper)] select-none">
+    <div className="min-h-[100dvh] flex flex-col bg-bg-soft text-ink select-none">
       {/* ================================================================
-          HEADER UJIAN (HP, Tablet, Laptop)
+          HEADER PUTIH UJIAN
       ================================================================ */}
-      <header className="pt-safe sticky top-0 z-30 bg-[var(--sheet)] border-b border-[var(--rule)]">
-        <div className="px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          {/* Kiri: HP tampil SISA WAKTU; Tablet/Laptop tampil judul & BilahCentang */}
-          <div className="flex items-center gap-4 min-w-0 flex-1">
-            <div className="md:hidden">
-              <div className="font-ljk-mono text-[9.5px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                SISA WAKTU
+      <header className="pt-safe sticky top-0 z-30 bg-bg border-b border-line">
+        <div className="px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          {/* Kiri: Brand kecil + Judul + Subinfo */}
+          <div className="flex items-center gap-3.5 min-w-0">
+            <span className="hidden sm:inline-flex shrink-0">
+              <Brand ukuran="sm" />
+            </span>
+            <div className="min-w-0">
+              <div className="text-[16px] sm:text-[17px] font-extrabold text-ink truncate max-w-[200px] sm:max-w-[280px]">
+                {ujian.judul}
               </div>
-              <div
-                className={`font-ljk-mono font-semibold text-[22px] leading-none mt-0.5 ${
-                  waktuKritis ? "text-[var(--ljk-danger)] animate-pulse" : "text-[#15171C]"
-                }`}
-              >
-                {formatTimer(sisaDetik)}
+              <div className="text-[13px] font-semibold text-text-2 truncate">
+                {kelasNama || kelasKode} · {soal.length} soal
               </div>
-            </div>
-
-            <div className="hidden md:flex items-center gap-3 min-w-0">
-              <span className="hidden lg:inline shrink-0">
-                <WordmarkLjk sublabel="" />
-              </span>
-              <div className="min-w-0">
-                <div className="font-ljk-sans font-bold text-[15px] text-[#15171C] truncate">
-                  {ujian.judul}
-                </div>
-                <div className="lg:hidden font-ljk-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--muted)]">
-                  {kelasKode} · {soal.length} SOAL
-                </div>
-              </div>
-            </div>
-
-            {/* BilahCentang di Laptop (lg+) */}
-            <div className="hidden lg:flex items-center flex-1 justify-center px-3 overflow-hidden">
-              <BilahCentang
-                items={statusCentang}
-                onPilih={(idx) => {
-                  setIndeksAktif(idx);
-                  setModeTampilan("satu");
-                }}
-              />
             </div>
           </div>
 
-          {/* Kanan: Pelanggaran, Timer (md+), Kumpulkan */}
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-            <IndikatorPelanggaran
-              jumlah={totalPelanggaranList.length}
-              batas={batasPelanggaran}
-              tampilAngka
-            />
-
-            <div className="hidden md:block text-right">
-              <div className="font-ljk-mono text-[9.5px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                SISA WAKTU
-              </div>
+          {/* Tengah (md+): Bilah Progres Hijau 8px */}
+          <div className="hidden md:flex items-center gap-3 flex-1 max-w-[300px] mx-2">
+            <div className="flex-1 h-2 rounded-full bg-line overflow-hidden">
               <div
-                className={`font-ljk-mono font-semibold text-[20px] leading-none mt-0.5 ${
-                  waktuKritis ? "text-[var(--ljk-danger)] animate-pulse" : "text-[#15171C]"
-                }`}
-              >
-                {formatTimer(sisaDetik)}
-              </div>
+                className="h-full bg-primary transition-all duration-200 rounded-full"
+                style={{ width: `${persenProgres}%` }}
+              />
             </div>
+            <span className="tabular-angka text-[14px] font-bold text-ink whitespace-nowrap">
+              {jumlahTerisi} dari {soal.length}
+              <span className="hidden md:inline lg:hidden"> dijawab</span>
+            </span>
+          </div>
 
-            <button
-              type="button"
+          {/* Kanan: Lencana Peringatan, Pil Timer Gelap, Tombol Selesai */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 flex-wrap">
+            <Badge variant="bahaya" className="tabular-angka">
+              Peringatan {totalPelanggaranList.length} dari {batasPelanggaran}
+            </Badge>
+
+            <span className="tabular-angka rounded-full bg-ink text-white px-3.5 py-2 text-[14px] sm:text-[15px] font-extrabold leading-none">
+              Sisa {formatTimer(sisaDetik)}
+            </span>
+
+            <Button
+              variant="primary"
+              size="md"
               disabled={sedangKumpul}
               onClick={() => setKonfirmasiBuka(true)}
-              className="ljk-btn-primary px-4 min-h-[40px] text-[13.5px]"
             >
-              Kumpulkan
-            </button>
+              Selesai
+            </Button>
           </div>
         </div>
 
-        {/* BilahCentang di HP (< md) */}
-        <div className="md:hidden px-4 pb-2.5">
-          <BilahCentang
-            items={statusCentang}
-            onPilih={(idx) => {
-              setIndeksAktif(idx);
-              setModeTampilan("satu");
-            }}
-          />
+        {/* Bilah Progres di HP (< md) */}
+        <div className="md:hidden px-4 pb-3 flex items-center gap-3">
+          <div className="flex-1 h-2 rounded-full bg-line overflow-hidden">
+            <div
+              className="h-full bg-primary transition-all duration-200 rounded-full"
+              style={{ width: `${persenProgres}%` }}
+            />
+          </div>
+          <span className="tabular-angka text-[13px] font-bold text-ink whitespace-nowrap">
+            {jumlahTerisi} dari {soal.length}
+          </span>
         </div>
       </header>
 
       {galatKumpul && (
         <div
           role="alert"
-          className="bg-[#FEF2F2] border-b border-[var(--ljk-danger)]/35 px-4 py-2.5 text-[13.5px] text-[var(--ljk-danger)] text-center"
+          className="bg-danger-bg border-b border-danger/30 px-4 py-3 text-[15px] font-semibold text-danger text-center"
         >
           {galatKumpul}
         </div>
       )}
 
       {/* ================================================================
-          BADAN UJIAN: AREA SOAL + PANEL LJK RESPONSIF
+          BADAN UJIAN: AREA SOAL + PANEL NOMOR SOAL
       ================================================================ */}
       <div className="flex-1 flex flex-col lg:flex-row min-h-0">
         {/* Kolom Soal */}
         <main className="flex-1 min-w-0 flex flex-col">
-          {/* Baris alat kecil: switcher 1 soal / semua soal */}
-          <div className="px-4 sm:px-6 lg:px-10 pt-4 flex items-center justify-between gap-3">
-            <div className="inline-flex items-center border border-[var(--rule)] rounded-[8px] bg-[var(--sheet)] p-0.5 text-[12px]">
-              <button
-                type="button"
-                onClick={() => setModeTampilan("satu")}
-                className={`px-2.5 py-1 rounded-[6px] font-semibold transition-colors ${
-                  modeTampilan === "satu"
-                    ? "bg-[#15171C] text-[var(--paper)]"
-                    : "text-[var(--muted)] hover:text-[#15171C]"
-                }`}
-              >
-                1 soal
-              </button>
-              <button
-                type="button"
-                onClick={() => setModeTampilan("semua")}
-                className={`px-2.5 py-1 rounded-[6px] font-semibold transition-colors ${
-                  modeTampilan === "semua"
-                    ? "bg-[#15171C] text-[var(--paper)]"
-                    : "text-[var(--muted)] hover:text-[#15171C]"
-                }`}
-              >
-                Semua soal
-              </button>
-            </div>
-
-            {daftarWacana.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setWacanaModalBuka(true)}
-                className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--link)] hover:underline"
-              >
-                <BookOpen size={14} />
-                <span>Daftar wacana ({daftarWacana.length})</span>
-              </button>
-            )}
-          </div>
-
-          <div className="flex-1 px-4 sm:px-6 lg:px-10 py-6 max-w-[820px] w-full">
-            {soal.length === 0 ? (
-              <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-6 text-center text-[14px] text-[var(--muted)]">
+          <div className="flex-1 max-w-[820px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+            {soal.length === 0 || !soalAktif ? (
+              <Card padding="lg" className="text-center text-[16px] text-text-2">
                 Belum ada butir soal pada ujian ini.
-              </div>
-            ) : modeTampilan === "satu" && soalAktif ? (
-              renderButirSoal(soalAktif, indeksAktif + 1)
+              </Card>
             ) : (
-              <div className="space-y-10 divide-y divide-[var(--rule)]">
-                {soal.map((s, idx) => (
-                  <div key={s.id} className={idx > 0 ? "pt-8" : ""}>
-                    {renderButirSoal(s, idx + 1)}
+              <>
+                {/* Kartu Bacaan / Wacana */}
+                {soalAktif.wacana && (
+                  <Card padding="md" className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span className="text-[15px] font-extrabold text-brand">
+                        {judulBacaanAktif}
+                      </span>
+                      {daftarWacana.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setWacanaModalBuka(true)}
+                          className="text-[14px] font-bold text-brand hover:underline inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <BookOpen size={16} strokeWidth={2.2} />
+                          <span>Lihat semua bacaan</span>
+                        </button>
+                      )}
+                    </div>
+                    <div
+                      className="text-[16px] text-ink leading-relaxed [&_svg]:max-w-full [&_svg]:my-2"
+                      dangerouslySetInnerHTML={{ __html: soalKeHtml(soalAktif.wacana) }}
+                    />
+                  </Card>
+                )}
+
+                {/* Kartu Soal Utama */}
+                <Card padding="lg" className="space-y-6">
+                  {/* Baris Nomor Soal & Tombol Ragu-ragu */}
+                  <div className="flex items-center justify-between gap-3 flex-wrap">
+                    <h2 className="text-[20px] sm:text-[22px] font-extrabold text-ink">
+                      Soal nomor {indeksAktif + 1}
+                    </h2>
+
+                    <button
+                      type="button"
+                      onClick={() => toggleRagu(soalAktif.id)}
+                      className={`min-h-[44px] px-4 rounded-[12px] border-2 text-[15px] font-extrabold inline-flex items-center gap-2 transition-colors ui-focus cursor-pointer ${
+                        isRaguAktif
+                          ? "bg-ragu-bg border-ragu-line text-ragu-ink"
+                          : "bg-bg border-ragu-line text-ragu-ink hover:bg-ragu-bg/60"
+                      }`}
+                    >
+                      <Flag size={18} strokeWidth={2.2} />
+                      <span>{isRaguAktif ? "Ditandai ragu-ragu" : "Ragu-ragu"}</span>
+                    </button>
                   </div>
-                ))}
-              </div>
+
+                  {/* Pertanyaan */}
+                  <div
+                    className="text-[19px] sm:text-[22px] font-semibold leading-[1.55] text-ink [&_svg]:max-w-full [&_svg]:my-3"
+                    dangerouslySetInnerHTML={{ __html: soalKeHtml(soalAktif.pertanyaan) }}
+                  />
+
+                  {/* Pilihan Ganda — Tinggi 62px, border 2px, lingkaran 38px */}
+                  {soalAktif.tipe === "PG" && soalAktif.opsi && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
+                      {soalAktif.opsi.map((op) => {
+                        const terpilih = valAktif === op.id;
+                        return (
+                          <button
+                            key={op.id}
+                            type="button"
+                            onClick={() => setJawab(soalAktif.id, op.id)}
+                            aria-pressed={terpilih}
+                            className={`w-full min-h-[62px] px-4 py-3.5 rounded-[14px] border-2 text-left flex items-center gap-3.5 transition-colors ui-focus cursor-pointer ${
+                              terpilih
+                                ? "bg-mint-2 border-primary"
+                                : "bg-bg border-line-strong hover:border-primary"
+                            }`}
+                          >
+                            <span
+                              className={`w-[38px] h-[38px] rounded-full border-2 text-[16px] font-extrabold inline-flex items-center justify-center shrink-0 transition-colors ${
+                                terpilih
+                                  ? "bg-primary border-primary text-white"
+                                  : "bg-bg border-line-strong text-ink"
+                              }`}
+                            >
+                              {op.id}
+                            </span>
+                            <span
+                              className="text-[16px] font-semibold text-ink leading-snug flex-1 [&_svg]:max-w-full"
+                              dangerouslySetInnerHTML={{ __html: soalKeHtml(op.teks) }}
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Benar / Salah */}
+                  {soalAktif.tipe === "Benar/Salah" && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1 max-w-[520px]">
+                      {[
+                        { id: "Benar", huruf: "B", label: "Benar" },
+                        { id: "Salah", huruf: "S", label: "Salah" },
+                      ].map((op) => {
+                        const terpilih = valAktif === op.id;
+                        return (
+                          <button
+                            key={op.id}
+                            type="button"
+                            onClick={() => setJawab(soalAktif.id, op.id)}
+                            aria-pressed={terpilih}
+                            className={`w-full min-h-[62px] px-4 py-3.5 rounded-[14px] border-2 text-left flex items-center gap-3.5 transition-colors ui-focus cursor-pointer ${
+                              terpilih
+                                ? "bg-mint-2 border-primary"
+                                : "bg-bg border-line-strong hover:border-primary"
+                            }`}
+                          >
+                            <span
+                              className={`w-[38px] h-[38px] rounded-full border-2 text-[16px] font-extrabold inline-flex items-center justify-center shrink-0 ${
+                                terpilih
+                                  ? "bg-primary border-primary text-white"
+                                  : "bg-bg border-line-strong text-ink"
+                              }`}
+                            >
+                              {op.huruf}
+                            </span>
+                            <span className="text-[17px] font-bold text-ink">{op.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Menjodohkan */}
+                  {soalAktif.tipe === "Jodohkan" && soalAktif.pasanganKiri && (
+                    <div className="space-y-3 pt-1">
+                      {soalAktif.pasanganKiri.map((kiri, i) => {
+                        const jMap =
+                          valAktif && typeof valAktif === "object"
+                            ? (valAktif as Record<string, string>)
+                            : {};
+                        const nilaiTerpilih = jMap[kiri] || "";
+                        return (
+                          <div
+                            key={i}
+                            className="rounded-[14px] border border-line bg-bg-soft p-4 flex flex-col sm:flex-row sm:items-center gap-3"
+                          >
+                            <div className="flex-1 flex items-baseline gap-2.5 text-[16px] font-semibold text-ink">
+                              <span className="font-extrabold text-brand">{i + 1}.</span>
+                              <span dangerouslySetInnerHTML={{ __html: soalKeHtml(kiri) }} />
+                            </div>
+                            <Select
+                              value={nilaiTerpilih}
+                              onChange={(e) => setJawabJodohkan(soalAktif.id, kiri, e.target.value)}
+                              aria-label={`Pasangan untuk pernyataan ${i + 1}`}
+                              className="sm:w-[260px] shrink-0 select-text"
+                            >
+                              <option value="">Pilih pasangan...</option>
+                              {(soalAktif.pasanganKanan || []).map((kanan, idxK) => (
+                                <option key={idxK} value={kanan}>
+                                  {String.fromCharCode(65 + idxK)}. {kanan}
+                                </option>
+                              ))}
+                            </Select>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Isian Singkat */}
+                  {soalAktif.tipe === "Isian Singkat" && (
+                    <div className="pt-1 max-w-[540px] select-text">
+                      <label className="block text-[15px] font-bold text-ink mb-2">
+                        Jawaban singkat
+                      </label>
+                      <Input
+                        type="text"
+                        value={typeof valAktif === "string" ? valAktif : ""}
+                        onChange={(e) => setJawab(soalAktif.id, e.target.value)}
+                        placeholder="Ketik jawaban singkatmu di sini..."
+                        className="select-text"
+                      />
+                    </div>
+                  )}
+
+                  {/* Uraian */}
+                  {soalAktif.tipe === "Uraian" && (
+                    <div className="pt-1 select-text">
+                      <label className="block text-[15px] font-bold text-ink mb-2">
+                        Jawaban uraian
+                      </label>
+                      <Textarea
+                        rows={5}
+                        value={typeof valAktif === "string" ? valAktif : ""}
+                        onChange={(e) => setJawab(soalAktif.id, e.target.value)}
+                        placeholder="Tulis jawaban uraian secara jelas..."
+                        className="min-h-[150px] select-text"
+                      />
+                    </div>
+                  )}
+                </Card>
+
+                {/* Navigasi Soal + Status Simpan Otomatis */}
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <Button
+                      variant="secondary"
+                      size="md"
+                      disabled={indeksAktif === 0}
+                      onClick={() => setIndeksAktif((i) => Math.max(0, i - 1))}
+                    >
+                      <ChevronLeft size={20} strokeWidth={2.2} />
+                      <span>Kembali</span>
+                    </Button>
+
+                    <span className="hidden sm:inline text-[14px] font-semibold text-text-2 text-center">
+                      {teksSimpan}
+                    </span>
+
+                    {indeksAktif < soal.length - 1 ? (
+                      <Button
+                        variant="primary"
+                        size="md"
+                        onClick={() => setIndeksAktif((i) => Math.min(soal.length - 1, i + 1))}
+                      >
+                        <span>Lanjut</span>
+                        <ChevronRight size={20} strokeWidth={2.2} />
+                      </Button>
+                    ) : (
+                      <Button
+                        variant="primary"
+                        size="md"
+                        onClick={() => setKonfirmasiBuka(true)}
+                      >
+                        <span>Selesai</span>
+                      </Button>
+                    )}
+                  </div>
+
+                  <p className="sm:hidden text-center text-[14px] font-semibold text-text-2">
+                    {teksSimpan}
+                  </p>
+
+                  {/* Tombol HP: Lihat semua nomor soal */}
+                  <div className="md:hidden pt-1">
+                    <Button
+                      variant="secondary"
+                      size="md"
+                      fullWidth
+                      onClick={() => setSheetNomorBuka(true)}
+                    >
+                      <Grid2x2 size={20} strokeWidth={2.2} />
+                      <span>Lihat semua nomor soal</span>
+                    </Button>
+                  </div>
+                </div>
+              </>
             )}
           </div>
 
-          {/* Navigasi Bawah Soal (Desktop & Tablet) */}
-          {modeTampilan === "satu" && soal.length > 0 && (
-            <div className="hidden md:flex items-center justify-between gap-4 px-6 lg:px-10 py-4 border-t border-[var(--rule)] bg-[var(--paper)] mt-auto">
-              <button
-                type="button"
-                disabled={indeksAktif === 0}
-                onClick={() => setIndeksAktif((i) => Math.max(0, i - 1))}
-                className="ljk-btn-secondary px-4 min-h-[44px] text-[14px]"
-              >
-                <span className="font-ljk-mono mr-1.5">←</span>Sebelumnya
-              </button>
-
-              <span className="font-ljk-mono text-[11.5px] text-[var(--muted)]">
-                {statusSimpan === "offline"
-                  ? "Offline — jawaban disimpan di perangkat"
-                  : statusSimpan === "menyimpan"
-                    ? "Menyimpan..."
-                    : `Tersimpan otomatis · ${jamSimpanTerakhir}`}
-              </span>
-
-              {indeksAktif < soal.length - 1 ? (
-                <button
-                  type="button"
-                  onClick={() => setIndeksAktif((i) => Math.min(soal.length - 1, i + 1))}
-                  className="ljk-btn-primary px-5 min-h-[44px] text-[14px]"
-                >
-                  Berikutnya<span className="font-ljk-mono ml-1.5">→</span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setKonfirmasiBuka(true)}
-                  className="ljk-btn-primary px-5 min-h-[44px] text-[14px]"
-                >
-                  Selesai &amp; Kumpulkan
-                </button>
-              )}
+          {/* PANEL BAWAH TABLET (md .. lg): 10 Kolom */}
+          <div className="hidden md:block lg:hidden bg-bg border-t border-line px-6 py-4 space-y-3">
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+              <h3 className="text-[16px] font-extrabold text-ink">Nomor soal</h3>
+              {renderLegendaNomor()}
             </div>
-          )}
-
-          {/* Dok Bawah PanelLJK khusus TABLET (md .. lg) */}
-          <div className="hidden md:block lg:hidden border-t-[2px] border-[#15171C] max-h-[260px] overflow-hidden">
-            <PanelLJK
-              items={itemsPanel}
-              indeksAktif={indeksAktif}
-              kolom={4}
-              tampilLegenda={false}
-              onPilih={(idx) => {
-                setIndeksAktif(idx);
-                setModeTampilan("satu");
-              }}
-              className="max-h-[260px]"
-            />
+            {renderTombolNomor("grid-cols-10")}
           </div>
         </main>
 
-        {/* Panel Kanan PanelLJK khusus LAPTOP (lg+) — lebar 300px */}
-        <aside className="hidden lg:flex lg:w-[300px] xl:w-[320px] shrink-0 border-l border-[var(--rule)] bg-[var(--sheet)] sticky top-16 h-[calc(100dvh-64px)]">
-          <PanelLJK
-            items={itemsPanel}
-            indeksAktif={indeksAktif}
-            kolom={2}
-            onPilih={(idx) => {
-              setIndeksAktif(idx);
-              setModeTampilan("satu");
-            }}
-            className="w-full h-full"
-          />
+        {/* PANEL KANAN LAPTOP (lg+): Lebar 300px, 5 Kolom */}
+        <aside className="hidden lg:flex lg:w-[300px] shrink-0 flex-col border-l border-line bg-bg sticky top-[73px] h-[calc(100dvh-73px)]">
+          <div className="px-5 py-4 border-b border-line">
+            <h3 className="text-[17px] font-extrabold text-ink">Nomor soal</h3>
+            <p className="text-[14px] text-text-2 mt-0.5 tabular-angka">
+              {jumlahTerisi} terjawab · {jumlahRagu} ragu
+            </p>
+          </div>
+          <div className="p-4 flex-1 overflow-y-auto custom-scrollbar">
+            {renderTombolNomor("grid-cols-5")}
+          </div>
+          <div className="px-5 py-4 border-t border-line bg-bg-soft">{renderLegendaNomor()}</div>
         </aside>
       </div>
 
-      {/* ================================================================
-          NAVIGASI BAWAH KHUSUS HP (< md) + TOMBOL LJK
-      ================================================================ */}
-      <div className="md:hidden sticky bottom-0 z-30 bg-[var(--sheet)] border-t border-[var(--rule)] px-3 pt-2 pb-safe">
-        <div className="text-center font-ljk-mono text-[10.5px] text-[var(--muted)] mb-1.5">
-          {statusSimpan === "offline"
-            ? "Offline — disimpan di perangkat"
-            : statusSimpan === "menyimpan"
-              ? "Menyimpan..."
-              : `Tersimpan · ${jamSimpanTerakhir}`}
+      {/* SHEET NOMOR SOAL KHUSUS HP */}
+      <Sheet
+        terbuka={sheetNomorBuka}
+        onTutup={() => setSheetNomorBuka(false)}
+        judul={`Semua nomor soal (${jumlahTerisi}/${soal.length})`}
+      >
+        <div className="space-y-4">
+          {renderLegendaNomor()}
+          {renderTombolNomor("grid-cols-5", true)}
         </div>
-        <div className="flex items-center gap-2 pb-1.5">
-          <button
-            type="button"
-            disabled={indeksAktif === 0}
-            onClick={() => {
-              setModeTampilan("satu");
-              setIndeksAktif((i) => Math.max(0, i - 1));
-            }}
-            className="ljk-btn-secondary flex-1 min-h-[44px] text-[13.5px]"
-          >
-            ← Sebelum
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setLembarLjkHpBuka(true)}
-            aria-label="Buka Lembar Jawaban Komputer"
-            className="ljk-btn-secondary px-4 min-h-[44px] font-ljk-mono text-[12.5px] font-semibold"
-          >
-            LJK
-          </button>
-
-          {indeksAktif < soal.length - 1 ? (
-            <button
-              type="button"
-              onClick={() => {
-                setModeTampilan("satu");
-                setIndeksAktif((i) => Math.min(soal.length - 1, i + 1));
-              }}
-              className="ljk-btn-primary flex-1 min-h-[44px] text-[13.5px]"
-            >
-              Lanjut →
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setKonfirmasiBuka(true)}
-              className="ljk-btn-primary flex-1 min-h-[44px] text-[13.5px]"
-            >
-              Kumpul
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Lembar Bawah LJK di HP */}
-      <AnimatePresence>
-        {lembarLjkHpBuka && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="md:hidden fixed inset-0 z-50 bg-[#15171C]/50 flex items-end"
-            onClick={() => setLembarLjkHpBuka(false)}
-          >
-            <motion.div
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-h-[78dvh] bg-[var(--sheet)] rounded-t-[10px] border-t border-[var(--rule)] flex flex-col overflow-hidden pb-safe"
-            >
-              <div className="px-4 py-3 border-b border-[var(--rule)] flex items-center justify-between">
-                <span className="font-ljk-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
-                  LEMBAR JAWABAN ({jumlahTerisi}/{soal.length})
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setLembarLjkHpBuka(false)}
-                  aria-label="Tutup lembar jawaban"
-                  className="p-1.5 text-[#15171C]"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-              <PanelLJK
-                items={itemsPanel}
-                indeksAktif={indeksAktif}
-                kolom={2}
-                tampilHeader={false}
-                onPilih={(idx) => {
-                  setIndeksAktif(idx);
-                  setModeTampilan("satu");
-                  setLembarLjkHpBuka(false);
-                }}
-                className="flex-1 min-h-0"
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </Sheet>
 
       {/* Overlay Pelanggaran Layar */}
       {kunci.terkunci && !sedangKumpul && (
         <div
-          className="fixed inset-0 z-50 bg-[#15171C]/85 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-ink/80 flex items-center justify-center p-4"
           role="alertdialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-[420px] bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-6">
-            <div className="flex items-center gap-2 text-[var(--ljk-danger)] font-ljk-mono text-[11px] font-semibold uppercase tracking-[0.14em]">
-              <ShieldAlert size={16} />
-              <span>PERINGATAN PELANGGARAN</span>
-            </div>
-            <h2 className="mt-2 font-ljk-sans font-extrabold text-[22px] text-[#15171C]">
-              Layar ujian dikunci sementara.
+          <Card padding="lg" className="w-full max-w-[440px] space-y-4">
+            <Badge variant="bahaya">
+              <ShieldAlert size={16} strokeWidth={2.2} />
+              <span>Peringatan {totalPelanggaranList.length} dari {batasPelanggaran}</span>
+            </Badge>
+            <h2 className="text-[22px] font-extrabold text-ink leading-snug">
+              Layar ujian dikunci sementara
             </h2>
-            <p className="mt-2 text-[14px] text-[var(--muted)] leading-relaxed">
+            <p className="text-[16px] text-text-2 leading-relaxed">
               Terdeteksi:{" "}
-              <strong className="text-[#15171C]">
-                {LABEL_PELANGGARAN[kunci.terkunci.jenis]}
-              </strong>
-              . Pelanggaran tercatat{" "}
-              <strong className="font-ljk-mono text-[var(--ljk-danger)]">
-                {totalPelanggaranList.length}/{batasPelanggaran}
-              </strong>
-              .
+              <strong className="text-ink">{LABEL_PELANGGARAN[kunci.terkunci.jenis]}</strong>.
+              Tetaplah di halaman ujian agar jawaban tidak terkumpul otomatis.
             </p>
-            <button
-              type="button"
+            <Button
+              variant="primary"
+              size="lg"
+              fullWidth
               onClick={() => void kunci.kembaliKeUjian()}
-              className="mt-5 ljk-btn-primary w-full min-h-[46px] text-[14.5px]"
             >
               Kembali ke ujian
-            </button>
-          </div>
+            </Button>
+          </Card>
         </div>
       )}
 
       {/* Overlay Sedang Mengumpulkan */}
       {sedangKumpul && (
-        <div className="fixed inset-0 z-50 bg-[#15171C]/70 flex items-center justify-center p-4">
-          <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] px-6 py-5 flex items-center gap-3">
-            <Loader2 size={18} className="animate-spin text-[#15171C]" />
-            <span className="text-[14.5px] font-semibold text-[#15171C]">
-              Menyimpan &amp; menilai lembar jawaban...
+        <div className="fixed inset-0 z-50 bg-ink/60 flex items-center justify-center p-4">
+          <Card padding="md" className="flex items-center gap-3">
+            <Loader2 size={22} className="animate-spin text-primary" />
+            <span className="text-[16px] font-bold text-ink">
+              Menyimpan &amp; menilai jawabanmu...
             </span>
-          </div>
+          </Card>
         </div>
       )}
 

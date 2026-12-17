@@ -37,7 +37,7 @@ function cekIsianBerkunci(jawab: unknown, kunci: string): boolean {
 }
 
 const SVG_CLASS =
-  "[&_svg]:max-w-full [&_svg]:h-auto [&_svg]:my-2.5 [&_svg]:mx-auto [&_svg]:block [&_svg]:rounded-lg [&_svg]:border [&_svg]:border-slate-200 [&_svg]:bg-slate-50/50 [&_svg]:p-2";
+  "[&_svg]:max-w-full [&_svg]:h-auto [&_svg]:my-2.5 [&_svg]:mx-auto [&_svg]:block [&_svg]:rounded-lg [&_svg]:border [&_svg]:border-line [&_svg]:bg-bg-soft [&_svg]:p-2";
 
 export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai }: Props) {
   const [filter, setFilter] = useState<FilterButir>("semua");
@@ -175,7 +175,7 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"
+      className="fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-label={`Detail jawaban ${hasil?.nama || "peserta"}`}
@@ -183,17 +183,17 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
         if (e.target === e.currentTarget) onTutup();
       }}
     >
-      <div className="bg-white w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+      <div className="bg-white w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl border border-line flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-4 sm:px-6 py-4 border-b border-slate-200 bg-slate-50/80 flex items-start justify-between gap-3">
+        <div className="px-4 sm:px-6 py-4 border-b border-line bg-bg-soft flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-slate-900">
-                <User size={16} className="text-blue-600 shrink-0" />
+              <span className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-ink">
+                <User size={16} className="text-role-blue-ink shrink-0" />
                 {hasil?.nama || "Peserta"}
               </span>
               {hasil?.nisn && (
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white border border-line text-text-2">
                   NISN: {hasil.nisn}
                 </span>
               )}
@@ -201,23 +201,23 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
                 className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                   (hasil?.percobaanKe || 1) > 1
                     ? "bg-amber-50 text-amber-700 border-amber-200"
-                    : "bg-slate-100 text-slate-600 border-slate-200"
+                    : "bg-bg-soft text-text-2 border-line"
                 }`}
               >
                 {(hasil?.percobaanKe || 1) > 1 ? `Remidi #${hasil.percobaanKe - 1}` : "Utama"}
               </span>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-role-blue-bg text-role-blue-ink border border-line-strong">
                 {hasil?.sumber || "CBT daring"}
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 mt-2 text-[11px] text-slate-600">
+            <div className="flex flex-wrap items-center gap-3 mt-2 text-[11px] text-text-2">
               <span>
                 Nilai:{" "}
                 <strong
                   className={
                     (pratinjauSkor.nilai ?? 0) >= 75
-                      ? "text-emerald-600"
+                      ? "text-primary"
                       : (pratinjauSkor.nilai ?? 0) >= 60
                       ? "text-amber-600"
                       : "text-rose-600"
@@ -236,12 +236,12 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
               </span>
               {meta?.waktuSelesaiMnt !== undefined && (
                 <span className="inline-flex items-center gap-1">
-                  <Clock size={12} className="text-slate-400" /> {meta.waktuSelesaiMnt} mnt
+                  <Clock size={12} className="text-text-2" /> {meta.waktuSelesaiMnt} mnt
                 </span>
               )}
               {meta?.totalBantuanAI !== undefined && (
                 <span className="inline-flex items-center gap-1">
-                  <Bot size={12} className="text-slate-400" /> Bantuan AI: {meta.totalBantuanAI}x
+                  <Bot size={12} className="text-text-2" /> Bantuan AI: {meta.totalBantuanAI}x
                 </span>
               )}
               {jmlPelanggaran > 0 && (
@@ -255,7 +255,7 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
           <button
             type="button"
             onClick={onTutup}
-            className="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 transition-colors shrink-0"
+            className="p-2 rounded-xl text-text-2 hover:text-ink hover:bg-line transition-colors shrink-0"
             aria-label="Tutup detail jawaban"
           >
             <X size={18} />
@@ -263,7 +263,7 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
         </div>
 
         {/* Filter Bar */}
-        <div className="px-4 sm:px-6 py-2.5 border-b border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2">
+        <div className="px-4 sm:px-6 py-2.5 border-b border-line bg-white flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap gap-1.5">
             {(
               [
@@ -278,8 +278,8 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
                 onClick={() => setFilter(id)}
                 className={`px-3 py-1.5 rounded-lg text-[11px] font-bold border transition-colors ${
                   filter === id
-                    ? "bg-blue-600 text-white border-blue-600"
-                    : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+                    ? "bg-primary text-white border-primary"
+                    : "bg-bg-soft text-text-2 border-line hover:bg-bg-soft"
                 }`}
               >
                 {label}
@@ -288,25 +288,25 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
           </div>
 
           {onSimpanNilai && jumlahIsianUraian > 0 && (
-            <span className="text-[11px] text-slate-500">
+            <span className="text-[11px] text-text-2">
               Anda dapat mengisi atau mengubah skor soal Isian/Uraian di bawah.
             </span>
           )}
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3 bg-slate-50/40 custom-scrollbar">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3 bg-bg-soft custom-scrollbar">
           {items.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-500">
+            <div className="rounded-xl border border-dashed border-line-strong bg-white p-8 text-center text-xs text-text-2">
               Daftar butir soal untuk ujian ini tidak tersedia.
               {Object.keys(jawabanMap).length > 0 && (
-                <pre className="mt-3 text-left bg-slate-50 p-3 rounded-lg border border-slate-200 overflow-x-auto text-[11px]">
+                <pre className="mt-3 text-left bg-bg-soft p-3 rounded-lg border border-line overflow-x-auto text-[11px]">
                   {JSON.stringify(jawabanMap, null, 2)}
                 </pre>
               )}
             </div>
           ) : itemsTampil.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-500">
+            <div className="rounded-xl border border-dashed border-line-strong bg-white p-8 text-center text-xs text-text-2">
               Tidak ada butir soal pada filter ini.
             </div>
           ) : (
@@ -319,22 +319,22 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
               return (
                 <div
                   key={s.id || nomor}
-                  className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3"
+                  className="bg-white rounded-xl border border-line p-4 shadow-sm space-y-3"
                 >
                   {/* Top row */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="w-6 h-6 rounded-lg bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center">
+                      <span className="w-6 h-6 rounded-lg bg-ink text-white text-[11px] font-bold flex items-center justify-center">
                         {nomor}
                       </span>
-                      <span className="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">
+                      <span className="px-2 py-0.5 rounded-md bg-bg-soft border border-line text-[10px] font-bold text-ink">
                         {LABEL_TIPE[s.tipe] || s.tipe}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2">
                       {status === "benar" && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-mint text-brand border border-primary/30">
                           <CheckCircle2 size={12} /> Benar
                         </span>
                       )}
@@ -344,7 +344,7 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
                         </span>
                       )}
                       {status === "kosong" && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-bg-soft text-text-2 border border-line">
                           <HelpCircle size={12} /> Tidak Dijawab
                         </span>
                       )}
@@ -358,12 +358,12 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
 
                   {/* Wacana / Soal Cerita */}
                   {s.wacana && (
-                    <div className="rounded-xl bg-blue-50/50 border border-blue-200/80 p-3 space-y-1">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-blue-700 flex items-center gap-1">
+                    <div className="rounded-xl bg-role-blue-bg border border-line-strong p-3 space-y-1">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-role-blue-ink flex items-center gap-1">
                         <BookOpen size={11} /> Wacana / Soal Cerita
                       </p>
                       <div
-                        className={`text-[12px] text-slate-700 leading-relaxed break-words ${SVG_CLASS}`}
+                        className={`text-[12px] text-ink leading-relaxed break-words ${SVG_CLASS}`}
                         dangerouslySetInnerHTML={{ __html: soalKeHtml(s.wacana) }}
                       />
                     </div>
@@ -371,18 +371,18 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
 
                   {/* Pertanyaan */}
                   <div
-                    className={`text-[12px] sm:text-[13px] text-slate-800 font-medium leading-relaxed break-words ${SVG_CLASS}`}
+                    className={`text-[12px] sm:text-[13px] text-ink font-medium leading-relaxed break-words ${SVG_CLASS}`}
                     dangerouslySetInnerHTML={{ __html: soalKeHtml(s.pertanyaan) }}
                   />
 
                   {/* Jawaban Siswa */}
-                  <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <div className="rounded-xl bg-bg-soft border border-line p-3 space-y-1.5">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-text-2">
                       Jawaban Siswa
                     </p>
 
                     {kosong ? (
-                      <p className="text-[12px] italic text-slate-400">Siswa tidak mengisi jawaban.</p>
+                      <p className="text-[12px] italic text-text-2">Siswa tidak mengisi jawaban.</p>
                     ) : s.tipe === "Jodohkan" ? (
                       <div className="space-y-1">
                         {(s.pasangan || []).map((p, pIdx) => {
@@ -391,17 +391,17 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
                           return (
                             <div
                               key={pIdx}
-                              className="flex flex-wrap items-center justify-between gap-2 text-[12px] bg-white px-2.5 py-1.5 rounded-lg border border-slate-200"
+                              className="flex flex-wrap items-center justify-between gap-2 text-[12px] bg-white px-2.5 py-1.5 rounded-lg border border-line"
                             >
-                              <span className="text-slate-700 font-medium">{p.kiri}</span>
+                              <span className="text-ink font-medium">{p.kiri}</span>
                               <span
                                 className={`font-semibold ${
-                                  cocok ? "text-emerald-700" : "text-rose-700"
+                                  cocok ? "text-brand" : "text-rose-700"
                                 }`}
                               >
                                 → {dipasangkan}
                                 {!cocok && (
-                                  <span className="text-slate-400 font-normal ml-1.5">
+                                  <span className="text-text-2 font-normal ml-1.5">
                                     (Kunci: {p.kanan})
                                   </span>
                                 )}
@@ -411,14 +411,14 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
                         })}
                       </div>
                     ) : s.tipe === "PG" ? (
-                      <div className={`text-[12px] sm:text-[13px] font-semibold text-slate-900 flex flex-wrap items-start gap-1 ${SVG_CLASS}`}>
+                      <div className={`text-[12px] sm:text-[13px] font-semibold text-ink flex flex-wrap items-start gap-1 ${SVG_CLASS}`}>
                         <span>{String(jawab)}{opsiTerpilih?.teks ? "." : ""}</span>
                         {opsiTerpilih?.teks && (
                           <span dangerouslySetInnerHTML={{ __html: soalKeHtml(opsiTerpilih.teks) }} />
                         )}
                       </div>
                     ) : (
-                      <div className="text-[12px] sm:text-[13px] text-slate-900 whitespace-pre-wrap leading-relaxed bg-white p-2.5 rounded-lg border border-slate-200">
+                      <div className="text-[12px] sm:text-[13px] text-ink whitespace-pre-wrap leading-relaxed bg-white p-2.5 rounded-lg border border-line">
                         {String(jawab)}
                       </div>
                     )}
@@ -426,26 +426,26 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
 
                   {/* Kunci & Panduan + Input Skor Manual */}
                   <div className="flex flex-wrap items-end justify-between gap-3 pt-1">
-                    <div className="text-[11px] text-slate-600 space-y-0.5 flex-1 min-w-[200px]">
+                    <div className="text-[11px] text-text-2 space-y-0.5 flex-1 min-w-[200px]">
                       {(s.kunci || "").trim() !== "" && s.tipe !== "Jodohkan" && (
                         <p>
-                          <span className="font-bold text-slate-700">Kunci Jawaban:</span>{" "}
-                          <span className="text-emerald-700 font-semibold">{s.kunci}</span>
+                          <span className="font-bold text-ink">Kunci Jawaban:</span>{" "}
+                          <span className="text-brand font-semibold">{s.kunci}</span>
                         </p>
                       )}
                       {(s.panduanAI || "").trim() !== "" && (
-                        <p className="text-slate-500">
-                          <span className="font-bold text-slate-600">Pedoman Penskoran:</span>{" "}
+                        <p className="text-text-2">
+                          <span className="font-bold text-text-2">Pedoman Penskoran:</span>{" "}
                           {s.panduanAI}
                         </p>
                       )}
                     </div>
 
                     {onSimpanNilai && bisaDinilaiManual && (
-                      <div className="flex items-center gap-2 shrink-0 bg-blue-50/70 border border-blue-200 rounded-xl px-3 py-1.5">
+                      <div className="flex items-center gap-2 shrink-0 bg-role-blue-bg border border-line-strong rounded-xl px-3 py-1.5">
                         <label
                           htmlFor={`skor-manual-${s.id}`}
-                          className="text-[11px] font-bold text-blue-900"
+                          className="text-[11px] font-bold text-role-blue-ink"
                         >
                           Skor Guru:
                         </label>
@@ -470,9 +470,9 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
                               return next;
                             });
                           }}
-                          className="w-16 px-2 py-1 text-[12px] font-bold text-center rounded-lg border border-blue-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-16 px-2 py-1 text-[12px] font-bold text-center rounded-lg border border-line-strong bg-white text-ink focus:outline-none focus:ring-2 focus:ring-primary/20"
                         />
-                        <span className="text-[11px] font-semibold text-blue-700">
+                        <span className="text-[11px] font-semibold text-role-blue-ink">
                           / {bobotMaks}
                         </span>
                       </div>
@@ -485,15 +485,15 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
         </div>
 
         {/* Footer */}
-        <div className="px-4 sm:px-6 py-3 border-t border-slate-200 bg-white flex flex-wrap items-center justify-between gap-3">
-          <div className="text-[11px] text-slate-500">
+        <div className="px-4 sm:px-6 py-3 border-t border-line bg-white flex flex-wrap items-center justify-between gap-3">
+          <div className="text-[11px] text-text-2">
             Menampilkan {itemsTampil.length} dari {items.length} butir soal
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onTutup}
-              className="min-h-[38px] px-4 rounded-xl border border-slate-300 bg-white text-[12px] font-bold text-slate-700 hover:bg-slate-50 transition-colors"
+              className="min-h-[38px] px-4 rounded-xl border border-line-strong bg-white text-[12px] font-bold text-ink hover:bg-bg-soft transition-colors"
             >
               Tutup
             </button>
@@ -502,7 +502,7 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
                 type="button"
                 disabled={menyimpan}
                 onClick={() => void handleSimpan()}
-                className="min-h-[38px] px-4 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-[12px] font-bold flex items-center gap-1.5 transition-colors"
+                className="min-h-[38px] px-4 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-60 text-white text-[12px] font-bold flex items-center gap-1.5 transition-colors"
               >
                 {menyimpan ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                 Simpan Nilai ({pratinjauSkor.nilai})

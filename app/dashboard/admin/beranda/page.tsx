@@ -1,19 +1,35 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import {
+  Activity,
+  BookOpen,
+  ClipboardCheck,
+  Database,
+  Users,
+} from "lucide-react";
 import { onAuthStateChanged } from "firebase/auth";
 import {
-  doc,
   collection,
-  onSnapshot,
-  query,
-  orderBy,
+  doc,
   limit,
+  onSnapshot,
+  orderBy,
+  query,
   where,
 } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
-import { StempelStatus, WordmarkLjk } from "@/components/ljk";
+import {
+  ActionTile,
+  Badge,
+  Button,
+  Card,
+  EmptyState,
+  ListRow,
+  PageHeader,
+  Spinner,
+} from "@/components/ui";
 
 type LogAktivitas = {
   id: string;
@@ -146,16 +162,8 @@ export default function BerandaAdmin() {
 
   if (isLoading) {
     return (
-      <div className="max-w-[1160px] mx-auto space-y-6">
-        <div className="h-16 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)] animate-pulse" />
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map((i) => (
-            <div
-              key={i}
-              className="h-28 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)] animate-pulse"
-            />
-          ))}
-        </div>
+      <div className="max-w-[1120px] mx-auto py-16 flex justify-center">
+        <Spinner label="Memuat ringkasan sistem..." />
       </div>
     );
   }
@@ -163,241 +171,151 @@ export default function BerandaAdmin() {
   const engineOnline = statusEngine.toLowerCase() === "online";
 
   return (
-    <main className="max-w-[1160px] mx-auto space-y-6 pb-4">
-      {/* Header Ikhtisar Sistem — Tipografi & Garis (Anti AI Slop) */}
-      <header className="border-b-[2px] border-[#15171C] pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <WordmarkLjk sublabel="IKHTISAR SISTEM ADMIN" />
-          <h1 className="mt-2 font-ljk-sans font-extrabold text-[26px] sm:text-[32px] leading-tight tracking-[-0.03em] text-[#15171C]">
-            Beranda Server Inti
-          </h1>
-          <p className="mt-1 text-[13.5px] text-[var(--muted)]">
-            Sinkronisasi database aktif · {currentDate}
-          </p>
-        </div>
+    <main className="max-w-[1120px] mx-auto w-full space-y-7 pb-6">
+      <PageHeader
+        judul="Beranda Admin"
+        deskripsi={currentDate ? `Ringkasan sistem · ${currentDate}` : "Ringkasan sistem HARC-AI"}
+        aksi={
+          <>
+            <Badge variant={engineOnline ? "siap" : "bahaya"}>
+              Layanan AI: {statusEngine}
+            </Badge>
+            <Button asChild variant="primary" size="md">
+              <Link href="/dashboard/admin/cbt">Kelola CBT</Link>
+            </Button>
+          </>
+        }
+      />
 
-        <div className="flex items-center gap-2 flex-wrap">
-          <StempelStatus
-            status={engineOnline ? "dibuka" : "berakhir"}
-            label={`MESIN LLM: ${statusEngine.toUpperCase()}`}
-          />
-          <Link
-            href="/dashboard/admin/cbt"
-            className="ljk-btn-primary px-4 min-h-[38px] text-[13px] inline-flex items-center gap-1.5"
-          >
-            <span>Kelola CBT</span>
-            <span className="font-ljk-mono">→</span>
-          </Link>
-        </div>
-      </header>
-
-      {/* Banner Pengajuan Akun Pending */}
       {pengajuanPending > 0 && (
-        <section className="bg-[var(--ragu)]/65 border border-dashed border-[var(--ragu-line)] rounded-[6px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div className="font-ljk-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A4700]">
-              PERLU VALIDASI
-            </div>
-            <p className="mt-0.5 text-[14px] text-[#15171C]">
-              Terdapat <strong>{pengajuanPending} pengajuan akun</strong> menunggu persetujuan
-              admin.
-            </p>
-          </div>
-          <Link
-            href="/dashboard/admin/pengguna"
-            className="ljk-btn-primary px-4 min-h-[40px] text-[13px] inline-flex items-center justify-center gap-1.5 shrink-0"
-          >
-            <span>Tinjau pengajuan</span>
-            <span className="font-ljk-mono">→</span>
-          </Link>
-        </section>
+        <ListRow
+          judul={`${pengajuanPending} pengajuan akun menunggu persetujuan`}
+          keterangan="Periksa dan aktifkan akun guru, siswa, atau lembaga yang baru mendaftar."
+          lencana={<Badge variant="penting">Penting</Badge>}
+          aksi={
+            <Button asChild variant="primary" size="md">
+              <Link href="/dashboard/admin/pengguna">Periksa</Link>
+            </Button>
+          }
+        />
       )}
 
-      {/* 4 Metrik Utama — Kertas & Tipografi Mono (tanpa kotak ikon bulat warna-warni / garis tepi kiri) */}
-      <section aria-label="Metrik utama sistem" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 flex flex-col justify-between">
-          <div className="font-ljk-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
-            TOTAL PENDIDIK
-          </div>
-          <div className="mt-2 font-ljk-mono text-[32px] sm:text-[36px] font-semibold leading-none text-[#15171C] tabular-nums">
+      {/* 4 Metrik Utama */}
+      <section aria-label="Ringkasan angka sistem" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <Card padding="md">
+          <div className="text-[14px] font-bold text-text-2">Total Guru</div>
+          <div className="mt-2 tabular-angka text-[32px] font-extrabold text-ink leading-none">
             {stats.totalGuru.toLocaleString("id-ID")}
           </div>
-          <p className="mt-2 text-[12.5px] text-[var(--muted)]">Akun guru terdaftar</p>
-        </div>
+          <p className="mt-1.5 text-[14px] text-text-2">Akun pendidik terdaftar</p>
+        </Card>
 
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 flex flex-col justify-between">
-          <div className="font-ljk-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
-            PESERTA DIDIK
-          </div>
-          <div className="mt-2 font-ljk-mono text-[32px] sm:text-[36px] font-semibold leading-none text-[#15171C] tabular-nums">
+        <Card padding="md">
+          <div className="text-[14px] font-bold text-text-2">Total Siswa</div>
+          <div className="mt-2 tabular-angka text-[32px] font-extrabold text-ink leading-none">
             {stats.totalSiswa.toLocaleString("id-ID")}
           </div>
-          <p className="mt-2 text-[12.5px] text-[var(--muted)]">
-            + {stats.totalPesertaCbt.toLocaleString("id-ID")} peserta CBT publik
+          <p className="mt-1.5 text-[14px] text-text-2">
+            + {stats.totalPesertaCbt.toLocaleString("id-ID")} peserta CBT
           </p>
-        </div>
+        </Card>
 
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 flex flex-col justify-between">
-          <div className="font-ljk-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
-            TOTAL MODUL AJAR
-          </div>
-          <div className="mt-2 font-ljk-mono text-[32px] sm:text-[36px] font-semibold leading-none text-[#15171C] tabular-nums">
+        <Card padding="md">
+          <div className="text-[14px] font-bold text-text-2">Bahan Ajar</div>
+          <div className="mt-2 tabular-angka text-[32px] font-extrabold text-ink leading-none">
             {stats.totalModul.toLocaleString("id-ID")}
           </div>
-          <p className="mt-2 text-[12.5px] text-[var(--muted)]">Dokumen perangkat ajar</p>
-        </div>
+          <p className="mt-1.5 text-[14px] text-text-2">Dokumen tersimpan</p>
+        </Card>
 
-        <Link
-          href="/dashboard/admin/monitoring"
-          className="bg-[var(--sheet)] border-[1.5px] border-[#15171C] rounded-[6px] p-5 flex flex-col justify-between hover:bg-[var(--paper)]/40 transition-colors"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-ljk-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
-              TOKEN AI TERPAKAI
-            </span>
-            <span className="font-ljk-mono text-[11px] text-[var(--muted)]">LIVE</span>
-          </div>
-          <div className="mt-2 font-ljk-mono text-[32px] sm:text-[36px] font-semibold leading-none text-[#15171C] tabular-nums">
+        <Card padding="md" className="bg-gold-soft/60 border-gold/40">
+          <div className="text-[14px] font-bold text-gold-ink">Token AI Terpakai</div>
+          <div className="mt-2 tabular-angka text-[32px] font-extrabold text-ink leading-none">
             {stats.aiTokens.toLocaleString("id-ID")}
           </div>
-          <p className="mt-2 text-[12.5px] text-[var(--muted)]">
-            {stats.totalRequest > 0
-              ? `${stats.totalRequest.toLocaleString("id-ID")} permintaan AI tercatat`
-              : "Pemakaian otomatis bertambah setiap panggilan AI"}
+          <p className="mt-1.5 text-[14px] text-gold-ink">
+            {stats.totalRequest.toLocaleString("id-ID")} permintaan
           </p>
-        </Link>
+        </Card>
       </section>
 
-      {/* Log Aktivitas & Status Layanan Inti */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Log Aktivitas AI Terbaru */}
-        <section className="lg:col-span-8 bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] overflow-hidden">
-          <header className="px-5 py-3.5 border-b border-[var(--rule)] flex items-center justify-between gap-3">
-            <span className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
-              LOG AKTIVITAS AI TERBARU
-            </span>
-            <Link
-              href="/dashboard/admin/logs"
-              className="text-[12.5px] font-semibold text-[var(--link)] hover:underline underline-offset-4"
-            >
-              Lihat semua →
-            </Link>
-          </header>
+      {/* 4 Aksi Cepat Admin */}
+      <section aria-label="Aksi cepat admin" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <ActionTile
+          href="/dashboard/admin/cbt"
+          warna="hijau"
+          ikon={<ClipboardCheck size={26} strokeWidth={2.2} />}
+          judul="Kelola CBT"
+          keterangan="Kelas, soal, dan pantau ujian"
+        />
+        <ActionTile
+          href="/dashboard/admin/pengguna"
+          warna="biru"
+          ikon={<Users size={26} strokeWidth={2.2} />}
+          judul="Pengguna"
+          keterangan="Setujui dan kelola akun"
+        />
+        <ActionTile
+          href="/dashboard/admin/master-data"
+          warna="oranye"
+          ikon={<Database size={26} strokeWidth={2.2} />}
+          judul="Master Data"
+          keterangan="Arsip dokumen & soal"
+        />
+        <ActionTile
+          href="/dashboard/admin/monitoring"
+          warna="ungu"
+          ikon={<Activity size={26} strokeWidth={2.2} />}
+          judul="Monitoring AI"
+          keterangan="Pemakaian token & layanan"
+        />
+      </section>
 
-          {aktivitasTerbaru.length === 0 ? (
-            <div className="py-12 text-center text-[13.5px] text-[var(--muted)]">
-              Belum ada aktivitas AI terekam.
-            </div>
-          ) : (
-            <ul className="divide-y divide-[var(--rule)]">
-              {aktivitasTerbaru.map((log) => {
-                const sukses =
-                  log.status?.toLowerCase() === "sukses" || !log.status;
-                const jam = log.timestamp?.toDate
-                  ? log.timestamp
-                      .toDate()
-                      .toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
-                      .replace(":", ".")
-                  : "Baru saja";
+      {/* Aktivitas Terbaru */}
+      <section aria-label="Aktivitas terbaru" className="space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-[20px] sm:text-[22px] font-extrabold text-ink">
+            Aktivitas terbaru
+          </h2>
+          <Button asChild variant="secondary" size="md">
+            <Link href="/dashboard/admin/logs">Lihat semua</Link>
+          </Button>
+        </div>
 
-                return (
-                  <li
-                    key={log.id}
-                    className="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-[var(--paper)]/40 transition-colors"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-[14px] font-semibold text-[#15171C] truncate">
-                        {log.aksi || "Permintaan AI"}
-                      </div>
-                      <div className="text-[12px] text-[var(--muted)] mt-0.5 truncate">
-                        Oleh: {log.pengguna || "Sistem"}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3 shrink-0">
-                      <span
-                        className={`font-ljk-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-[4px] border ${
-                          sukses
-                            ? "border-[var(--link)] text-[var(--link)]"
-                            : "border-[var(--ljk-danger)]/50 text-[var(--ljk-danger)]"
-                        }`}
-                      >
-                        {sukses ? "SUKSES" : "GALAT"}
-                      </span>
-                      <span className="font-ljk-mono text-[11.5px] text-[var(--muted)]">
-                        {jam}
-                      </span>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
-
-        {/* Status Layanan Inti & Akses Cepat */}
-        <aside className="lg:col-span-4 space-y-4">
-          <section className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] overflow-hidden">
-            <header className="px-5 py-3.5 border-b border-[var(--rule)]">
-              <span className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ljk-ink)]">
-                STATUS LAYANAN INTI
-              </span>
-            </header>
-            <div className="divide-y divide-[var(--rule)] px-5 text-[13.5px]">
-              <div className="py-3.5 flex items-center justify-between gap-2">
-                <span className="font-medium text-[#15171C]">Firebase Firestore</span>
-                <span className="font-ljk-mono text-[10.5px] font-semibold text-[var(--link)]">
-                  TERHUBUNG
-                </span>
-              </div>
-              <div className="py-3.5 flex items-center justify-between gap-2">
-                <span className="font-medium text-[#15171C]">Mesin LLM Utama</span>
-                <span
-                  className={`font-ljk-mono text-[10.5px] font-semibold uppercase ${
-                    engineOnline ? "text-[var(--link)]" : "text-[var(--ljk-danger)]"
-                  }`}
-                >
-                  {statusEngine}
-                </span>
-              </div>
-              <div className="py-3.5 flex items-center justify-between gap-2">
-                <span className="font-medium text-[#15171C]">Modul CBT Publik</span>
-                <span className="font-ljk-mono text-[10.5px] font-semibold text-[var(--link)]">
-                  AKTIF
-                </span>
-              </div>
-            </div>
-          </section>
-
-          <section className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 space-y-2.5">
-            <div className="font-ljk-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
-              AKSES CEPAT
-            </div>
-            <div className="flex flex-col divide-y divide-[var(--rule)] text-[13.5px] font-semibold text-[#15171C]">
-              <Link
-                href="/dashboard/admin/cbt"
-                className="py-2.5 flex items-center justify-between hover:text-[var(--ljk-ink)]"
-              >
-                <span>Kelas &amp; Ujian CBT</span>
-                <span className="font-ljk-mono text-[12px] text-[var(--muted)]">→</span>
-              </Link>
-              <Link
-                href="/dashboard/admin/pengguna"
-                className="py-2.5 flex items-center justify-between hover:text-[var(--ljk-ink)]"
-              >
-                <span>Manajemen Pengguna</span>
-                <span className="font-ljk-mono text-[12px] text-[var(--muted)]">→</span>
-              </Link>
-              <Link
-                href="/dashboard/admin/monitoring"
-                className="py-2.5 flex items-center justify-between hover:text-[var(--ljk-ink)]"
-              >
-                <span>Monitoring Token AI</span>
-                <span className="font-ljk-mono text-[12px] text-[var(--muted)]">→</span>
-              </Link>
-            </div>
-          </section>
-        </aside>
-      </div>
+        {aktivitasTerbaru.length === 0 ? (
+          <EmptyState
+            ikon={<BookOpen size={26} strokeWidth={2.2} />}
+            judul="Belum ada aktivitas terbaru."
+            deskripsi="Catatan pemakaian sistem akan muncul di sini secara otomatis."
+          />
+        ) : (
+          <div className="space-y-2.5">
+            {aktivitasTerbaru.map((log) => {
+              const tgl = log.timestamp?.toDate?.();
+              const waktuLabel = tgl
+                ? tgl.toLocaleString("id-ID", {
+                    day: "numeric",
+                    month: "short",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })
+                : "Baru saja";
+              return (
+                <ListRow
+                  key={log.id}
+                  judul={log.aksi || "Aktivitas sistem"}
+                  keterangan={`${log.pengguna || "Sistem"} · ${waktuLabel}`}
+                  lencana={
+                    <Badge variant={log.status === "gagal" ? "bahaya" : "siap"}>
+                      {log.status || "Berhasil"}
+                    </Badge>
+                  }
+                />
+              );
+            })}
+          </div>
+        )}
+      </section>
     </main>
   );
 }

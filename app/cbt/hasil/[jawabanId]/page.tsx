@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { AlertCircle, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { useCbtAuth } from "@/lib/useCbtAuth";
 import CbtGuard from "@/components/cbt/CbtGuard";
 import { soalKeHtml } from "@/lib/soal";
-import { StempelStatus, WordmarkLjk } from "@/components/ljk";
+import { Badge, Brand, Button, Card, EmptyState } from "@/components/ui";
 
 type ItemPembahasan = {
   id: string;
@@ -64,9 +65,12 @@ function HasilUjianInner() {
     const muat = async () => {
       try {
         const token = await getIdToken();
-        const res = await fetch(`/api/cbt/hasil/${encodeURIComponent(jawabanId)}`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+        const res = await fetch(
+          `/api/cbt/hasil/${encodeURIComponent(jawabanId)}`,
+          {
+            headers: { Authorization: `Bearer ${token}` },
+          }
+        );
         const json = await res.json();
         if (batal) return;
         if (!res.ok) {
@@ -87,170 +91,177 @@ function HasilUjianInner() {
   }, [user, jawabanId, getIdToken]);
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-[var(--paper)]">
-      <header className="pt-safe border-b border-[var(--rule)] bg-[var(--paper)] sticky top-0 z-30">
-        <div className="max-w-[820px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div className="min-h-[100dvh] flex flex-col bg-bg-soft text-ink">
+      <header className="pt-safe border-b border-line bg-bg sticky top-0 z-30">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <Link
             href="/cbt/beranda"
-            className="text-[14px] font-medium text-[#15171C] hover:text-[var(--ljk-ink)]"
+            className="ui-focus inline-flex items-center gap-1.5 text-[14px] font-medium text-text-2 hover:text-ink py-2 px-2 rounded-lg"
           >
-            <span className="font-ljk-mono">←</span> Beranda CBT
+            <ArrowLeft size={16} />
+            <span>Beranda CBT</span>
           </Link>
-          <WordmarkLjk sublabel="CBT" />
+          <Brand sublabel="Ujian CBT" ukuran="sm" />
         </div>
       </header>
 
-      <main className="flex-1 max-w-[820px] w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+      <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
         {memuat ? (
-          <div className="h-44 rounded-[6px] border border-[var(--rule)] bg-[var(--sheet)] animate-pulse" />
+          <div className="h-44 rounded-2xl border border-line bg-bg animate-pulse" />
         ) : galat || !hasil ? (
-          <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-6 text-center">
-            <p className="font-bold text-[#15171C]">{galat || "Hasil tidak ditemukan."}</p>
-            <Link
-              href="/cbt/beranda"
-              className="mt-4 inline-flex ljk-btn-primary px-5 min-h-[42px] items-center text-[14px]"
-            >
-              Kembali ke beranda CBT
-            </Link>
-          </div>
+          <EmptyState
+            ikon={<AlertCircle size={26} />}
+            judul={galat || "Hasil tidak ditemukan"}
+            deskripsi="Kembali ke beranda CBT untuk melihat daftar ujianmu."
+            aksi={
+              <Button asChild>
+                <Link href="/cbt/beranda">Kembali ke beranda CBT</Link>
+              </Button>
+            }
+          />
         ) : (
           <>
             {/* Kartu Ringkasan Hasil */}
-            <section className="bg-[var(--sheet)] border-[1.5px] border-[#15171C] rounded-[6px] overflow-hidden">
+            <Card padding="none" className="overflow-hidden">
               <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                <div>
-                  <StempelStatus status="selesai" label="LEMBAR JAWABAN DITERIMA" />
-                  <h1 className="mt-3 font-ljk-sans font-extrabold text-[24px] sm:text-[28px] leading-tight tracking-[-0.025em] text-[#15171C]">
+                <div className="min-w-0">
+                  <Badge variant="siap">
+                    <CheckCircle2 size={14} />
+                    <span>Jawaban diterima</span>
+                  </Badge>
+                  <h1 className="mt-3 text-[24px] sm:text-[28px] font-bold tracking-tight text-ink leading-tight">
                     {hasil.judulUjian}
                   </h1>
-                  <p className="mt-1.5 text-[13.5px] text-[var(--muted)]">
+                  <p className="mt-1.5 text-[15px] text-text-2">
                     {hasil.nama} · Durasi pengerjaan {hasil.waktuSelesaiMnt} menit
                   </p>
-                  <p className="mt-1 text-[13px] text-[var(--muted)]">
+                  <p className="mt-1 text-[14px] text-text-2">
                     {LABEL_ALASAN[hasil.alasanKumpul] || "Terkumpul"}
                   </p>
                 </div>
 
                 {hasil.tampilkanNilai ? (
-                  <div className="border-t sm:border-t-0 sm:border-l border-dashed border-[var(--rule)] pt-4 sm:pt-0 sm:pl-7 text-left sm:text-center shrink-0">
-                    <div className="font-ljk-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ljk-ink)]">
-                      NILAI AKHIR
+                  <div className="border-t sm:border-t-0 sm:border-l border-line pt-4 sm:pt-0 sm:pl-7 text-left sm:text-center shrink-0">
+                    <div className="text-[14px] font-medium text-text-2">
+                      Nilai akhir
                     </div>
-                    <div className="font-ljk-mono font-semibold text-[48px] leading-none text-[#15171C] mt-1">
+                    <div className="tabular-angka font-bold text-[48px] leading-none text-brand mt-1.5">
                       {hasil.nilaiAkhir ?? hasil.nilai ?? 0}
                     </div>
                   </div>
                 ) : (
-                  <div className="border-t sm:border-t-0 sm:border-l border-dashed border-[var(--rule)] pt-4 sm:pt-0 sm:pl-7 text-[13px] text-[var(--muted)] max-w-[200px]">
+                  <div className="border-t sm:border-t-0 sm:border-l border-line pt-4 sm:pt-0 sm:pl-7 text-[14px] text-text-2 max-w-[220px]">
                     Nilai akan diumumkan oleh panitia sesuai jadwal.
                   </div>
                 )}
               </div>
 
               {hasil.tampilkanNilai && (
-                <div className="grid grid-cols-3 border-t border-[var(--rule)] divide-x divide-[var(--rule)] bg-[var(--paper)]/45 text-center">
-                  <div className="py-3.5 px-2">
-                    <div className="font-ljk-mono text-[20px] font-semibold text-[var(--ok-fg)]">
+                <div className="grid grid-cols-3 border-t border-line divide-x divide-line bg-bg-soft text-center">
+                  <div className="py-4 px-2">
+                    <div className="tabular-angka text-[22px] font-bold text-primary">
                       {hasil.benar ?? 0}
                     </div>
-                    <div className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
-                      Benar
-                    </div>
+                    <div className="text-[13px] text-text-2 mt-0.5">Benar</div>
                   </div>
-                  <div className="py-3.5 px-2">
-                    <div className="font-ljk-mono text-[20px] font-semibold text-[var(--ljk-danger)]">
+                  <div className="py-4 px-2">
+                    <div className="tabular-angka text-[22px] font-bold text-danger">
                       {hasil.salah ?? 0}
                     </div>
-                    <div className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
-                      Salah
-                    </div>
+                    <div className="text-[13px] text-text-2 mt-0.5">Salah</div>
                   </div>
-                  <div className="py-3.5 px-2">
-                    <div className="font-ljk-mono text-[20px] font-semibold text-[#15171C]">
+                  <div className="py-4 px-2">
+                    <div className="tabular-angka text-[22px] font-bold text-ink">
                       {hasil.uraianCount}
                     </div>
-                    <div className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
-                      Uraian
-                    </div>
+                    <div className="text-[13px] text-text-2 mt-0.5">Uraian</div>
                   </div>
                 </div>
               )}
-            </section>
+            </Card>
 
             {hasil.uraianCount > 0 && (
-              <div className="px-4 py-3 rounded-[6px] border border-[var(--ragu-line)] bg-[var(--ragu)]/60 text-[13.5px] text-[#7A4700]">
-                Terdapat {hasil.uraianCount} butir soal uraian/isian tanpa kunci yang menunggu
-                koreksi panitia. Nilai akhir akan diperbarui setelah dikoreksi.
+              <div className="px-4 py-3.5 rounded-xl border border-ragu-line bg-ragu-bg text-[14px] text-ragu-ink">
+                Terdapat {hasil.uraianCount} butir soal uraian/isian tanpa kunci
+                yang menunggu koreksi panitia. Nilai akhir akan diperbarui setelah
+                dikoreksi.
               </div>
             )}
 
             {/* Pembahasan (hanya tampil jika diizinkan admin) */}
             {hasil.tampilkanPembahasan && hasil.pembahasan.length > 0 && (
               <section className="space-y-4">
-                <div className="border-b-[2px] border-[#15171C] pb-2 flex items-baseline justify-between">
-                  <h2 className="font-ljk-sans font-bold text-[18px] text-[#15171C]">
+                <div className="flex items-baseline justify-between border-b border-line pb-3">
+                  <h2 className="text-[20px] font-bold text-ink">
                     Pembahasan soal
                   </h2>
-                  <span className="font-ljk-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
-                    {hasil.pembahasan.length} BUTIR
+                  <span className="text-[14px] text-text-2">
+                    {hasil.pembahasan.length} soal
                   </span>
                 </div>
 
                 <div className="space-y-4">
                   {hasil.pembahasan.map((item) => {
                     const jawabanTeks =
-                      item.jawabanPeserta && typeof item.jawabanPeserta === "object"
-                        ? Object.entries(item.jawabanPeserta as Record<string, string>)
+                      item.jawabanPeserta &&
+                      typeof item.jawabanPeserta === "object"
+                        ? Object.entries(
+                            item.jawabanPeserta as Record<string, string>
+                          )
                             .map(([k, v]) => `${k} → ${v}`)
                             .join("; ")
                         : String(item.jawabanPeserta || "—");
 
                     const kunciTeks =
                       item.pasanganKunci && item.pasanganKunci.length
-                        ? item.pasanganKunci.map((p) => `${p.kiri} → ${p.kanan}`).join("; ")
+                        ? item.pasanganKunci
+                            .map((p) => `${p.kiri} → ${p.kanan}`)
+                            .join("; ")
                         : item.kunci || "—";
 
                     return (
-                      <div
-                        key={item.id}
-                        className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[6px] p-5 space-y-3"
-                      >
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span className="font-ljk-mono text-[13px] font-semibold text-[var(--ljk-ink)]">
-                            SOAL {item.urutan} · {item.tipe.toUpperCase()}
+                      <Card key={item.id} padding="md" className="space-y-3.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <Badge variant="netral">
+                            Soal nomor {item.urutan}
+                          </Badge>
+                          <span className="text-[13px] text-text-2 capitalize">
+                            {item.tipe}
                           </span>
                         </div>
                         <div
-                          className="text-[15px] text-[#15171C] leading-relaxed [&_svg]:max-w-full"
-                          dangerouslySetInnerHTML={{ __html: soalKeHtml(item.pertanyaan) }}
+                          className="text-[16px] text-ink leading-relaxed [&_svg]:max-w-full"
+                          dangerouslySetInnerHTML={{
+                            __html: soalKeHtml(item.pertanyaan),
+                          }}
                         />
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-[13.5px]">
-                          <div className="p-3 rounded-[6px] bg-[var(--paper)] border border-[var(--rule)]">
-                            <div className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
-                              JAWABANMU
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[14px]">
+                          <div className="p-3.5 rounded-xl bg-bg-soft border border-line">
+                            <div className="text-[13px] text-text-2">
+                              Jawabanmu
                             </div>
-                            <div className="mt-1 font-semibold text-[#15171C]">
+                            <div className="mt-1 font-semibold text-ink">
                               {jawabanTeks}
                             </div>
                           </div>
-                          <div className="p-3 rounded-[6px] bg-[var(--ok-bg)]/60 border border-[var(--ok-fg)]/20">
-                            <div className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ok-fg)]">
-                              KUNCI JAWABAN
+                          <div className="p-3.5 rounded-xl bg-mint border border-brand/20">
+                            <div className="text-[13px] text-brand">
+                              Kunci jawaban
                             </div>
-                            <div className="mt-1 font-semibold text-[var(--ok-fg)]">
+                            <div className="mt-1 font-semibold text-brand">
                               {kunciTeks}
                             </div>
                           </div>
                         </div>
                         {item.pembahasan && (
-                          <div className="pt-2 border-t border-[var(--rule)] text-[13.5px] text-[var(--muted)] leading-relaxed">
-                            <span className="font-ljk-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ljk-ink)] block mb-1">
-                              PEMBAHASAN
+                          <div className="pt-3 border-t border-line text-[14px] text-text-2 leading-relaxed">
+                            <span className="font-semibold text-ink block mb-1">
+                              Pembahasan
                             </span>
                             {item.pembahasan}
                           </div>
                         )}
-                      </div>
+                      </Card>
                     );
                   })}
                 </div>
@@ -258,12 +269,9 @@ function HasilUjianInner() {
             )}
 
             <div className="pt-2 flex items-center justify-end">
-              <Link
-                href="/cbt/beranda"
-                className="ljk-btn-primary px-6 min-h-[46px] inline-flex items-center text-[14.5px]"
-              >
-                Kembali ke beranda CBT
-              </Link>
+              <Button asChild>
+                <Link href="/cbt/beranda">Kembali ke beranda CBT</Link>
+              </Button>
             </div>
           </>
         )}

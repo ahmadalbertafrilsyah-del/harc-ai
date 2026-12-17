@@ -21,7 +21,8 @@ export default function BannerPasangPwa() {
 
     const sudahStandalone =
       window.matchMedia?.("(display-mode: standalone)").matches ||
-      (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+      (window.navigator as Navigator & { standalone?: boolean }).standalone ===
+        true;
     if (sudahStandalone) return;
 
     try {
@@ -46,7 +47,8 @@ export default function BannerPasangPwa() {
     };
 
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
-    return () => window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+    return () =>
+      window.removeEventListener("beforeinstallprompt", onBeforeInstall);
   }, []);
 
   const tutup = () => {
@@ -71,12 +73,12 @@ export default function BannerPasangPwa() {
   if (ditutup || (!deferredPrompt && !isIosManual)) return null;
 
   return (
-    <div className="border-b border-[var(--rule)] bg-[var(--sheet)]">
+    <div className="border-b border-line bg-mint-2">
       <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 min-w-0 text-[13px] text-[#15171C]">
+        <div className="flex items-center gap-2.5 min-w-0 text-[14px] text-ink">
           {isIosManual ? (
             <>
-              <Share size={16} strokeWidth={2} className="text-[var(--ljk-ink)] shrink-0" />
+              <Share size={17} strokeWidth={2} className="text-brand shrink-0" />
               <p className="truncate sm:whitespace-normal">
                 Pasang <strong>HARC-AI</strong> di layar utama: ketuk{" "}
                 <span className="font-semibold">Bagikan</span> lalu{" "}
@@ -85,9 +87,14 @@ export default function BannerPasangPwa() {
             </>
           ) : (
             <>
-              <Download size={16} strokeWidth={2} className="text-[var(--ljk-ink)] shrink-0" />
+              <Download
+                size={17}
+                strokeWidth={2}
+                className="text-brand shrink-0"
+              />
               <p className="truncate sm:whitespace-normal">
-                Pasang aplikasi <strong>HARC-AI</strong> agar akses ujian CBT lebih cepat di perangkatmu.
+                Pasang aplikasi <strong>HARC-AI</strong> agar akses ujian CBT
+                lebih cepat di perangkatmu.
               </p>
             </>
           )}
@@ -97,7 +104,7 @@ export default function BannerPasangPwa() {
             <button
               type="button"
               onClick={pasang}
-              className="ljk-btn-primary px-3 py-1.5 text-[12px] min-h-[34px]"
+              className="px-3.5 py-1.5 min-h-[38px] rounded-[10px] bg-primary hover:bg-primary-hover text-white text-[14px] font-bold transition-colors"
             >
               Pasang
             </button>
@@ -106,9 +113,9 @@ export default function BannerPasangPwa() {
             type="button"
             onClick={tutup}
             aria-label="Tutup banner pasang aplikasi"
-            className="p-1.5 text-[var(--muted)] hover:text-[#15171C] rounded-[6px]"
+            className="p-2 text-text-2 hover:text-ink rounded-lg"
           >
-            <X size={16} strokeWidth={2} />
+            <X size={17} strokeWidth={2} />
           </button>
         </div>
       </div>
