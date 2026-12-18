@@ -338,7 +338,7 @@ export default function TabPesertaCbt({
               Unduh respons Google Formulir sebagai .xlsx atau .csv, lalu unggah di sini untuk
               memetakan kolom email dan nama.
             </p>
-            <label className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px] inline-flex items-center gap-2 cursor-pointer">
+            <label className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px] inline-flex items-center gap-2 cursor-pointer hover:border-primary/60">
               <FileSpreadsheet size={16} />
               <span>Pilih file CSV / XLSX</span>
               <input
@@ -369,14 +369,14 @@ export default function TabPesertaCbt({
                   value={tautanCsv}
                   onChange={(e) => setTautanCsv(e.target.value)}
                   placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv"
-                  className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none pl-9"
+                  className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none pl-9 focus:bg-bg"
                 />
               </div>
               <button
                 type="button"
                 disabled={sedangSync || !tautanCsv.trim()}
                 onClick={() => void handleSyncSheets()}
-                className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[46px] text-[13px] inline-flex items-center gap-1.5 shrink-0"
+                className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[46px] text-[13px] inline-flex items-center gap-1.5 shrink-0 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
               >
                 {sedangSync ? (
                   <Loader2 size={15} className="animate-spin" />
@@ -403,7 +403,7 @@ export default function TabPesertaCbt({
                 <select
                   value={kolomEmail}
                   onChange={(e) => setKolomEmail(e.target.value)}
-                  className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+                  className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
                 >
                   {kolomHeader.map((h) => (
                     <option key={h} value={h}>
@@ -419,7 +419,7 @@ export default function TabPesertaCbt({
                 <select
                   value={kolomNama}
                   onChange={(e) => setKolomNama(e.target.value)}
-                  className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+                  className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
                 >
                   <option value="">(Tidak ada)</option>
                   {kolomHeader.map((h) => (
@@ -436,7 +436,7 @@ export default function TabPesertaCbt({
                 <select
                   value={kelasTargetImpor}
                   onChange={(e) => setKelasTargetImpor(e.target.value)}
-                  className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+                  className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
                 >
                   <option value="">Umum (semua kelas terbuka)</option>
                   {kelasList.map((k) => (
@@ -495,7 +495,7 @@ export default function TabPesertaCbt({
                     setBarisImpor([]);
                     setKolomHeader([]);
                   }}
-                  className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[40px] text-[13px]"
+                  className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[40px] text-[13px] hover:border-primary/60"
                 >
                   Batal
                 </button>
@@ -503,7 +503,7 @@ export default function TabPesertaCbt({
                   type="button"
                   disabled={sedangSimpanImpor}
                   onClick={() => void simpanImpor()}
-                  className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[40px] text-[13px]"
+                  className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[40px] text-[13px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                 >
                   {sedangSimpanImpor ? "Menyimpan..." : "Simpan ke whitelist"}
                 </button>
@@ -529,19 +529,19 @@ export default function TabPesertaCbt({
               value={emailManual}
               onChange={(e) => setEmailManual(e.target.value)}
               placeholder="email@peserta.com"
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none sm:col-span-4"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none sm:col-span-4 focus:bg-bg"
             />
             <input
               type="text"
               value={namaManual}
               onChange={(e) => setNamaManual(e.target.value)}
               placeholder="Nama peserta"
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none sm:col-span-3"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none sm:col-span-3 focus:bg-bg"
             />
             <select
               value={kelasManual}
               onChange={(e) => setKelasManual(e.target.value)}
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none sm:col-span-3"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none sm:col-span-3 focus:bg-bg"
             >
               <option value="">Kelas (opsional)</option>
               {kelasList.map((k) => (
@@ -553,7 +553,7 @@ export default function TabPesertaCbt({
             <button
               type="button"
               onClick={() => void tambahManual()}
-              className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 sm:col-span-2 min-h-[46px] text-[13px] inline-flex items-center justify-center gap-1"
+              className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 sm:col-span-2 min-h-[46px] text-[13px] inline-flex items-center justify-center gap-1 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
             >
               <Plus size={15} />
               <span>Tambah</span>
@@ -579,7 +579,7 @@ export default function TabPesertaCbt({
               await navigator.clipboard.writeText(tautanReset.link);
               setSalinReset(true);
             }}
-            className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[38px] text-[12.5px] inline-flex items-center gap-1.5 shrink-0"
+            className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[38px] text-[12.5px] inline-flex items-center gap-1.5 shrink-0 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
           >
             {salinReset ? <Check size={14} /> : <Copy size={14} />}
             <span>{salinReset ? "Tautan tersalin" : "Salin tautan"}</span>
@@ -600,7 +600,7 @@ export default function TabPesertaCbt({
               value={cari}
               onChange={(e) => setCari(e.target.value)}
               placeholder="Cari nama atau email peserta..."
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none pl-10"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none pl-10 focus:bg-bg"
             />
           </div>
           <select
@@ -608,7 +608,7 @@ export default function TabPesertaCbt({
             onChange={(e) =>
               setFilterStatus(e.target.value as "semua" | "belum" | "sudah" | "nonaktif")
             }
-            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none sm:col-span-3"
+            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none sm:col-span-3 focus:bg-bg"
           >
             <option value="semua">Semua status</option>
             <option value="sudah">Sudah daftar</option>
@@ -618,7 +618,7 @@ export default function TabPesertaCbt({
           <select
             value={filterKelas}
             onChange={(e) => setFilterKelas(e.target.value)}
-            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none sm:col-span-3"
+            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none sm:col-span-3 focus:bg-bg"
           >
             <option value="semua">Semua kelas</option>
             {kelasList.map((k) => (

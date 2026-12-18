@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -161,14 +162,11 @@ export default function StatusKoleksiGuru() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="max-w-7xl mx-auto w-full space-y-4 md:space-y-5 pb-4">
-      {/* HEADER */}
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-line pb-4">
-        <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink`}>Koleksi & Status Dokumen</h1>
-          <p className="text-text-2 text-[12px] sm:text-sm mt-1.5 leading-relaxed">
-            Pantau status perangkat ajar Anda, revisi kapan saja dengan editor seperti Word, dan ekspor ke Word/PDF/Google.
-          </p>
-        </div>
+      <PageHeader
+        judul={"Koleksi & Status Dokumen"}
+        deskripsi={<>Pantau status perangkat ajar Anda, revisi kapan saja dengan editor seperti Word, dan ekspor ke Word/PDF/Google.</>}
+        aksi={
+          <>
         <div className="relative w-full sm:w-72 shrink-0">
           <Search className="absolute left-3 top-1/2 [transform:translateY(-50%)] text-text-2" size={16} />
           <input
@@ -176,10 +174,12 @@ export default function StatusKoleksiGuru() {
             placeholder="Cari mapel, tipe, atau materi..."
             value={cari}
             onChange={(e) => setCari(e.target.value)}
-            className="w-full min-h-[42px] pl-9 pr-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 "
+            className="w-full min-h-[42px] pl-9 pr-3 bg-bg-soft/60 border border-line-strong rounded-[14px] text-[13px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 focus:bg-bg "
           />
         </div>
-      </header>
+          </>
+        }
+      />
 
       {/* RINGKASAN */}
       <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
@@ -217,7 +217,7 @@ export default function StatusKoleksiGuru() {
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                className="bg-bg border border-line rounded-2xl p-4  hover:shadow-md hover:border-line-strong transition-all flex flex-col"
+                className="bg-bg border border-line/80 rounded-[20px] p-4 hover:shadow-md hover:border-primary/50 transition-all flex flex-col shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]"
               >
                 <div className="flex justify-between items-start gap-2 mb-2.5">
                   <span className="bg-bg-soft text-ink text-[10px] font-bold px-2 py-1 rounded-md border border-line truncate">{d.tipe}</span>
@@ -256,7 +256,7 @@ export default function StatusKoleksiGuru() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 24 }}
-              className="bg-bg w-full sm:max-w-6xl h-[92dvh] sm:h-[90dvh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+              className="bg-bg w-full sm:max-w-6xl h-[92dvh] sm:h-[90dvh] rounded-t-[26px] sm:rounded-[26px] shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] flex flex-col overflow-hidden"
             >
               {/* Header modal */}
               <div className="flex justify-between items-center gap-2 p-3 sm:p-4 border-b border-line bg-bg-soft shrink-0">
@@ -269,7 +269,7 @@ export default function StatusKoleksiGuru() {
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => setEditorBuka(true)}
-                    className="min-h-[38px] px-3.5 bg-primary hover:bg-primary-hover text-white rounded-lg text-[12px] font-bold flex items-center gap-1.5 transition-colors"
+                    className="min-h-[38px] px-3.5 bg-primary hover:bg-primary-hover text-white rounded-lg text-[12px] font-bold flex items-center gap-1.5 transition-colors shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                   >
                     <Pencil size={14} /> Revisi
                   </button>
@@ -362,7 +362,7 @@ export default function StatusKoleksiGuru() {
       <AnimatePresence>
         {isExportingGoogle && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-white/85 backdrop-blur-sm p-4">
-            <div className="flex flex-col items-center text-center p-6 bg-bg shadow-2xl rounded-2xl border border-line max-w-sm">
+            <div className="flex flex-col items-center text-center p-6 bg-bg shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] rounded-[22px] border border-line/80 max-w-sm">
               <Loader2 size={40} className={`animate-spin mb-4 ${googleType === "Docs" ? "text-role-blue-ink" : "text-primary"}`} />
               <h3 className={`font-bold text-base text-ink`}>Menyiapkan Format...</h3>
               <p className="text-xs text-text-2 mt-2">Menyalin dokumen ke memori untuk ditempel ke Google {googleType}.</p>
@@ -422,7 +422,7 @@ function KartuStat({ ikon: Ikon, label, nilai, nuansa }: { ikon: any; label: str
     rose: "bg-danger-bg text-danger border-danger/30",
   }[nuansa];
   return (
-    <div className="bg-bg border border-line rounded-2xl p-2.5 sm:p-4  flex flex-col sm:flex-row items-center text-center sm:text-left gap-1.5 sm:gap-3">
+    <div className="bg-bg border border-line/80 rounded-[22px] p-2.5 sm:p-4 flex flex-col sm:flex-row items-center text-center sm:text-left gap-1.5 sm:gap-3 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
       <span className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center border shrink-0 ${gaya}`}>
         <Ikon size={17} />
       </span>

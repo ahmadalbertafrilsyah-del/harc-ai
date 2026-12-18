@@ -35,7 +35,7 @@ export function ActionTile({
   tampilPanah = false,
   className = "",
 }: ActionTileProps) {
-  const baseClass = `group rounded-[18px] border border-line bg-bg p-4 sm:p-5 text-left transition-[transform,border-color,background-color] duration-150 hover:[transform:translateY(-2px)] hover:border-primary ui-focus flex flex-col sm:flex-row lg:flex-col items-start gap-3 sm:gap-3.5 cursor-pointer ${className}`;
+  const baseClass = `group rounded-[22px] border border-line/80 bg-bg shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)] p-4 sm:p-5 text-left transition-[transform,border-color,background-color] duration-150 hover:[transform:translateY(-2px)] hover:border-primary/50 ui-focus flex flex-col sm:flex-row lg:flex-col items-start gap-3 sm:gap-3.5 cursor-pointer ${className}`;
 
   const isi = (
     <>

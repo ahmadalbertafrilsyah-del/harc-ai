@@ -135,7 +135,7 @@ export default function TabKelasCbt({
         <button
           type="button"
           onClick={bukaBuatBaru}
-          className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px] inline-flex items-center justify-center gap-2 shrink-0"
+          className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px] inline-flex items-center justify-center gap-2 shrink-0 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
         >
           <Plus size={16} />
           <span>Buat kelas CBT</span>
@@ -173,7 +173,7 @@ export default function TabKelasCbt({
                 value={nama}
                 onChange={(e) => setNama(e.target.value)}
                 placeholder="Contoh: Tes Potensi Akademik — Gelombang 1"
-                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+                className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
               />
             </div>
 
@@ -187,12 +187,12 @@ export default function TabKelasCbt({
                     type="text"
                     readOnly
                     value={kode}
-                    className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka font-semibold tracking-[0.2em] uppercase"
+                    className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka font-semibold tracking-[0.2em] uppercase focus:bg-bg"
                   />
                   <button
                     type="button"
                     onClick={() => setKode(buatKodeKelas(6))}
-                    className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[46px] inline-flex items-center gap-1.5 text-[13px] shrink-0"
+                    className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[46px] inline-flex items-center gap-1.5 text-[13px] shrink-0 hover:border-primary/60"
                     title="Buat kode acak baru"
                   >
                     <RefreshCw size={15} />
@@ -212,7 +212,7 @@ export default function TabKelasCbt({
               value={deskripsi}
               onChange={(e) => setDeskripsi(e.target.value)}
               placeholder="Keterangan jadwal atau sasaran peserta"
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
             />
           </div>
 
@@ -233,14 +233,14 @@ export default function TabKelasCbt({
             <button
               type="button"
               onClick={() => setFormBuka(false)}
-              className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px]"
+              className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px] hover:border-primary/60"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={menyimpan}
-              className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[42px] text-[13.5px]"
+              className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[42px] text-[13.5px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
             >
               {menyimpan ? "Menyimpan..." : editId ? "Simpan perubahan" : "Simpan kelas"}
             </button>
@@ -366,7 +366,7 @@ export default function TabKelasCbt({
             <button
               type="button"
               onClick={() => setQrKelas(null)}
-              className="mt-5 inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 w-full min-h-[42px] text-[14px]"
+              className="mt-5 inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 w-full min-h-[42px] text-[14px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
             >
               Tutup
             </button>

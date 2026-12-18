@@ -164,7 +164,7 @@ export default function TabPantauCbt({
           <select
             value={ujianId}
             onChange={(e) => setUjianId(e.target.value)}
-            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
           >
             {ujianList.length === 0 && <option value="">Belum ada ujian</option>}
             {ujianList.map((u) => (

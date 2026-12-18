@@ -38,11 +38,11 @@ function MedaliLogoAnimasi({ ukuran = "md" }: { ukuran?: "sm" | "md" | "lg" }) {
   return (
     <div className={`relative ${dim.box} flex items-center justify-center select-none`}>
       <span
-        className="absolute inset-0 rounded-full border-2 border-line border-t-primary harc-orbit-slow"
+        className="absolute inset-0 rounded-full border border-line border-t-primary harc-orbit-slow"
         aria-hidden="true"
       />
       <span
-        className={`relative ${dim.medali} rounded-2xl bg-bg border border-line flex items-center justify-center overflow-hidden`}
+        className={`relative ${dim.medali} rounded-[22px] bg-bg border border-line/80 flex items-center justify-center overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

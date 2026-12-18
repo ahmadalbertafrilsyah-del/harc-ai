@@ -176,7 +176,7 @@ export default function EditorDokumen({
           <button
             onClick={simpan}
             disabled={menyimpan}
-            className="min-h-[38px] px-4 bg-primary hover:bg-primary-hover text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-60"
+            className="min-h-[38px] px-4 bg-primary hover:bg-primary-hover text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-60 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
           >
             {menyimpan ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />} Simpan
           </button>
@@ -258,7 +258,7 @@ export default function EditorDokumen({
                 onChange={(e) => setPromptKustom(e.target.value)}
                 onMouseDown={(e) => e.stopPropagation()}
                 placeholder="Atau tulis instruksi sendiri, mis. 'ubah ke bentuk soal cerita'"
-                className="flex-1 min-h-[38px] px-3 bg-bg border border-line-strong rounded-lg text-[12px] outline-none focus:border-primary"
+                className="flex-1 min-h-[38px] px-3 bg-bg-soft/60 border border-line-strong rounded-[14px] text-[12px] outline-none focus:border-primary focus:bg-bg"
               />
               <button
                 onMouseDown={(e) => e.preventDefault()}
@@ -378,7 +378,7 @@ function DialogGambar({
 
   return (
     <div className="fixed inset-0 z-[90] bg-ink/50 backdrop-blur-sm flex items-center justify-center p-4" onClick={onTutup}>
-      <div className="bg-bg w-full max-w-md rounded-2xl shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
+      <div className="bg-bg w-full max-w-md rounded-[26px] shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] overflow-hidden" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between px-4 py-3 border-b border-line bg-bg-soft">
           <h4 className="text-sm font-bold text-ink flex items-center gap-2"><ImagePlus size={16} className="text-role-blue-ink" /> Sisipkan Gambar</h4>
           <button onClick={onTutup} aria-label="Tutup" className="text-text-2 hover:text-danger"><X size={16} /></button>
@@ -401,13 +401,13 @@ function DialogGambar({
                 value={deskripsi}
                 onChange={(e) => setDeskripsi(e.target.value)}
                 placeholder="Deskripsikan gambar, mis. 'ilustrasi siklus air di alam'"
-                className="w-full p-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary resize-y"
+                className="w-full p-3 bg-bg-soft/60 border border-line-strong rounded-[14px] text-[13px] outline-none focus:border-primary resize-y focus:bg-bg"
               />
               {error && <p className="text-[11px] text-danger font-semibold">{error}</p>}
               <button
                 onClick={buatGambar}
                 disabled={membuat || !deskripsi.trim()}
-                className="w-full min-h-[44px] bg-primary hover:bg-primary-hover text-white rounded-xl text-[13px] font-bold flex items-center justify-center gap-2 disabled:opacity-60"
+                className="w-full min-h-[44px] bg-primary hover:bg-primary-hover text-white rounded-[14px] text-[13px] font-bold flex items-center justify-center gap-2 disabled:opacity-60 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
               >
                 {membuat ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />} Buat & Sisipkan
               </button>
@@ -419,12 +419,12 @@ function DialogGambar({
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://... alamat gambar"
-                className="w-full min-h-[44px] px-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary"
+                className="w-full min-h-[44px] px-3 bg-bg-soft/60 border border-line-strong rounded-[14px] text-[13px] outline-none focus:border-primary focus:bg-bg"
               />
               <button
                 onClick={() => url.trim() && onSisip(url.trim(), "")}
                 disabled={!url.trim()}
-                className="w-full min-h-[44px] bg-primary hover:bg-primary-hover text-white rounded-xl text-[13px] font-bold disabled:opacity-60"
+                className="w-full min-h-[44px] bg-primary hover:bg-primary-hover text-white rounded-[14px] text-[13px] font-bold disabled:opacity-60 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
               >
                 Sisipkan
               </button>

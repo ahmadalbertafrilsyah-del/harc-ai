@@ -347,7 +347,7 @@ export default function ChatbotGuruGeminiStyle() {
                     <button
                       key={teks}
                       onClick={() => { setInput(teks); setTimeout(() => textareaRef.current?.focus(), 0); }}
-                      className="group flex items-start gap-3 text-left p-3.5 bg-bg border border-line rounded-2xl hover:border-line-strong hover:bg-role-blue-bg transition-colors  active:scale-[0.99]"
+                      className="group flex items-start gap-3 text-left p-3.5 bg-bg border border-line/80 rounded-[20px] hover:border-primary/50 hover:bg-role-blue-bg transition-colors active:scale-[0.99] shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]"
                     >
                       <span className="w-8 h-8 rounded-xl bg-role-blue-bg text-role-blue-ink flex items-center justify-center shrink-0 group-hover:bg-role-blue-bg transition-colors">
                         <Ikon size={15} />

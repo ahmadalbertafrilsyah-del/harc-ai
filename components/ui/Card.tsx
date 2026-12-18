@@ -24,7 +24,7 @@ export function Card({
 }: CardProps) {
   return (
     <div
-      className={`rounded-[18px] border border-line ${
+      className={`rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)] ${
         muted ? "bg-bg-soft" : "bg-bg"
       } ${PADDING_CLASSES[padding]} ${className}`}
       {...props}

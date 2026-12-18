@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   addDoc,
@@ -270,33 +271,26 @@ export default function AdminCbtPage() {
       ================================================================ */}
       {!kelasAktif ? (
         <>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-[2px] border-[#15171C] pb-5">
-            <div>
-              <p className="tabular-angka text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ui-brand)]">
-                ADMIN CBT
-              </p>
-              <h1 className="mt-1  font-extrabold text-[26px] sm:text-[30px] leading-tight tracking-[-0.03em] text-[#15171C]">
-                Kelas &amp; Ujian CBT
-              </h1>
-              <p className="mt-1 text-[13.5px] text-[var(--text-2)]">
-                Buat kelas untuk mendapatkan kode unik 6 karakter, lalu buka kelas untuk mengelola
-                Database Peserta (NISN), Bank Soal, Nilai, dan Pengaturan Ujian.
-              </p>
-            </div>
-            <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+          <PageHeader
+            judul={"Kelas & Ujian CBT"}
+            deskripsi={<>Buat kelas untuk mendapatkan kode unik 6 karakter, lalu buka kelas untuk mengelola
+                Database Peserta (NISN), Bank Soal, Nilai, dan Pengaturan Ujian.</>}
+            aksi={
+              <>
               <button
                 type="button"
                 onClick={() => {
                   setKodeKelas(buatKodeKelas(6));
                   setFormBuatBuka(true);
                 }}
-                className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px] inline-flex items-center gap-1.5"
+                className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px] inline-flex items-center gap-1.5 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
               >
                 <Plus size={16} />
                 <span>Buat Kelas CBT</span>
               </button>
-            </div>
-          </div>
+              </>
+            }
+          />
 
           {formBuatBuka && (
             <form
@@ -322,7 +316,7 @@ export default function AdminCbtPage() {
                     value={namaKelas}
                     onChange={(e) => setNamaKelas(e.target.value)}
                     placeholder="Contoh: Ujian Seleksi Gelombang 1"
-                    className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+                    className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
                   />
                 </div>
                 <div>
@@ -334,12 +328,12 @@ export default function AdminCbtPage() {
                       type="text"
                       readOnly
                       value={kodeKelas}
-                      className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka font-semibold tracking-[0.2em]"
+                      className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka font-semibold tracking-[0.2em] focus:bg-bg"
                     />
                     <button
                       type="button"
                       onClick={() => setKodeKelas(buatKodeKelas(6))}
-                      className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[46px] inline-flex items-center gap-1.5 text-[13px] shrink-0"
+                      className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[46px] inline-flex items-center gap-1.5 text-[13px] shrink-0 hover:border-primary/60"
                     >
                       <RefreshCw size={14} />
                       <span>Acak</span>
@@ -356,21 +350,21 @@ export default function AdminCbtPage() {
                   value={deskripsiKelas}
                   onChange={(e) => setDeskripsiKelas(e.target.value)}
                   placeholder="Keterangan singkat kelas CBT"
-                  className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+                  className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
                 />
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setFormBuatBuka(false)}
-                  className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px]"
+                  className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px] hover:border-primary/60"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={menyimpanKelas}
-                  className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[42px] text-[13.5px]"
+                  className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[42px] text-[13.5px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                 >
                   {menyimpanKelas ? "Membuat..." : "Buat kelas & buka"}
                 </button>
@@ -457,7 +451,7 @@ export default function AdminCbtPage() {
                           setKelasTerpilihId(k.id);
                           setSubHalaman("database");
                         }}
-                        className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[38px] text-[13px]"
+                        className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[38px] text-[13px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                       >
                         Kelola Kelas
                       </button>
@@ -493,13 +487,13 @@ export default function AdminCbtPage() {
                     value={cariAkun}
                     onChange={(e) => setCariAkun(e.target.value)}
                     placeholder="Cari nama, NISN, email..."
-                    className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none pl-10 min-h-[42px]"
+                    className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none pl-10 min-h-[42px] focus:bg-bg"
                   />
                 </div>
                 <select
                   value={filterKelasAkun}
                   onChange={(e) => setFilterKelasAkun(e.target.value)}
-                  className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px] sm:w-[210px]"
+                  className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px] sm:w-[210px] focus:bg-bg"
                 >
                   <option value="semua">Semua kelas</option>
                   <option value="belum">Belum gabung kelas</option>
@@ -528,7 +522,7 @@ export default function AdminCbtPage() {
                     await navigator.clipboard.writeText(tautanReset.link);
                     setSalinReset(true);
                   }}
-                  className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[38px] text-[12.5px] inline-flex items-center gap-1.5 shrink-0"
+                  className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[38px] text-[12.5px] inline-flex items-center gap-1.5 shrink-0 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                 >
                   {salinReset ? <Check size={14} /> : <Copy size={14} />}
                   <span>{salinReset ? "Tersalin" : "Salin tautan"}</span>
@@ -703,7 +697,7 @@ export default function AdminCbtPage() {
               <button
                 type="button"
                 onClick={() => void salin(kelasAktif.kode, kelasAktif.id)}
-                className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[13px] inline-flex items-center gap-1.5"
+                className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[13px] inline-flex items-center gap-1.5 hover:border-primary/60"
               >
                 {salinKode === kelasAktif.id ? <Check size={14} /> : <Copy size={14} />}
                 <span>{salinKode === kelasAktif.id ? "Kode tersalin" : "Salin kode"}</span>
@@ -711,7 +705,7 @@ export default function AdminCbtPage() {
               <button
                 type="button"
                 onClick={() => setQrKelas(kelasAktif)}
-                className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[13px] inline-flex items-center gap-1.5"
+                className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[13px] inline-flex items-center gap-1.5 hover:border-primary/60"
               >
                 <QrCode size={14} />
                 <span>QR</span>
@@ -799,7 +793,7 @@ export default function AdminCbtPage() {
             <button
               type="button"
               onClick={() => setQrKelas(null)}
-              className="mt-5 inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 w-full min-h-[42px] text-[14px]"
+              className="mt-5 inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 w-full min-h-[42px] text-[14px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
             >
               Tutup
             </button>

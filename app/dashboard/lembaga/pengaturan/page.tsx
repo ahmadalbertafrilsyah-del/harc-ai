@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion } from "framer-motion";
 import { Building, Mail, User, Save, Loader2, Hash } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -87,14 +88,12 @@ export default function PengaturanLembaga() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-4xl mx-auto space-y-5 md:space-y-6 pb-4">
       
-      <div className="pb-4 md:pb-5 border-b border-line">
-        <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink`}>Pengaturan Profil</h1>
-        <p className="text-text-2 text-xs sm:text-sm mt-1.5">
-          Kelola informasi identitas lembaga dan narahubung yang bertanggung jawab.
-        </p>
-      </div>
+      <PageHeader
+        judul={"Pengaturan Profil"}
+        deskripsi={<>Kelola informasi identitas lembaga dan narahubung yang bertanggung jawab.</>}
+      />
 
-      <div className="bg-bg rounded-2xl  border border-line overflow-hidden">
+      <div className="bg-bg rounded-[22px] border border-line/80 overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <div className="p-4 sm:p-6 border-b border-line bg-bg-soft flex items-center gap-3">
           <Building className="text-purple-600 shrink-0" size={20} />
           <h2 className={`text-base sm:text-lg font-bold text-ink`}>Identitas Lembaga</h2>

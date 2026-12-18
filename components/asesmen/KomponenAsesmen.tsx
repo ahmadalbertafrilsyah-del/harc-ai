@@ -159,7 +159,7 @@ export function PemilihKelas({
 }) {
   if (kelasList.length === 0) return null;
   return (
-    <div className="bg-bg rounded-2xl border border-line p-4">
+    <div className="bg-bg rounded-[22px] border border-line/80 p-4 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
       <label className="block text-[13px] font-bold text-text-2 mb-2">Kelas</label>
       <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
         {kelasList.map((k) => (
@@ -201,7 +201,7 @@ export function KartuUjian({
   const hanyaSekali = ujian.pengaturan?.hanyaSekali !== false;
   const izinkanAI = ujian.pengaturan?.izinkanBantuanAI !== false;
   return (
-    <div className="bg-bg rounded-2xl border border-line p-4 flex flex-col">
+    <div className="bg-bg rounded-[22px] border border-line/80 p-4 flex flex-col shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
@@ -417,14 +417,14 @@ export function TabelHasil({
           )}
           <button
             onClick={unduhCsv}
-            className="min-h-[42px] px-3.5 bg-bg border border-line-strong rounded-xl text-[13px] font-bold text-ink hover:bg-bg-soft flex items-center gap-1.5 transition-colors"
+            className="min-h-[42px] px-3.5 bg-bg border border-line-strong rounded-[14px] text-[13px] font-bold text-ink hover:bg-mint/50 flex items-center gap-1.5 transition-colors hover:border-primary/60"
           >
             <Download size={15} /> Unduh CSV
           </button>
         </div>
       </div>
 
-      <div className="bg-bg rounded-2xl border border-line overflow-hidden">
+      <div className="bg-bg rounded-[22px] border border-line/80 overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <div className="overflow-x-auto custom-scrollbar">
           <table className="w-full text-[13px] min-w-[640px]">
             <thead className="bg-bg-soft border-b border-line">
@@ -627,7 +627,7 @@ export function ModalKoleksi({
   return (
     <AnimatePresence>
       {buka && (
-        <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-ink/50 sm:p-4">
+        <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-ink/40 sm:p-4 backdrop-blur-sm">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}

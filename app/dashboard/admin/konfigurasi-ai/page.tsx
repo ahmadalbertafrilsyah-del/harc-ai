@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion, AnimatePresence } from "framer-motion";
 import { Save, Loader2, CheckCircle2, AlertCircle, Code2, Sliders } from "lucide-react";
 import { useState, FormEvent, useEffect } from "react";
@@ -62,21 +63,10 @@ export default function KonfigurasiAI() {
   return (
     <motion.main initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="max-w-5xl mx-auto space-y-5 pb-4">
       
-      {/* HEADER DESKTOP */}
-      <header className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5">
-        <div>
-          <h1 className={`text-2xl md:text-3xl font-bold text-ink`}>Konfigurasi Prompt AI</h1>
-          <p className="text-text-2 text-sm mt-1">Kendalikan parameter dan instruksi dasar Large Language Model (LLM).</p>
-        </div>
-      </header>
-
-      {/* HEADER MOBILE (App-Like Card) */}
-      <div className="md:hidden bg-primary   rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
-        <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
-        <span className="text-xs font-medium text-brand uppercase tracking-wider">Engine Controller</span>
-        <h2 className={`text-xl font-bold mt-1`}>Pengaturan Sistem AI</h2>
-        <p className="text-xs text-brand mt-1">Sesuaikan perilaku respon AI sesuai standar modul.</p>
-      </div>
+      <PageHeader
+        judul={"Konfigurasi Prompt AI"}
+        deskripsi={"Kendalikan parameter dan instruksi dasar Large Language Model (LLM)."}
+      />
 
       {/* NOTIFIKASI */}
       <AnimatePresence>
@@ -109,7 +99,7 @@ export default function KonfigurasiAI() {
           </div>
           
           {/* SLIDER KREATIVITAS */}
-          <div className="bg-bg p-4 rounded-2xl border border-line ">
+          <div className="bg-bg p-4 rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)] ">
             <div className="flex justify-between items-center mb-3">
               <label htmlFor="temp-slider" className="text-xs font-bold text-ink flex items-center gap-2">
                 <Sliders size={14} className="text-brand"/> Kreativitas AI
@@ -131,7 +121,7 @@ export default function KonfigurasiAI() {
         </aside>
 
         {/* EDITOR PROMPT */}
-        <section className="lg:col-span-3 bg-bg rounded-2xl  border border-line overflow-hidden flex flex-col">
+        <section className="lg:col-span-3 bg-bg rounded-[22px] border border-line/80 overflow-hidden flex flex-col shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
           <form onSubmit={handleSimpan} className="flex flex-col h-[55vh] lg:h-[500px]">
             <div className="bg-ink text-text-2 px-4 py-3.5 flex justify-between items-center border-b border-ink">
               <div className="flex items-center gap-2 min-w-0">

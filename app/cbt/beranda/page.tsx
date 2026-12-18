@@ -251,7 +251,7 @@ function InputKodeEnamKotak({
           onChange={(e) => updateAt(idx, e.target.value)}
           onKeyDown={(e) => handleKeyDown(idx, e)}
           onPaste={handlePaste}
-          className="h-12 w-full rounded-[10px] border border-line-strong bg-bg text-center uppercase tabular-angka text-[18px] font-bold text-ink focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-bg-soft disabled:opacity-60"
+          className="h-12 w-full rounded-[14px] border border-line-strong bg-bg-soft/60 text-center uppercase tabular-angka text-[18px] font-bold text-ink focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-bg-soft disabled:opacity-60 focus:bg-bg"
         />
       ))}
     </div>
@@ -1118,7 +1118,7 @@ function BerandaPesertaInner() {
                         <Link
                           key={k.id}
                           href={`/cbt/kelas/${k.id}`}
-                          className="ui-focus block rounded-2xl border border-line bg-bg hover:border-primary p-5 transition-colors"
+                          className="ui-focus block rounded-[20px] border border-line/80 bg-bg hover:border-primary p-5 transition-colors shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <Badge variant="siap">{k.kode}</Badge>
@@ -1176,7 +1176,7 @@ function BerandaPesertaInner() {
                           )}
                         </div>
                         <div className="flex flex-col items-start sm:items-center gap-1">
-                          <label className="px-3.5 py-2 rounded-[10px] border border-line-strong hover:bg-bg-soft text-[14px] font-medium inline-flex items-center gap-1.5 cursor-pointer bg-bg">
+                          <label className="px-3.5 py-2 rounded-[10px] border border-line-strong hover:bg-mint/50 text-[14px] font-medium inline-flex items-center gap-1.5 cursor-pointer bg-bg hover:border-primary/60">
                             {sedangUnggahFoto ? (
                               <Loader2 size={15} className="animate-spin" />
                             ) : (

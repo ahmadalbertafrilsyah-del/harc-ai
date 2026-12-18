@@ -51,7 +51,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-ink/50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label={judul || "Dialog"}
@@ -59,7 +59,7 @@ export function Modal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`w-full ${UKURAN_CLASSES[ukuran]} max-h-[90dvh] bg-bg border border-line rounded-[18px] flex flex-col overflow-hidden`}
+        className={`w-full ${UKURAN_CLASSES[ukuran]} max-h-[90dvh] bg-bg border border-line/80 rounded-[26px] shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] flex flex-col overflow-hidden`}
       >
         {(judul || tampilTutup) && (
           <div className="px-5 sm:px-6 py-4 border-b border-line flex items-start justify-between gap-4 shrink-0">

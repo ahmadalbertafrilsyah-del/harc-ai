@@ -1,7 +1,8 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion, AnimatePresence } from "framer-motion";
-import { Award, BarChart3, AlertCircle, MessageSquare, Send, Loader2, X, Download, Filter, Search, BookOpenCheck, Target } from "lucide-react";
+import { BarChart3, AlertCircle, MessageSquare, Send, Loader2, X, Download, Filter, Search, BookOpenCheck, Target } from "lucide-react";
 import { useState, useEffect, useMemo } from "react";
 import { db } from "@/lib/firebase"; 
 import { collection, onSnapshot, query, where, doc, updateDoc, serverTimestamp } from "firebase/firestore";
@@ -161,18 +162,17 @@ export default function RaportSiswa() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`max-w-7xl mx-auto pb-4`}>
       
-      {/* Header & Aksi */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 border-b border-line pb-4 md:pb-6">
-        <div className="min-w-0">
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-ink flex items-center gap-2.5 sm:gap-3">
-            <Award className="text-primary shrink-0" size={28} /> Raport & Hasil Belajar
-          </h1>
-          <p className="text-text-2 mt-1.5 text-xs sm:text-sm">Rekapitulasi nilai evaluasi, umpan balik, dan rekam kemandirian belajarmu.</p>
-        </div>
+      <PageHeader
+        judul={"Raport & Hasil Belajar"}
+        deskripsi={<>Rekapitulasi nilai evaluasi, umpan balik, dan rekam kemandirian belajarmu.</>}
+        aksi={
+          <>
         <button onClick={handleDownloadExcel} className="w-full md:w-auto flex items-center justify-center gap-2 bg-bg border border-line-strong text-ink hover:bg-mint hover:text-brand hover:border-primary/30 px-5 py-2.5 rounded-xl text-sm font-bold  transition-all active:scale-95 shrink-0">
           <Download size={16} /> Unduh Raport (CSV)
         </button>
-      </div>
+          </>
+        }
+      />
 
       {/* Buku Nilai Akademik (rekap_nilai dari guru) */}
       {bukuNilai.length > 0 && (
@@ -188,7 +188,7 @@ export default function RaportSiswa() {
             {bukuNilai.map((bn) => {
               const tuntas = bn.nilaiAkhir >= bn.kkm;
               return (
-                <div key={bn.kelasId} className="relative overflow-hidden bg-bg rounded-2xl border border-line  p-5">
+                <div key={bn.kelasId} className="relative overflow-hidden bg-bg rounded-[22px] border border-line/80 p-5 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
                   <div className={`pointer-events-none absolute inset-x-0 top-0 h-1 ${tuntas ? "bg-primary" : "bg-danger"}`} aria-hidden="true" />
 
                   <div className="flex items-start justify-between gap-3 mb-4">
@@ -247,7 +247,7 @@ export default function RaportSiswa() {
       </div>
 
       {/* Tabel Data Raport */}
-      <div className="bg-bg rounded-2xl  border border-line overflow-hidden">
+      <div className="bg-bg rounded-[22px] border border-line/80 overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         {/* Mobile Card View */}
         <div className="block md:hidden p-3 space-y-3 bg-bg-soft">
           {filteredRiwayat.length > 0 ? filteredRiwayat.map((raport) => {
@@ -348,7 +348,7 @@ export default function RaportSiswa() {
       <AnimatePresence>
         {selectedRaport && (
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-ink/50 backdrop-blur-sm">
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} className="bg-bg rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90dvh]">
+            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} className="bg-bg rounded-t-[26px] sm:rounded-[26px] shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] w-full max-w-2xl overflow-hidden flex flex-col max-h-[90dvh]">
               
               <div className="p-4 sm:p-5 border-b border-line flex justify-between items-center bg-bg-soft shrink-0 gap-2">
                 <div className="min-w-0">

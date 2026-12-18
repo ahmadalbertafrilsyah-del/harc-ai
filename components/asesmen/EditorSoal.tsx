@@ -92,7 +92,7 @@ export default function EditorSoal({ soal, onUbah, jumlahOpsiPG }: Props) {
   return (
     <div className="space-y-4">
       {/* Ringkasan & tombol tambah per jenis */}
-      <div className="bg-bg rounded-2xl border border-line  p-4">
+      <div className="bg-bg rounded-[22px] border border-line/80 p-4 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div className="min-w-0">
             <p className="text-[12px] font-bold text-ink">{soal.length} butir soal</p>
@@ -126,7 +126,7 @@ export default function EditorSoal({ soal, onUbah, jumlahOpsiPG }: Props) {
         </div>
       ) : (
         kelompok.map((k) => (
-          <section key={k.tipe} className="bg-bg rounded-2xl border border-line  overflow-hidden">
+          <section key={k.tipe} className="bg-bg rounded-[22px] border border-line/80 overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
             <div className="px-3.5 sm:px-4 py-3 bg-bg-soft border-b border-line flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
                 <h3 className="text-[12px] font-bold text-ink uppercase tracking-wide">
@@ -237,7 +237,7 @@ function KartuSoal({
               value={soal.pertanyaan}
               onChange={(e) => onUbah({ pertanyaan: e.target.value })}
               placeholder="Tulis pertanyaan. Kode <svg>...</svg> dari generator akan tampil sebagai gambar."
-              className="w-full p-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-y"
+              className="w-full p-3 bg-bg-soft/60 border border-line-strong rounded-[14px] text-[13px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-y focus:bg-bg"
             />
             {/^[\s\S]*<svg[\s\S]*<\/svg>/i.test(soal.pertanyaan) && (
               <div className="mt-2 rounded-xl border border-line bg-bg-soft p-3">
@@ -280,7 +280,7 @@ function KartuSoal({
                     value={o.teks}
                     onChange={(e) => ubahOpsi(idx, e.target.value)}
                     placeholder={`Teks pilihan ${o.id}`}
-                    className="flex-1 min-w-0 min-h-[40px] px-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary"
+                    className="flex-1 min-w-0 min-h-[40px] px-3 bg-bg-soft/60 border border-line-strong rounded-[14px] text-[13px] outline-none focus:border-primary focus:bg-bg"
                   />
                 </div>
               ))}
@@ -318,14 +318,14 @@ function KartuSoal({
                     value={p.kiri}
                     onChange={(e) => ubahPasangan(idx, "kiri", e.target.value)}
                     placeholder={`Lajur kiri ${idx + 1}`}
-                    className="flex-1 min-h-[40px] px-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary"
+                    className="flex-1 min-h-[40px] px-3 bg-bg-soft/60 border border-line-strong rounded-[14px] text-[13px] outline-none focus:border-primary focus:bg-bg"
                   />
                   <input
                     type="text"
                     value={p.kanan}
                     onChange={(e) => ubahPasangan(idx, "kanan", e.target.value)}
                     placeholder={`Pasangan benar ${idx + 1}`}
-                    className="flex-1 min-h-[40px] px-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary"
+                    className="flex-1 min-h-[40px] px-3 bg-bg-soft/60 border border-line-strong rounded-[14px] text-[13px] outline-none focus:border-primary focus:bg-bg"
                   />
                   <button
                     type="button"
@@ -362,7 +362,7 @@ function KartuSoal({
                   soal.tipe === "Isian Singkat" ? onUbah({ kunci: e.target.value }) : onUbah({ panduanAI: e.target.value })
                 }
                 placeholder={soal.tipe === "Isian Singkat" ? "Jawaban benar" : "Uraikan aspek yang dinilai dan pembagian skornya"}
-                className="w-full p-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary resize-y"
+                className="w-full p-3 bg-bg-soft/60 border border-line-strong rounded-[14px] text-[13px] outline-none focus:border-primary resize-y focus:bg-bg"
               />
             </div>
           )}
@@ -375,7 +375,7 @@ function KartuSoal({
                 min={1}
                 value={soal.bobot || BOBOT_DEFAULT[soal.tipe]}
                 onChange={(e) => onUbah({ bobot: Math.max(1, Number(e.target.value) || 1) })}
-                className="w-16 min-h-[38px] px-2 text-center bg-bg border border-line-strong rounded-lg text-[12px] font-bold outline-none focus:border-primary"
+                className="w-16 min-h-[38px] px-2 text-center bg-bg-soft/60 border border-line-strong rounded-[14px] text-[12px] font-bold outline-none focus:border-primary focus:bg-bg"
               />
             </div>
             <div className="flex-1" />

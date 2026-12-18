@@ -5,13 +5,13 @@
 ================================================================== */
 :root {
   --ui-bg: #FFFFFF;
-  --bg-soft: #F7F9F8;
+  --bg-soft: #F2F6F3;
   --mint: #EAF4EE;
   --mint-2: #EEF6F0;
   --ui-ink: #111827;
   --text-2: #4B5563;
-  --ui-line: #E5E7EB;
-  --line-strong: #D1D5DB;
+  --ui-line: #E4EBE6;
+  --line-strong: #CBD6CF;
   --ui-brand: #275F3A;
   --primary: #2B7A4B;
   --primary-hover: #23653E;
@@ -67,6 +67,17 @@
   --color-role-orange-ink: var(--role-orange-ink);
   --color-role-purple-bg: var(--role-purple-bg);
   --color-role-purple-ink: var(--role-purple-ink);
+}
+
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 html {

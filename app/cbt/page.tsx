@@ -124,7 +124,7 @@ function InputOtpEnamKotak({
           onChange={(e) => updateAt(idx, e.target.value)}
           onKeyDown={(e) => handleKeyDown(idx, e)}
           onPaste={handlePaste}
-          className="h-12 w-full rounded-[10px] border border-line-strong bg-bg text-center tabular-angka text-[18px] font-bold text-ink focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-bg-soft disabled:opacity-60"
+          className="h-12 w-full rounded-[14px] border border-line-strong bg-bg-soft/60 text-center tabular-angka text-[18px] font-bold text-ink focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-bg-soft disabled:opacity-60 focus:bg-bg"
         />
       ))}
     </div>

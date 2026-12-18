@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, BookOpen, Clock, CheckCircle2, XCircle, FileText, User, X, Loader2 } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -81,21 +82,23 @@ export default function BahanAjarLembaga() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-7xl mx-auto space-y-5 md:space-y-6 pb-4">
       
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-4 md:pb-5">
-        <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink`}>Produksi Bahan Ajar</h1>
-          <p className="text-text-2 text-xs sm:text-sm mt-1.5">Review, baca, dan validasi modul ajar pendidik.</p>
-        </div>
+      <PageHeader
+        judul={"Produksi Bahan Ajar"}
+        deskripsi={<>Review, baca, dan validasi modul ajar pendidik.</>}
+        aksi={
+          <>
         <div className="relative w-full md:w-64 shrink-0">
           <Search className="absolute left-3 top-1/2 [transform:translateY(-50%)] text-text-2" size={17} />
           <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Cari mapel atau materi..." className="bg-bg border border-line-strong pl-10 pr-4 py-2.5 rounded-xl text-sm w-full outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 " />
         </div>
-      </div>
+          </>
+        }
+      />
 
       {filteredDocs.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {filteredDocs.map((doc) => (
-            <div key={doc.id} onClick={() => { setSelectedDoc(doc); setFeedback(doc.feedback || ""); }} className="bg-bg border border-line p-4 sm:p-5 rounded-2xl  cursor-pointer hover:shadow-md transition-all hover:border-purple-300 flex flex-col">
+            <div key={doc.id} onClick={() => { setSelectedDoc(doc); setFeedback(doc.feedback || ""); }} className="bg-bg border border-line/80 p-4 sm:p-5 rounded-[20px] cursor-pointer hover:shadow-md transition-all hover:border-purple-300 flex flex-col shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
                <div className="flex justify-between items-center gap-2 mb-3.5">
                  <span className="bg-purple-50 text-purple-700 text-[10px] font-bold px-2.5 py-1 rounded-lg border border-purple-100 uppercase tracking-widest truncate">{doc.tipe}</span>
                  {doc.statusValidasi === 'disetujui' ? <span className="flex items-center gap-1 text-[10px] font-bold text-primary bg-mint px-2.5 py-1 rounded-md border border-primary/30 shrink-0"><CheckCircle2 size={12}/> Tervalidasi</span> : 
@@ -124,7 +127,7 @@ export default function BahanAjarLembaga() {
       <AnimatePresence>
         {selectedDoc && (
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-ink/50 backdrop-blur-sm">
-            <motion.div initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 24, opacity: 0 }} className="bg-bg rounded-t-2xl sm:rounded-2xl w-full max-w-[1200px] shadow-2xl flex flex-col h-[92dvh] sm:h-[90dvh] overflow-hidden">
+            <motion.div initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 24, opacity: 0 }} className="bg-bg rounded-t-[26px] sm:rounded-[26px] w-full max-w-[1200px] shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] flex flex-col h-[92dvh] sm:h-[90dvh] overflow-hidden">
               
               {/* Header Modal */}
               <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-line bg-bg-soft flex justify-between items-center gap-2 shrink-0">
@@ -228,7 +231,7 @@ export default function BahanAjarLembaga() {
                     <button 
                       onClick={() => handleValidasi('disetujui')} 
                       disabled={isSaving} 
-                      className="w-full bg-primary hover:bg-primary-hover text-white py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5  active:scale-95 disabled:opacity-70"
+                      className="w-full bg-primary hover:bg-primary-hover text-white py-2.5 sm:py-3 rounded-[14px] font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 active:scale-95 disabled:opacity-70 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                     >
                       {isSaving ? <Loader2 size={15} className="animate-spin"/> : <CheckCircle2 size={15}/>} Setujui
                     </button>

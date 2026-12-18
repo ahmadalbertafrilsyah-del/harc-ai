@@ -28,7 +28,7 @@ export function Tabs<T extends string = string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={`flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 ${className}`}
+      className={`flex items-center gap-1 overflow-x-auto no-scrollbar p-1 rounded-[18px] bg-white/70 border border-line/80 w-fit max-w-full ${className}`}
     >
       {items.map((item) => {
         const terpilih = item.id === aktif;
@@ -39,10 +39,10 @@ export function Tabs<T extends string = string>({
             role="tab"
             aria-selected={terpilih}
             onClick={() => onChange(item.id)}
-            className={`min-h-[44px] px-4 rounded-[12px] text-[15px] inline-flex items-center gap-2 whitespace-nowrap border-2 transition-colors ui-focus cursor-pointer shrink-0 ${
+            className={`min-h-[44px] px-4 rounded-[14px] text-[15px] inline-flex items-center gap-2 whitespace-nowrap border transition-colors ui-focus cursor-pointer shrink-0 ${
               terpilih
-                ? "bg-mint border-primary text-brand font-extrabold"
-                : "bg-bg border-line text-text-2 hover:border-line-strong hover:text-ink font-semibold"
+                ? "bg-white border-line/80 text-brand font-extrabold shadow-[0_2px_8px_-2px_rgba(16,40,28,0.18)]"
+                : "bg-transparent border-transparent text-text-2 hover:bg-white/80 hover:text-ink font-semibold"
             }`}
           >
             {item.ikon}

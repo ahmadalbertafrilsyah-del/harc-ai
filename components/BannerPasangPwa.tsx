@@ -104,7 +104,7 @@ export default function BannerPasangPwa() {
             <button
               type="button"
               onClick={pasang}
-              className="px-3.5 py-1.5 min-h-[38px] rounded-[10px] bg-primary hover:bg-primary-hover text-white text-[14px] font-bold transition-colors"
+              className="px-3.5 py-1.5 min-h-[38px] rounded-[10px] bg-primary hover:bg-primary-hover text-white text-[14px] font-bold transition-colors shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
             >
               Pasang
             </button>

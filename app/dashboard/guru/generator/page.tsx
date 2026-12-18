@@ -2,13 +2,14 @@
 
 export const maxDuration = 240;
 
+import { PageHeader } from "@/components/ui";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   BookOpen, Settings, FileText, Bot, Loader2, History, FileDown,
   Printer, Coins, Link2, Trash2, CalendarDays, X, FileSpreadsheet, Cloud,
   Stamp, CheckCircle2, CloudOff, ImageIcon, AlertTriangle, ExternalLink, Shapes,
-  Pencil, Library, Zap, Users2
+  Pencil, Library, Zap, Users2, Sparkles, FilePlus2
 } from "lucide-react";
 import Link from "next/link";
 
@@ -23,6 +24,7 @@ import rehypeRaw from "rehype-raw";
 
 import KopSurat from "@/components/KopSurat";
 import EditorDokumen from "@/components/EditorDokumen";
+import PerbaikiFileAI, { type HasilPerbaikan } from "@/components/generator/PerbaikiFileAI";
 import { OverlayProses } from "@/components/Memuat";
 import { useKopLembaga, kopTerisi } from "@/lib/kop";
 import {
@@ -73,6 +75,11 @@ export default function GeneratorBahanAjar() {
   const [pakaiIlustrasi, setPakaiIlustrasi] = useState(false);
   const [progresGambar, setProgresGambar] = useState<ProgresGambar | null>(null);
   const [catatanGambar, setCatatanGambar] = useState<string[]>([]);
+
+  // Mode kerja: buat dokumen baru, atau perbaiki file milik guru dengan AI.
+  const [mode, setMode] = useState<"baru" | "perbaiki">("baru");
+  const [catatanPerbaikan, setCatatanPerbaikan] = useState<string[]>([]);
+  const [infoPerbaikan, setInfoPerbaikan] = useState<{ judul: string; token: number } | null>(null);
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [hasil, setHasil] = useState("");
@@ -325,6 +332,8 @@ export default function GeneratorBahanAjar() {
 
     setIsGenerating(true);
     setHasil("");
+    setCatatanPerbaikan([]);
+    setInfoPerbaikan(null);
     setKontenHtml("");
     setDocId("");
     setCatatanGambar([]);
@@ -464,6 +473,35 @@ export default function GeneratorBahanAjar() {
     }
   };
 
+  /* ------------------------ PERBAIKI FILE GURU ------------------------ */
+
+  const mulaiPerbaikan = () => {
+    setIsGenerating(true);
+    setHasil("");
+    setKontenHtml("");
+    setDocId("");
+    setCatatanGambar([]);
+    setCatatanPerbaikan([]);
+    setInfoPerbaikan(null);
+    setStatusSimpan("kosong");
+    kontenTersimpanRef.current = "";
+    setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }), 150);
+  };
+
+  const selesaiPerbaikan = (h: HasilPerbaikan) => {
+    // Judul koleksi diambil dari nama berkas bila materi belum diisi.
+    setMateri((prev) => prev || h.judul);
+    setTipe(h.tipe);
+    setHasil(h.konten);
+    setDokumenTerakhir(h.konten);
+    setCatatanPerbaikan(h.catatan);
+    setInfoPerbaikan({ judul: h.judul, token: h.tokenDipakai });
+    setIsGenerating(false);
+    setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }), 150);
+  };
+
+  const gagalPerbaikan = () => setIsGenerating(false);
+
   const handleOpenRiwayat = (riwayat: any) => {
     setTipe(riwayat.tipe || "Modul Ajar");
     setTopik(riwayat.topik || "");
@@ -472,6 +510,8 @@ export default function GeneratorBahanAjar() {
     setFase(riwayat.fase || "");
     setKelas(riwayat.kelas || "");
     setHasil(riwayat.konten || "");
+    setCatatanPerbaikan([]);
+    setInfoPerbaikan(null);
     setKontenHtml(riwayat.kontenHtml || "");
     setDocId(riwayat.id);
     setDokumenTerakhir(riwayat.konten || "");
@@ -586,7 +626,7 @@ export default function GeneratorBahanAjar() {
       <AnimatePresence>
         {isExportingGoogle && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-white/85 backdrop-blur-sm p-4">
-            <div className="flex flex-col items-center text-center p-6 sm:p-8 bg-bg shadow-2xl rounded-2xl border border-line max-w-sm">
+            <div className="flex flex-col items-center text-center p-6 sm:p-8 bg-bg shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] rounded-[22px] border border-line/80 max-w-sm">
               <div className="w-16 h-16 relative flex items-center justify-center mb-4">
                 <Loader2 size={44} className={`${googleExportType === "Docs" ? "text-role-blue-ink" : "text-primary"} animate-spin absolute`} />
                 <Cloud size={20} className={googleExportType === "Docs" ? "text-role-blue-ink" : "text-primary"} />
@@ -598,20 +638,15 @@ export default function GeneratorBahanAjar() {
         )}
       </AnimatePresence>
 
-      {/* HEADER */}
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-line pb-4">
-        <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink`}>
-            Generator Perangkat Ajar
-          </h1>
-          <p className="text-text-2 text-[12px] sm:text-sm mt-1.5 leading-relaxed">
-            Modul Ajar, RPP, LKPD, dan dokumen pedagogi lain. Soal & kisi-kisi ada di menu Asesmen.
-          </p>
-        </div>
+      <PageHeader
+        judul={"Generator Perangkat Ajar"}
+        deskripsi={<>Modul Ajar, RPP, LKPD, dan dokumen pedagogi lain. Soal & kisi-kisi ada di menu Asesmen.</>}
+        aksi={
+          <>
         <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
           <button
             onClick={() => setShowKoleksi(true)}
-            className="flex-1 sm:flex-none min-h-[40px] flex items-center justify-center gap-2 bg-bg border border-line-strong text-ink hover:bg-bg-soft px-3.5 rounded-xl text-xs font-bold  transition-colors"
+            className="flex-1 sm:flex-none min-h-[40px] flex items-center justify-center gap-2 bg-bg border border-line-strong text-ink hover:bg-mint/50 px-3.5 rounded-[14px] text-xs font-bold transition-colors hover:border-primary/60"
           >
             <History size={14} /> Koleksi
           </button>
@@ -619,7 +654,9 @@ export default function GeneratorBahanAjar() {
             <Coins size={14} className="text-gold-ink" /> {aiTokens.toLocaleString("id-ID")}
           </div>
         </div>
-      </header>
+          </>
+        }
+      />
 
       {/* STATUS KOP LEMBAGA */}
       <StatusKop kop={kop} npsn={npsnGuru} lembagaDitemukan={lembagaDitemukan} />
@@ -632,7 +669,7 @@ export default function GeneratorBahanAjar() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 24 }}
-              className="bg-bg w-full sm:max-w-2xl rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[85dvh] overflow-hidden"
+              className="bg-bg w-full sm:max-w-2xl rounded-t-[26px] sm:rounded-[26px] shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] flex flex-col max-h-[85dvh] overflow-hidden"
             >
               <div className="flex justify-between items-center p-4 sm:p-5 border-b border-line bg-bg-soft">
                 <h3 className="text-sm sm:text-base font-bold text-ink flex items-center gap-2">
@@ -676,8 +713,56 @@ export default function GeneratorBahanAjar() {
         )}
       </AnimatePresence>
 
+      {/* PENGALIH MODE */}
+      <div role="tablist" aria-label="Mode generator" className="grid grid-cols-2 gap-1.5 p-1.5 rounded-[20px] bg-white/70 border border-line/80">
+        {([
+          { id: "baru", label: "Buat Baru", ket: "Susun dokumen dari parameter", ikon: FilePlus2 },
+          { id: "perbaiki", label: "Perbaiki File Saya", ket: "Unggah file, AI yang memperbaiki", ikon: Sparkles },
+        ] as const).map((m) => {
+          const aktif = mode === m.id;
+          const Ikon = m.ikon;
+          return (
+            <button
+              key={m.id}
+              type="button"
+              role="tab"
+              aria-selected={aktif}
+              disabled={isGenerating}
+              onClick={() => setMode(m.id)}
+              className={`min-h-[56px] px-3 sm:px-4 rounded-[15px] flex items-center justify-center sm:justify-start gap-3 text-left transition-colors cursor-pointer disabled:cursor-not-allowed ${
+                aktif ? "bg-primary text-white shadow-[0_8px_18px_-10px_rgba(43,122,75,0.8)]" : "text-text-2 hover:bg-mint/60"
+              }`}
+            >
+              <Ikon size={20} strokeWidth={2.2} className="shrink-0" />
+              <span className="min-w-0">
+                <span className="block text-[14px] sm:text-[15px] font-extrabold leading-tight">{m.label}</span>
+                <span className={`hidden sm:block text-[12.5px] leading-tight mt-0.5 ${aktif ? "text-white/80" : "text-text-2"}`}>{m.ket}</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {mode === "perbaiki" && (
+        <PerbaikiFileAI
+          sumber={sumber}
+          onSumber={setSumber}
+          tipe={tipe}
+          onTipe={setTipe}
+          opsiTipe={opsiTipeDokumen}
+          mapel={mapel}
+          onMapel={setMapel}
+          aiTokens={aiTokens}
+          sibuk={isGenerating}
+          onMulai={mulaiPerbaikan}
+          onSelesai={selesaiPerbaikan}
+          onGagal={gagalPerbaikan}
+        />
+      )}
+
       {/* FORM PARAMETER */}
-      <section className="bg-bg rounded-2xl  border border-line overflow-hidden">
+      {mode === "baru" && (
+      <section className="bg-bg rounded-[22px] border border-line/80 overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <div className="px-4 sm:px-5 py-3.5 border-b border-line bg-bg-soft flex items-center gap-2">
           <Settings size={17} className="text-text-2" />
           <h2 className={`text-sm font-bold text-ink uppercase tracking-wide`}>Parameter Dokumen</h2>
@@ -954,9 +1039,10 @@ export default function GeneratorBahanAjar() {
           </p>
         </form>
       </section>
+      )}
 
       {/* KANVAS HASIL */}
-      <section className="bg-bg rounded-2xl border border-line  flex flex-col overflow-hidden">
+      <section className="bg-bg rounded-[22px] border border-line/80 flex flex-col overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <div className="px-4 sm:px-5 py-3.5 border-b border-line bg-bg-soft flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <BookOpen size={18} className="text-text-2 shrink-0" />
@@ -990,6 +1076,27 @@ export default function GeneratorBahanAjar() {
           )}
         </div>
 
+        {infoPerbaikan && !isGenerating && (
+          <div className="mx-4 mt-4 p-4 rounded-[18px] bg-mint border border-primary/30 text-brand">
+            <p className="font-extrabold text-[14px] flex items-center gap-2 mb-1.5">
+              <Sparkles size={16} /> Hasil perbaikan “{infoPerbaikan.judul}”
+              {infoPerbaikan.token > 0 && (
+                <span className="ml-auto text-[12px] font-bold text-text-2 tabular-angka">
+                  {infoPerbaikan.token.toLocaleString("id-ID")} token terpakai
+                </span>
+              )}
+            </p>
+            {catatanPerbaikan.length > 0 ? (
+              <ul className="list-disc pl-5 space-y-1 text-[13.5px] text-ink leading-relaxed">
+                {catatanPerbaikan.map((c, i) => <li key={i}>{c}</li>)}
+              </ul>
+            ) : (
+              <p className="text-[13.5px] text-ink">Dokumen sudah diperbaiki. Periksa kembali sebelum dipakai.</p>
+            )}
+            <p className="mt-2 text-[12.5px] text-text-2">Selalu baca ulang hasilnya, lalu sunting lewat tombol Edit Dokumen bila perlu.</p>
+          </div>
+        )}
+
         {catatanGambar.length > 0 && (
           <div className="mx-4 mt-4 p-3 rounded-xl bg-gold-soft border border-gold/40 text-[11px] text-gold-ink">
             <p className="font-bold flex items-center gap-1.5 mb-1"><AlertTriangle size={13} /> Sebagian ilustrasi gagal dibuat</p>
@@ -1002,10 +1109,10 @@ export default function GeneratorBahanAjar() {
         <div className="bg-bg-soft p-2 sm:p-5 md:p-8 relative min-h-[360px]">
           {isGenerating ? (
             <OverlayProses
-              judul={progresGambar ? "Membuat Ilustrasi..." : "Menyusun Dokumen..."}
+              judul={progresGambar ? "Membuat Ilustrasi..." : mode === "perbaiki" ? "Memperbaiki Dokumen..." : "Menyusun Dokumen..."}
               keterangan={progresGambar
                 ? `Gambar ${Math.min(progresGambar.selesai + 1, progresGambar.total)} dari ${progresGambar.total}${progresGambar.deskripsi ? `: ${progresGambar.deskripsi}` : ""}`
-                : `Mengkalibrasi standar ${sumber.split(" ")[0]}`}
+                : mode === "perbaiki" ? "Membaca dan memperbaiki perangkat ajar Anda" : `Mengkalibrasi standar ${sumber.split(" ")[0]}`}
               progres={progresGambar}
             />
           ) : hasil ? (
@@ -1156,7 +1263,7 @@ export default function GeneratorBahanAjar() {
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center text-center py-14 sm:py-20">
-              <div className="w-16 h-16 bg-bg border-2 border-line-strong rounded-2xl flex items-center justify-center mb-4 ">
+              <div className="w-16 h-16 bg-bg border border-line-strong rounded-2xl flex items-center justify-center mb-4 ">
                 <FileText size={28} className="text-text-2" />
               </div>
               <h3 className="font-bold text-ink text-sm sm:text-base uppercase tracking-widest mb-2">Area Tinjau Dokumen</h3>
@@ -1203,7 +1310,7 @@ function ModalBank({
         <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-ink/50 backdrop-blur-sm sm:p-4">
           <motion.div
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }}
-            className="bg-bg w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[85dvh] overflow-hidden"
+            className="bg-bg w-full sm:max-w-lg rounded-t-[26px] sm:rounded-[26px] shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] flex flex-col max-h-[85dvh] overflow-hidden"
           >
             <div className="p-4 border-b border-line bg-primary  ">
               <div className="flex items-start justify-between gap-2">

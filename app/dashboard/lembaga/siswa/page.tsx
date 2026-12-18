@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, GraduationCap, Mail, UserCheck, UserX } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -57,13 +58,11 @@ export default function ManajemenSiswaLembaga() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-6xl mx-auto space-y-5 md:space-y-6 pb-4">
       
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-4 md:pb-5">
-        <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink`}>Data Siswa Terdaftar</h1>
-          <p className="text-text-2 text-xs sm:text-sm mt-1.5">
-            Daftar seluruh peserta didik yang terasosiasi dengan <strong>{namaInstansi}</strong>.
-          </p>
-        </div>
+      <PageHeader
+        judul={"Data Siswa Terdaftar"}
+        deskripsi={<>Daftar seluruh peserta didik yang terasosiasi dengan <strong>{namaInstansi}</strong>.</>}
+        aksi={
+          <>
         <div className="flex items-center gap-2 bg-bg border border-line-strong px-3 py-2.5 rounded-xl w-full md:w-72 ">
           <Search size={16} className="text-text-2 shrink-0" />
           <input 
@@ -74,9 +73,11 @@ export default function ManajemenSiswaLembaga() {
             className="bg-transparent border-none outline-none text-sm w-full font-medium text-ink" 
           />
         </div>
-      </div>
+          </>
+        }
+      />
 
-      <div className="bg-bg rounded-2xl  border border-line overflow-hidden">
+      <div className="bg-bg rounded-[22px] border border-line/80 overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         {/* Mobile Card View */}
         <div className="block md:hidden p-3 space-y-3 bg-bg-soft">
           {filteredSiswa.length > 0 ? filteredSiswa.map((siswa) => (

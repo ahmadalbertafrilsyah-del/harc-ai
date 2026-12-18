@@ -479,7 +479,7 @@ export default function LayarUjian({
         Ragu-ragu
       </span>
       <span className="inline-flex items-center gap-1.5">
-        <span className="w-3.5 h-3.5 rounded-[4px] bg-bg border-2 border-line-strong inline-block" />
+        <span className="w-3.5 h-3.5 rounded-[4px] bg-bg border border-line-strong inline-block" />
         Belum
       </span>
       <span className="inline-flex items-center gap-1.5">
@@ -920,7 +920,7 @@ export default function LayarUjian({
 
       {/* Overlay Sedang Mengumpulkan */}
       {sedangKumpul && (
-        <div className="fixed inset-0 z-50 bg-ink/60 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4 backdrop-blur-sm">
           <Card padding="md" className="flex items-center gap-3">
             <Loader2 size={22} className="animate-spin text-primary" />
             <span className="text-[16px] font-bold text-ink">

@@ -46,7 +46,7 @@ export default function PanelCetak({ soal, identitas, kop, qrData }: Props) {
   return (
     <div className="space-y-4">
       {/* Cetak dokumen */}
-      <section className="bg-bg rounded-2xl border border-line  overflow-hidden">
+      <section className="bg-bg rounded-[22px] border border-line/80 overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <div className="px-4 py-3 bg-bg-soft border-b border-line flex items-center gap-2">
           <Printer size={16} className="text-text-2" />
           <h3 className="text-[12px] font-bold text-ink uppercase tracking-wide">Cetak Dokumen Ujian</h3>
@@ -74,7 +74,7 @@ export default function PanelCetak({ soal, identitas, kop, qrData }: Props) {
       </section>
 
       {/* Model LJK */}
-      <section className="bg-bg rounded-2xl border border-line  overflow-hidden">
+      <section className="bg-bg rounded-[22px] border border-line/80 overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <div className="px-4 py-3 bg-bg-soft border-b border-line flex items-center gap-2">
           <FileCheck size={16} className="text-text-2" />
           <h3 className="text-[12px] font-bold text-ink uppercase tracking-wide">Lembar Jawaban (LJK)</h3>
@@ -117,7 +117,7 @@ export default function PanelCetak({ soal, identitas, kop, qrData }: Props) {
                 max={12}
                 value={barisUraian}
                 onChange={(e) => setBarisUraian(Math.min(12, Math.max(1, Number(e.target.value) || 1)))}
-                className="w-16 min-h-[38px] px-2 text-center bg-bg border border-line-strong rounded-lg text-[12px] font-bold outline-none focus:border-primary"
+                className="w-16 min-h-[38px] px-2 text-center bg-bg-soft/60 border border-line-strong rounded-[14px] text-[12px] font-bold outline-none focus:border-primary focus:bg-bg"
               />
             </div>
           )}
@@ -126,14 +126,14 @@ export default function PanelCetak({ soal, identitas, kop, qrData }: Props) {
             <button
               type="button"
               onClick={() => cetak(htmlLJK(model, soal, identitas, kop, { qrData, barisUraian }))}
-              className="flex-1 min-h-[46px] bg-primary hover:bg-primary-hover text-white rounded-xl text-[12px] font-bold flex items-center justify-center gap-2 transition-colors active:scale-[0.98]"
+              className="flex-1 min-h-[46px] bg-primary hover:bg-primary-hover text-white rounded-[14px] text-[12px] font-bold flex items-center justify-center gap-2 transition-colors active:scale-[0.98] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
             >
               <Printer size={15} /> Cetak LJK Terpilih
             </button>
             <button
               type="button"
               onClick={() => setTampilDaring((v) => !v)}
-              className="flex-1 min-h-[46px] bg-bg border border-line-strong text-ink rounded-xl text-[12px] font-bold flex items-center justify-center gap-2 hover:bg-bg-soft transition-colors"
+              className="flex-1 min-h-[46px] bg-bg border border-line-strong text-ink rounded-[14px] text-[12px] font-bold flex items-center justify-center gap-2 hover:bg-mint/50 transition-colors hover:border-primary/60"
             >
               <MonitorSmartphone size={15} /> {tampilDaring ? "Tutup" : "Coba"} Lembar Daring
             </button>

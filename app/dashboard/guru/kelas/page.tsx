@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import React, { useState, useEffect, useMemo, FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -302,21 +303,23 @@ export default function ManajemenKelas() {
       {/* TAMPILAN 1: DAFTAR KELAS (HOME) */}
       {!selectedClass && (
         <>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-line pb-5">
-            <div className="min-w-0">
-              <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink`}>Manajemen Kelas &amp; Prestasi</h1>
-              <p className="text-text-2 text-xs sm:text-sm mt-1">Kelola peserta didik, pantau prestasi asesmen interaktif, dan buku nilai digital.</p>
-            </div>
-            <button onClick={() => setIsModalOpen(true)} className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2  transition-all active:scale-95 shrink-0">
+          <PageHeader
+            judul={"Manajemen Kelas & Prestasi"}
+            deskripsi={<>Kelola peserta didik, pantau prestasi asesmen interaktif, dan buku nilai digital.</>}
+            aksi={
+              <>
+            <button onClick={() => setIsModalOpen(true)} className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-white px-4 py-2.5 rounded-[14px] text-xs font-bold flex items-center justify-center gap-2 transition-all active:scale-95 shrink-0 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]">
               <Plus size={16} /> Buat Kelas Baru
             </button>
-          </div>
+              </>
+            }
+          />
 
           <AnimatePresence>
             {kelasData.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {kelasData.map((kelas) => (
-                  <motion.div key={kelas.id} whileHover={{ y: -2 }} className="bg-bg rounded-2xl  border border-line cursor-pointer p-5 flex flex-col justify-between transition-all" onClick={() => setSelectedClass(kelas)}>
+                  <motion.div key={kelas.id} whileHover={{ y: -2 }} className="bg-bg rounded-[20px] border border-line/80 cursor-pointer p-5 flex flex-col justify-between transition-all shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]" onClick={() => setSelectedClass(kelas)}>
                     <div className="flex justify-between items-start mb-4">
                       <div className="min-w-0 pr-2">
                         <h3 className={`text-lg font-bold text-ink truncate`}>{kelas.nama}</h3>
@@ -333,7 +336,7 @@ export default function ManajemenKelas() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-16 bg-bg rounded-2xl border border-dashed border-line">
+              <div className="text-center py-16 bg-bg rounded-[22px] border border-dashed border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
                 <p className="text-xs font-bold text-text-2">Belum ada kelas yang dibuat.</p>
               </div>
             )}
@@ -348,7 +351,7 @@ export default function ManajemenKelas() {
             <ArrowLeft size={15} /> Kembali ke Daftar Kelas
           </button>
 
-          <div className="bg-bg rounded-2xl  border border-line p-4 sm:p-5 md:p-6 flex flex-col md:flex-row justify-between md:items-center gap-4">
+          <div className="bg-bg rounded-[22px] border border-line/80 p-4 sm:p-5 md:p-6 flex flex-col md:flex-row justify-between md:items-center gap-4 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
             <div className="min-w-0">
               <h1 className={`text-xl md:text-2xl font-bold text-ink truncate`}>{realClassData.nama}</h1>
               <p className="text-xs text-text-2 mt-0.5 truncate">{realClassData.mapel} • {siswaKelasAsli.length} Siswa Terdaftar</p>
@@ -375,7 +378,7 @@ export default function ManajemenKelas() {
             ))}
           </div>
 
-          <div className="bg-bg p-4 sm:p-5 md:p-6 rounded-2xl  border border-line min-h-[360px]">
+          <div className="bg-bg p-4 sm:p-5 md:p-6 rounded-[22px] border border-line/80 min-h-[360px] shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
             
             {/* TAB: SISWA */}
             {activeTab === "siswa" && (
@@ -561,7 +564,7 @@ export default function ManajemenKelas() {
                               {indikatorNilai.map(ind => (
                                 <div key={ind.id} className="bg-bg-soft p-2 rounded-lg border border-line flex items-center justify-between gap-2">
                                   <span className="text-[11px] font-semibold text-text-2 truncate">{ind.nama} <span className="text-[9px] text-text-2">({ind.bobot}%)</span></span>
-                                  <input type="number" value={dataN[ind.id] || ""} onChange={(e) => handleUbahNilai(siswa.id, ind.id, e.target.value)} className="w-12 p-1 bg-bg border border-line-strong rounded-md text-center font-bold outline-none focus:border-primary/30 text-xs shrink-0" />
+                                  <input type="number" value={dataN[ind.id] || ""} onChange={(e) => handleUbahNilai(siswa.id, ind.id, e.target.value)} className="w-12 p-1 bg-bg-soft/60 border border-line-strong rounded-md text-center font-bold outline-none focus:border-primary/30 text-xs shrink-0 focus:bg-bg" />
                                 </div>
                               ))}
                             </div>
@@ -671,7 +674,7 @@ export default function ManajemenKelas() {
                     <button type="button" onClick={() => handleHapusIndikator(ind.id)} className="text-text-2 hover:text-danger p-1"><Trash2 size={15}/></button>
                   </div>
                 ))}
-                <button type="button" onClick={handleTambahIndikator} className="w-full border-2 border-dashed border-line text-text-2 hover:text-brand hover:border-primary/30 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
+                <button type="button" onClick={handleTambahIndikator} className="w-full border border-dashed border-line text-text-2 hover:text-brand hover:border-primary/30 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
                   <Plus size={15}/> Tambah Indikator Baru
                 </button>
               </div>

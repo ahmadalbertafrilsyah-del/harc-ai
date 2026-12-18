@@ -683,7 +683,7 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
             <select
               value={ujianId}
               onChange={(e) => setUjianId(e.target.value)}
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
             >
               {ujianList.length === 0 && <option value="">Belum ada ujian</option>}
               {ujianList.map((u) => (
@@ -697,7 +697,7 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
             type="button"
             disabled={jawabanList.length === 0}
             onClick={eksporExcel}
-            className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[46px] text-[13px] inline-flex items-center gap-1.5 shrink-0"
+            className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[46px] text-[13px] inline-flex items-center gap-1.5 shrink-0 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
           >
             <Download size={15} />
             <span>Ekspor Excel</span>
@@ -914,7 +914,7 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
                           [s.id]: Number(e.target.value) || 0,
                         }))
                       }
-                      className="w-24 w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[38px] tabular-angka text-center"
+                      className="w-24 w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[38px] tabular-angka text-center focus:bg-bg"
                     />
                   </div>
                 </div>
@@ -925,7 +925,7 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
               <button
                 type="button"
                 onClick={() => setKoreksiTarget(null)}
-                className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[40px] text-[13.5px]"
+                className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[40px] text-[13.5px] hover:border-primary/60"
               >
                 Batal
               </button>
@@ -933,7 +933,7 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
                 type="button"
                 disabled={menyimpanKoreksi}
                 onClick={() => void simpanKoreksi()}
-                className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[40px] text-[13.5px]"
+                className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[40px] text-[13.5px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
               >
                 {menyimpanKoreksi ? "Menyimpan..." : "Simpan nilai akhir"}
               </button>

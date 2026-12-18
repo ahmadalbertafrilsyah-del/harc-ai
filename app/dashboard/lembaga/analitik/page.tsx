@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   TrendingUp, BrainCircuit, Activity,
@@ -147,21 +148,20 @@ export default function AnalitikLembaga() {
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="max-w-6xl mx-auto w-full space-y-5 md:space-y-6 pb-4">
 
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 md:pb-5 border-b border-line">
-        <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink leading-tight`}>Laporan Analitik Instansi</h1>
-          <p className="text-text-2 text-xs sm:text-[13px] md:text-sm mt-1.5 max-w-2xl leading-relaxed">
-            Performa akademik dan tingkat kemandirian belajar siswa di <strong className="text-purple-700">{namaInstansi}</strong>, dirangkum dari hasil asesmen daring.
-          </p>
-        </div>
+      <PageHeader
+        judul={"Laporan Analitik Instansi"}
+        deskripsi={<>Performa akademik dan tingkat kemandirian belajar siswa di <strong className="text-purple-700">{namaInstansi}</strong>, dirangkum dari hasil asesmen daring.</>}
+        aksi={
+          <>
         <button
           onClick={handleEksporLaporan}
           className="w-full md:w-auto justify-center shrink-0 bg-bg border border-line-strong text-ink hover:bg-purple-50 hover:text-purple-700 hover:border-purple-300 px-5 py-2.5 rounded-xl text-sm font-bold  flex items-center gap-2 transition-all active:scale-95 whitespace-nowrap"
         >
           <Download size={16} /> Unduh Rekap CSV
         </button>
-      </div>
+          </>
+        }
+      />
 
       {/* KPI */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 md:gap-5">
@@ -176,7 +176,7 @@ export default function AnalitikLembaga() {
       </div>
 
       {/* Distribusi kemandirian */}
-      <div className="bg-bg rounded-2xl  border border-line p-5 md:p-6">
+      <div className="bg-bg rounded-[22px] border border-line/80 p-5 md:p-6 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <h3 className={`text-base font-bold text-ink flex items-center gap-2 mb-5`}>
           <BarChart3 size={18} className="text-purple-600" /> Distribusi Kemandirian Peserta Didik
         </h3>
@@ -195,7 +195,7 @@ export default function AnalitikLembaga() {
       </div>
 
       {/* Tabel detail */}
-      <div className="bg-bg rounded-2xl  border border-line overflow-hidden flex flex-col">
+      <div className="bg-bg rounded-[22px] border border-line/80 overflow-hidden flex flex-col shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <div className="px-5 md:px-6 py-4 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-bg-soft">
           <h3 className={`text-base font-bold text-ink flex items-center gap-2`}>
             <Activity size={18} className="text-purple-600" /> Detail Evaluasi Siswa
@@ -322,7 +322,7 @@ function KpiCard({ title, value, suffix, icon: Icon, note, accent }: {
 }) {
   const a = aksenKpi[accent] ?? aksenKpi.purple;
   return (
-    <div className="bg-bg p-5 md:p-6 rounded-2xl  border border-line relative overflow-hidden">
+    <div className="bg-bg p-5 md:p-6 rounded-[22px] border border-line/80 relative overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
       <div className={`absolute top-0 right-0 w-24 h-24 rounded-bl-full ${a.blob}`} aria-hidden="true" />
       <div className="relative z-10">
         <div className="flex items-center justify-between mb-4">

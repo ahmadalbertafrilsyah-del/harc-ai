@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -171,16 +172,10 @@ export default function LembagaBeranda() {
 
   return (
     <main className="max-w-[1040px] mx-auto w-full space-y-8 pb-6">
-      {/* Sapaan */}
-      <header className="space-y-1.5">
-        {currentDate && <p className="text-[14px] font-semibold text-text-2">{currentDate}</p>}
-        <h1 className="text-[26px] md:text-[34px] lg:text-[36px] font-extrabold text-ink leading-tight tracking-[-0.025em]">
-          Halo, {namaInstansi || "Pengelola Lembaga"}.
-        </h1>
-        <p className="text-[17px] text-text-2">
-          Periksa dokumen guru dan pantau kegiatan belajar hari ini.
-        </p>
-      </header>
+      <PageHeader
+        judul={`Halo, ${namaInstansi || "Pengelola Lembaga"}.`}
+        deskripsi={currentDate ? `${currentDate} · Periksa dokumen guru dan pantau kegiatan belajar hari ini.` : "Periksa dokumen guru dan pantau kegiatan belajar hari ini."}
+      />
 
       {/* 4 Kotak Aksi Besar */}
       <section aria-label="Menu utama lembaga">

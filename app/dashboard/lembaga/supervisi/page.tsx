@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion } from "framer-motion";
 import {
   ClipboardCheck, Search, CheckCircle2, BookOpen, BrainCircuit, Users, Sparkles,
@@ -167,33 +168,26 @@ export default function SupervisiELearningLembaga() {
   return (
     <motion.main initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-6xl mx-auto w-full space-y-5 md:space-y-6 pb-4">
 
-      <header className="border-b border-line pb-4 md:pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink flex items-center gap-2.5 leading-tight`}>
-            <span className="p-2 rounded-xl bg-purple-50 text-purple-600 ring-1 ring-purple-100 shrink-0"><ClipboardCheck size={22} aria-hidden="true" /></span>
-            Supervisi Perangkat &amp; E-Learning
-          </h1>
-          <p className="text-text-2 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
-            Pantau produktivitas pembuatan perangkat ajar (Modul Ajar, RPP, PROTA, PROMES) serta keaktifan evaluasi CBT guru secara real-time.
-          </p>
-        </div>
-      </header>
+      <PageHeader
+        judul={"Supervisi Perangkat & E-Learning"}
+        deskripsi={<>Pantau produktivitas pembuatan perangkat ajar (Modul Ajar, RPP, PROTA, PROMES) serta keaktifan evaluasi CBT guru secara real-time.</>}
+      />
 
       {/* Ringkasan Institusi */}
       <section className="grid grid-cols-3 gap-2.5 sm:gap-4">
-        <div className="bg-bg p-3.5 sm:p-5 rounded-2xl border border-line ">
+        <div className="bg-bg p-3.5 sm:p-5 rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)] ">
           <p className="text-[10px] font-bold text-text-2 uppercase tracking-wider flex items-center gap-1.5">
             <Users size={13} className="text-purple-500" /> Guru Aktif
           </p>
           <p className={`text-xl sm:text-3xl font-black text-ink mt-1.5 tabular-nums`}>{ringkasanGuru.length}</p>
         </div>
-        <div className="bg-bg p-3.5 sm:p-5 rounded-2xl border border-line ">
+        <div className="bg-bg p-3.5 sm:p-5 rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)] ">
           <p className="text-[10px] font-bold text-text-2 uppercase tracking-wider flex items-center gap-1.5">
             <BookOpen size={13} className="text-role-blue-ink" /> Perangkat Ajar
           </p>
           <p className={`text-xl sm:text-3xl font-black text-role-blue-ink mt-1.5 tabular-nums`}>{totalPerangkat}</p>
         </div>
-        <div className="bg-bg p-3.5 sm:p-5 rounded-2xl border border-line ">
+        <div className="bg-bg p-3.5 sm:p-5 rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)] ">
           <p className="text-[10px] font-bold text-text-2 uppercase tracking-wider flex items-center gap-1.5">
             <BrainCircuit size={13} className="text-primary" /> Soal CBT Aktif
           </p>
@@ -202,7 +196,7 @@ export default function SupervisiELearningLembaga() {
       </section>
 
       {/* Pencarian */}
-      <section aria-label="Kontrol Pencarian" className="flex flex-col sm:flex-row gap-3 bg-bg p-3 sm:p-4 rounded-2xl border border-line ">
+      <section aria-label="Kontrol Pencarian" className="flex flex-col sm:flex-row gap-3 bg-bg p-3 sm:p-4 rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)] ">
         <div className="relative flex-1">
           <Search className="absolute left-3.5 top-1/2 [transform:translateY(-50%)] text-text-2" size={18} aria-hidden="true" />
           <input
@@ -218,7 +212,7 @@ export default function SupervisiELearningLembaga() {
       </section>
 
       {/* Daftar Supervisi */}
-      <section aria-label="Daftar Supervisi Pendidik" className="bg-bg rounded-2xl  border border-line overflow-hidden">
+      <section aria-label="Daftar Supervisi Pendidik" className="bg-bg rounded-[22px] border border-line/80 overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <div className="px-4 sm:px-6 py-4 border-b border-line bg-bg-soft">
           <h2 className={`text-sm sm:text-base font-bold text-ink flex items-center gap-2`}>
             <BookOpen size={18} className="text-purple-600" aria-hidden="true" /> Portofolio Perangkat &amp; Evaluasi Guru

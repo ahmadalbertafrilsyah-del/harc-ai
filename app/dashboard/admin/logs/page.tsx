@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Activity, Trash2, Search, AlertTriangle, 
@@ -76,13 +77,12 @@ export default function ManajemenLogs() {
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="max-w-7xl mx-auto space-y-5 pb-4">
       
-      {/* HEADER DESKTOP */}
-      <header className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5">
-        <div>
-          <h1 className={`text-2xl md:text-3xl font-bold text-ink`}>Manajemen Log Sistem</h1>
-          <p className="text-text-2 text-sm mt-1">Pantau aktivitas generate AI dan bersihkan database secara berkala.</p>
-        </div>
-        
+      <PageHeader
+        judul={"Manajemen Log Sistem"}
+        deskripsi={"Pantau aktivitas generate AI dan bersihkan database secara berkala."}
+        aksiHp={false}
+        aksi={
+          <>
         <div className="flex items-center gap-3">
           <div className="relative w-64">
             <Search className="absolute left-3 top-2.5 text-text-2" size={16} />
@@ -103,15 +103,9 @@ export default function ManajemenLogs() {
             <span>Hapus Semua</span>
           </button>
         </div>
-      </header>
-
-      {/* HEADER MOBILE (App-Like Card) */}
-      <div className="md:hidden bg-primary   rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
-        <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
-        <span className="text-xs font-medium text-brand uppercase tracking-wider">Audit Trail</span>
-        <h2 className={`text-xl font-bold mt-1`}>Log Aktivitas AI</h2>
-        <p className="text-xs text-brand mt-1">Total {logs.length} riwayat tercatat di sistem.</p>
-      </div>
+          </>
+        }
+      />
 
       {/* SEARCH & ACTION MOBILE */}
       <div className="md:hidden flex flex-col gap-2.5">
@@ -145,14 +139,14 @@ export default function ManajemenLogs() {
       </div>
 
       {/* TABEL / KARTU LOG */}
-      <div className="bg-bg rounded-2xl  border border-line overflow-hidden">
+      <div className="bg-bg rounded-[22px] border border-line/80 overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         
         {/* Tampilan Mobile Card */}
         <div className="block md:hidden p-3 space-y-3 bg-bg-soft">
           <AnimatePresence>
             {filteredLogs.length > 0 ? (
               filteredLogs.map((log) => (
-                <motion.div key={log.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-bg p-4 rounded-2xl border border-line  relative">
+                <motion.div key={log.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-bg p-4 rounded-[22px] border border-line/80 relative shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
                   <button onClick={() => hapusLogTunggal(log.id)} className="absolute top-3.5 right-3.5 p-1.5 text-text-2 hover:text-danger bg-bg-soft rounded-xl"><Trash2 size={16} /></button>
                   
                   <div className="pr-8 space-y-2">
@@ -190,7 +184,7 @@ export default function ManajemenLogs() {
                 </motion.div>
               ))
             ) : (
-              <div className="text-center py-12 bg-bg rounded-2xl border border-line">
+              <div className="text-center py-12 bg-bg rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
                 <Activity size={32} className="mx-auto text-text-2 mb-2" />
                 <p className="text-xs font-bold text-text-2">Tidak Ada Log</p>
               </div>

@@ -1,7 +1,8 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion } from "framer-motion";
-import { BarChart3, TrendingUp, Users, Target, BrainCircuit, Activity, Info } from "lucide-react";
+import { BarChart3, TrendingUp, Users, Target, BrainCircuit, Info } from "lucide-react";
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase"; 
 import { collection, onSnapshot, query, where } from "firebase/firestore";
@@ -73,19 +74,19 @@ export default function AnalitikGuru() {
 
   return (
     <motion.main initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`max-w-6xl mx-auto space-y-5 md:space-y-6 pb-4`}>
-      <header className="border-b border-line pb-4 md:pb-5">
-        <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-ink flex items-center gap-2.5"><Activity className="text-role-blue-ink shrink-0" /> Analitik Proses Berorientasi Kemandirian</h1>
-        <p className="text-text-2 text-xs sm:text-sm mt-1.5 max-w-3xl leading-relaxed">Sesuai kerangka [x-AI], dasbor ini tidak hanya menampilkan nilai akhir, tetapi melacak jejak mediasi (scaffolding) dan tingkat ketergantungan peserta didik terhadap AI.</p>
-      </header>
+      <PageHeader
+        judul={"Analitik Proses Berorientasi Kemandirian"}
+        deskripsi={<>Sesuai kerangka [x-AI], dasbor ini tidak hanya menampilkan nilai akhir, tetapi melacak jejak mediasi (scaffolding) dan tingkat ketergantungan peserta didik terhadap AI.</>}
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
-        <div className="bg-bg p-4 sm:p-5 md:p-6 rounded-2xl  border border-line flex flex-col justify-between"><div className="flex items-center gap-2 sm:gap-3 text-text-2 mb-3 sm:mb-4"><div className="p-2 bg-role-blue-bg text-role-blue-ink rounded-lg shrink-0"><Target size={18}/></div><span className="font-bold text-[11px] sm:text-xs uppercase tracking-wider leading-tight">Rata-rata Nilai</span></div><p className="text-2xl sm:text-3xl md:text-4xl font-bold text-ink tabular-nums">{statistik.rataNilai}</p></div>
-        <div className="bg-bg p-4 sm:p-5 md:p-6 rounded-2xl  border border-line flex flex-col justify-between"><div className="flex items-center gap-2 sm:gap-3 text-text-2 mb-3 sm:mb-4"><div className="p-2 bg-gold-soft text-gold-ink rounded-lg shrink-0"><BrainCircuit size={18}/></div><span className="font-bold text-[11px] sm:text-xs uppercase tracking-wider leading-tight">Intervensi AI</span></div><p className="text-2xl sm:text-3xl md:text-4xl font-bold text-ink flex items-baseline gap-1.5 tabular-nums">{statistik.rataBantuanAI} <span className="text-[11px] sm:text-xs font-medium text-text-2">Kali/Siswa</span></p></div>
-        <div className="bg-bg p-4 sm:p-5 md:p-6 rounded-2xl  border border-line flex flex-col justify-between"><div className="flex items-center gap-2 sm:gap-3 text-text-2 mb-3 sm:mb-4"><div className="p-2 bg-mint text-primary rounded-lg shrink-0"><TrendingUp size={18}/></div><span className="font-bold text-[11px] sm:text-xs uppercase tracking-wider leading-tight">Kemandirian</span></div><p className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary tabular-nums">{statistik.persentaseMandiri}%</p></div>
-        <div className="bg-bg p-4 sm:p-5 md:p-6 rounded-2xl  border border-line flex flex-col justify-between"><div className="flex items-center gap-2 sm:gap-3 text-text-2 mb-3 sm:mb-4"><div className="p-2 bg-purple-50 text-purple-600 rounded-lg shrink-0"><Users size={18}/></div><span className="font-bold text-[11px] sm:text-xs uppercase tracking-wider leading-tight">Partisipan</span></div><p className="text-2xl sm:text-3xl md:text-4xl font-bold text-ink tabular-nums">{statistik.totalSiswa}</p></div>
+        <div className="bg-bg p-4 sm:p-5 md:p-6 rounded-[22px] border border-line/80 flex flex-col justify-between shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]"><div className="flex items-center gap-2 sm:gap-3 text-text-2 mb-3 sm:mb-4"><div className="p-2 bg-role-blue-bg text-role-blue-ink rounded-lg shrink-0"><Target size={18}/></div><span className="font-bold text-[11px] sm:text-xs uppercase tracking-wider leading-tight">Rata-rata Nilai</span></div><p className="text-2xl sm:text-3xl md:text-4xl font-bold text-ink tabular-nums">{statistik.rataNilai}</p></div>
+        <div className="bg-bg p-4 sm:p-5 md:p-6 rounded-[22px] border border-line/80 flex flex-col justify-between shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]"><div className="flex items-center gap-2 sm:gap-3 text-text-2 mb-3 sm:mb-4"><div className="p-2 bg-gold-soft text-gold-ink rounded-lg shrink-0"><BrainCircuit size={18}/></div><span className="font-bold text-[11px] sm:text-xs uppercase tracking-wider leading-tight">Intervensi AI</span></div><p className="text-2xl sm:text-3xl md:text-4xl font-bold text-ink flex items-baseline gap-1.5 tabular-nums">{statistik.rataBantuanAI} <span className="text-[11px] sm:text-xs font-medium text-text-2">Kali/Siswa</span></p></div>
+        <div className="bg-bg p-4 sm:p-5 md:p-6 rounded-[22px] border border-line/80 flex flex-col justify-between shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]"><div className="flex items-center gap-2 sm:gap-3 text-text-2 mb-3 sm:mb-4"><div className="p-2 bg-mint text-primary rounded-lg shrink-0"><TrendingUp size={18}/></div><span className="font-bold text-[11px] sm:text-xs uppercase tracking-wider leading-tight">Kemandirian</span></div><p className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary tabular-nums">{statistik.persentaseMandiri}%</p></div>
+        <div className="bg-bg p-4 sm:p-5 md:p-6 rounded-[22px] border border-line/80 flex flex-col justify-between shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]"><div className="flex items-center gap-2 sm:gap-3 text-text-2 mb-3 sm:mb-4"><div className="p-2 bg-purple-50 text-purple-600 rounded-lg shrink-0"><Users size={18}/></div><span className="font-bold text-[11px] sm:text-xs uppercase tracking-wider leading-tight">Partisipan</span></div><p className="text-2xl sm:text-3xl md:text-4xl font-bold text-ink tabular-nums">{statistik.totalSiswa}</p></div>
       </div>
 
-      <div className="bg-bg rounded-2xl  border border-line p-6 md:p-8">
+      <div className="bg-bg rounded-[22px] border border-line/80 p-6 md:p-8 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <h3 className="text-lg font-bold text-ink mb-6 flex items-center gap-2"><BarChart3 className="text-role-blue-ink"/> Distribusi Kemandirian Peserta Didik</h3>
         <div className="space-y-6">
           <div><div className="flex justify-between text-sm font-bold mb-2"><span className="text-brand">Mandiri (0 - Sedikit Bantuan AI)</span><span>{statistik.persentaseMandiri}%</span></div><div className="w-full bg-bg-soft rounded-full h-4 overflow-hidden"><div className="bg-primary h-4 rounded-full" style={{ width: `${statistik.persentaseMandiri}%` }}></div></div></div>

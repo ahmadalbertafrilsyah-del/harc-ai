@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, MapPin, Award, BookOpen, Edit, Loader2, Camera, User, Save, X, Building, Coins, Fingerprint, ShieldCheck, Activity } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
@@ -169,22 +170,23 @@ export default function ProfilGuru() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="max-w-5xl mx-auto space-y-5 md:space-y-6 pb-4">
       
-      {/* HEADER HALAMAN */}
-      <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 border-b border-line pb-5">
-        <div>
-          <h1 className={`text-[26px] md:text-[32px] font-extrabold text-ink tracking-[-0.025em]`}>Profil Pendidik</h1>
-          <p className="text-text-2 text-sm mt-1">Informasi personal dan rekam jejak mengajar.</p>
-        </div>
+      <PageHeader
+        judul={"Profil Pendidik"}
+        deskripsi={<>Informasi personal dan rekam jejak mengajar.</>}
+        aksi={
+          <>
         <button onClick={bukaModalEdit} className="bg-bg border border-line-strong text-ink hover:bg-mint hover:text-brand hover:border-primary px-5 min-h-[46px] rounded-xl text-[15px] font-bold flex items-center justify-center gap-2 transition-colors w-full md:w-auto">
           <Edit size={16} /> Lengkapi Profil
         </button>
-      </div>
+          </>
+        }
+      />
 
       <div className="flex flex-col lg:flex-row gap-6">
         
         {/* KOLOM KIRI: Identitas Utama */}
         <div className="lg:w-1/3 space-y-6">
-          <div className="bg-bg p-6 md:p-8 rounded-[18px] border border-line text-center flex flex-col items-center relative overflow-hidden">
+          <div className="bg-bg p-6 md:p-8 rounded-[22px] border border-line/80 text-center flex flex-col items-center relative overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
             
             <div
               className="relative mb-5 group cursor-pointer"
@@ -235,7 +237,7 @@ export default function ProfilGuru() {
 
         {/* KOLOM KANAN: Detail Database & Aktivitas */}
         <div className="lg:w-2/3 space-y-6">
-          <div className="bg-bg p-6 md:p-8 rounded-[18px] border border-line">
+          <div className="bg-bg p-6 md:p-8 rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
             <h3 className={`text-lg font-bold text-ink mb-5 flex items-center gap-2 border-b border-line pb-4`}>
               <ShieldCheck size={20} className="text-role-blue-ink" /> Detail Database Pendidik
             </h3>
@@ -299,7 +301,7 @@ export default function ProfilGuru() {
             </div>
           </div>
 
-          <div className="bg-bg p-6 md:p-8 rounded-[18px] border border-line">
+          <div className="bg-bg p-6 md:p-8 rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
             <h3 className={`text-lg font-bold text-ink mb-5 flex items-center gap-2 border-b border-line pb-4`}>
               <Activity size={20} className="text-primary" /> Log Aktivitas Sistem
             </h3>
@@ -328,7 +330,7 @@ export default function ProfilGuru() {
       <AnimatePresence>
         {isEditing && (
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-ink/50 backdrop-blur-sm">
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} className="bg-bg rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90dvh]">
+            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} className="bg-bg rounded-t-[26px] sm:rounded-[26px] shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] w-full max-w-lg overflow-hidden flex flex-col max-h-[90dvh]">
               
               <div className="px-5 sm:px-6 py-4 border-b border-line flex justify-between items-center bg-bg-soft shrink-0">
                 <h3 className={`text-lg font-bold text-ink flex items-center gap-2`}><Edit size={18} className="text-role-blue-ink" /> Perbarui Data Diri</h3>
@@ -348,7 +350,7 @@ export default function ProfilGuru() {
                   <label className="block text-[14px] font-semibold text-ink mb-1.5">Nama Lengkap beserta Gelar</label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><User size={16} className="text-text-2" /></div>
-                    <input type="text" required value={formData.nama} onChange={(e) => setFormData({...formData, nama: e.target.value})} className="w-full pl-10 pr-3 min-h-[46px] bg-bg border border-line-strong rounded-xl text-[16px] outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" />
+                    <input type="text" required value={formData.nama} onChange={(e) => setFormData({...formData, nama: e.target.value})} className="w-full pl-10 pr-3 min-h-[46px] bg-bg-soft/60 border border-line-strong rounded-[14px] text-[16px] outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all focus:bg-bg" />
                   </div>
                 </div>
                 
@@ -357,14 +359,14 @@ export default function ProfilGuru() {
                     <label className="block text-[14px] font-semibold text-ink mb-1.5">NIP / NUPTK</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><Award size={16} className="text-text-2" /></div>
-                      <input type="text" value={formData.nip} onChange={(e) => setFormData({...formData, nip: e.target.value})} className="w-full pl-10 pr-3 min-h-[46px] bg-bg border border-line-strong rounded-xl text-[16px] outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" />
+                      <input type="text" value={formData.nip} onChange={(e) => setFormData({...formData, nip: e.target.value})} className="w-full pl-10 pr-3 min-h-[46px] bg-bg-soft/60 border border-line-strong rounded-[14px] text-[16px] outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all focus:bg-bg" />
                     </div>
                   </div>
                   <div>
                     <label className="block text-[14px] font-semibold text-ink mb-1.5">Telepon / WA</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><Phone size={16} className="text-text-2" /></div>
-                      <input type="text" value={formData.telepon} onChange={(e) => setFormData({...formData, telepon: e.target.value})} className="w-full pl-10 pr-3 min-h-[46px] bg-bg border border-line-strong rounded-xl text-[16px] outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" />
+                      <input type="text" value={formData.telepon} onChange={(e) => setFormData({...formData, telepon: e.target.value})} className="w-full pl-10 pr-3 min-h-[46px] bg-bg-soft/60 border border-line-strong rounded-[14px] text-[16px] outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all focus:bg-bg" />
                     </div>
                   </div>
                 </div>
@@ -373,18 +375,18 @@ export default function ProfilGuru() {
                   <label className="block text-[14px] font-semibold text-ink mb-1.5">Spesialisasi Mata Pelajaran</label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><BookOpen size={16} className="text-text-2" /></div>
-                    <input type="text" value={formData.spesialisasi} onChange={(e) => setFormData({...formData, spesialisasi: e.target.value})} className="w-full pl-10 pr-3 min-h-[46px] bg-bg border border-line-strong rounded-xl text-[16px] outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="Contoh: Guru Bahasa Daerah" />
+                    <input type="text" value={formData.spesialisasi} onChange={(e) => setFormData({...formData, spesialisasi: e.target.value})} className="w-full pl-10 pr-3 min-h-[46px] bg-bg-soft/60 border border-line-strong rounded-[14px] text-[16px] outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all focus:bg-bg" placeholder="Contoh: Guru Bahasa Daerah" />
                   </div>
                 </div>
 
                 <div>
                   <label className="block text-[14px] font-semibold text-ink mb-1.5">Alamat Domisili</label>
-                  <textarea value={formData.lokasi} onChange={(e) => setFormData({...formData, lokasi: e.target.value})} className="w-full p-3 bg-bg border border-line-strong rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary  transition-all resize-none" rows={3}></textarea>
+                  <textarea value={formData.lokasi} onChange={(e) => setFormData({...formData, lokasi: e.target.value})} className="w-full p-3 bg-bg-soft/60 border border-line-strong rounded-[14px] text-sm outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none focus:bg-bg" rows={3}></textarea>
                 </div>
 
                 <div className="pt-5 border-t border-line flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:gap-3 shrink-0">
                   <button type="button" onClick={() => setIsEditing(false)} className="w-full sm:w-auto px-5 py-2.5 text-sm font-bold text-text-2 hover:bg-bg-soft rounded-xl transition-colors">Batal</button>
-                  <button type="submit" disabled={isSaving} className="w-full sm:w-auto justify-center px-6 py-2.5 bg-primary hover:bg-primary-hover text-white text-sm font-bold rounded-xl shadow-md flex items-center gap-2 transition-all active:scale-95 disabled:opacity-70">
+                  <button type="submit" disabled={isSaving} className="w-full sm:w-auto justify-center px-6 py-2.5 bg-primary hover:bg-primary-hover text-white text-sm font-bold rounded-[14px] shadow-md flex items-center gap-2 transition-all active:scale-95 disabled:opacity-70">
                     {isSaving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} Simpan Perubahan
                   </button>
                 </div>

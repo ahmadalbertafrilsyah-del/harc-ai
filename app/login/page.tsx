@@ -29,6 +29,7 @@ import {
 import { doc, getDoc, setDoc, serverTimestamp, onSnapshot } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { Badge, Brand, Button, Card, Input, Label, Toast } from "@/components/ui";
+import KotakOtp from "@/components/KotakOtp";
 
 const JEDA_KIRIM_ULANG = 60;
 
@@ -441,11 +442,10 @@ export default function LoginPage() {
   };
 
   const sibuk = isLoading || mengalihkan;
-  const totalLangkah = step === 3 ? 3 : 2;
   const bolehDaftar = isRegOpen && !isMaintenance;
 
   return (
-    <div className="min-h-[100dvh] bg-bg-soft text-ink flex flex-col">
+    <div className="h-[100dvh] overflow-hidden bg-bg-soft text-ink flex flex-col">
       {/* Notifikasi */}
       {toast && (
         <div
@@ -461,8 +461,8 @@ export default function LoginPage() {
       )}
 
       {/* Header ringkas */}
-      <header className="pt-safe bg-bg border-b border-line">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 h-[64px] sm:h-[72px] flex flex-row-reverse items-center justify-between gap-3">
+      <header className="pt-safe bg-bg border-b border-line shrink-0">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 h-[56px] sm:h-[68px] [@media(max-height:760px)]:h-[52px] flex flex-row-reverse items-center justify-between gap-3">
           <button
             type="button"
             onClick={handleBack}
@@ -479,17 +479,18 @@ export default function LoginPage() {
       </header>
 
       {/* Area kartu utama di tengah */}
-      <main className="flex-1 flex items-center justify-center px-4 py-6 sm:py-10 pb-safe">
-        <div className="w-full max-w-[1080px] lg:grid lg:grid-cols-[1fr_480px] lg:gap-20 lg:items-center">
+      <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain pb-safe">
+        <div className="min-h-full flex items-center justify-center px-4 py-4 sm:py-6 [@media(max-height:760px)]:py-2">
+        <div className="w-full max-w-[1080px] lg:grid lg:grid-cols-[1fr_480px] lg:gap-12 xl:gap-20 lg:items-center">
         <aside className="hidden lg:block">
-          <h2 className="text-[44px] xl:text-[52px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">
+          <h2 className="text-[40px] xl:text-[52px] [@media(max-height:860px)]:!text-[38px] [@media(max-height:720px)]:!text-[30px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">
             Siapkan pembelajaran dalam{" "}
             <span className="ui-stabilo">hitungan menit.</span>
           </h2>
-          <p className="mt-5 text-[18px] leading-relaxed text-text-2 max-w-[460px]">
+          <p className="mt-5 [@media(max-height:720px)]:mt-3 text-[18px] [@media(max-height:860px)]:text-[16px] leading-relaxed text-text-2 max-w-[460px]">
             Modul ajar, soal, dan ujian CBT sesuai ketentuan Kemenag dan Kemendikdasmen. Isi, periksa, langsung pakai.
           </p>
-          <ul className="mt-8 space-y-3.5">
+          <ul className="mt-8 [@media(max-height:860px)]:mt-5 [@media(max-height:720px)]:hidden space-y-3.5 [@media(max-height:860px)]:space-y-2.5">
             {["Modul ajar dan soal siap cetak", "Ujian CBT dengan nilai otomatis", "Validasi oleh lembaga dan pemantauan kelas"].map((t) => (
               <li key={t} className="flex items-center gap-3 text-[16px] font-semibold text-ink">
                 <span className="w-7 h-7 rounded-full bg-mint text-brand inline-flex items-center justify-center shrink-0">
@@ -500,19 +501,7 @@ export default function LoginPage() {
             ))}
           </ul>
         </aside>
-        <div className="w-full max-w-[480px] mx-auto lg:mx-0 space-y-5">
-          {/* Penunjuk langkah */}
-          <div className="flex items-center gap-2" aria-hidden="true">
-            {Array.from({ length: totalLangkah }, (_, i) => (
-              <span
-                key={i}
-                className={`h-2 flex-1 rounded-full transition-colors ${
-                  i < step ? "bg-primary" : "bg-line"
-                }`}
-              />
-            ))}
-          </div>
-
+        <div className="w-full max-w-[480px] mx-auto lg:mx-0 space-y-4 [@media(max-height:760px)]:space-y-2.5">
           {isMaintenance && step === 1 && (
             <Card padding="sm" className="border-ragu-line bg-warn-bg">
               <div className="flex items-start gap-3 text-warn-ink">
@@ -530,8 +519,8 @@ export default function LoginPage() {
 
           {/* LANGKAH 1: PILIH PERAN */}
           {step === 1 && (
-            <Card padding="lg">
-              <h1 className="text-[26px] sm:text-[30px] font-extrabold text-ink leading-tight tracking-[-0.025em]">
+            <Card padding="lg" className="!p-5 sm:!p-8">
+              <h1 className="text-[24px] sm:text-[30px] font-extrabold text-ink leading-tight tracking-[-0.025em]">
                 Selamat datang
               </h1>
               <p className="mt-1.5 text-[16px] text-text-2 leading-relaxed">
@@ -539,7 +528,7 @@ export default function LoginPage() {
               </p>
 
               <div
-                className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3"
+                className="mt-4 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3"
                 role="radiogroup"
                 aria-label="Pilihan peran pengguna"
               >
@@ -558,7 +547,7 @@ export default function LoginPage() {
                       tabIndex={aktif || (!selectedRole && i === 0) ? 0 : -1}
                       onKeyDown={(e) => onKeyPeran(e, i)}
                       onClick={() => setSelectedRole(role.id)}
-                      className={`relative rounded-[16px] border-2 p-4 text-left transition-colors ui-focus cursor-pointer flex items-center gap-3.5 ${
+                      className={`relative rounded-[16px] border-2 p-3 sm:p-4 [@media(max-height:760px)]:!p-2.5 text-left transition-colors ui-focus cursor-pointer flex items-center gap-3.5 ${
                         aktif
                           ? "border-primary bg-mint"
                           : "border-line bg-bg hover:border-line-strong"
@@ -592,7 +581,7 @@ export default function LoginPage() {
                 })}
               </div>
 
-              <div className="mt-6">
+              <div className="mt-4 sm:mt-6">
                 <Button
                   type="button"
                   variant="primary"
@@ -606,7 +595,7 @@ export default function LoginPage() {
                 </Button>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-line text-center text-[15px] text-text-2">
+              <div className="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-line text-center text-[14px] sm:text-[15px] text-text-2">
                 Peserta ujian umum?{" "}
                 <Link
                   href="/cbt"
@@ -824,18 +813,12 @@ export default function LoginPage() {
                     <Label htmlFor="reg-otp" className="mb-0">
                       Kode verifikasi email
                     </Label>
-                    <div className="flex flex-col sm:flex-row gap-2.5">
-                      <Input
-                        id="reg-otp"
-                        type="text"
-                        inputMode="numeric"
-                        autoComplete="one-time-code"
-                        maxLength={6}
-                        disabled={!otpSent || sibuk}
+                    <div className="space-y-3">
+                      <KotakOtp
+                        idAwal="reg-otp"
                         value={inputOtp}
-                        onChange={(e) => setInputOtp(e.target.value.replace(/\D/g, ""))}
-                        placeholder={otpSent ? "6 digit kode" : "Kirim kode dulu"}
-                        className="tabular-angka"
+                        onChange={setInputOtp}
+                        disabled={!otpSent || sibuk}
                       />
                       <Button
                         type="button"
@@ -844,7 +827,7 @@ export default function LoginPage() {
                           isSendingOtp || !regEmail.trim() || jedaKirimUlang > 0 || sibuk
                         }
                         onClick={handleSendOTP}
-                        className="shrink-0"
+                        className="w-full sm:w-auto"
                       >
                         {isSendingOtp ? (
                           <Loader2 size={18} className="animate-spin" />
@@ -936,9 +919,10 @@ export default function LoginPage() {
             </Card>
           )}
 
-          <p className="text-center text-[14px] text-text-2">
+          <p className="text-center hidden lg:block text-[13px] text-text-2 [@media(max-height:800px)]:!hidden">
             © 2026 Mahatma Academy · HARC-AI
           </p>
+        </div>
         </div>
         </div>
       </main>

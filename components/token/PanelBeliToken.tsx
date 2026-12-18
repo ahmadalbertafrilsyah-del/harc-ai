@@ -362,7 +362,7 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
           {/* Kiri: pilih paket */}
           <div className="lg:col-span-3 space-y-4">
-            <div className="bg-bg rounded-2xl border border-line p-5">
+            <div className="bg-bg rounded-[22px] border border-line/80 p-5 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
               <h3 className="font-bold text-ink mb-3">1. Pilih Paket Token</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {paketList.map((p) => {
@@ -425,7 +425,7 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
             </div>
 
             {/* Email notifikasi */}
-            <div className="bg-bg rounded-2xl border border-line p-5">
+            <div className="bg-bg rounded-[22px] border border-line/80 p-5 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
               <h3 className="font-bold text-ink mb-3">2. Email Konfirmasi</h3>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 [transform:translateY(-50%)] text-text-2" size={16} />
@@ -445,7 +445,7 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
 
           {/* Kanan: pembayaran */}
           <div className="lg:col-span-2">
-            <div className="bg-bg rounded-2xl border border-line p-5 lg:sticky lg:top-4">
+            <div className="bg-bg rounded-[22px] border border-line/80 p-5 lg:sticky lg:top-4 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
               <h3 className="font-bold text-ink mb-3">3. Bayar via QRIS</h3>
 
               {!pesananAktif ? (
@@ -557,7 +557,7 @@ export default function PanelBeliToken({ role }: { role: "guru" | "siswa" }) {
 
       {/* Riwayat pesanan */}
       {pesananSaya.length > 0 && (
-        <div className="bg-bg rounded-2xl border border-line p-5">
+        <div className="bg-bg rounded-[22px] border border-line/80 p-5 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
           <h3 className="font-bold text-ink mb-3">Riwayat Pesanan Saya</h3>
           <div className="space-y-2">
             {pesananSaya.map((p) => (

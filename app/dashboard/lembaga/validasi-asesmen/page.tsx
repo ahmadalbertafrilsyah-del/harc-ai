@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FileSpreadsheet, Search, Eye, X, Loader2, Inbox, Clock,
@@ -123,15 +124,11 @@ export default function ValidasiAsesmenLembaga() {
 
   return (
     <motion.main initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="max-w-6xl mx-auto w-full space-y-4 md:space-y-5 pb-4">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-line pb-4">
-        <div className="min-w-0">
-          <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink flex items-center gap-2`}>
-            <FileSpreadsheet className="text-purple-600 shrink-0" size={24} /> Validasi Perangkat Guru
-          </h1>
-          <p className="text-text-2 text-[12px] sm:text-sm mt-1.5 leading-relaxed">
-            Tinjau dan setujui perangkat ajar serta instrumen asesmen yang diajukan guru sebelum digunakan.
-          </p>
-        </div>
+      <PageHeader
+        judul={"Validasi Perangkat Guru"}
+        deskripsi={<>Tinjau dan setujui perangkat ajar serta instrumen asesmen yang diajukan guru sebelum digunakan.</>}
+        aksi={
+          <>
         <div className="relative w-full sm:w-64 shrink-0">
           <Search className="absolute left-3 top-1/2 [transform:translateY(-50%)] text-text-2" size={16} />
           <input
@@ -141,7 +138,9 @@ export default function ValidasiAsesmenLembaga() {
             className="w-full min-h-[42px] pl-9 pr-3 bg-bg border border-line-strong rounded-xl text-[13px] outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 "
           />
         </div>
-      </header>
+          </>
+        }
+      />
 
       <div className="flex items-center gap-2 text-[12px] font-bold text-text-2">
         <span className="inline-flex items-center gap-1.5 bg-gold-soft text-gold-ink border border-gold/40 px-2.5 py-1 rounded-lg">
@@ -158,7 +157,7 @@ export default function ValidasiAsesmenLembaga() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
           {terfilter.map((d) => (
-            <article key={d.id} className="bg-bg border border-line rounded-2xl p-4  hover:border-purple-300 transition-colors flex flex-col">
+            <article key={d.id} className="bg-bg border border-line/80 rounded-[20px] p-4 hover:border-purple-300 transition-colors flex flex-col shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
               <div className="flex items-start justify-between gap-2 mb-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider bg-bg-soft text-text-2 px-2 py-1 rounded border border-line truncate">{d.tipe || "Dokumen"}</span>
                 <span className="text-[10px] font-bold text-gold-ink bg-gold-soft border border-gold/40 px-2 py-1 rounded flex items-center gap-1 shrink-0"><Clock size={11} /> Menunggu</span>
@@ -185,7 +184,7 @@ export default function ValidasiAsesmenLembaga() {
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/50 backdrop-blur-sm sm:p-4">
             <motion.div
               initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }}
-              className="bg-bg w-full sm:max-w-5xl h-[92dvh] sm:h-[88dvh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+              className="bg-bg w-full sm:max-w-5xl h-[92dvh] sm:h-[88dvh] rounded-t-[26px] sm:rounded-[26px] shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] flex flex-col overflow-hidden"
             >
               <div className="flex justify-between items-center gap-2 p-3 sm:p-4 border-b border-line bg-bg-soft shrink-0">
                 <div className="min-w-0">
@@ -242,7 +241,7 @@ export default function ValidasiAsesmenLembaga() {
                   <button
                     onClick={() => validasi(dipilih, "setuju")}
                     disabled={proses}
-                    className="flex-1 min-h-[46px] bg-primary hover:bg-primary-hover text-white rounded-xl text-[12px] font-bold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-60"
+                    className="flex-1 min-h-[46px] bg-primary hover:bg-primary-hover text-white rounded-[14px] text-[12px] font-bold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-60 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                   >
                     {proses ? <Loader2 size={15} className="animate-spin" /> : <CheckCircle2 size={15} />} Setujui (ACC)
                   </button>

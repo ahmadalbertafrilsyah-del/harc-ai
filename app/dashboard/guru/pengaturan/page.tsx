@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion } from "framer-motion";
 import { Save, BellRing, BrainCircuit, Loader2 } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -87,12 +88,11 @@ export default function PengaturanSistem() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="max-w-4xl mx-auto space-y-5 md:space-y-6 pb-4">
       
-      {/* Header Halaman */}
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 border-b border-line pb-4 sm:pb-5">
-        <div>
-          <h1 className={`text-xl sm:text-2xl font-bold text-ink`}>Pengaturan Sistem</h1>
-          <p className="text-text-2 text-xs sm:text-sm mt-1">Konfigurasi notifikasi, keamanan, dan sensitivitas AI.</p>
-        </div>
+      <PageHeader
+        judul={"Pengaturan Sistem"}
+        deskripsi={<>Konfigurasi notifikasi, keamanan, dan sensitivitas AI.</>}
+        aksi={
+          <>
         <button 
           onClick={handleSimpan}
           disabled={isSaving}
@@ -101,12 +101,14 @@ export default function PengaturanSistem() {
           {isSaving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
           {isSaving ? "Menyimpan..." : "Simpan"}
         </button>
-      </div>
+          </>
+        }
+      />
 
       <div className="space-y-5 md:space-y-6">
         
         {/* Panel Preferensi AI */}
-        <div className="bg-bg p-5 sm:p-6 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-line">
+        <div className="bg-bg p-5 sm:p-6 rounded-[22px] shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-line/80">
           <h2 className={`text-base sm:text-lg font-bold text-ink mb-5 flex items-center gap-2`}>
             <BrainCircuit size={20} className="text-role-blue-ink shrink-0" /> Preferensi Kecerdasan Buatan (AI)
           </h2>
@@ -129,7 +131,7 @@ export default function PengaturanSistem() {
         </div>
 
         {/* Panel Notifikasi */}
-        <div className="bg-bg p-5 sm:p-6 rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-line">
+        <div className="bg-bg p-5 sm:p-6 rounded-[22px] shadow-[0_2px_10px_-3px_rgba(6,81,237,0.05)] border border-line/80">
           <h2 className={`text-base sm:text-lg font-bold text-ink mb-5 flex items-center gap-2`}>
             <BellRing size={20} className="text-gold-ink shrink-0" /> Notifikasi
           </h2>

@@ -17,7 +17,7 @@ import AppShell, {
   type AppAkunMenuItem,
   type AppNavGrup,
   type AppNavItem,
-} from "@/components/app/AppShell";
+} from "@/components/layout/AppShell";
 
 const GRUP_MENU_SISWA: AppNavGrup[] = [
   {

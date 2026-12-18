@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { collection, onSnapshot } from "firebase/firestore";
@@ -655,17 +656,12 @@ export default function MasterDataArsipAdmin() {
 
   return (
     <main className="max-w-[1160px] mx-auto space-y-6 pb-6">
-      {/* Header */}
-      <header className="border-b border-line pb-5">
-        <h1 className="font-extrabold text-[26px] sm:text-[30px] leading-tight tracking-[-0.025em] text-ink">
-          Master Data Dokumen &amp; Soal
-        </h1>
-        <p className="mt-1 text-[15px] text-text-2">
-          Seluruh bahan ajar dan soal asesmen yang pernah dihasilkan guru tersimpan permanen di
+      <PageHeader
+        judul={"Master Data Dokumen & Soal"}
+        deskripsi={<>Seluruh bahan ajar dan soal asesmen yang pernah dihasilkan guru tersimpan permanen di
           sini, lengkap dengan KOP lembaga asal dan siap diunduh dalam format Word, Excel, maupun
-          PDF.
-        </p>
-      </header>
+          PDF.</>}
+      />
 
       {/* Ringkasan 4 Angka */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -742,7 +738,7 @@ export default function MasterDataArsipAdmin() {
             value={cari}
             onChange={(e) => setCari(e.target.value)}
             placeholder="Cari judul, mapel, guru..."
-            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none pl-10 min-h-[42px]"
+            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none pl-10 min-h-[42px] focus:bg-bg"
           />
         </div>
       </div>

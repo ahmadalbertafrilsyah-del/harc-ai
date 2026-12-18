@@ -7,7 +7,7 @@ export function TableContainer({
 }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`w-full overflow-x-auto rounded-[18px] border border-line bg-bg ${className}`}
+      className={`w-full overflow-x-auto rounded-[22px] border border-line/80 bg-bg shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)] ${className}`}
       {...props}
     >
       {children}

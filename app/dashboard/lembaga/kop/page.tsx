@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion } from "framer-motion";
 import {
   Building, Save, Loader2, ImageUp, Trash2, Eye, Info,
@@ -127,15 +128,11 @@ export default function PengaturanKopLembaga() {
       animate={{ opacity: 1, y: 0 }}
       className="max-w-5xl mx-auto w-full space-y-4 md:space-y-5 pb-4"
     >
-      <header className="pb-4 border-b border-line">
-        <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold text-ink`}>
-          Kop Surat Lembaga
-        </h1>
-        <p className="text-text-2 text-[12px] sm:text-sm mt-1.5 leading-relaxed">
-          Kop ini otomatis dipakai pada seluruh perangkat ajar, LKPD, lembar soal, dan LJK yang dibuat
-          guru dengan NPSN <span className="font-bold text-ink">{kop.npsn || "(belum diisi)"}</span>.
-        </p>
-      </header>
+      <PageHeader
+        judul={"Kop Surat Lembaga"}
+        deskripsi={<>Kop ini otomatis dipakai pada seluruh perangkat ajar, LKPD, lembar soal, dan LJK yang dibuat
+          guru dengan NPSN <span className="font-bold text-ink">{kop.npsn || "(belum diisi)"}</span>.</>}
+      />
 
       {pesan && (
         <div
@@ -152,7 +149,7 @@ export default function PengaturanKopLembaga() {
       )}
 
       {/* PRATINJAU */}
-      <section className="bg-bg rounded-2xl border border-line  overflow-hidden">
+      <section className="bg-bg rounded-[22px] border border-line/80 overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <div className="px-4 sm:px-5 py-3 border-b border-line bg-bg-soft flex items-center gap-2">
           <Eye size={16} className="text-text-2" />
           <h2 className={`text-sm font-bold text-ink`}>Pratinjau Kop</h2>
@@ -279,7 +276,7 @@ export default function PengaturanKopLembaga() {
 
 function Kartu({ judul, ikon: Ikon, children }: { judul: string; ikon: any; children: React.ReactNode }) {
   return (
-    <section className="bg-bg rounded-2xl border border-line  overflow-hidden">
+    <section className="bg-bg rounded-[22px] border border-line/80 overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
       <div className="px-4 sm:px-5 py-3 border-b border-line bg-bg-soft flex items-center gap-2">
         <Ikon size={16} className="text-purple-600" />
         <h2 className={`text-sm font-bold text-ink`}>{judul}</h2>
@@ -339,7 +336,7 @@ function KotakLogo({
             type="button"
             onClick={onPilih}
             disabled={sedangUnggah}
-            className="min-h-[38px] px-3 bg-bg border border-line-strong rounded-lg text-[11px] font-bold text-ink hover:bg-bg-soft transition-colors disabled:opacity-60"
+            className="min-h-[38px] px-3 bg-bg border border-line-strong rounded-lg text-[11px] font-bold text-ink hover:bg-mint/50 transition-colors disabled:opacity-60 hover:border-primary/60"
           >
             {url ? "Ganti Logo" : "Pilih Logo"}
           </button>

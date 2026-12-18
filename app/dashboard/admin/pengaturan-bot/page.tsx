@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase";
 import { doc, getDoc, setDoc } from "firebase/firestore";
@@ -116,16 +117,11 @@ export default function PengaturanBotAdmin() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-5 pb-4">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <div className="p-3 sm:p-3.5 bg-gold-soft text-gold-ink rounded-2xl  border border-gold/40 shrink-0">
-            <Bot size={28} />
-          </div>
-          <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-black text-ink tracking-tight">Pengaturan Chatbot Publik</h1>
-            <p className="text-xs sm:text-sm text-text-2 font-medium">Atur batasan, kuota harian, dan basis pengetahuan asisten AI.</p>
-          </div>
-        </div>
+      <PageHeader
+        judul={"Pengaturan Chatbot Publik"}
+        deskripsi={"Atur batasan, kuota harian, dan basis pengetahuan asisten AI."}
+        aksi={
+          <>
         <button
           onClick={() => handleSave()}
           disabled={isSaving || isUploading}
@@ -134,7 +130,9 @@ export default function PengaturanBotAdmin() {
           {isSaving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
           {isSaving ? 'Menyimpan...' : 'Simpan Pengaturan'}
         </button>
-      </div>
+          </>
+        }
+      />
 
       {notification.show && (
         <div className={`p-4 mb-6 rounded-xl text-sm font-bold flex items-center gap-2 border ${notification.type === 'success' ? 'bg-mint text-brand border-primary/30' : 'bg-red-50 text-red-700 border-red-200'}`}>
@@ -145,7 +143,7 @@ export default function PengaturanBotAdmin() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* KOLOM KIRI: Pengaturan Teks & Limit */}
         <div className="lg:col-span-2 flex flex-col gap-6">
-          <div className="bg-bg rounded-2xl border border-line  p-6">
+          <div className="bg-bg rounded-[22px] border border-line/80 p-6 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
             <label htmlFor="systemPrompt" className="flex items-center gap-2 text-sm font-bold text-ink mb-3">
               <Bot size={18} className="text-role-blue-ink" />
               Instruksi Sistem (System Prompt)
@@ -166,7 +164,7 @@ export default function PengaturanBotAdmin() {
             />
           </div>
 
-          <div className="bg-bg rounded-2xl border border-line  p-6">
+          <div className="bg-bg rounded-[22px] border border-line/80 p-6 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
             <label htmlFor="tokenLimit" className="flex items-center gap-2 text-sm font-bold text-ink mb-3">
               <Battery size={18} className="text-primary" />
               Batas Maksimal Token Harian
@@ -190,7 +188,7 @@ export default function PengaturanBotAdmin() {
         </div>
 
         {/* KOLOM KANAN: Upload Referensi Dokumen */}
-        <div className="bg-bg rounded-2xl border border-line  p-6 h-fit">
+        <div className="bg-bg rounded-[22px] border border-line/80 p-6 h-fit shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
           <label className="flex items-center gap-2 text-sm font-bold text-ink mb-3">
             <FileText size={18} className="text-brand" />
             Basis Pengetahuan (Referensi AI)
@@ -200,7 +198,7 @@ export default function PengaturanBotAdmin() {
           </p>
 
           {/* Area Drop Zone / Upload Button */}
-          <div className="relative border-2 border-dashed border-line-strong rounded-xl bg-bg-soft hover:bg-bg-soft transition-colors flex flex-col items-center justify-center p-6 text-center mb-6">
+          <div className="relative border border-dashed border-line-strong rounded-xl bg-bg-soft hover:bg-bg-soft transition-colors flex flex-col items-center justify-center p-6 text-center mb-6">
             <input 
               type="file" 
               accept=".txt,.pdf,.docx" 

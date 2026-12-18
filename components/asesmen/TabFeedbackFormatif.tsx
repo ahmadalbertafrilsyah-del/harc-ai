@@ -22,7 +22,7 @@ export default function TabFeedbackFormatif({
   gayaInput: string;
 }) {
   return (
-    <section className="bg-bg rounded-2xl border border-line p-5 sm:p-6">
+    <section className="bg-bg rounded-[22px] border border-line/80 p-5 sm:p-6 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
       <div className="flex items-center gap-2.5 mb-5 border-b border-line pb-3">
         <MessageSquareHeart size={20} className="text-brand" />
         <h2 className="text-[17px] font-bold text-ink">
@@ -72,7 +72,7 @@ export default function TabFeedbackFormatif({
         <button
           type="submit"
           disabled={isGeneratingFeedback}
-          className="w-full sm:w-auto min-h-[46px] px-5 bg-primary hover:bg-primary-hover text-white rounded-xl text-[14px] font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+          className="w-full sm:w-auto min-h-[46px] px-5 bg-primary hover:bg-primary-hover text-white rounded-[14px] text-[14px] font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-60 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
         >
           {isGeneratingFeedback ? (
             <Loader2 size={17} className="animate-spin" />

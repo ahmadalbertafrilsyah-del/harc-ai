@@ -237,12 +237,12 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
           <button
             type="button"
             onClick={unduhTemplate}
-            className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5"
+            className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5 hover:border-primary/60"
           >
             <Download size={14} />
             <span>Template Excel</span>
           </button>
-          <label className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5 cursor-pointer">
+          <label className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5 cursor-pointer shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]">
             <FileSpreadsheet size={14} />
             <span>Import Excel</span>
             <input
@@ -312,7 +312,7 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
             <button
               type="button"
               onClick={() => setPratinjau([])}
-              className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[38px] text-[13px]"
+              className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[38px] text-[13px] hover:border-primary/60"
             >
               Batal
             </button>
@@ -320,7 +320,7 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
               type="button"
               disabled={sedangImpor || pratinjau.filter((p) => p.valid).length === 0}
               onClick={() => void simpanImpor()}
-              className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[38px] text-[13px]"
+              className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[38px] text-[13px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
             >
               {sedangImpor ? "Menyimpan..." : "Simpan ke database kelas"}
             </button>
@@ -343,7 +343,7 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
             value={nama}
             onChange={(e) => setNama(e.target.value)}
             placeholder="Nama peserta"
-            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px]"
+            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px] focus:bg-bg"
           />
         </div>
         <div className="sm:col-span-3">
@@ -357,7 +357,7 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
             value={nisn}
             onChange={(e) => setNisn(e.target.value.replace(/\D/g, "").slice(0, 20))}
             placeholder="0091234567"
-            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px] tabular-angka"
+            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px] tabular-angka focus:bg-bg"
           />
         </div>
         <div className="sm:col-span-3">
@@ -369,14 +369,14 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="peserta@gmail.com"
-            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px]"
+            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px] focus:bg-bg"
           />
         </div>
         <div className="sm:col-span-2">
           <button
             type="submit"
             disabled={menyimpan}
-            className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 w-full min-h-[42px] text-[13px] inline-flex items-center justify-center gap-1"
+            className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 w-full min-h-[42px] text-[13px] inline-flex items-center justify-center gap-1 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
           >
             <Plus size={14} />
             <span>Tambah</span>
@@ -396,7 +396,7 @@ export default function SubDatabasePeserta({ kelas }: { kelas: KelasCbt }) {
             value={cari}
             onChange={(e) => setCari(e.target.value)}
             placeholder="Cari Nama, NISN, atau Email..."
-            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none pl-10 min-h-[42px]"
+            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none pl-10 min-h-[42px] focus:bg-bg"
           />
         </div>
 

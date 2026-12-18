@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -153,16 +154,10 @@ export default function BerandaSiswa() {
 
   return (
     <div className="max-w-[1040px] mx-auto w-full space-y-8 pb-6">
-      {/* Sapaan */}
-      <header className="space-y-1.5">
-        {tanggalHariIni && (
-          <p className="text-[14px] font-semibold text-text-2">{tanggalHariIni}</p>
-        )}
-        <h1 className="text-[26px] md:text-[34px] lg:text-[36px] font-extrabold text-ink leading-tight tracking-[-0.025em]">
-          Halo, {namaDepan}.
-        </h1>
-        <p className="text-[17px] text-text-2">Mau belajar apa hari ini?</p>
-      </header>
+      <PageHeader
+        judul={`Halo, ${namaDepan}.`}
+        deskripsi={tanggalHariIni ? `${tanggalHariIni} · Mau belajar apa hari ini?` : "Mau belajar apa hari ini?"}
+      />
 
       {/* 4 Kotak Aksi Besar */}
       <section aria-label="Menu belajar utama">

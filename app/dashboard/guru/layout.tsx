@@ -20,18 +20,25 @@ import AppShell, {
   type AppAkunMenuItem,
   type AppNavGrup,
   type AppNavItem,
-} from "@/components/app/AppShell";
+} from "@/components/layout/AppShell";
 
 const GRUP_MENU_GURU: AppNavGrup[] = [
   {
+    judul: "Utama",
     items: [
       { nama: "Beranda", href: "/dashboard/guru/beranda", ikon: Home },
       { nama: "Kelas Saya", labelPendek: "Kelas", href: "/dashboard/guru/kelas", ikon: Users },
+    ],
+  },
+  {
+    judul: "Perangkat Ajar",
+    items: [
+      { nama: "Bahan Ajar", href: "/dashboard/guru/generator", ikon: BookOpen },
       {
-        nama: "Bahan Ajar",
-        href: "/dashboard/guru/generator",
-        ikon: BookOpen,
-        aktifPada: ["/dashboard/guru/validasi"],
+        nama: "Koleksi & Validasi",
+        labelPendek: "Koleksi",
+        href: "/dashboard/guru/validasi",
+        ikon: FileCheck2,
       },
       {
         nama: "Soal & Ujian",
@@ -39,6 +46,11 @@ const GRUP_MENU_GURU: AppNavGrup[] = [
         href: "/dashboard/guru/asesmen",
         ikon: ClipboardList,
       },
+    ],
+  },
+  {
+    judul: "AI & Laporan",
+    items: [
       { nama: "Asisten", href: "/dashboard/guru/chat", ikon: MessageSquare },
       {
         nama: "Nilai & Analisis",
@@ -48,23 +60,26 @@ const GRUP_MENU_GURU: AppNavGrup[] = [
       },
     ],
   },
+  {
+    judul: "Akun",
+    items: [
+      { nama: "Profil", href: "/dashboard/guru/profil", ikon: UserCircle },
+      { nama: "Beli Token", labelPendek: "Token", href: "/dashboard/guru/beli-token", ikon: Coins },
+      { nama: "Pengaturan", href: "/dashboard/guru/pengaturan", ikon: Settings },
+    ],
+  },
 ];
 
 const NAV_BAWAH_GURU: AppNavItem[] = [
   { nama: "Beranda", href: "/dashboard/guru/beranda", ikon: Home },
   { nama: "Kelas", href: "/dashboard/guru/kelas", ikon: Users },
-  {
-    nama: "Bahan Ajar",
-    href: "/dashboard/guru/generator",
-    ikon: BookOpen,
-    aktifPada: ["/dashboard/guru/validasi"],
-  },
+  { nama: "Bahan Ajar", href: "/dashboard/guru/generator", ikon: BookOpen },
   { nama: "Soal", href: "/dashboard/guru/asesmen", ikon: ClipboardList },
 ];
 
 const MENU_TAMBAHAN_GURU: AppNavItem[] = [
   { nama: "Asisten", href: "/dashboard/guru/chat", ikon: MessageSquare },
-  { nama: "Validasi Bahan Ajar", href: "/dashboard/guru/validasi", ikon: FileCheck2 },
+  { nama: "Koleksi & Validasi", href: "/dashboard/guru/validasi", ikon: FileCheck2 },
   { nama: "Nilai & Analisis", href: "/dashboard/guru/analitik", ikon: BarChart4 },
 ];
 

@@ -17,7 +17,7 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div
-      className={`rounded-[18px] border border-line bg-bg p-8 sm:p-10 text-center flex flex-col items-center justify-center ${className}`}
+      className={`rounded-[22px] border border-dashed border-line-strong bg-bg/60 p-8 sm:p-10 text-center flex flex-col items-center justify-center ${className}`}
     >
       {ikon && (
         <div className="w-14 h-14 rounded-[14px] bg-mint text-brand flex items-center justify-center mb-4">

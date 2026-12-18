@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion } from "framer-motion";
 import { BrainCircuit, Coins, Loader2, Save, Bot, DollarSign, ListFilter, AlertTriangle, SlidersHorizontal, Activity } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -101,21 +102,10 @@ export default function MonitoringAI() {
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="max-w-7xl mx-auto space-y-5 pb-4">
       
-      {/* HEADER DESKTOP */}
-      <header className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5">
-        <div>
-          <h1 className={`text-2xl md:text-3xl font-bold text-ink`}>Monitoring AI & Kuota Token</h1>
-          <p className="text-text-2 text-sm mt-1">Pantau biaya API, atur model LLM, dan evaluasi latensi sistem.</p>
-        </div>
-      </header>
-
-      {/* HEADER MOBILE (App-Like Card) */}
-      <div className="md:hidden bg-primary   rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
-        <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
-        <span className="text-xs font-medium text-brand uppercase tracking-wider">System Health</span>
-        <h2 className={`text-xl font-bold mt-1`}>Monitoring AI</h2>
-        <p className="text-xs text-brand mt-1">Pantau alokasi token dan konfigurasi model LLM terpusat.</p>
-      </div>
+      <PageHeader
+        judul={"Monitoring AI & Kuota Token"}
+        deskripsi={"Pantau biaya API, atur model LLM, dan evaluasi latensi sistem."}
+      />
 
       {errorMessage && (
         <div role="alert" className="flex items-start gap-2 p-3 rounded-xl text-xs font-semibold bg-danger-bg border border-danger/30 text-danger">
@@ -124,7 +114,7 @@ export default function MonitoringAI() {
       )}
 
       {/* KONFIGURASI ENGINE AI */}
-      <div className="bg-bg p-5 md:p-6 rounded-2xl  border border-line">
+      <div className="bg-bg p-5 md:p-6 rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-5 pb-4 border-b border-line gap-4">
           <div className="flex items-center gap-2.5">
             <div className="p-2 bg-mint text-brand rounded-xl"><Bot size={18} /></div>
@@ -168,7 +158,7 @@ export default function MonitoringAI() {
       </div>
 
       {/* ALOKASI TOKEN */}
-      <div className="bg-bg p-5 md:p-6 rounded-2xl  border border-line">
+      <div className="bg-bg p-5 md:p-6 rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-5 gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-mint text-brand rounded-xl"><BrainCircuit size={20} /></div>
@@ -199,7 +189,7 @@ export default function MonitoringAI() {
       </div>
 
       {/* RIWAYAT PENGGUNAAN AI */}
-      <div className="bg-bg p-5 md:p-6 rounded-2xl  border border-line">
+      <div className="bg-bg p-5 md:p-6 rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <div className="flex items-center gap-3 mb-5">
           <div className="p-2.5 bg-mint text-brand rounded-xl shrink-0"><Activity size={20} /></div>
           <div className="min-w-0">

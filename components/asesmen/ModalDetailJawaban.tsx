@@ -183,7 +183,7 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
         if (e.target === e.currentTarget) onTutup();
       }}
     >
-      <div className="bg-bg w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl border border-line flex flex-col overflow-hidden">
+      <div className="bg-bg w-full max-w-4xl max-h-[90vh] rounded-[22px] shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] border border-line/80 flex flex-col overflow-hidden">
         {/* Header */}
         <div className="px-4 sm:px-6 py-4 border-b border-line bg-bg-soft flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -493,7 +493,7 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
             <button
               type="button"
               onClick={onTutup}
-              className="min-h-[38px] px-4 rounded-xl border border-line-strong bg-bg text-[12px] font-bold text-ink hover:bg-bg-soft transition-colors"
+              className="min-h-[38px] px-4 rounded-[14px] border border-line-strong bg-bg text-[12px] font-bold text-ink hover:bg-mint/50 transition-colors hover:border-primary/60"
             >
               Tutup
             </button>
@@ -502,7 +502,7 @@ export default function ModalDetailJawaban({ hasil, soal, onTutup, onSimpanNilai
                 type="button"
                 disabled={menyimpan}
                 onClick={() => void handleSimpan()}
-                className="min-h-[38px] px-4 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-60 text-white text-[12px] font-bold flex items-center gap-1.5 transition-colors"
+                className="min-h-[38px] px-4 rounded-[14px] bg-primary hover:bg-primary-hover disabled:opacity-60 text-white text-[12px] font-bold flex items-center gap-1.5 transition-colors shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
               >
                 {menyimpan ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                 Simpan Nilai ({pratinjauSkor.nilai})

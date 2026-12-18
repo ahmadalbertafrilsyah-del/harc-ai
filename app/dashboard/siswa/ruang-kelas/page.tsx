@@ -516,19 +516,19 @@ export default function RuangKelasSiswa() {
         </section>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-          <div className="bg-bg p-3.5 rounded-2xl border border-line text-center">
+          <div className="bg-bg p-3.5 rounded-[22px] border border-line/80 text-center shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
             <p className="text-lg font-black text-primary tabular-nums">{hasilSelesai.benar}</p>
             <p className="text-[10px] font-bold text-text-2 uppercase">Jawaban Benar</p>
           </div>
-          <div className="bg-bg p-3.5 rounded-2xl border border-line text-center">
+          <div className="bg-bg p-3.5 rounded-[22px] border border-line/80 text-center shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
             <p className="text-lg font-black text-danger tabular-nums">{hasilSelesai.salah}</p>
             <p className="text-[10px] font-bold text-text-2 uppercase">Belum Tepat</p>
           </div>
-          <div className="bg-bg p-3.5 rounded-2xl border border-line text-center">
+          <div className="bg-bg p-3.5 rounded-[22px] border border-line/80 text-center shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
             <p className="text-lg font-black text-role-blue-ink tabular-nums">{hasilSelesai.waktuMnt} mnt</p>
             <p className="text-[10px] font-bold text-text-2 uppercase">Durasi</p>
           </div>
-          <div className="bg-bg p-3.5 rounded-2xl border border-line text-center">
+          <div className="bg-bg p-3.5 rounded-[22px] border border-line/80 text-center shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
             <p className="text-xs sm:text-sm font-black text-ink mt-1 truncate">{hasilSelesai.kemandirian}</p>
             <p className="text-[10px] font-bold text-text-2 uppercase mt-0.5">Kemandirian</p>
           </div>
@@ -541,7 +541,7 @@ export default function RuangKelasSiswa() {
         )}
 
         {/* Tinjauan Kunci Jawaban */}
-        <section className="bg-bg rounded-2xl border border-line  p-4 sm:p-5 space-y-3">
+        <section className="bg-bg rounded-[22px] border border-line/80 p-4 sm:p-5 space-y-3 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
           <h2 className={`text-sm sm:text-base font-bold text-ink`}>Tinjauan Jawabanmu</h2>
           <div className="space-y-2.5">
             {soalTotal.map((s: any, idx: number) => {
@@ -580,13 +580,13 @@ export default function RuangKelasSiswa() {
           <button
             type="button"
             onClick={() => setHasilSelesai(null)}
-            className="min-h-[48px] bg-bg hover:bg-bg-soft border border-line-strong text-ink rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+            className="min-h-[48px] bg-bg hover:bg-mint/50 border border-line-strong text-ink rounded-[14px] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors hover:border-primary/60"
           >
             <ChevronLeft size={16} /> Kembali ke Ruang Kelas
           </button>
           <Link
             href="/dashboard/siswa/latihan"
-            className="min-h-[48px] bg-primary hover:bg-primary-hover text-white rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2  transition-colors"
+            className="min-h-[48px] bg-primary hover:bg-primary-hover text-white rounded-[14px] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
           >
             <Trophy size={16} /> Latihan Mandiri di Arena
           </Link>
@@ -664,7 +664,7 @@ export default function RuangKelasSiswa() {
               <button
                 onClick={() => setKonfirmasiKumpul(true)}
                 disabled={isSubmittingUjian || isTimeUp}
-                className="bg-primary hover:bg-primary-hover text-white px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 shadow-md transition-all active:scale-95 disabled:opacity-50 shrink-0"
+                className="bg-primary hover:bg-primary-hover text-white px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-[14px] text-sm font-bold flex items-center gap-2 shadow-md transition-all active:scale-95 disabled:opacity-50 shrink-0"
               >
                 {isSubmittingUjian ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
                 <span className="hidden sm:inline">Kumpulkan</span>
@@ -712,7 +712,7 @@ export default function RuangKelasSiswa() {
               <button
                 type="button"
                 onClick={() => setPanelNomorBuka(true)}
-                className="lg:hidden text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-lg border bg-bg text-ink border-line-strong hover:bg-bg-soft flex items-center gap-1"
+                className="lg:hidden text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-lg border bg-bg text-ink border-line-strong hover:bg-mint/50 flex items-center gap-1 hover:border-primary/60"
               >
                 <LayoutGrid size={12} /> No. Soal
               </button>
@@ -745,7 +745,7 @@ export default function RuangKelasSiswa() {
                   id={`soal-card-${index}`}
                   initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(loopIdx * 0.04, 0.25) }}
                   key={soal.id}
-                  className="bg-bg p-4 sm:p-5 md:p-6 rounded-2xl  border border-line"
+                  className="bg-bg p-4 sm:p-5 md:p-6 rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]"
                 >
                   <div className="flex items-center justify-between gap-2 mb-4 border-b border-line pb-3">
                     <div className="flex items-center gap-2.5">
@@ -907,7 +907,7 @@ export default function RuangKelasSiswa() {
                         value={jawaban[soal.id] || ""}
                         onChange={(e) => handleJawabanChange(soal.id, e.target.value)}
                         placeholder={soal.tipe === "Isian Singkat" ? "Ketik jawaban singkatmu di sini..." : "Ketik jawaban uraianmu secara rinci di sini..."}
-                        className={`w-full p-4 bg-bg-soft border border-line-strong rounded-xl text-[15px] outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all resize-none shadow-inner ${soal.tipe === "Uraian" ? "h-40" : "h-16"}`}
+                        className={`w-full p-4 bg-bg-soft border border-line-strong rounded-[14px] text-[15px] outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all resize-none shadow-inner ${soal.tipe === "Uraian" ? "h-40" : "h-16"}`}
                       />
                     </div>
                   )}
@@ -1038,7 +1038,7 @@ export default function RuangKelasSiswa() {
                 initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
                 transition={{ type: "spring", damping: 28, stiffness: 260 }}
                 onClick={(e) => e.stopPropagation()}
-                className="bg-bg w-full max-w-md rounded-t-2xl shadow-2xl max-h-[75dvh] flex flex-col pb-safe"
+                className="bg-bg w-full max-w-md rounded-t-[26px] shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] max-h-[75dvh] flex flex-col pb-safe"
               >
                 <div className="px-4 py-3.5 border-b border-line flex items-center justify-between">
                   <div>
@@ -1109,7 +1109,7 @@ export default function RuangKelasSiswa() {
               <motion.div
                 initial={{ scale: 0.96, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.96, opacity: 0 }}
                 onClick={(e) => e.stopPropagation()}
-                className="bg-bg w-full max-w-2xl max-h-[85dvh] rounded-2xl shadow-2xl border border-line flex flex-col overflow-hidden"
+                className="bg-bg w-full max-w-2xl max-h-[85dvh] rounded-[22px] shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] border border-line/80 flex flex-col overflow-hidden"
               >
                 <div className="px-4 sm:px-5 py-3.5 border-b border-line bg-bg-soft flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -1163,7 +1163,7 @@ export default function RuangKelasSiswa() {
                   <button
                     type="button"
                     onClick={() => setWacanaModalBuka(false)}
-                    className="min-h-[38px] px-4 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs font-bold transition-colors"
+                    className="min-h-[38px] px-4 rounded-[14px] bg-primary hover:bg-primary-hover text-white text-xs font-bold transition-colors shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                   >
                     Kembali ke Soal
                   </button>
@@ -1174,7 +1174,7 @@ export default function RuangKelasSiswa() {
         </AnimatePresence>
 
         <div className="sm:hidden shrink-0 p-3 pb-safe bg-bg border-t border-line shadow-[0_-10px_20px_-10px_rgba(0,0,0,0.1)]">
-          <button onClick={() => setKonfirmasiKumpul(true)} disabled={isSubmittingUjian || isTimeUp} className="w-full bg-primary hover:bg-primary-hover text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95 disabled:opacity-50">
+          <button onClick={() => setKonfirmasiKumpul(true)} disabled={isSubmittingUjian || isTimeUp} className="w-full bg-primary hover:bg-primary-hover text-white py-3.5 rounded-[14px] font-bold flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95 disabled:opacity-50">
             {isSubmittingUjian ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />} {isSubmittingUjian ? "Mengirim Jawaban..." : "Kumpulkan Ujian Sekarang"}
           </button>
         </div>
@@ -1193,7 +1193,7 @@ export default function RuangKelasSiswa() {
                 exit={{ opacity: 0, scale: 0.92, y: 12 }}
                 transition={{ type: "spring", damping: 24, stiffness: 280 }}
                 onClick={(e) => e.stopPropagation()}
-                className="bg-bg w-full max-w-md rounded-2xl shadow-2xl border border-line overflow-hidden"
+                className="bg-bg w-full max-w-md rounded-[22px] shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] border border-line/80 overflow-hidden"
               >
                 <div className="p-5 sm:p-6 text-center">
                   <div className="w-14 h-14 mx-auto rounded-2xl bg-primary   text-white flex items-center justify-center shadow-lg  mb-3.5">
@@ -1237,14 +1237,14 @@ export default function RuangKelasSiswa() {
                     <button
                       type="button"
                       onClick={() => setKonfirmasiKumpul(false)}
-                      className="flex-1 min-h-[46px] rounded-xl border border-line-strong bg-bg text-ink text-xs sm:text-sm font-bold hover:bg-bg-soft transition-colors"
+                      className="flex-1 min-h-[46px] rounded-[14px] border border-line-strong bg-bg text-ink text-xs sm:text-sm font-bold hover:bg-mint/50 transition-colors hover:border-primary/60"
                     >
                       Periksa Lagi
                     </button>
                     <button
                       type="button"
                       onClick={() => void submitUjian(false)}
-                      className="flex-[1.3] min-h-[46px] rounded-xl bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-md  active:scale-[0.98] transition-all"
+                      className="flex-[1.3] min-h-[46px] rounded-[14px] bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-all"
                     >
                       <CheckCircle2 size={16} /> Ya, Kumpulkan
                     </button>
@@ -1290,7 +1290,7 @@ export default function RuangKelasSiswa() {
         {activeTabDetail === 'materi' ? (
           <div className="flex flex-col lg:flex-row gap-6">
             <div className={`${materiTerbuka ? 'hidden lg:flex' : 'flex'} w-full lg:w-1/3 flex-col gap-4`}>
-              <div className="bg-bg rounded-2xl  border border-line p-2 h-auto lg:h-[500px] overflow-y-auto custom-scrollbar">
+              <div className="bg-bg rounded-[22px] border border-line/80 p-2 h-auto lg:h-[500px] overflow-y-auto custom-scrollbar shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
                 {daftarMateri.length > 0 ? (
                   <div className="flex flex-col gap-2">
                     {daftarMateri.map((materi) => (
@@ -1319,7 +1319,7 @@ export default function RuangKelasSiswa() {
                     </div>
                     <Link
                       href="/dashboard/siswa/asisten"
-                      className="shrink-0 inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition-colors"
+                      className="shrink-0 inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition-colors shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                     >
                       <Sparkles size={12} /> Tanya AI
                     </Link>
@@ -1345,7 +1345,7 @@ export default function RuangKelasSiswa() {
               daftarUjian.map(ujian => {
                 const akses = statusAksesUjian(ujian);
                 return (
-                <div key={ujian.id} className="bg-bg rounded-2xl  border border-line p-6 flex flex-col hover:border-line-strong transition-colors group">
+                <div key={ujian.id} className="bg-bg rounded-[20px] border border-line/80 p-6 flex flex-col hover:border-primary/50 transition-colors group shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
                   <div className="flex justify-between items-start gap-2 mb-3">
                     <span className="text-[10px] font-bold bg-role-blue-bg text-role-blue-ink px-2.5 py-1 rounded-md uppercase tracking-wider">{ujian.pengaturan?.jenisUjian || "Tugas"}</span>
                     <span className="flex items-center gap-1 text-xs font-bold text-text-2 shrink-0"><Clock size={12}/> {ujian.pengaturan?.waktuMenit || 60} Min</span>
@@ -1417,7 +1417,7 @@ export default function RuangKelasSiswa() {
           >
             <motion.div
               initial={{ y: 40 }} animate={{ y: 0 }} exit={{ y: 40 }}
-              className="bg-bg w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl shadow-2xl max-h-[90dvh] overflow-y-auto pb-safe"
+              className="bg-bg w-full sm:max-w-md rounded-t-[26px] sm:rounded-[26px] shadow-[0_30px_80px_-20px_rgba(10,30,20,0.45)] max-h-[90dvh] overflow-y-auto pb-safe"
             >
               <div className="p-5 sm:p-6">
                 <div className="w-12 h-12 rounded-2xl bg-role-blue-bg text-role-blue-ink flex items-center justify-center mb-3">
@@ -1452,14 +1452,14 @@ export default function RuangKelasSiswa() {
                   <button
                     type="button"
                     onClick={() => setUjianAkanDimulai(null)}
-                    className="flex-1 min-h-[46px] rounded-xl border border-line-strong bg-bg text-ink text-sm font-bold hover:bg-bg-soft"
+                    className="flex-1 min-h-[46px] rounded-[14px] border border-line-strong bg-bg text-ink text-sm font-bold hover:bg-mint/50 hover:border-primary/60"
                   >
                     Batal
                   </button>
                   <button
                     type="button"
                     onClick={() => mulaiUjian(ujianAkanDimulai)}
-                    className="flex-[1.4] min-h-[46px] rounded-xl bg-primary hover:bg-primary-hover text-white text-sm font-bold flex items-center justify-center gap-2 active:scale-[0.98]"
+                    className="flex-[1.4] min-h-[46px] rounded-[14px] bg-primary hover:bg-primary-hover text-white text-sm font-bold flex items-center justify-center gap-2 active:scale-[0.98] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                   >
                     <Maximize size={16} /> Saya Mengerti, Mulai
                   </button>
@@ -1507,7 +1507,7 @@ export default function RuangKelasSiswa() {
         {kelasSaya.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {kelasSaya.map((kelas) => (
-              <motion.div key={kelas.id} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-bg border border-line rounded-2xl overflow-hidden  hover:shadow-md hover:border-primary/30 transition-all group cursor-pointer" onClick={() => setActiveClass(kelas)}>
+              <motion.div key={kelas.id} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-bg border border-line/80 rounded-[20px] overflow-hidden hover:shadow-md hover:border-primary/30 transition-all group cursor-pointer shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]" onClick={() => setActiveClass(kelas)}>
                 <div className="h-24 bg-primary   p-5 flex flex-col justify-end relative overflow-hidden">
                   <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
                   <h3 className={`text-xl font-bold text-white relative z-10`}>{kelas.nama}</h3>

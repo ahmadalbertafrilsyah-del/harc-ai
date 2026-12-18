@@ -472,7 +472,7 @@ export default function SubBankSoalPreview({
               <select
                 value={ujianId}
                 onChange={(e) => setUjianId(e.target.value)}
-                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px]"
+                className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px] focus:bg-bg"
               >
                 {ujianKelas.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -484,7 +484,7 @@ export default function SubBankSoalPreview({
             <button
               type="button"
               onClick={() => void bukaBankUmum()}
-              className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13px] inline-flex items-center gap-1.5"
+              className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13px] inline-flex items-center gap-1.5 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
             >
               <Copy size={14} />
               <span>Ambil dari Bank Soal Umum</span>
@@ -505,13 +505,13 @@ export default function SubBankSoalPreview({
               value={judulBaru}
               onChange={(e) => setJudulBaru(e.target.value)}
               placeholder="Contoh: Tes Potensi Akademik — Gelombang 1"
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none flex-1"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none flex-1 focus:bg-bg"
             />
             <button
               type="button"
               disabled={sedangBuatUjian || !judulBaru.trim()}
               onClick={() => void buatUjianCepat()}
-              className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[46px] text-[14px] inline-flex items-center justify-center gap-1.5 shrink-0"
+              className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[46px] text-[14px] inline-flex items-center justify-center gap-1.5 shrink-0 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
             >
               <Plus size={15} />
               <span>Buat paket ujian</span>
@@ -553,12 +553,12 @@ export default function SubBankSoalPreview({
               <button
                 type="button"
                 onClick={unduhTemplateExcel}
-                className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5"
+                className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5 hover:border-primary/60"
               >
                 <Download size={13} />
                 <span>Template Excel</span>
               </button>
-              <label className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5 cursor-pointer">
+              <label className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5 cursor-pointer hover:border-primary/60">
                 <FileUp size={13} />
                 <span>Unggah Excel</span>
                 <input
@@ -573,7 +573,7 @@ export default function SubBankSoalPreview({
                   <button
                     type="button"
                     onClick={cetakNaskah}
-                    className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5"
+                    className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5 hover:border-primary/60"
                   >
                     <Printer size={13} />
                     <span>Cetak Soal</span>
@@ -581,7 +581,7 @@ export default function SubBankSoalPreview({
                   <button
                     type="button"
                     onClick={cetakLjk}
-                    className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5"
+                    className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[38px] text-[12px] inline-flex items-center gap-1.5 hover:border-primary/60"
                   >
                     <Printer size={13} />
                     <span>Cetak LJK</span>
@@ -643,7 +643,7 @@ export default function SubBankSoalPreview({
                   <button
                     type="button"
                     onClick={() => void bukaBankUmum()}
-                    className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[42px] text-[13.5px] inline-flex items-center gap-2"
+                    className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[42px] text-[13.5px] inline-flex items-center gap-2 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                   >
                     <Copy size={14} />
                     <span>Ambil dari Bank Soal Umum</span>
@@ -779,7 +779,7 @@ export default function SubBankSoalPreview({
                   type="button"
                   disabled={menyimpan}
                   onClick={() => void simpanSemuaSoal(soalList)}
-                  className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[40px] text-[13px]"
+                  className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[40px] text-[13px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                 >
                   {menyimpan ? "Menyimpan..." : `Simpan semua soal (${soalList.length})`}
                 </button>
@@ -834,7 +834,7 @@ export default function SubBankSoalPreview({
                       )
                     }
                     placeholder="Tulis pertanyaan soal..."
-                    className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2 min-h-[64px] text-[14px]"
+                    className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2 min-h-[64px] text-[14px] focus:bg-bg"
                   />
 
                   {s.tipe === "PG" && (
@@ -874,7 +874,7 @@ export default function SubBankSoalPreview({
                               )
                             }
                             placeholder={`Opsi ${op.id}`}
-                            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[38px] text-[13.5px]"
+                            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[38px] text-[13.5px] focus:bg-bg"
                           />
                         </div>
                       ))}
@@ -895,7 +895,7 @@ export default function SubBankSoalPreview({
                           ? "Benar atau Salah"
                           : "Kunci jawaban (kosongkan untuk koreksi manual)"
                       }
-                      className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[38px] text-[13px]"
+                      className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[38px] text-[13px] focus:bg-bg"
                     />
                   )}
                 </div>
@@ -950,7 +950,7 @@ export default function SubBankSoalPreview({
                         type="button"
                         disabled={b.jumlah === 0 || menyimpan}
                         onClick={() => void ambilDariBankUmum(b.soal, "ganti")}
-                        className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[36px] text-[12px]"
+                        className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[36px] text-[12px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                         title="Mengganti seluruh soal yang ada pada paket ujian ini"
                       >
                         {soalList.length > 0 ? "Ganti soal" : "Gunakan paket"}
@@ -960,7 +960,7 @@ export default function SubBankSoalPreview({
                           type="button"
                           disabled={b.jumlah === 0 || menyimpan}
                           onClick={() => void ambilDariBankUmum(b.soal, "tambah")}
-                          className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[36px] text-[12px]"
+                          className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3 min-h-[36px] text-[12px] hover:border-primary/60"
                           title="Menambahkan soal dari paket ini ke akhir daftar soal yang sudah ada"
                         >
                           + Tambah

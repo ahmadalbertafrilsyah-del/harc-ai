@@ -144,7 +144,7 @@ function BagianLjk({
   terkunci: boolean;
 }) {
   return (
-    <section className="bg-white rounded-2xl border border-line shadow-sm overflow-hidden">
+    <section className="bg-white rounded-[22px] border border-line/80 shadow-sm overflow-hidden">
       <div className="px-3.5 sm:px-4 py-2.5 bg-bg-soft border-b border-line">
         <h3 className="text-[12px] font-bold text-ink uppercase tracking-wide">
           {kelompok.romawi}. {kelompok.label}
@@ -333,7 +333,7 @@ function ButirLjk({
                   value={nilai}
                   onChange={(e) => onJawab(e.target.value)}
                   placeholder="Tulis jawaban singkat"
-                  className="w-full min-h-[44px] px-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="w-full min-h-[44px] px-3 bg-bg-soft/60 border border-line-strong rounded-[14px] text-[13px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 focus:bg-bg"
                 />
               ) : (
                 <textarea
@@ -342,7 +342,7 @@ function ButirLjk({
                   value={nilai}
                   onChange={(e) => onJawab(e.target.value)}
                   placeholder="Tulis uraian jawaban"
-                  className="w-full p-3 bg-white border border-line-strong rounded-xl text-[13px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-y"
+                  className="w-full p-3 bg-bg-soft/60 border border-line-strong rounded-[14px] text-[13px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-y focus:bg-bg"
                 />
               )}
               {modeTinjau && (soal.panduanAI || soal.kunci) && (

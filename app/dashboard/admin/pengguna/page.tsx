@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search, Trash2, Loader2,
@@ -208,13 +209,12 @@ export default function ManajemenPenggunaAdmin() {
         </div>
       )}
 
-      {/* HEADER DESKTOP */}
-      <header className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5">
-        <div>
-          <h1 className={`text-2xl md:text-3xl font-bold text-ink`}>Manajemen Pengguna</h1>
-          <p className="text-text-2 text-sm mt-1">Kelola akses, pembekuan akun, dan distribusi Token AI secara terpusat.</p>
-        </div>
-        
+      <PageHeader
+        judul={"Manajemen Pengguna"}
+        deskripsi={"Kelola akses, pembekuan akun, dan distribusi Token AI secara terpusat."}
+        aksiHp={false}
+        aksi={
+          <>
         <div className="flex items-center gap-2 bg-bg border border-line px-3 py-2 rounded-xl w-64 ">
           <Search size={15} className="text-text-2 shrink-0" />
           <input 
@@ -226,15 +226,9 @@ export default function ManajemenPenggunaAdmin() {
           />
           {searchQuery && <button onClick={() => setSearchQuery("")} className="text-text-2 hover:text-text-2"><X size={14} /></button>}
         </div>
-      </header>
-
-      {/* HEADER MOBILE (App-Like Card) */}
-      <div className="md:hidden bg-primary   rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
-        <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
-        <span className="text-xs font-medium text-brand uppercase tracking-wider">User Directory</span>
-        <h2 className={`text-xl font-bold mt-1`}>Manajemen Pengguna</h2>
-        <p className="text-xs text-brand mt-1">Kelola lembaga, guru, siswa, dan antrean ACC akun.</p>
-      </div>
+          </>
+        }
+      />
 
       {/* PENCARIAN MOBILE */}
       <div className="md:hidden">
@@ -274,13 +268,13 @@ export default function ManajemenPenggunaAdmin() {
 
       {/* TAB: DAFTAR PENGGUNA */}
       {(activeTab === "lembaga" || activeTab === "guru" || activeTab === "siswa") && (
-        <div className="bg-bg rounded-2xl  border border-line overflow-hidden">
+        <div className="bg-bg rounded-[22px] border border-line/80 overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
           
           {/* Mobile Card View */}
           <div className="block md:hidden p-3 space-y-3 bg-bg-soft">
             <AnimatePresence>
               {filteredTabUsers.length > 0 ? filteredTabUsers.map((user) => (
-                <motion.div key={user.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-bg p-4 rounded-2xl border border-line  space-y-3">
+                <motion.div key={user.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-bg p-4 rounded-[22px] border border-line/80 space-y-3 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
@@ -327,7 +321,7 @@ export default function ManajemenPenggunaAdmin() {
                   </div>
                 </motion.div>
               )) : (
-                <div className="text-center py-10 bg-bg rounded-2xl border border-line">
+                <div className="text-center py-10 bg-bg rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
                   <p className="text-xs font-bold text-text-2">Tidak ada data ditemukan.</p>
                 </div>
               )}
@@ -408,13 +402,13 @@ export default function ManajemenPenggunaAdmin() {
 
       {/* TAB: ANTREAN PENGAJUAN */}
       {activeTab === "pengajuan" && (
-        <div className="bg-bg rounded-2xl  border border-line overflow-hidden">
+        <div className="bg-bg rounded-[22px] border border-line/80 overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
           
           {/* Mobile Card View */}
           <div className="block md:hidden p-3 space-y-3 bg-bg-soft">
             <AnimatePresence>
               {filteredPengajuan.length > 0 ? filteredPengajuan.map((pengajuan) => (
-                <motion.div key={pengajuan.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-bg p-4 rounded-2xl border border-line  space-y-3">
+                <motion.div key={pengajuan.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-bg p-4 rounded-[22px] border border-line/80 space-y-3 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="w-8 h-8 rounded-full bg-gold-soft text-gold-ink flex items-center justify-center font-bold text-xs shrink-0">
@@ -441,7 +435,7 @@ export default function ManajemenPenggunaAdmin() {
                   </div>
                 </motion.div>
               )) : (
-                <div className="text-center py-12 bg-bg rounded-2xl border border-line">
+                <div className="text-center py-12 bg-bg rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
                   <p className="text-xs font-bold text-text-2">Tidak ada pengajuan akun baru.</p>
                 </div>
               )}

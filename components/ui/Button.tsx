@@ -22,20 +22,20 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-white border-2 border-primary hover:bg-primary-hover hover:border-primary-hover font-extrabold",
+    "bg-gradient-to-b from-[#34905a] to-primary text-white border border-primary hover:from-primary hover:to-primary-hover shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)] font-extrabold",
   secondary:
-    "bg-bg text-ink border-2 border-line-strong hover:border-ink hover:bg-bg-soft font-bold",
+    "bg-bg text-ink border border-line-strong hover:border-primary/60 hover:bg-mint/50 font-bold",
   "secondary-ink":
-    "bg-bg text-ink border-2 border-ink hover:bg-bg-soft font-bold",
+    "bg-bg text-ink border border-ink/80 hover:bg-bg-soft font-bold",
   ghost:
-    "bg-transparent text-ink border-2 border-transparent hover:bg-mint hover:text-brand font-bold",
+    "bg-transparent text-ink border border-transparent hover:bg-mint hover:text-brand font-bold",
   danger:
-    "bg-danger text-white border-2 border-danger hover:opacity-90 font-extrabold",
+    "bg-danger text-white border border-danger hover:opacity-90 font-extrabold",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  md: "min-h-[48px] px-5 text-[15px] rounded-[12px] gap-2",
-  lg: "min-h-[56px] px-6 text-[16px] rounded-[14px] gap-2.5",
+  md: "min-h-[48px] px-5 text-[15px] rounded-[14px] gap-2",
+  lg: "min-h-[56px] px-6 text-[16px] rounded-[16px] gap-2.5",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(

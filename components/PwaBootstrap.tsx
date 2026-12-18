@@ -96,7 +96,7 @@ export default function PwaBootstrap() {
         <button
           type="button"
           onClick={aktifkan}
-          className="px-3.5 py-2 min-h-[38px] rounded-[10px] bg-primary hover:bg-primary-hover text-white text-[13px] font-bold shrink-0 transition-colors"
+          className="px-3.5 py-2 min-h-[38px] rounded-[10px] bg-primary hover:bg-primary-hover text-white text-[13px] font-bold shrink-0 transition-colors shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
         >
           Aktifkan
         </button>

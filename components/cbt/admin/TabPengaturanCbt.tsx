@@ -79,7 +79,7 @@ export default function TabPengaturanCbt() {
             value={form.pengumuman}
             onChange={(e) => setForm({ ...form, pengumuman: e.target.value })}
             placeholder="Contoh: Ujian Gelombang 1 dibuka pukul 08.00–15.00 WIB. Pastikan email sama dengan Google Formulir."
-            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2.5 min-h-[90px]"
+            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2.5 min-h-[90px] focus:bg-bg"
           />
         </div>
 
@@ -93,7 +93,7 @@ export default function TabPengaturanCbt() {
               value={form.kontakPanitia}
               onChange={(e) => setForm({ ...form, kontakPanitia: e.target.value })}
               placeholder="0812-xxxx-xxxx"
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
             />
           </div>
 
@@ -106,7 +106,7 @@ export default function TabPengaturanCbt() {
               value={form.emailPanitia}
               onChange={(e) => setForm({ ...form, emailPanitia: e.target.value })}
               placeholder="panitia@mahatma.id"
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
             />
           </div>
         </div>
@@ -120,7 +120,7 @@ export default function TabPengaturanCbt() {
             value={form.tautanFormulir}
             onChange={(e) => setForm({ ...form, tautanFormulir: e.target.value })}
             placeholder="https://forms.gle/..."
-            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
           />
         </div>
 
@@ -139,7 +139,7 @@ export default function TabPengaturanCbt() {
                 batasPelanggaranDefault: Math.max(1, Number(e.target.value) || 3),
               })
             }
-            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka"
+            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka focus:bg-bg"
           />
         </div>
 
@@ -155,7 +155,7 @@ export default function TabPengaturanCbt() {
           <button
             type="submit"
             disabled={menyimpan}
-            className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-6 min-h-[44px] text-[14px]"
+            className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-6 min-h-[44px] text-[14px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
           >
             {menyimpan ? "Menyimpan..." : "Simpan pengaturan"}
           </button>

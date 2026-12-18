@@ -136,7 +136,7 @@ export default function SubPengaturanUjian({
             <select
               value={ujianId}
               onChange={(e) => setUjianId(e.target.value)}
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px] w-auto min-w-[200px]"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[42px] w-auto min-w-[200px] focus:bg-bg"
             >
               {ujianKelas.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -148,7 +148,7 @@ export default function SubPengaturanUjian({
           <button
             type="button"
             onClick={() => void tambahUjianBaru()}
-            className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[42px] text-[13px] inline-flex items-center gap-1.5"
+            className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[42px] text-[13px] inline-flex items-center gap-1.5 hover:border-primary/60"
           >
             <Plus size={14} />
             <span>Tambah ujian</span>
@@ -170,7 +170,7 @@ export default function SubPengaturanUjian({
               value={judul}
               onChange={(e) => setJudul(e.target.value)}
               placeholder="Contoh: Tes Potensi Akademik — Gelombang 1"
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
             />
           </div>
           <div>
@@ -180,7 +180,7 @@ export default function SubPengaturanUjian({
               value={jenis}
               onChange={(e) => setJenis(e.target.value)}
               placeholder="Ujian CBT / Seleksi / Tryout"
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
             />
           </div>
         </div>
@@ -192,7 +192,7 @@ export default function SubPengaturanUjian({
             value={petunjuk}
             onChange={(e) => setPetunjuk(e.target.value)}
             placeholder="Petunjuk sebelum peserta memulai ujian"
-            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2 min-h-[72px]"
+            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2 min-h-[72px] focus:bg-bg"
           />
         </div>
 
@@ -206,7 +206,7 @@ export default function SubPengaturanUjian({
               onChange={(e) =>
                 setPengaturan({ ...pengaturan, waktuMenit: Number(e.target.value) || 60 })
               }
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka focus:bg-bg"
             />
           </div>
           <div>
@@ -219,7 +219,7 @@ export default function SubPengaturanUjian({
               onChange={(e) =>
                 setPengaturan({ ...pengaturan, batasPelanggaran: Number(e.target.value) || 3 })
               }
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka focus:bg-bg"
             />
           </div>
           <div>
@@ -230,7 +230,7 @@ export default function SubPengaturanUjian({
               onChange={(e) =>
                 setPengaturan({ ...pengaturan, waktuMulai: e.target.value || null })
               }
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none text-[13px]"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none text-[13px] focus:bg-bg"
             />
           </div>
           <div>
@@ -241,7 +241,7 @@ export default function SubPengaturanUjian({
               onChange={(e) =>
                 setPengaturan({ ...pengaturan, waktuSelesai: e.target.value || null })
               }
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none text-[13px]"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none text-[13px] focus:bg-bg"
             />
           </div>
         </div>
@@ -292,7 +292,7 @@ export default function SubPengaturanUjian({
           <button
             type="submit"
             disabled={menyimpan}
-            className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-6 min-h-[44px] text-[14px]"
+            className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-6 min-h-[44px] text-[14px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
           >
             {menyimpan ? "Menyimpan..." : "Simpan pengaturan ujian"}
           </button>

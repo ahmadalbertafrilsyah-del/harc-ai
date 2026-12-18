@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { motion } from "framer-motion";
 import { User, ShieldCheck, Database, Trash2, AlertTriangle, Loader2, Info, Save, Hash } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -113,17 +114,13 @@ export default function PengaturanSiswa() {
   return (
     <motion.main initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`max-w-4xl mx-auto space-y-5 md:space-y-8 pb-4`}>
       
-      <header className="border-b border-line pb-4 md:pb-5">
-        <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-ink flex items-center gap-2.5 sm:gap-3">
-          <User className="text-role-blue-ink shrink-0" size={26} /> Profil & Privasi Data
-        </h1>
-        <p className="text-text-2 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
-          Kelola informasi pribadimu dan kendalikan bagaimana mesin AI memproses data belajarmu.
-        </p>
-      </header>
+      <PageHeader
+        judul={"Profil & Privasi Data"}
+        deskripsi={<>Kelola informasi pribadimu dan kendalikan bagaimana mesin AI memproses data belajarmu.</>}
+      />
 
       {/* Bagian 1: Profil Dasar & NISN */}
-      <section className="bg-bg p-5 md:p-8 rounded-2xl  border border-line">
+      <section className="bg-bg p-5 md:p-8 rounded-[22px] border border-line/80 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
         <h2 className="text-lg md:text-xl font-bold text-ink mb-6 flex items-center gap-2 border-b border-line pb-4">
           <User size={20} className="text-role-blue-ink"/> Informasi Akun Akademik
         </h2>
@@ -151,7 +148,7 @@ export default function PengaturanSiswa() {
                   value={formData.nisn} 
                   onChange={(e) => setFormData({...formData, nisn: e.target.value})}
                   placeholder="Masukkan 10 digit NISN"
-                  className="w-full pl-10 pr-4 py-3 bg-bg border border-line-strong rounded-xl text-ink text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" 
+                  className="w-full pl-10 pr-4 py-3 bg-bg-soft/60 border border-line-strong rounded-[14px] text-ink text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all focus:bg-bg" 
                 />
               </div>
             </div>
@@ -159,7 +156,7 @@ export default function PengaturanSiswa() {
           
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 mt-2 border-t border-line">
             <p className="text-xs text-text-2 flex items-center gap-1.5"><Info size={14} className="shrink-0"/> Hubungi Admin untuk mengubah data yang terkunci.</p>
-            <button type="submit" disabled={isSavingProfil || formData.nisn === profil.nisn} className="w-full sm:w-auto px-6 py-3 bg-primary hover:bg-primary-hover disabled:bg-line disabled:text-text-2 text-white rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-colors">
+            <button type="submit" disabled={isSavingProfil || formData.nisn === profil.nisn} className="w-full sm:w-auto px-6 py-3 bg-primary hover:bg-primary-hover disabled:bg-line disabled:text-text-2 text-white rounded-[14px] text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]">
               {isSavingProfil ? <Loader2 size={16} className="animate-spin"/> : <Save size={16}/>} Simpan NISN
             </button>
           </div>

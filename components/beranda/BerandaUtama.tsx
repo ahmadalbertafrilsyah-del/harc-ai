@@ -4,25 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { doc, getDoc } from "firebase/firestore";
-import {
-  BookOpen,
-  Building2,
-  Check,
-  ChevronRight,
-  ClipboardCheck,
-  GraduationCap,
-  MessageCircle,
-} from "lucide-react";
+import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import { db } from "@/lib/firebase";
 import {
   BERANDA_HERO,
-  DAFTAR_PERAN_MASUK,
   KONTAK_WHATSAPP,
   PENUTUP_BERANDA,
   TIGA_LANGKAH,
-  type PeranMasukItem,
 } from "@/lib/konten/beranda";
-import { Badge, Button } from "@/components/ui";
 
 function bersihkanNomorWa(mentah: string): string {
   const angka = String(mentah || "").replace(/\D/g, "");
@@ -30,16 +19,6 @@ function bersihkanNomorWa(mentah: string): string {
   if (angka.startsWith("0")) return `62${angka.slice(1)}`;
   return angka;
 }
-
-const IKON_PERAN: Record<
-  PeranMasukItem["id"],
-  { ikon: typeof BookOpen; kotak: string }
-> = {
-  guru: { ikon: BookOpen, kotak: "bg-mint text-brand" },
-  siswa: { ikon: GraduationCap, kotak: "bg-role-blue-bg text-role-blue-ink" },
-  lembaga: { ikon: Building2, kotak: "bg-role-orange-bg text-role-orange-ink" },
-  cbt: { ikon: ClipboardCheck, kotak: "bg-white/20 text-white" },
-};
 
 export default function BerandaUtama() {
   const kurangiGerak = useReducedMotion();
@@ -94,65 +73,87 @@ export default function BerandaUtama() {
   return (
     <main className="flex-1 bg-bg text-ink">
       {/* BAGIAN 1 — SLOGAN & TOMBOL */}
-      <section className="py-8 sm:py-16 lg:py-20">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-7">
-            <h1 className="text-[36px] sm:text-[56px] lg:text-[64px] font-extrabold leading-[1.06] tracking-[-0.03em] text-ink">
-              {BERANDA_HERO.judulAwal}
-              <span className="relative inline-block">
-                <motion.span
-                  aria-hidden="true"
-                  initial={kurangiGerak ? { scaleX: 1 } : { scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: kurangiGerak ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ transformOrigin: "left" }}
-                  className="absolute inset-0 ui-stabilo pointer-events-none"
-                />
-                <span className="relative">{BERANDA_HERO.judulSorot}</span>
-              </span>
-            </h1>
-
-            <p className="mt-5 text-[17px] sm:text-[19px] leading-relaxed text-text-2 max-w-[560px]">
-              {BERANDA_HERO.subjudul}
-            </p>
-
-            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-              <Button asChild variant="primary" size="lg" className="w-full sm:w-auto">
-                <Link href={BERANDA_HERO.ctaUtama.href}>{BERANDA_HERO.ctaUtama.label}</Link>
-              </Button>
-              <Button asChild variant="secondary-ink" size="lg" className="w-full sm:w-auto">
-                <Link href={BERANDA_HERO.ctaSekunder.href}>{BERANDA_HERO.ctaSekunder.label}</Link>
-              </Button>
-            </div>
+      <section className="px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4 pb-8 sm:pb-12">
+        <div className="relative max-w-[1160px] mx-auto overflow-hidden rounded-[24px] sm:rounded-[32px] bg-[#0E2B1C] text-white">
+          {/* Cahaya & pola latar */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            <div className="absolute -top-32 -left-24 w-[420px] h-[420px] rounded-full bg-primary/50 blur-[110px]" />
+            <div className="absolute -bottom-40 -right-20 w-[440px] h-[440px] rounded-full bg-gold/25 blur-[120px]" />
+            <div
+              className="absolute inset-0 opacity-[0.07]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
+                backgroundSize: "44px 44px",
+                maskImage: "radial-gradient(ellipse at 30% 40%, #000 20%, transparent 75%)",
+                WebkitMaskImage: "radial-gradient(ellipse at 30% 40%, #000 20%, transparent 75%)",
+              }}
+            />
           </div>
 
-          {/* Kartu Contoh Hasil (Peraga khusus Laptop) */}
-          <div className="hidden lg:block lg:col-span-5" aria-hidden="true">
-            <div className="rounded-[18px] border border-line bg-bg p-6">
-              <div className="flex items-center justify-between gap-3 pb-4 border-b border-line">
-                <span className="text-[17px] font-extrabold text-ink">
-                  {BERANDA_HERO.contoh.judul}
-                </span>
-                <Badge variant="siap">{BERANDA_HERO.contoh.status}</Badge>
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center px-5 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-20">
+            <div className="lg:col-span-7">
+              <h1 className="mt-5 text-[32px] min-[400px]:text-[36px] sm:text-[48px] lg:text-[58px] font-extrabold leading-[1.08] tracking-[-0.03em]">
+                {BERANDA_HERO.judulAwal}
+                <motion.span
+                  initial={kurangiGerak ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: kurangiGerak ? 0 : 0.5, ease: "easeOut" }}
+                  className="text-mark"
+                >
+                  {BERANDA_HERO.judulSorot}
+                </motion.span>
+              </h1>
+
+              <p className="mt-4 sm:mt-5 text-[16px] sm:text-[18px] leading-relaxed text-white/75 max-w-[540px]">
+                {BERANDA_HERO.subjudul}
+              </p>
+
+              <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <Link
+                  href={BERANDA_HERO.ctaUtama.href}
+                  className="min-h-[52px] px-7 rounded-full bg-white text-brand hover:bg-mint font-extrabold text-[16px] inline-flex items-center justify-center gap-2 transition-colors ui-focus active:[transform:translateY(1px)]"
+                >
+                  {BERANDA_HERO.ctaUtama.label}
+                  <ArrowRight size={19} strokeWidth={2.4} />
+                </Link>
+                <Link
+                  href={BERANDA_HERO.ctaSekunder.href}
+                  className="min-h-[52px] px-7 rounded-full border border-white/30 text-white hover:bg-white/10 font-bold text-[16px] inline-flex items-center justify-center transition-colors ui-focus active:[transform:translateY(1px)]"
+                >
+                  {BERANDA_HERO.ctaSekunder.label}
+                </Link>
               </div>
+            </div>
 
-              <ul className="mt-4 space-y-3">
-                {BERANDA_HERO.contoh.bagian.map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-[16px] font-semibold text-ink">
-                    <span className="w-7 h-7 rounded-full bg-mint text-brand inline-flex items-center justify-center shrink-0">
-                      <Check size={16} strokeWidth={2.6} />
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-6 pt-4 border-t border-line grid grid-cols-2 gap-3 select-none pointer-events-none">
-                <div className="min-h-[46px] rounded-[12px] bg-primary text-white font-extrabold text-[14px] flex items-center justify-center">
-                  {BERANDA_HERO.contoh.aksi1}
+            {/* Kartu contoh hasil (kaca) */}
+            <div className="hidden lg:block lg:col-span-5" aria-hidden="true">
+              <div className="rounded-[24px] border border-white/15 bg-white/10 backdrop-blur-md p-6 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.5)]">
+                <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/15">
+                  <span className="text-[16px] font-extrabold">{BERANDA_HERO.contoh.judul}</span>
+                  <span className="rounded-full bg-mark text-gold-ink text-[12.5px] font-extrabold px-3 py-1">
+                    {BERANDA_HERO.contoh.status}
+                  </span>
                 </div>
-                <div className="min-h-[46px] rounded-[12px] bg-bg border-2 border-line-strong text-ink font-bold text-[14px] flex items-center justify-center">
-                  {BERANDA_HERO.contoh.aksi2}
+
+                <ul className="mt-4 space-y-3">
+                  {BERANDA_HERO.contoh.bagian.map((item) => (
+                    <li key={item} className="flex items-center gap-3 text-[15px] font-semibold text-white/95">
+                      <span className="w-7 h-7 rounded-full bg-white/15 text-mark inline-flex items-center justify-center shrink-0">
+                        <Check size={16} strokeWidth={2.6} />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 pt-4 border-t border-white/15 grid grid-cols-2 gap-3 select-none">
+                  <div className="min-h-[44px] rounded-full bg-white text-brand font-extrabold text-[14px] flex items-center justify-center">
+                    {BERANDA_HERO.contoh.aksi1}
+                  </div>
+                  <div className="min-h-[44px] rounded-full border border-white/30 text-white font-bold text-[14px] flex items-center justify-center">
+                    {BERANDA_HERO.contoh.aksi2}
+                  </div>
                 </div>
               </div>
             </div>
@@ -160,92 +161,30 @@ export default function BerandaUtama() {
         </div>
       </section>
 
-      {/* BAGIAN 2 — MASUK SEBAGAI */}
-      <motion.section {...animMasuk} className="bg-mint py-14 sm:py-16">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-[26px] sm:text-[32px] font-extrabold tracking-[-0.025em] text-ink">
-            Masuk sebagai
-          </h2>
-
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-            {DAFTAR_PERAN_MASUK.map((item) => {
-              const cfg = IKON_PERAN[item.id];
-              const Ikon = cfg.ikon;
-              const sorot = Boolean(item.sorot);
-              return (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  className={`group rounded-[16px] p-4 sm:p-5 border transition-colors duration-150 ui-focus flex flex-row lg:flex-col items-center lg:items-start gap-3.5 lg:gap-4 ${
-                    sorot
-                      ? "bg-primary border-primary text-white hover:bg-primary-hover"
-                      : "bg-bg border-line text-ink hover:border-primary"
-                  }`}
-                >
-                  <span
-                    className={`w-12 h-12 rounded-[12px] inline-flex items-center justify-center shrink-0 ${cfg.kotak}`}
-                  >
-                    <Ikon size={24} strokeWidth={2.2} />
-                  </span>
-
-                  <div className="min-w-0 flex-1 lg:flex-none">
-                    <div
-                      className={`text-[17px] font-extrabold leading-snug ${
-                        sorot ? "text-white" : "text-ink"
-                      }`}
-                    >
-                      {item.judul}
-                    </div>
-                    <p
-                      className={`mt-0.5 text-[14px] leading-snug ${
-                        sorot ? "text-white/90" : "text-text-2"
-                      }`}
-                    >
-                      {item.keterangan}
-                    </p>
-                  </div>
-
-                  <span
-                    className={`hidden lg:inline-flex items-center gap-1 text-[16px] font-extrabold mt-1 ${
-                      sorot ? "text-white" : "text-brand"
-                    }`}
-                  >
-                    {item.id === "cbt" ? "Masuk CBT" : "Masuk"}
-                    <ChevronRight size={18} strokeWidth={2.4} aria-hidden="true" />
-                  </span>
-
-                  <ChevronRight
-                    size={22}
-                    strokeWidth={2.2}
-                    className={`lg:hidden shrink-0 ${sorot ? "text-white" : "text-text-2"}`}
-                    aria-hidden="true"
-                  />
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </motion.section>
-
       {/* BAGIAN 3 — SEMUDAH TIGA LANGKAH */}
-      <motion.section id="panduan" {...animMasuk} className="scroll-mt-20 py-12 sm:py-16 bg-bg">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          <h2 className="lg:col-span-4 text-[26px] sm:text-[32px] font-extrabold leading-tight tracking-[-0.025em] text-ink">
+      <motion.section id="panduan" {...animMasuk} className="scroll-mt-20 py-10 sm:py-14 lg:py-16 bg-bg">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
+          <h2 className="lg:col-span-4 text-[24px] sm:text-[30px] lg:text-[32px] font-extrabold leading-tight tracking-[-0.025em] text-ink">
             Semudah tiga langkah
           </h2>
 
-          <ol className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+          <ol className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
             {TIGA_LANGKAH.map((step) => (
-              <li key={step.nomor} className="flex flex-col items-start gap-2">
+              <li
+                key={step.nomor}
+                className="flex flex-row sm:flex-col items-start gap-4 sm:gap-3 rounded-[16px] bg-white border border-line p-4 sm:p-5"
+              >
                 <span className="tabular-angka w-10 h-10 rounded-full bg-primary text-white text-[17px] font-extrabold inline-flex items-center justify-center shrink-0">
                   {step.nomor}
                 </span>
-                <h3 className="text-[19px] font-extrabold text-ink leading-snug">
-                  {step.judul}
-                </h3>
-                <p className="text-[15px] text-text-2 leading-relaxed">
-                  {step.keterangan}
-                </p>
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-[17px] sm:text-[18px] font-extrabold text-ink leading-snug">
+                    {step.judul}
+                  </h3>
+                  <p className="mt-1 text-[14px] sm:text-[15px] text-text-2 leading-relaxed">
+                    {step.keterangan}
+                  </p>
+                </div>
               </li>
             ))}
           </ol>
@@ -253,14 +192,14 @@ export default function BerandaUtama() {
       </motion.section>
 
       {/* BAGIAN 4 — PENUTUP */}
-      <motion.footer id="kontak" {...animMasuk} className="scroll-mt-20 bg-brand text-white py-12 sm:py-14">
+      <motion.footer id="kontak" {...animMasuk} className="scroll-mt-20 bg-brand text-white py-10 sm:py-12">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
             <div className="max-w-[640px]">
-              <h2 className="text-[26px] sm:text-[30px] font-extrabold leading-tight tracking-[-0.025em] text-white">
+              <h2 className="text-[22px] sm:text-[28px] font-extrabold leading-tight tracking-[-0.025em] text-white">
                 {PENUTUP_BERANDA.judul}
               </h2>
-              <p className="mt-2 text-[16px] text-white/90 leading-relaxed">
+              <p className="mt-2 text-[15px] sm:text-[16px] text-white/90 leading-relaxed">
                 {PENUTUP_BERANDA.keterangan}
               </p>
             </div>
@@ -276,7 +215,7 @@ export default function BerandaUtama() {
             </a>
           </div>
 
-          <div className="w-full pt-6 mt-8 border-t border-white/20 text-[14px] font-semibold text-white/80">
+          <div className="w-full pt-5 mt-6 sm:mt-8 border-t border-white/20 text-[13px] sm:text-[14px] font-semibold text-white/80">
             {PENUTUP_BERANDA.hakCipta}
           </div>
         </div>

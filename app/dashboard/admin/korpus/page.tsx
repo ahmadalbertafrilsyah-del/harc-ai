@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui";
 import { useEffect, useState, type FormEvent } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import {
@@ -84,19 +85,17 @@ export default function StandarBatasanAdmin() {
 
   return (
     <main className="max-w-[1100px] mx-auto space-y-6 pb-4">
-      <header className="border-b border-line pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="font-extrabold text-[26px] sm:text-[30px] leading-tight tracking-[-0.025em] text-ink">
-            Standar Kurikulum &amp; Batasan AI
-          </h1>
-          <p className="mt-1 text-[15px] text-text-2">
-            Acuan fase pembelajaran nasional dan aturan pembatas respons AI di seluruh portal.
-          </p>
-        </div>
+      <PageHeader
+        judul={"Standar Kurikulum & Batasan AI"}
+        deskripsi={"Acuan fase pembelajaran nasional dan aturan pembatas respons AI di seluruh portal."}
+        aksi={
+          <>
         <span className="tabular-angka text-[10.5px] font-semibold uppercase tracking-[0.14em] px-3 py-1 rounded-[4px] border border-[var(--primary)] text-[var(--primary)] bg-[var(--mint)]/45 shrink-0">
           SINKRONISASI AKTIF
         </span>
-      </header>
+          </>
+        }
+      />
 
       {/* Tabs */}
       <div className="flex items-center gap-6 border-b border-[var(--ui-line)]">
@@ -211,7 +210,7 @@ export default function StandarBatasanAdmin() {
                 onChange={(e) =>
                   setBatasanForm({ ...batasanForm, kategori: e.target.value })
                 }
-                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none md:col-span-3"
+                className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none md:col-span-3 focus:bg-bg"
               >
                 <option value="Gaya Bahasa">Gaya Bahasa</option>
                 <option value="Topik Terlarang">Topik Terlarang</option>
@@ -224,13 +223,13 @@ export default function StandarBatasanAdmin() {
                   setBatasanForm({ ...batasanForm, aturan: e.target.value })
                 }
                 placeholder="Contoh: Dilarang memberikan jawaban langsung saat siswa mengerjakan ujian..."
-                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none md:col-span-7"
+                className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none md:col-span-7 focus:bg-bg"
                 disabled={isSubmitting}
               />
               <button
                 type="submit"
                 disabled={isSubmitting || !batasanForm.aturan.trim()}
-                className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 md:col-span-2 min-h-[46px] text-[13.5px] inline-flex items-center justify-center gap-1.5"
+                className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 md:col-span-2 min-h-[46px] text-[13.5px] inline-flex items-center justify-center gap-1.5 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
               >
                 {isSubmitting ? <Loader2 size={15} className="animate-spin" /> : <Plus size={15} />}
                 <span>Simpan</span>

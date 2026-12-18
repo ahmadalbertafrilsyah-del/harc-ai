@@ -10,6 +10,7 @@
  *                    perantara yang menerima notifikasi tiap ada pesanan baru.
  */
 
+import { PageHeader } from "@/components/ui";
 import { useEffect, useMemo, useState } from "react";
 import {
   Coins,
@@ -293,12 +294,10 @@ export default function AdminTokenPage() {
 
   return (
     <div className="w-full max-w-6xl mx-auto space-y-5 pb-4">
-      <div>
-        <h1 className="text-xl md:text-2xl font-bold text-ink flex items-center gap-2">
-          <Coins className="text-gold-ink shrink-0" /> Komersialisasi Token
-        </h1>
-        <p className="text-sm text-text-2 mt-0.5">Kelola pesanan pembelian token dan konfigurasi pembayaran.</p>
-      </div>
+      <PageHeader
+        judul={"Komersialisasi Token"}
+        deskripsi={"Kelola pesanan pembelian token dan konfigurasi pembayaran."}
+      />
 
       {/* Tabs */}
       <div className="flex gap-2 bg-bg border border-line rounded-xl p-1 w-full sm:w-fit">
@@ -370,7 +369,7 @@ export default function AdminTokenPage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {pesananTampil.map((p) => (
-                <div key={p.id} className="bg-bg border border-line rounded-2xl p-4">
+                <div key={p.id} className="bg-bg border border-line/80 rounded-[22px] p-4 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-bold text-ink truncate">{p.nama || "Tanpa nama"}</p>
@@ -413,7 +412,7 @@ export default function AdminTokenPage() {
                       <button
                         onClick={() => handleAcc(p)}
                         disabled={memproses === p.id}
-                        className="flex-1 flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-hover disabled:bg-line text-white text-sm font-bold py-2 rounded-lg transition-colors"
+                        className="flex-1 flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-hover disabled:bg-line text-white text-sm font-bold py-2 rounded-lg transition-colors shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                       >
                         {memproses === p.id ? (
                           <Loader2 size={15} className="animate-spin" />
@@ -443,7 +442,7 @@ export default function AdminTokenPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div className="lg:col-span-2 space-y-4">
             {/* Status layanan */}
-            <div className="bg-bg border border-line rounded-2xl p-5 flex items-center justify-between">
+            <div className="bg-bg border border-line/80 rounded-[22px] p-5 flex items-center justify-between shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
               <div>
                 <p className="font-bold text-ink flex items-center gap-2">
                   <Power size={16} className={konfig.aktif ? "text-primary" : "text-text-2"} />
@@ -469,7 +468,7 @@ export default function AdminTokenPage() {
             </div>
 
             {/* QRIS & harga */}
-            <div className="bg-bg border border-line rounded-2xl p-5 space-y-4">
+            <div className="bg-bg border border-line/80 rounded-[22px] p-5 space-y-4 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
               <h3 className="font-bold text-ink">Pembayaran & Harga</h3>
               <div>
                 <label className="text-sm font-semibold text-ink">Kode QRIS Statis (ID QRIS)</label>
@@ -525,7 +524,7 @@ export default function AdminTokenPage() {
             </div>
 
             {/* Paket */}
-            <div className="bg-bg border border-line rounded-2xl p-5">
+            <div className="bg-bg border border-line/80 rounded-[22px] p-5 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-bold text-ink">Paket Token</h3>
                 <button
@@ -607,7 +606,7 @@ export default function AdminTokenPage() {
             </div>
 
             {/* Email tim */}
-            <div className="bg-bg border border-line rounded-2xl p-5">
+            <div className="bg-bg border border-line/80 rounded-[22px] p-5 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
               <h3 className="font-bold text-ink">Email Tim Perantara</h3>
               <p className="text-xs text-text-2 mb-2">
                 Tiap ada pesanan baru, notifikasi dikirim ke email ini dari email official sistem.
@@ -633,7 +632,7 @@ export default function AdminTokenPage() {
 
           {/* Preview QRIS */}
           <div className="lg:col-span-1">
-            <div className="bg-bg border border-line rounded-2xl p-5 lg:sticky lg:top-4">
+            <div className="bg-bg border border-line/80 rounded-[22px] p-5 lg:sticky lg:top-4 shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]">
               <h3 className="font-bold text-ink flex items-center gap-2 mb-3">
                 <QrCode size={16} /> Pratinjau QRIS
               </h3>

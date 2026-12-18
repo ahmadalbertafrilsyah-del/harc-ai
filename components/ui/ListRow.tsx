@@ -19,7 +19,7 @@ export function ListRow({
 }: ListRowProps) {
   return (
     <div
-      className={`rounded-[16px] border border-line bg-bg px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 ${className}`}
+      className={`rounded-[20px] border border-line/80 bg-bg shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)] transition-colors hover:border-primary/40 px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 ${className}`}
     >
       <div className="flex items-start gap-3.5 min-w-0 flex-1">
         {ikon && (

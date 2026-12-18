@@ -501,7 +501,7 @@ export default function TabUjianCbt({
           type="button"
           onClick={bukaBuatUjian}
           disabled={kelasList.length === 0}
-          className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px] inline-flex items-center justify-center gap-2 shrink-0"
+          className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px] inline-flex items-center justify-center gap-2 shrink-0 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
         >
           <Plus size={16} />
           <span>Buat ujian CBT</span>
@@ -534,7 +534,7 @@ export default function TabUjianCbt({
                 required
                 value={kelasId}
                 onChange={(e) => setKelasId(e.target.value)}
-                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+                className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
               >
                 {kelasList.map((k) => (
                   <option key={k.id} value={k.id}>
@@ -551,7 +551,7 @@ export default function TabUjianCbt({
                 value={judul}
                 onChange={(e) => setJudul(e.target.value)}
                 placeholder="Contoh: Tes Potensi Akademik — Gelombang 1"
-                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+                className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
               />
             </div>
             <div>
@@ -561,7 +561,7 @@ export default function TabUjianCbt({
                 value={jenis}
                 onChange={(e) => setJenis(e.target.value)}
                 placeholder="Seleksi / Tryout / Ujian Akhir"
-                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none"
+                className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none focus:bg-bg"
               />
             </div>
           </div>
@@ -573,7 +573,7 @@ export default function TabUjianCbt({
               value={petunjuk}
               onChange={(e) => setPetunjuk(e.target.value)}
               placeholder="Petunjuk khusus untuk peserta sebelum memulai ujian"
-              className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2 min-h-[70px]"
+              className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2 min-h-[70px] focus:bg-bg"
             />
           </div>
 
@@ -587,7 +587,7 @@ export default function TabUjianCbt({
                 onChange={(e) =>
                   setPengaturan({ ...pengaturan, waktuMenit: Number(e.target.value) || 60 })
                 }
-                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka"
+                className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka focus:bg-bg"
               />
             </div>
             <div>
@@ -603,7 +603,7 @@ export default function TabUjianCbt({
                     batasPelanggaran: Number(e.target.value) || 3,
                   })
                 }
-                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka"
+                className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none tabular-angka focus:bg-bg"
               />
             </div>
             <div>
@@ -614,7 +614,7 @@ export default function TabUjianCbt({
                 onChange={(e) =>
                   setPengaturan({ ...pengaturan, waktuMulai: e.target.value || null })
                 }
-                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none text-[13px]"
+                className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none text-[13px] focus:bg-bg"
               />
             </div>
             <div>
@@ -625,7 +625,7 @@ export default function TabUjianCbt({
                 onChange={(e) =>
                   setPengaturan({ ...pengaturan, waktuSelesai: e.target.value || null })
                 }
-                className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none text-[13px]"
+                className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none text-[13px] focus:bg-bg"
               />
             </div>
           </div>
@@ -660,14 +660,14 @@ export default function TabUjianCbt({
             <button
               type="button"
               onClick={() => setFormUjianBuka(false)}
-              className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px]"
+              className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[42px] text-[13.5px] hover:border-primary/60"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={menyimpanUjian}
-              className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[42px] text-[13.5px]"
+              className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[42px] text-[13.5px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
             >
               {menyimpanUjian ? "Menyimpan..." : "Simpan ujian"}
             </button>
@@ -707,14 +707,14 @@ export default function TabUjianCbt({
                     <button
                       type="button"
                       onClick={() => void bukaKelolaSoal(u)}
-                      className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[38px] text-[13px]"
+                      className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[38px] text-[13px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                     >
                       Kelola soal ({u.jumlahSoal || 0})
                     </button>
                     <button
                       type="button"
                       onClick={() => bukaEditUjian(u)}
-                      className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[38px] text-[13px]"
+                      className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[38px] text-[13px] hover:border-primary/60"
                     >
                       Pengaturan
                     </button>
@@ -759,12 +759,12 @@ export default function TabUjianCbt({
               <button
                 type="button"
                 onClick={unduhTemplateSoal}
-                className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5"
+                className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5 hover:border-primary/60"
               >
                 <Download size={14} />
                 <span>Unduh template</span>
               </button>
-              <label className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5 cursor-pointer">
+              <label className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5 cursor-pointer hover:border-primary/60">
                 <FileUp size={14} />
                 <span>Unggah Excel/CSV</span>
                 <input
@@ -777,7 +777,7 @@ export default function TabUjianCbt({
               <button
                 type="button"
                 onClick={() => void bukaSalinBankSoal()}
-                className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5"
+                className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[40px] text-[12.5px] inline-flex items-center gap-1.5 hover:border-primary/60"
               >
                 <Copy size={14} />
                 <span>Salin bank_soal</span>
@@ -786,7 +786,7 @@ export default function TabUjianCbt({
                 type="button"
                 disabled={menyimpanSoal}
                 onClick={() => void simpanSemuaSoal(soalList)}
-                className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[40px] text-[13px]"
+                className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[40px] text-[13px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
               >
                 {menyimpanSoal ? "Menyimpan..." : `Simpan semua soal (${soalList.length})`}
               </button>
@@ -843,7 +843,7 @@ export default function TabUjianCbt({
                 <button
                   type="button"
                   onClick={() => setPratinjauUpload(null)}
-                  className="inline-flex items-center justify-center rounded-[12px] border border-line-strong bg-bg hover:bg-bg-soft text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[40px] text-[13px]"
+                  className="inline-flex items-center justify-center rounded-[14px] border border-line-strong bg-bg hover:bg-mint/50 text-ink font-semibold transition-colors cursor-pointer disabled:opacity-50 px-4 min-h-[40px] text-[13px] hover:border-primary/60"
                 >
                   Batal
                 </button>
@@ -855,7 +855,7 @@ export default function TabUjianCbt({
                     setPratinjauUpload(null);
                     void simpanSemuaSoal(gabungan);
                   }}
-                  className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[40px] text-[13px]"
+                  className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-5 min-h-[40px] text-[13px] shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                 >
                   Tambahkan &amp; simpan {pratinjauUpload.soal.length} soal
                 </button>
@@ -971,7 +971,7 @@ export default function TabUjianCbt({
                         )
                       }
                       placeholder="Kosongkan jika soal tidak memiliki bacaan"
-                      className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2 min-h-[60px] text-[13.5px]"
+                      className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2 min-h-[60px] text-[13.5px] focus:bg-bg"
                     />
                   </div>
 
@@ -989,7 +989,7 @@ export default function TabUjianCbt({
                           )
                         )
                       }
-                      className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2 min-h-[66px] text-[14px]"
+                      className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none py-2 min-h-[66px] text-[14px] focus:bg-bg"
                     />
                   </div>
 
@@ -1033,7 +1033,7 @@ export default function TabUjianCbt({
                               )
                             }
                             placeholder={`Teks opsi ${op.id}`}
-                            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[40px] text-[13.5px]"
+                            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[40px] text-[13.5px] focus:bg-bg"
                           />
                         </div>
                       ))}
@@ -1105,7 +1105,7 @@ export default function TabUjianCbt({
                               )
                             }
                             placeholder={`Lajur kiri #${pIdx + 1}`}
-                            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[40px] text-[13.5px]"
+                            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[40px] text-[13.5px] focus:bg-bg"
                           />
                           <input
                             type="text"
@@ -1125,7 +1125,7 @@ export default function TabUjianCbt({
                               )
                             }
                             placeholder={`Pasangan kanan #${pIdx + 1}`}
-                            className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[40px] text-[13.5px]"
+                            className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[40px] text-[13.5px] focus:bg-bg"
                           />
                         </div>
                       ))}
@@ -1163,7 +1163,7 @@ export default function TabUjianCbt({
                             )
                           )
                         }
-                        className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[40px] text-[13.5px]"
+                        className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[40px] text-[13.5px] focus:bg-bg"
                       />
                     </div>
                   )}
@@ -1182,7 +1182,7 @@ export default function TabUjianCbt({
                           )
                         )
                       }
-                      className="w-full min-h-[44px] rounded-[12px] border border-line-strong bg-bg px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[40px] text-[13px]"
+                      className="w-full min-h-[44px] rounded-[14px] border border-line-strong bg-bg-soft/60 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-text-2/70 focus:border-primary focus:outline-none min-h-[40px] text-[13px] focus:bg-bg"
                     />
                   </div>
                 </div>
@@ -1231,7 +1231,7 @@ export default function TabUjianCbt({
                       type="button"
                       disabled={b.jumlah === 0}
                       onClick={() => salinDariBank(b.soal)}
-                      className="inline-flex items-center justify-center rounded-[12px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[36px] text-[12.5px] shrink-0"
+                      className="inline-flex items-center justify-center rounded-[14px] bg-primary hover:bg-primary-hover text-white font-bold transition-colors cursor-pointer disabled:opacity-50 px-3.5 min-h-[36px] text-[12.5px] shrink-0 shadow-[0_6px_16px_-8px_rgba(43,122,75,0.7)]"
                     >
                       Salin soal
                     </button>
