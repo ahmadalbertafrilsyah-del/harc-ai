@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { db } from "@/lib/firebase";
 import { soalKeHtml } from "@/lib/soal";
+import { wacanaBersih } from "@/lib/kisiKisi";
 import {
   PENGATURAN_UJIAN_DEFAULT,
   type KelasCbt,
@@ -190,7 +191,7 @@ export default function TabUjianCbt({
           id: d.id,
           tipe: (s.tipe || "PG") as TipeSoalCbt,
           pertanyaan: String(s.pertanyaan || ""),
-          wacana: String(s.wacana || ""),
+          wacana: wacanaBersih(s.wacana),
           opsi: Array.isArray(s.opsi) ? s.opsi : [],
           pasangan: Array.isArray(k.pasangan)
             ? (k.pasangan as Array<{ kiri: string; kanan: string }>)
@@ -238,7 +239,7 @@ export default function TabUjianCbt({
         batch.set(doc(uRef, "soal", s.id), {
           tipe: s.tipe,
           pertanyaan: s.pertanyaan,
-          ...(s.wacana?.trim() ? { wacana: s.wacana.trim() } : { wacana: "" }),
+          wacana: wacanaBersih(s.wacana),
           opsi: s.tipe === "PG" ? s.opsi : [],
           ...(s.tipe === "Jodohkan"
             ? {

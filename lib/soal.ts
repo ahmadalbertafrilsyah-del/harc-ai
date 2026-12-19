@@ -11,6 +11,7 @@
 import { type KopLembaga } from "@/lib/kop";
 import { kopSuratHtml } from "@/components/KopSurat";
 import { formatMatematikaDanArab } from "@/lib/formatKontenAkademik";
+import { bersihkanKisiKisi } from "@/lib/kisiKisi";
 
 export type TipeSoal = "PG" | "Benar/Salah" | "Jodohkan" | "Isian Singkat" | "Uraian";
 
@@ -178,7 +179,7 @@ export function parseSoalDariMarkdown(konten: string): Soal[] {
 }
 
 function bersihkanCelahWacana(teks: string): string {
-  const baris = teks
+  const baris = bersihkanKisiKisi(teks)
     .replace(/\[WACANA_START(?::[^\]]*)?\]/gi, "")
     .replace(/\[WACANA_END\]/gi, "")
     .split(/\r?\n/)
@@ -208,7 +209,7 @@ function parseBertag(konten: string): Soal[] {
 
     const tagWacana = celahMentah.match(/\[WACANA_START(?::(\d+)(?:\s*[-–]\s*(\d+))?)?\]([\s\S]*?)\[WACANA_END\]/i);
     if (tagWacana) {
-      const isi = tagWacana[3].trim();
+      const isi = bersihkanKisiKisi(tagWacana[3]);
       if (isi) {
         const awal = tagWacana[1] ? Math.max(1, Number(tagWacana[1])) : index + 1;
         const akhir = tagWacana[2] ? Math.max(awal, Number(tagWacana[2])) : awal;

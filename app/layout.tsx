@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Amiri } from "next/font/google";
+import { Plus_Jakarta_Sans, Amiri, Noto_Naskh_Arabic } from "next/font/google";
 import "./globals.css";
 import PwaBootstrap from "@/components/PwaBootstrap";
 import NotifikasiToast from "@/components/NotifikasiToast";
+import PenjagaOffline from "@/components/offline/PenjagaOffline";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans-ui",
@@ -14,6 +15,14 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 const amiriArab = Amiri({
   variable: "--font-arab",
   subsets: ["arabic", "latin"],
+  weight: ["400", "700"],
+  display: "swap",
+});
+
+// Font Naskhi untuk teks Arab (dipakai setelah LPMQ Isep Misbah bila tersedia).
+const naskhiArab = Noto_Naskh_Arabic({
+  variable: "--font-naskhi",
+  subsets: ["arabic"],
   weight: ["400", "700"],
   display: "swap",
 });
@@ -33,8 +42,11 @@ export const metadata: Metadata = {
     telephone: false,
   },
   icons: {
-    icon: "/icon.png",
-    apple: "/logo.png",
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
@@ -54,11 +66,12 @@ export default function RootLayout({
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${amiriArab.variable} h-full antialiased scroll-smooth`}
+      className={`${plusJakartaSans.variable} ${amiriArab.variable} ${naskhiArab.variable} h-full antialiased scroll-smooth`}
     >
       <body className="flex min-h-full flex-col font-sans bg-bg text-ink">
         <PwaBootstrap />
         <NotifikasiToast />
+        <PenjagaOffline />
         {children}
       </body>
     </html>

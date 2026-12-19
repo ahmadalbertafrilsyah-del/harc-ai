@@ -3,7 +3,7 @@
  * 1. Ekspresi matematika / LaTeX (akar pangkat n, akar kuadrat, pecahan, pangkat, indeks, operator).
  *    Menghasilkan HTML semantik + inline style yang tampil rapi di browser, Cetak PDF, maupun Microsoft Word (.doc).
  * 2. Teks aksara Arab — otomatis dibungkus <span class="teks-arab" dir="rtl" lang="ar">
- *    menggunakan font "Traditional Arabic" (fallback Amiri di perangkat non-Windows).
+ *    menggunakan font LPMQ Isep Misbah / Naskhi (fallback Traditional Arabic, lalu Amiri).
  */
 
 const SIMBOL_LATEX: Array<[RegExp, string]> = [
@@ -235,7 +235,7 @@ function formatMatematikaPadaTeks(teks: string): string {
 
 /**
  * Membungkus segmen teks aksara Arab dengan <span class="teks-arab" dir="rtl" lang="ar">
- * agar selalu tampil dengan font Traditional Arabic (fallback Amiri).
+ * agar tampil dengan font LPMQ Isep Misbah / Naskhi (fallback Traditional Arabic, Amiri).
  */
 const REGEX_ARAB =
   /([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+(?:[\s\u060C\u061B\u061F\u0640\u0660-\u0669\u06F0-\u06F9.,:;!?()«»"'\-]*[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+)*)/g;
@@ -247,7 +247,7 @@ function bungkusArabPadaTeks(teks: string): string {
   return teks.replace(
     REGEX_ARAB,
     (segmen) =>
-      `<span class="teks-arab" dir="rtl" lang="ar" style="font-family:'Traditional Arabic',var(--font-arab,'Amiri'),'Scheherazade New',serif;font-size:1.35em;line-height:2;direction:rtl;unicode-bidi:isolate">${segmen}</span>`
+      `<span class="teks-arab" dir="rtl" lang="ar" style="font-family:'LPMQ Isep Misbah','LPMQ IsepMisbah','Naskhi',var(--font-naskhi,'Noto Naskh Arabic'),'Traditional Arabic',var(--font-arab,'Amiri'),'Scheherazade New',serif;font-size:1.35em;line-height:2;direction:rtl;unicode-bidi:isolate">${segmen}</span>`
   );
 }
 
@@ -286,5 +286,46 @@ export function formatMatematikaDanArab(konten: string): string {
     })
     .join("");
 
+  // 3. Baris/paragraf yang mayoritas Arab dijadikan blok RTL rata kanan-kiri.
+  aman = ratakanBarisArab(aman);
+
   return aman.replace(/\u0001SVG(\d+)\u0001/g, (_m, idx) => svgs[Number(idx)] || "");
+}
+
+const REGEX_HURUF_ARAB = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g;
+const REGEX_HURUF_LATIN = /[A-Za-z\u00C0-\u024F]/g;
+/**
+ * Pemisah baris: <br> dan tag blok pembuka/penutup. Sengaja tanpa "\n" karena
+ * satu span .teks-arab dapat memuat baris baru; memotongnya merusak susunan tag.
+ */
+const REGEX_PEMISAH_BARIS =
+  /(<br\s*\/?>|<\/?(?:p|div|li|td|th|h[1-6]|blockquote|ul|ol|tr|table)\b[^>]*>)/i;
+
+export const GAYA_BLOK_ARAB =
+  "display:block;direction:rtl;text-align:justify;text-align-last:right;unicode-bidi:isolate";
+
+/**
+ * Membungkus setiap baris yang didominasi aksara Arab (mis. ayat, hadis, soal
+ * berbahasa Arab, atau opsi "A. <teks Arab>") dalam blok `dir="rtl"` yang rata
+ * kanan-kiri dengan baris terakhir rata kanan. Baris campuran yang mayoritas
+ * Latin tidak diubah, sehingga kata Arab di tengah kalimat tetap sebaris.
+ */
+function ratakanBarisArab(html: string): string {
+  if (!/teks-arab/.test(html) || /teks-arab-blok/.test(html)) return html;
+
+  return html
+    .split(REGEX_PEMISAH_BARIS)
+    .map((bagian, i) => {
+      if (i % 2 === 1 || !bagian.trim()) return bagian; // pemisah atau kosong
+      const teks = bagian.replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/gi, " ");
+      const arab = (teks.match(REGEX_HURUF_ARAB) || []).length;
+      if (arab < 3) return bagian;
+      const latin = (teks.match(REGEX_HURUF_LATIN) || []).length;
+      if (arab / (arab + latin) < 0.6) return bagian;
+      return `<span class="teks-arab-blok" dir="rtl" lang="ar" style="${GAYA_BLOK_ARAB}">${bagian}</span>\u0002`;
+    })
+    .join("")
+    // Blok sudah memulai & mengakhiri baris sendiri: <br> sesudahnya hanya menambah baris kosong.
+    .replace(/\u0002\s*<br\s*\/?>/gi, "")
+    .replace(/\u0002/g, "");
 }

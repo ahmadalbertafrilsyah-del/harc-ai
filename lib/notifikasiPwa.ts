@@ -39,8 +39,8 @@ export async function kirimNotifikasiPwa({
 
   const opsi: NotificationOptions = {
     body: isi,
-    icon: "/logo.png",
-    badge: "/icon.png",
+    icon: "/icons/icon-192.png",
+    badge: "/icons/badge-96.png",
     tag: `harc-${judul}`,
     data: { url },
   };

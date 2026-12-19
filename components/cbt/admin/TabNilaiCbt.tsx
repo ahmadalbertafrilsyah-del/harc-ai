@@ -389,12 +389,18 @@ export default function TabNilaiCbt({ ujianList }: { ujianList: UjianCbt[] }) {
       padding: 0;
     }
     .teks-arab {
-      font-family: "Traditional Arabic", "Amiri", "Scheherazade New", serif !important;
+      font-family: "LPMQ Isep Misbah", "LPMQ IsepMisbah", "Naskhi", "Noto Naskh Arabic", "Traditional Arabic", "Amiri", "Scheherazade New", serif !important;
       font-size: 15.5pt !important;
       line-height: 2 !important;
       direction: rtl;
       unicode-bidi: isolate;
       display: inline-block;
+    }
+    .teks-arab-blok {
+      display: block;
+      direction: rtl;
+      text-align: justify;
+      text-align-last: right;
     }
     .kop {
       border-bottom: 2px solid #18181b;

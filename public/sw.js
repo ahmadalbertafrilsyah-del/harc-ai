@@ -1,11 +1,44 @@
-const CACHE_NAME = "harc-ai-shell-v5";
+const CACHE_NAME = "harc-ai-shell-v7";
+
+const ASET_INTI = [
+  "/logo.png",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
+  "/icons/emblem-256.png",
+  "/icons/badge-96.png",
+];
+
+/**
+ * Menyimpan halaman /offline BESERTA berkas JS/CSS/font Next.js yang dipakainya,
+ * agar permainan "Pelari Ilmu" tetap berjalan sepenuhnya tanpa internet.
+ */
+async function simpanHalamanOffline() {
+  const cache = await caches.open(CACHE_NAME);
+  const res = await fetch("/offline", { cache: "no-store" });
+  if (!res.ok) return;
+  const html = await res.clone().text();
+  await cache.put("/offline", res);
+
+  const aset = new Set(html.match(/\/_next\/static\/[^"'\s)\\]+/g) || []);
+  await Promise.all(
+    Array.from(aset).map(async (u) => {
+      if (await cache.match(u)) return;
+      try {
+        await cache.add(u);
+      } catch {
+        /* abaikan aset yang gagal */
+      }
+    })
+  );
+}
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(["/logo.png", "/icon.png", "/offline"]).catch(() => {}))
+      .then((cache) => cache.addAll(ASET_INTI).catch(() => {}))
+      .then(() => simpanHalamanOffline().catch(() => {}))
   );
 });
 
@@ -18,12 +51,32 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Halaman meminta penyegaran cache offline (dikirim PwaBootstrap saat aplikasi dibuka online),
+// sehingga halaman offline selalu cocok dengan versi aplikasi terbaru setelah deploy.
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "segarkan-offline") {
+    event.waitUntil(simpanHalamanOffline().catch(() => {}));
+  }
+});
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Berkas statis Next.js: utamakan jaringan, pakai salinan cache hanya saat offline.
+  if (url.pathname.startsWith("/_next/static/")) {
+    event.respondWith(
+      fetch(request).catch(async () => {
+        const cached = await caches.match(request, { ignoreSearch: true });
+        return cached || Response.error();
+      })
+    );
+    return;
+  }
+
   if (
     url.pathname.startsWith("/api/") ||
     url.pathname.startsWith("/_next/") ||
@@ -47,7 +100,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname === "/logo.png" || url.pathname === "/icon.png") {
+  if (url.pathname === "/logo.png" || url.pathname === "/icon.png" || url.pathname.startsWith("/icons/")) {
     event.respondWith(
       caches.match(request).then((cached) => {
         const net = fetch(request).then((res) => {
@@ -86,8 +139,8 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(payload.title, {
       body: payload.body,
-      icon: "/logo.png",
-      badge: "/icon.png",
+      icon: "/icons/icon-192.png",
+      badge: "/icons/badge-96.png",
       data: { url: payload.url },
     })
   );

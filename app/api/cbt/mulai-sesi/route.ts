@@ -9,6 +9,7 @@ import {
   type SoalPesertaCbt,
   type TipeSoalCbt,
 } from "@/lib/cbtTypes";
+import { wacanaBersih } from "@/lib/kisiKisi";
 
 /**
  * Memulai atau melanjutkan sesi ujian CBT.
@@ -187,11 +188,14 @@ export async function POST(req: Request) {
         pasanganKanan = acakStabil(kananAsli, `${auth.uid}_${ujianId}_${d.id}_jodohkan`);
       }
 
+      // Kisi-kisi adalah dokumen guru: jangan sampai ikut terkirim sebagai bacaan.
+      const wacana = wacanaBersih(s.wacana);
+
       return {
         id: d.id,
         tipe,
         pertanyaan: String(s.pertanyaan || ""),
-        ...(s.wacana ? { wacana: String(s.wacana) } : {}),
+        ...(wacana ? { wacana } : {}),
         ...(opsi.length ? { opsi } : {}),
         ...(pasanganKiri ? { pasanganKiri } : {}),
         ...(pasanganKanan ? { pasanganKanan } : {}),

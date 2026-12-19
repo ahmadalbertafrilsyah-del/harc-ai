@@ -168,6 +168,9 @@ export function useKunciUjian({ aktif, batas = 3, onBatasTercapai }: Opsi) {
       e.returnValue = "";
     };
 
+    // Penanda global: layar offline hanya menampilkan pita kecil selama ujian.
+    document.documentElement.dataset.ujianAktif = "1";
+
     // Tombol kembali (HP & browser): tetap di halaman ujian.
     history.pushState({ kunciUjian: true }, "", location.href);
     const saatKembali = () => history.pushState({ kunciUjian: true }, "", location.href);
@@ -187,6 +190,7 @@ export function useKunciUjian({ aktif, batas = 3, onBatasTercapai }: Opsi) {
 
     return () => {
       clearTimeout(timerBlur);
+      delete document.documentElement.dataset.ujianAktif;
       document.removeEventListener("visibilitychange", saatVisibilitas);
       window.removeEventListener("blur", saatBlur);
       document.removeEventListener("fullscreenchange", saatLayarPenuhBerubah);

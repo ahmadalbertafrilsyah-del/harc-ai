@@ -14,6 +14,7 @@ import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { MemuatHalaman } from "@/components/Memuat";
 import { useKunciUjian, LABEL_PELANGGARAN, dukungLayarPenuh } from "@/lib/useKunciUjian";
 import { soalKeHtml } from "@/lib/soal";
+import { wacanaBersih } from "@/lib/kisiKisi";
 
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -278,7 +279,11 @@ export default function RuangKelasSiswa() {
     setUjianAkanDimulai(null);
     // Dipanggil langsung dari klik agar browser mengizinkan layar penuh.
     void kunci.mulai();
-    setUjianAktif(ujian);
+    // Kisi-kisi adalah dokumen guru: buang dari wacana sebelum ditampilkan ke siswa.
+    setUjianAktif({
+      ...ujian,
+      soal: (ujian.soal || []).map((s: any) => ({ ...s, wacana: wacanaBersih(s?.wacana) })),
+    });
     setTimeLeft((ujian.pengaturan?.waktuMenit || 60) * 60);
     setJawaban({});
     setIsTimeUp(false);

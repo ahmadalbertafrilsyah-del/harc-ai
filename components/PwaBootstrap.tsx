@@ -20,6 +20,15 @@ export default function PwaBootstrap() {
     if (typeof window === "undefined") return;
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
+      // Segarkan salinan halaman offline (dan permainannya) sekali per sesi, saat online.
+      navigator.serviceWorker.ready
+        .then((reg) => {
+          if (!navigator.onLine) return;
+          if (sessionStorage.getItem("harc-offline-segar") === "1") return;
+          sessionStorage.setItem("harc-offline-segar", "1");
+          reg.active?.postMessage({ type: "segarkan-offline" });
+        })
+        .catch(() => {});
     }
   }, []);
 

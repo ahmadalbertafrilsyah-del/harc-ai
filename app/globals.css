@@ -244,14 +244,304 @@ body {
   animation: harcShimmer 1.6s ease-in-out infinite;
 }
 
+/* ---------- Loader medali beranimasi (components/Memuat.tsx) ---------- */
+@keyframes harcPutarBalik {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes harcNapas {
+  0%,
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 0%, transparent),
+      0 10px 28px -12px color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 18%, transparent),
+      0 14px 34px -10px color-mix(in srgb, var(--primary) 45%, transparent);
+  }
+}
+
+@keyframes harcRiak {
+  0% {
+    transform: scale(0.62);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes harcBilah {
+  0% {
+    transform: translateX(-110%) scaleX(0.6);
+  }
+  50% {
+    transform: translateX(40%) scaleX(1.2);
+  }
+  100% {
+    transform: translateX(230%) scaleX(0.6);
+  }
+}
+
+@keyframes harcKilau {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes harcTitikTeks {
+  0%,
+  20% {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  40%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes harcMasuk {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.harc-loader-masuk {
+  animation: harcMasuk 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.harc-loader-riak {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  animation: harcRiak 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.harc-loader-cincin {
+  position: absolute;
+  inset: 6%;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    color-mix(in srgb, var(--primary) 20%, transparent) 60deg,
+    var(--primary) 200deg,
+    var(--gold) 300deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  animation: harcOrbitSlow 1.4s linear infinite;
+}
+
+.harc-loader-busur {
+  position: absolute;
+  inset: 15%;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  border-top-color: var(--gold);
+  border-left-color: color-mix(in srgb, var(--gold) 40%, transparent);
+  animation: harcPutarBalik 2.1s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+
+.harc-loader-orbit {
+  position: absolute;
+  inset: 6%;
+  animation: harcOrbitSlow 2.8s linear infinite;
+}
+
+.harc-loader-orbit-balik {
+  inset: 15%;
+  animation: harcPutarBalik 3.6s linear infinite;
+}
+
+.harc-loader-titik {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 9999px;
+  box-shadow: 0 0 10px 2px color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.harc-loader-medali {
+  position: relative;
+  width: 62%;
+  height: 62%;
+  border-radius: 9999px;
+  background: #fff;
+  padding: 2%;
+  overflow: hidden;
+  border: 1px solid var(--ui-line);
+  animation: harcNapas 2.2s ease-in-out infinite;
+}
+
+.harc-loader-bilah {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 45%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+  animation: harcBilah 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.harc-loader-progres {
+  background: linear-gradient(90deg, var(--primary), var(--gold), var(--primary));
+  background-size: 200% 100%;
+  animation: harcKilau 1.8s linear infinite;
+}
+
+.harc-loader-label {
+  background: linear-gradient(
+    90deg,
+    var(--ui-ink) 0%,
+    var(--ui-ink) 40%,
+    var(--primary) 50%,
+    var(--ui-ink) 60%,
+    var(--ui-ink) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: harcKilau 2.4s linear infinite;
+}
+
+.harc-loader-titik-teks span {
+  display: inline-block;
+  color: var(--primary);
+  animation: harcTitikTeks 1.2s ease-in-out infinite;
+}
+.harc-loader-titik-teks span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.harc-loader-titik-teks span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .harc-loader *,
+  .harc-loader-masuk,
+  .harc-loader-bilah,
+  .harc-loader-progres,
+  .harc-loader-label,
+  .harc-loader-titik-teks span {
+    animation-duration: 3s !important;
+    animation-iteration-count: 1 !important;
+  }
+  .harc-loader-riak {
+    display: none;
+  }
+}
+
 /* ==================================================================
    TEKS ARAB & RUMUS MATEMATIKA (DOKUMEN & SOAL)
 ================================================================== */
+/* LPMQ Isep Misbah (font mushaf standar Kemenag). Dipakai dari font terpasang di
+   perangkat; bila tidak ada, dimuat dari /public/fonts/ jika berkasnya disediakan. */
+@font-face {
+  font-family: "LPMQ Isep Misbah";
+  src: local("LPMQ IsepMisbah"), local("LPMQ Isep Misbah"),
+    url("/fonts/LPMQIsepMisbah.woff2") format("woff2"),
+    url("/fonts/LPMQIsepMisbah.ttf") format("truetype");
+  font-display: swap;
+}
+
 .teks-arab {
-  font-family: "Traditional Arabic", var(--font-arab), "Amiri", "Scheherazade New", serif !important;
+  font-family: "LPMQ Isep Misbah", "Naskhi", var(--font-naskhi), "Noto Naskh Arabic",
+    "Traditional Arabic", var(--font-arab), "Amiri", "Scheherazade New", serif !important;
   font-size: 1.35em;
   line-height: 2;
   direction: rtl;
+  unicode-bidi: isolate;
+}
+
+/* ==================================================================
+   DOKUMEN HASIL AI (.markdown-body): penomoran & poin
+   Preflight Tailwind menghapus list-style semua ul/ol, sehingga preview tidak
+   menampilkan nomor/poin padahal hasil cetak PDF menampilkannya. Pulihkan di sini
+   dengan pola bertingkat yang lazim pada dokumen resmi.
+================================================================== */
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 1.6em;
+  margin-top: 0.35rem;
+  margin-bottom: 0.8rem;
+}
+.markdown-body ul {
+  list-style-type: disc;
+}
+.markdown-body ul ul {
+  list-style-type: circle;
+}
+.markdown-body ul ul ul {
+  list-style-type: square;
+}
+.markdown-body ol {
+  list-style-type: decimal;
+}
+.markdown-body ol ol,
+.markdown-body ul ol {
+  list-style-type: lower-alpha;
+}
+.markdown-body ol ol ol,
+.markdown-body ul ul ol {
+  list-style-type: lower-roman;
+}
+.markdown-body li {
+  display: list-item;
+  margin-bottom: 0.3rem;
+}
+.markdown-body li::marker {
+  color: #000;
+  font-weight: 600;
+}
+.markdown-body li > ul,
+.markdown-body li > ol {
+  margin-top: 0.3rem;
+  margin-bottom: 0.3rem;
+}
+.markdown-body li > p {
+  margin-bottom: 0.3rem;
+}
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  font-weight: bold;
+  margin-top: 0.8rem;
+  margin-bottom: 0.35rem;
+}
+.markdown-body strong,
+.markdown-body b {
+  font-weight: bold;
+}
+.markdown-body em,
+.markdown-body i {
+  font-style: italic;
+}
+
+/* Baris/paragraf yang mayoritas Arab: rata kanan-kiri, baris terakhir rata kanan. */
+.teks-arab-blok {
+  display: block;
+  direction: rtl;
+  text-align: justify !important;
+  text-align-last: right;
   unicode-bidi: isolate;
 }
 

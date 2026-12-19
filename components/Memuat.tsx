@@ -27,33 +27,80 @@ export function LogoBrand({
   );
 }
 
-/** Medali logo sederhana tanpa gradien untuk loading & overlay proses. */
+/**
+ * Medali logo beranimasi untuk loading & overlay proses:
+ * cincin gradien hijau-emas berputar, busur emas berlawanan arah, gelombang riak,
+ * titik orbit, dan emblem yang "bernapas". Hormat pada prefers-reduced-motion.
+ */
 function MedaliLogoAnimasi({ ukuran = "md" }: { ukuran?: "sm" | "md" | "lg" }) {
-  const dim = {
-    sm: { box: "w-16 h-16", medali: "w-12 h-12 p-1" },
-    md: { box: "w-24 h-24", medali: "w-16 h-16 p-1.5" },
-    lg: { box: "w-28 h-28", medali: "w-20 h-20 p-2" },
-  }[ukuran];
+  const px = { sm: 72, md: 112, lg: 136 }[ukuran];
 
   return (
-    <div className={`relative ${dim.box} flex items-center justify-center select-none`}>
-      <span
-        className="absolute inset-0 rounded-full border border-line border-t-primary harc-orbit-slow"
-        aria-hidden="true"
-      />
-      <span
-        className={`relative ${dim.medali} rounded-[22px] bg-bg border border-line/80 flex items-center justify-center overflow-hidden shadow-[0_1px_2px_rgba(16,40,28,0.04),0_10px_28px_-14px_rgba(16,40,28,0.14)]`}
-      >
+    <div
+      className="harc-loader relative flex items-center justify-center select-none"
+      style={{ width: px, height: px }}
+      aria-hidden="true"
+    >
+      {/* Gelombang riak */}
+      <span className="harc-loader-riak" />
+      <span className="harc-loader-riak" style={{ animationDelay: "1.1s" }} />
+
+      {/* Cincin gradien utama */}
+      <span className="harc-loader-cincin" />
+
+      {/* Busur emas berlawanan arah */}
+      <span className="harc-loader-busur" />
+
+      {/* Titik orbit */}
+      <span className="harc-loader-orbit">
+        <span className="harc-loader-titik bg-gold text-gold" />
+      </span>
+      <span className="harc-loader-orbit harc-loader-orbit-balik">
+        <span className="harc-loader-titik bg-primary text-primary" />
+      </span>
+
+      {/* Medali emblem */}
+      <span className="harc-loader-medali">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/logo.png"
-          alt="HARC-AI"
+          src="/icons/emblem-256.png"
+          alt=""
           loading="eager"
           decoding="sync"
-          className="w-full h-full object-contain scale-[1.06]"
+          className="w-full h-full object-contain scale-[1.08]"
         />
       </span>
     </div>
+  );
+}
+
+/** Bilah progres tak tentu bergradien hijau-emas. */
+function BilahMemuat({ lebar = "w-40" }: { lebar?: string }) {
+  return (
+    <div
+      className={`mt-5 ${lebar} h-1.5 rounded-full bg-line overflow-hidden relative`}
+      aria-hidden="true"
+    >
+      <span className="harc-loader-bilah" />
+    </div>
+  );
+}
+
+/** Label dengan tiga titik yang muncul bergantian. */
+function LabelBerdenyut({ teks }: { teks: string }) {
+  const dasar = teks.replace(/\.{2,}\s*$/, "");
+  const adaTitik = dasar !== teks;
+  return (
+    <span className="harc-loader-label">
+      {dasar}
+      {adaTitik && (
+        <span className="harc-loader-titik-teks">
+          <span>.</span>
+          <span>.</span>
+          <span>.</span>
+        </span>
+      )}
+    </span>
   );
 }
 
@@ -85,22 +132,19 @@ export function MemuatHalaman({
 }) {
   return (
     <div
-      className={`w-full min-h-[65dvh] flex flex-col items-center justify-center px-4 text-center ${className}`}
+      className={`harc-loader-masuk w-full min-h-[65dvh] flex flex-col items-center justify-center px-4 text-center ${className}`}
       role="status"
       aria-live="polite"
       aria-label={label}
     >
       <MedaliLogoAnimasi ukuran="md" />
-      <p className="mt-5 text-[16px] font-bold text-ink tracking-tight">{label}</p>
+      <p className="mt-6 text-[16px] font-bold text-ink tracking-tight">
+        <LabelBerdenyut teks={label} />
+      </p>
       {subLabel && (
         <p className="text-[14px] text-text-2 mt-1 max-w-xs">{subLabel}</p>
       )}
-      <div
-        className="mt-4 w-36 h-1.5 rounded-full bg-line overflow-hidden relative"
-        aria-hidden="true"
-      >
-        <span className="absolute inset-y-0 left-0 w-1/2 rounded-full bg-primary harc-shimmer" />
-      </div>
+      <BilahMemuat lebar="w-36" />
     </div>
   );
 }
@@ -166,28 +210,28 @@ export function OverlayProses({
       ? Math.round((progres.selesai / progres.total) * 100)
       : null;
   return (
-    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-bg/95 px-6 text-center">
+    <div className="harc-loader-masuk absolute inset-0 z-10 flex flex-col items-center justify-center bg-bg/95 backdrop-blur-sm px-6 text-center">
       <MedaliLogoAnimasi ukuran="md" />
-      <p className="mt-5 font-bold text-ink text-[16px]">{judul}</p>
+      <p className="mt-6 font-bold text-ink text-[16px]">
+        <LabelBerdenyut teks={judul} />
+      </p>
       {keterangan && (
         <p className="text-[14px] text-text-2 mt-1.5 max-w-sm leading-relaxed">
           {keterangan}
         </p>
       )}
       {persen !== null ? (
-        <div className="w-52 h-2 rounded-full bg-line overflow-hidden mt-4">
-          <div
-            className="h-full bg-primary transition-all duration-300"
-            style={{ width: `${persen}%` }}
-          />
+        <div className="mt-5 w-52">
+          <div className="h-2 rounded-full bg-line overflow-hidden">
+            <div
+              className="harc-loader-progres h-full rounded-full transition-[width] duration-500 ease-out"
+              style={{ width: `${persen}%` }}
+            />
+          </div>
+          <p className="mt-1.5 text-[12px] font-bold text-primary tabular-nums">{persen}%</p>
         </div>
       ) : (
-        <div
-          className="mt-4 w-40 h-2 rounded-full bg-line overflow-hidden relative"
-          aria-hidden="true"
-        >
-          <span className="absolute inset-y-0 left-0 w-1/2 rounded-full bg-primary harc-shimmer" />
-        </div>
+        <BilahMemuat lebar="w-40" />
       )}
     </div>
   );
