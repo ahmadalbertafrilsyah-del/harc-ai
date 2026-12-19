@@ -7,20 +7,33 @@ import PermainanOffline from "@/components/offline/PermainanOffline";
 
 /**
  * Halaman cadangan yang disajikan service worker ketika pengguna membuka halaman
- * tanpa koneksi. Alamat di bilah browser tetap alamat tujuan semula, sehingga
- * begitu online kembali halaman cukup dimuat ulang untuk melanjutkan.
+ * tanpa koneksi. Begitu online kembali, halaman tujuan semula dibuka otomatis.
  */
+
+/**
+ * Kembali ke halaman yang semula dituju. Service worker menitipkan alamatnya di
+ * window.__harcUrlAsal karena Next.js mengganti alamat bilah browser menjadi /offline.
+ */
+function bukaHalamanTujuan() {
+  const asal = (window as unknown as { __harcUrlAsal?: string }).__harcUrlAsal;
+  if (asal) window.location.replace(asal);
+  else if (window.location.pathname === "/offline") window.location.replace("/");
+  else window.location.reload();
+}
+
 export default function HalamanOffline() {
   const [kembaliOnline, setKembaliOnline] = useState(false);
 
   useEffect(() => {
     let timer: number | undefined;
     const keOnline = () => {
+      if (timer !== undefined) return; // sudah dijadwalkan
       setKembaliOnline(true);
-      timer = window.setTimeout(() => window.location.reload(), 1200);
+      timer = window.setTimeout(bukaHalamanTujuan, 1200);
     };
     const keOffline = () => {
       window.clearTimeout(timer);
+      timer = undefined;
       setKembaliOnline(false);
     };
     window.addEventListener("online", keOnline);
@@ -82,7 +95,7 @@ export default function HalamanOffline() {
         </div>
 
         <div className="mt-5">
-          <Button type="button" fullWidth variant="secondary" onClick={() => window.location.reload()}>
+          <Button type="button" fullWidth variant="secondary" onClick={bukaHalamanTujuan}>
             <RefreshCw size={17} className={kembaliOnline ? "animate-spin" : ""} />
             <span>Coba muat ulang sekarang</span>
           </Button>

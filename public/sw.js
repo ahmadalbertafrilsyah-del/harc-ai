@@ -1,4 +1,4 @@
-const CACHE_NAME = "harc-ai-shell-v7";
+const CACHE_NAME = "harc-ai-shell-v8";
 
 const ASET_INTI = [
   "/logo.png",
@@ -90,7 +90,16 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(request).catch(async () => {
         const cachedOffline = await caches.match("/offline");
-        if (cachedOffline) return cachedOffline;
+        if (cachedOffline) {
+          // Next.js mengganti alamat menjadi /offline saat hidrasi, jadi titipkan alamat
+          // tujuan semula agar halaman offline bisa kembali ke sana begitu online.
+          const html = await cachedOffline.text();
+          const titipan = `<script>window.__harcUrlAsal=${JSON.stringify(request.url).replace(/</g, "\\u003c")}</script>`;
+          return new Response(html.replace(/<head([^>]*)>/i, `<head$1>${titipan}`), {
+            status: 200,
+            headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+          });
+        }
         return new Response(
           '<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sedang Memuat Ulang - HARC-AI</title><body style="font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#f8fafc;color:#0f172a;text-align:center;padding:24px"><div><h2 style="margin:0 0 8px">Koneksi terputus sementara</h2><p style="margin:0 0 16px;color:#475569;font-size:14px">Server atau jaringan sedang memuat ulang. Silakan coba beberapa saat lagi.</p><button onclick="location.reload()" style="background:#2563eb;color:#fff;border:0;padding:10px 18px;border-radius:10px;font-weight:600;cursor:pointer">Muat Ulang</button></div></body></html>',
           { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }

@@ -18,23 +18,37 @@ export default function PwaBootstrap() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
-      // Segarkan salinan halaman offline (dan permainannya) sekali per sesi, saat online.
-      navigator.serviceWorker.ready
-        .then((reg) => {
-          if (!navigator.onLine) return;
-          if (sessionStorage.getItem("harc-offline-segar") === "1") return;
-          sessionStorage.setItem("harc-offline-segar", "1");
-          reg.active?.postMessage({ type: "segarkan-offline" });
-        })
+    if (!("serviceWorker" in navigator)) return;
+
+    // updateViaCache "none": sw.js selalu diambil dari server, tidak dari cache HTTP,
+    // sehingga versi baru setelah deploy langsung terpasang.
+    navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(() => {});
+
+    const periksaVersiBaru = () => {
+      if (!navigator.onLine) return;
+      navigator.serviceWorker.getRegistration()
+        .then((reg) => reg?.update())
         .catch(() => {});
-    }
+    };
+
+    // Segarkan salinan halaman offline (dan permainannya) sekali per sesi, saat online.
+    navigator.serviceWorker.ready
+      .then((reg) => {
+        periksaVersiBaru();
+        if (!navigator.onLine) return;
+        if (sessionStorage.getItem("harc-offline-segar") === "1") return;
+        sessionStorage.setItem("harc-offline-segar", "1");
+        reg.active?.postMessage({ type: "segarkan-offline" });
+      })
+      .catch(() => {});
+
+    window.addEventListener("online", periksaVersiBaru);
+    return () => window.removeEventListener("online", periksaVersiBaru);
   }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (!pathname?.startsWith("/dashboard")) {
+    if (!pathname?.startsWith("/dashboard") || document.querySelector("[data-halaman-offline]")) {
       setTampilPrompt(false);
       return;
     }
